@@ -21,11 +21,13 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddOidcAuthentication(options =>
 {
     options.ProviderOptions.Authority = "https://localhost:7120";
-    options.ProviderOptions.ClientId = "blazorClient";
+    options.ProviderOptions.ClientId = "client-blazor";
     options.ProviderOptions.ResponseMode = "query";
     options.AuthenticationPaths.RemoteRegisterPath = "https://localhost:44310/Identity/Account/Register";
     options.ProviderOptions.DefaultScopes.Add("openid");
     options.ProviderOptions.DefaultScopes.Add("profile");
+    options.ProviderOptions.DefaultScopes.Add("roles");
+    options.UserOptions.RoleClaim = "role";
 });
 
 var app = builder.Build();
