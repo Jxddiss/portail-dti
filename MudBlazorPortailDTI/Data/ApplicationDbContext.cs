@@ -8,12 +8,5 @@ namespace MudBlazorPortailDTI.Data
             : base(options)
         {
         }
-
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
-        {
-            modelBuilder.UseOpenIddict();
-
-            base.OnModelCreating(modelBuilder);
-        }
     }
 }
