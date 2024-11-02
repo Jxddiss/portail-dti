@@ -1,3 +1,4 @@
+import Resources from '@/@types/resources';
 import { LucideIcon } from 'lucide-react';
 
 export type TNavUser = {
@@ -12,7 +13,7 @@ export type TNavData = {
 };
 
 export type TNavItem = {
-  title: string;
+  title: keyof Resources['translation'];
   url: string;
   icon?: LucideIcon;
   isActive?: boolean;
@@ -20,6 +21,6 @@ export type TNavItem = {
 };
 
 export type TNavSubItem = {
-  title: string;
+  title: keyof Resources['translation'];
   url: string;
 };

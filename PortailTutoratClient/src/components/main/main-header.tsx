@@ -9,10 +9,13 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '../ui/breadcrumb';
+import { useTranslation } from 'react-i18next';
 
 type Props = {};
 
 const MainHeader: FC<Props> = () => {
+  const { t } = useTranslation();
+
   return (
     <header className='flex h-16 shrink-0 items-center gap-2'>
       <div className='flex items-center gap-2 px-4'>
@@ -21,11 +24,11 @@ const MainHeader: FC<Props> = () => {
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem className='hidden md:block'>
-              <BreadcrumbLink href='#'>Accueil</BreadcrumbLink>
+              <BreadcrumbLink href='#'>{t('my_space')}</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator className='hidden md:block' />
             <BreadcrumbItem>
-              <BreadcrumbPage>Mes rendez-vous</BreadcrumbPage>
+              <BreadcrumbPage>{t('my_appointments')}</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>

@@ -3,17 +3,20 @@ import { Switch } from '../ui/switch';
 import { SidebarMenuButton, SidebarMenuItem } from '../ui/sidebar';
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from './theme-provider';
+import { useTranslation } from 'react-i18next';
 
 type Props = ComponentProps<typeof Switch>;
 
 const ThemeToggle: FC<Props> = ({}) => {
   const { theme, setTheme } = useTheme();
 
+  const { t } = useTranslation();
+
   const handleChangeTheme = () => {
     setTheme(theme === 'dark' ? 'light' : 'dark');
   };
 
-  const label = theme === 'dark' ? 'Thème sombre' : 'Thème clair';
+  const label = theme === 'dark' ? t('dark_theme') : t('light_theme');
   const Icon = theme === 'dark' ? Moon : Sun;
 
   return (

@@ -20,8 +20,12 @@ import {
 } from '@/components/ui/sidebar';
 import { TNavItem } from './app-sidebar.types';
 import { ThemeToggle } from '../theme/theme-toggle';
+import { LanguageToggle } from '../internationalization/language-toggle';
+import { useTranslation } from 'react-i18next';
 
 export function NavMain({ items }: { items: TNavItem[] }) {
+  const { t } = useTranslation();
+
   return (
     <SidebarGroup>
       <SidebarGroupLabel>Menu</SidebarGroupLabel>
@@ -37,7 +41,7 @@ export function NavMain({ items }: { items: TNavItem[] }) {
               <CollapsibleTrigger asChild>
                 <SidebarMenuButton tooltip={item.title}>
                   {item.icon && <item.icon />}
-                  <span>{item.title}</span>
+                  <span>{t(item.title)}</span>
                   <ChevronRight className='ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90' />
                 </SidebarMenuButton>
               </CollapsibleTrigger>
@@ -47,7 +51,7 @@ export function NavMain({ items }: { items: TNavItem[] }) {
                     <SidebarMenuSubItem key={subItem.title}>
                       <SidebarMenuSubButton asChild>
                         <a href={subItem.url}>
-                          <span>{subItem.title}</span>
+                          <span>{t(subItem.title)}</span>
                         </a>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
@@ -59,6 +63,7 @@ export function NavMain({ items }: { items: TNavItem[] }) {
         ))}
         <SidebarSeparator />
         <ThemeToggle />
+        <LanguageToggle />
       </SidebarMenu>
     </SidebarGroup>
   );
