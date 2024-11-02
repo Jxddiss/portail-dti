@@ -16,8 +16,10 @@ import {
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
+  SidebarSeparator,
 } from '@/components/ui/sidebar';
 import { TNavItem } from './app-sidebar.types';
+import { ThemeToggle } from '../theme/theme-toggle';
 
 export function NavMain({ items }: { items: TNavItem[] }) {
   return (
@@ -55,6 +57,8 @@ export function NavMain({ items }: { items: TNavItem[] }) {
             </SidebarMenuItem>
           </Collapsible>
         ))}
+        <SidebarSeparator />
+        <ThemeToggle />
       </SidebarMenu>
     </SidebarGroup>
   );
