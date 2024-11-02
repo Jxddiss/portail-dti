@@ -85,11 +85,19 @@
     display: block;
 }
 
+::deep .iconMoreOption {
+    display: none;
+}
+
 @media (min-width: 641px) {
+
+    ::deep .iconMoreOption {
+        display: block;
+    }
+
     .navbar-toggler {
         display: none;
     }
-
 
     .nav-scrollable {
         display: block;
@@ -98,6 +106,4 @@
     }
 }
 
-::deep .iconMoreOption {
-    display: none;
-}
+
