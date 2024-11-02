@@ -9,34 +9,34 @@ export const sidebarData: TNavData = {
   },
   items: [
     {
-      title: 'Mon espace',
+      title: 'my_space',
       url: '#',
       icon: Home,
       isActive: true,
       items: [
         {
-          title: 'Mes rendez-vous',
+          title: 'my_appointments',
           url: '#',
         },
         {
-          title: 'Mes heures',
+          title: 'my_hours',
           url: '#',
         },
       ],
     },
     {
-      title: 'Espace Tutorat',
+      title: 'tutor_center',
       url: '#',
       icon: Contact,
       items: [
         {
-          title: 'Explorer les demandes',
+          title: 'explore_requests',
           url: '#',
         },
       ],
     },
     {
-      title: 'Aides',
+      title: 'help',
       url: '#',
       icon: HelpCircle,
     },
