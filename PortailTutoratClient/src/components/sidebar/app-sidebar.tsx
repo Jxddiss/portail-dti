@@ -1,6 +1,3 @@
-import * as React from 'react';
-import { Contact, HelpCircle, Home, Settings2 } from 'lucide-react';
-
 import { NavMain } from '@/components/sidebar/nav-main';
 import { NavUser } from '@/components/sidebar/nav-user';
 import {
@@ -14,8 +11,11 @@ import {
 import { Separator } from '../ui/separator';
 import { Button } from '../ui/button';
 import { sidebarData } from './app-sidebar.data';
+import { ComponentProps, FC } from 'react';
 
-export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+type Props = ComponentProps<typeof Sidebar>;
+
+const AppSidebar: FC<Props> = ({ ...props }) => {
   const { open, isMobile } = useSidebar();
 
   const logoStyle =
@@ -24,7 +24,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       : 'w-12 aspect-square transition-all';
 
   return (
-    <Sidebar collapsible='icon' {...props}>
+    <Sidebar variant='inset' collapsible='icon' {...props}>
       <SidebarHeader>
         <Button variant={'ghost'} size={'icon'} className={logoStyle}>
           <img src='/tutorat_logo.svg' />
@@ -37,7 +37,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarFooter>
         <NavUser user={sidebarData.user} />
       </SidebarFooter>
-      <SidebarRail />
     </Sidebar>
   );
-}
+};
+
+export { AppSidebar };
