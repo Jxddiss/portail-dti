@@ -1,5 +1,6 @@
 import { Contact, HelpCircle, Home } from 'lucide-react';
 import { TNavData } from './app-sidebar.types';
+import { absoluteRoutes } from '../router/routes.data';
 
 export const sidebarData: TNavData = {
   user: {
@@ -10,34 +11,34 @@ export const sidebarData: TNavData = {
   items: [
     {
       title: 'my_space',
-      url: '#',
+      url: absoluteRoutes.home,
       icon: Home,
       isActive: true,
       items: [
         {
           title: 'my_appointments',
-          url: '#',
+          url: absoluteRoutes.appointments,
         },
         {
           title: 'my_hours',
-          url: '#',
+          url: absoluteRoutes.hours,
         },
       ],
     },
     {
       title: 'tutor_center',
-      url: '#',
+      url: absoluteRoutes.tutor,
       icon: Contact,
       items: [
         {
           title: 'explore_requests',
-          url: '#',
+          url: absoluteRoutes.requests,
         },
       ],
     },
     {
       title: 'help',
-      url: '#',
+      url: absoluteRoutes.help,
       icon: HelpCircle,
     },
   ],

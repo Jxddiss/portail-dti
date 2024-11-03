@@ -22,6 +22,7 @@ import { TNavItem } from './app-sidebar.types';
 import { ThemeToggle } from '../theme/theme-toggle';
 import { LanguageToggle } from '../internationalization/language-toggle';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 
 export function NavMain({ items }: { items: TNavItem[] }) {
   const { t } = useTranslation();
@@ -39,20 +40,23 @@ export function NavMain({ items }: { items: TNavItem[] }) {
           >
             <SidebarMenuItem>
               <CollapsibleTrigger asChild>
-                <SidebarMenuButton tooltip={item.title}>
-                  {item.icon && <item.icon />}
-                  <span>{t(item.title)}</span>
-                  <ChevronRight className='ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90' />
-                </SidebarMenuButton>
+                <Link to={item.url}>
+                  <SidebarMenuButton tooltip={t(item.title)}>
+                    {item.icon && <item.icon />}
+
+                    <span>{t(item.title)}</span>
+                    <ChevronRight className='ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90' />
+                  </SidebarMenuButton>
+                </Link>
               </CollapsibleTrigger>
               <CollapsibleContent>
                 <SidebarMenuSub>
                   {item.items?.map((subItem) => (
                     <SidebarMenuSubItem key={subItem.title}>
                       <SidebarMenuSubButton asChild>
-                        <a href={subItem.url}>
+                        <Link to={subItem.url}>
                           <span>{t(subItem.title)}</span>
-                        </a>
+                        </Link>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
                   ))}
