@@ -1,11 +1,34 @@
-﻿@rendermode InteractiveServer
+﻿@inject IJSRuntime JS
 
 <MudThemeProvider @bind-IsDarkMode="@_isDarkMode" Theme="_theme" />
 
-<MudSwitch @bind-Value="_isDarkMode" Color="Color.Primary" Class="ma-4" T="bool" Label="@(_isDarkMode ? "Thème sombre" : "Thème clair")" />
+<MudSwitch Value="_isDarkMode" ValueChanged="OnThemeChanged" Color="Color.Primary" Class="ma-4" T="bool" Label="@(_isDarkMode ? "Thème sombre" : "Thème clair")" />
 
 
 @code {
     MudTheme _theme = new MudTheme();
     private bool _isDarkMode;
+    private bool _initialized;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        
+        if (firstRender)
+        {
+            var themePreference = await JS.InvokeAsync<string>("localStorage.getItem", "isDarkMode");
+            _isDarkMode = themePreference == "true";
+            _initialized = true;
+
+            // Request a re-render to reflect the retrieved theme
+            StateHasChanged();
+        }
+    }
+
+    private async Task OnThemeChanged(bool isDarkMode)
+    {
+        if (!_initialized) return;
+
+        _isDarkMode = isDarkMode;
+        await JS.InvokeVoidAsync("localStorage.setItem", "isDarkMode", _isDarkMode.ToString().ToLower());
+    }
 }

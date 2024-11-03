@@ -1,4 +1,5 @@
 ﻿@using Blazicons
+@inject IStringLocalizer<Resource> localizer
 
 <div class="top-row ps-3 navbar navbar-dark">
     <div class="container-fluid">
@@ -22,6 +23,7 @@
 
     <div class="bottom-border"></div>
     <ThemeSwitch />
+    <LanguageSwitch />
 
     <MudText Typo="Typo.h6" Style="color:grey;margin-left:39px;margin-top:25px;margin-bottom:-10px;"><b>Menu</b></MudText>
     <nav class="flex-column">
@@ -29,7 +31,7 @@
             <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
                 <MudPaper Height="44px" Width="44px" Elevation="0" Class="mr-4 d-flex flex-wrap justify-center align-content-center" Style=" border-radius:15px;background-color:lightgray; ">
                     <MudIcon object-contain Style="  height:25px; width:25px;" Icon="@Icons.Material.Outlined.Dashboard"></MudIcon>
-                </MudPaper><MudText Style="font-weight: bold;"> Accueil</MudText>
+                </MudPaper><MudText Style="font-weight: bold;">@localizer["Home"]</MudText>
             </NavLink>
         </div>
 
@@ -37,35 +39,35 @@
             <NavLink class="nav-link" href="cours" Match="NavLinkMatch.All">
                 <MudPaper Height="44px" Width="44px" Elevation="0" Class="mr-4 d-flex flex-wrap justify-center align-content-center" Style=" border-radius:15px;background-color:lightgray ">
                     <MudIcon object-contain Style="  height:25px; width:25px;" Icon="@Icons.Material.Outlined.School"></MudIcon>
-                </MudPaper><MudText Style="font-weight: bold;"> Mes cours</MudText>
+                </MudPaper><MudText Style="font-weight: bold;">@localizer["Class"]</MudText>
             </NavLink>
         </div>
         <div class="nav-item px-3">
             <NavLink class="nav-link" href="tutoriels" Match="NavLinkMatch.All">
                 <MudPaper Height="44px" Width="44px" Elevation="0" Class="mr-4 d-flex flex-wrap justify-center align-content-center" Style=" border-radius:15px;background-color:lightgray; ">
                     <MudIcon object-contain Style="  height:25px; width:25px;" Icon="@Icons.Material.Outlined.Class"></MudIcon>
-                </MudPaper> <MudText Style="font-weight: bold;"> Tutoriels</MudText>
+                </MudPaper> <MudText Style="font-weight: bold;">@localizer["Tutorial"]</MudText>
             </NavLink>
         </div>
         <div class="nav-item px-3">
             <NavLink class="nav-link" target="`_blank" href="https://crosemont.moodle.decclic.qc.ca/" Match="NavLinkMatch.All">
                 <MudPaper Height="44px" Width="44px" Elevation="0" Class="mr-4 d-flex flex-wrap justify-center align-content-center" Style=" border-radius:15px;background-color:lightgray;">
                     <MudIcon object-contain Style="  height:25px; width:25px;" Icon="@Icons.Material.Outlined.PermContactCalendar"></MudIcon>
-                </MudPaper> <MudText Style="font-weight: bold;"> Tutorat</MudText>
+                </MudPaper> <MudText Style="font-weight: bold;">@localizer["Tutoring"]</MudText>
             </NavLink>
         </div>
         <div class="nav-item px-3">
             <NavLink class="nav-link" href="projets" Match="NavLinkMatch.All">
                 <MudPaper Height="44px" Width="44px" Elevation="0" Class="mr-4 d-flex flex-wrap justify-center align-content-center" Style=" border-radius:15px;background-color:lightgray;">
                     <MudIcon object-contain Style="  height:25px; width:25px;" Icon="@Icons.Material.Outlined.PeopleAlt"></MudIcon>
-                </MudPaper> <MudText Style="font-weight: bold;"> Mes Projets</MudText>
+                </MudPaper> <MudText Style="font-weight: bold;">@localizer["Project"]</MudText>
             </NavLink>
         </div>
         <div class="nav-item px-3">
             <NavLink class="nav-link" href="conversations" Match="NavLinkMatch.All">
                 <MudPaper Height="44px" Width="44px" Elevation="0" Class="mr-4 d-flex flex-wrap justify-center align-content-center" Style=" border-radius:15px;background-color:lightgray; ">
                     <MudIcon object-contain Style="  height:25px; width:25px;" Icon="@Icons.Material.Outlined.Chat"></MudIcon>
-                </MudPaper> <MudText Style="font-weight: bold;"> Conversations</MudText>
+                </MudPaper> <MudText Style="font-weight: bold;">@localizer["Conversation"]</MudText>
             </NavLink>
         </div>
 
@@ -73,13 +75,13 @@
             <NavLink class="nav-link" href="parametre">
                 <MudPaper Height="44px" Width="44px" Elevation="0" Class="mr-4 d-flex flex-wrap justify-center align-content-center" Style=" border-radius:15px;background-color:lightgray; ">
                     <MudIcon object-contain Style="  height:25px; width:25px;" Icon="@Icons.Material.Outlined.Settings"></MudIcon>
-                </MudPaper><MudText Style="font-weight: bold;"> Paramètres</MudText>
+                </MudPaper><MudText Style="font-weight: bold;">@localizer["Settings"]</MudText>
             </NavLink>
         </div>
     </nav>
     <div class="bottom-border"></div>
 
-    <MudPaper Elevation="0" Style="width:100%;padding-top:50px; background-color:inherit" Class="d-flex justify-center"><MudButton Variant="Variant.Filled" Style="box-shadow: none;text-transform:none; border-radius:15px ;background-color:#423f71; color:white; padding:13px 70px 13px 70px;">Besoin d'aide?</MudButton></MudPaper>
-    <MudPaper Elevation="0" Style="width:100%;padding:10px 0 20px 0; background-color:inherit" Class="d-flex justify-center"><MudButton Variant="Variant.Filled" Style="box-shadow: none;text-transform:none; background-color:inherit;border-radius:15px ;border:lightgrey solid ;color:gray; padding:13px 70px 13px 70px;">Deconnexion</MudButton></MudPaper>
+    <MudPaper Elevation="0" Style="width:100%;padding-top:50px; background-color:inherit" Class="d-flex justify-center"><MudButton Variant="Variant.Filled" Style="box-shadow: none;text-transform:none; border-radius:15px ;background-color:#423f71; color:white; padding:13px 70px 13px 70px;">@localizer["Help"]</MudButton></MudPaper>
+    <MudPaper Elevation="0" Style="width:100%;padding:10px 0 20px 0; background-color:inherit" Class="d-flex justify-center"><MudButton Variant="Variant.Filled" Style="box-shadow: none;text-transform:none; background-color:inherit;border-radius:15px ;border:lightgrey solid ;color:gray; padding:13px 70px 13px 70px;">@localizer["Logout"]</MudButton></MudPaper>
 </div>
 
