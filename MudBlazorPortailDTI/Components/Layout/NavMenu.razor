@@ -1,8 +1,9 @@
-﻿<div class="top-row ps-3 navbar navbar-dark">
+﻿@using Blazicons
+
+<div class="top-row ps-3 navbar navbar-dark">
     <div class="container-fluid">
         <MudImage Src="/images/LogoRosemont.png" Alt="Logo de Rosemont" Class="logoRosemont" Width="23" Height="28" />
-        <MudIconButton Icon="@Icons.Material.Filled.MoreHoriz" Color="Color.Inherit" Size="Size.Medium" Edge="Edge.End" Class="iconMoreOption" />
-
+        <MudIconButton Icon="@Lucide.Ellipsis.Markup" Color="Color.Inherit" Size="Size.Medium" Edge="Edge.End" Class="iconMoreOption" />
     </div>
 </div>
 <div class="bottom-border" style="margin-top:-20px;"></div>
@@ -20,6 +21,7 @@
     <MudText Align="Align.Center" Style="font-size:12px;font-weight: bold; color:grey">2050927@crosemont.qc.ca</MudText>
 
     <div class="bottom-border"></div>
+    <ThemeSwitch />
 
     <MudText Typo="Typo.h6" Style="color:grey;margin-left:39px;margin-top:25px;margin-bottom:-10px;"><b>Menu</b></MudText>
     <nav class="flex-column">
@@ -74,7 +76,6 @@
                 </MudPaper><MudText Style="font-weight: bold;"> Paramètres</MudText>
             </NavLink>
         </div>
-
     </nav>
     <div class="bottom-border"></div>
 
