@@ -1,21 +1,24 @@
-import { Button } from '@/components/ui/button';
+import { Appointments } from '@/components/appointments/appointments';
+import { GridLayout } from '@/components/grid/grid-layout';
+import { Page } from '@/components/page/page';
 import { Typography } from '@/components/ui/typography';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 const HomePage = () => {
-  const [count, setCount] = useState(0);
-
   const { t } = useTranslation();
 
   return (
-    <div>
-      <Typography tag='h3'>{t('welcome', { name: 'Ali' })}</Typography>
-      <Typography>Compteur de clic: {count}</Typography>
-      <Button onClick={() => setCount((prev) => prev + 1)} variant={'default'}>
-        Bouton shadcn
-      </Button>
-    </div>
+    <Page>
+      <Typography tag='h3' className='px-4 pb-4'>
+        {t('welcome', { name: 'Ali' })}
+      </Typography>
+      <GridLayout columns={12} rows={2}>
+        <Appointments colSpan={6} />
+        <Appointments colSpan={6} />
+        <Appointments colSpan={6} />
+        <Appointments colSpan={6} />
+      </GridLayout>
+    </Page>
   );
 };
 
