@@ -1,0 +1,11 @@
+﻿@rendermode InteractiveServer
+
+<MudThemeProvider @bind-IsDarkMode="@_isDarkMode" Theme="_theme" />
+
+<MudSwitch @bind-Value="_isDarkMode" Color="Color.Primary" Class="ma-4" T="bool" Label="@(_isDarkMode ? "Thème sombre" : "Thème clair")" />
+
+
+@code {
+    MudTheme _theme = new MudTheme();
+    private bool _isDarkMode;
+}

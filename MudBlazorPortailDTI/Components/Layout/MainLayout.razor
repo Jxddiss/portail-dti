@@ -1,13 +1,15 @@
 ﻿@inherits LayoutComponentBase
 @* Required *@
+
 <MudThemeProvider />
-<MudPopoverProvider />
+
+<MudPopoverProvider @rendermode="InteractiveServer" />
 
 @* Needed for dialogs *@
-<MudDialogProvider />
+<MudDialogProvider @rendermode="InteractiveServer" />
 
 @* Needed for snackbars *@
-<MudSnackbarProvider />
+<MudSnackbarProvider @rendermode="InteractiveServer" />
 
 <div class="page">
     <input type="checkbox" id="icon-navbar-colapse" hidden>
@@ -16,8 +18,6 @@
     </div>
 
     <main>
-
-
         <article class="content px-4">
             @Body
         </article>
