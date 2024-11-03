@@ -8,6 +8,10 @@ using Microsoft.Extensions.Hosting;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddMudServices();
 
+builder.Services.AddLocalization();
+builder.Services.AddControllers();
+builder.Services.AddHttpContextAccessor();
+
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
@@ -31,6 +35,14 @@ builder.Services.AddOidcAuthentication(options =>
 });
 
 var app = builder.Build();
+
+string[] supportedCultures = ["en-US", "fr-CA"];
+var localizationOptions = new RequestLocalizationOptions()
+    .SetDefaultCulture(supportedCultures[1])
+    .AddSupportedCultures(supportedCultures)
+    .AddSupportedUICultures(supportedCultures);
+
+app.UseRequestLocalization(localizationOptions);
 
 // Ensure the database is created at startup
 using (var scope = app.Services.CreateScope())
@@ -56,6 +68,8 @@ app.UseHttpsRedirection();
 
 app.UseStaticFiles();
 app.UseAntiforgery();
+
+app.MapControllers();
 
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
