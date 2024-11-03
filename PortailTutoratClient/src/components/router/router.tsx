@@ -13,12 +13,13 @@ type Props = {};
 const Router: FC<Props> = () => {
   return (
     <Routes>
-      <Route path={routes.home} element={<HomePage />} />
-      <Route path={routes.appointments} element={<AppointmentsPage />} />
-      <Route path={routes.hours} element={<HoursPage />} />
-      <Route path={routes.tutor} element={<TutorCenterPage />} />
-      <Route path={routes.requests} element={<TutorRequestsPage />} />
-      <Route path={routes.help} element={<HelpPage />} />
+      <Route path={'/'} element={<HomePage />} />
+      <Route path={routes.home.url} element={<HomePage />} />
+      <Route path={routes.appointments.url} element={<AppointmentsPage />} />
+      <Route path={routes.hours.url} element={<HoursPage />} />
+      <Route path={routes.tutor.url} element={<TutorCenterPage />} />
+      <Route path={routes.requests.url} element={<TutorRequestsPage />} />
+      <Route path={routes.help.url} element={<HelpPage />} />
     </Routes>
   );
 };
