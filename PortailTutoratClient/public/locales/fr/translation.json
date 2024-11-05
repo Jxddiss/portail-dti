@@ -1,4 +1,5 @@
 {
+  "longDate": "{{date, long}}",
   "language": "Français",
   "welcome": "Bienvenue, {{name}}!",
   "menu": "Menu",

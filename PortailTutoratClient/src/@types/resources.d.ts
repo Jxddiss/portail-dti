@@ -1,7 +1,9 @@
 interface Resources {
   "translation": {
+    "longDate": "{{date, long}}",
     "language": "Français",
     "welcome": "Bienvenue, {{name}}!",
+    "menu": "Menu",
     "my_space": "Mon espace",
     "my_appointments": "Mes rendez-vous",
     "my_hours": "Mes heures",
