@@ -18,11 +18,11 @@ const LanguageToggle: FC<Props> = ({}) => {
     <>
       <SidebarMenuItem>
         <SidebarMenuButton
-          tooltip={t('language')}
+          tooltip={t('sidebar.language')}
           onClick={handleLanguageChange}
         >
           <Globe />
-          <span>{t('language')}</span>
+          <span>{t('sidebar.language')}</span>
         </SidebarMenuButton>
       </SidebarMenuItem>
     </>

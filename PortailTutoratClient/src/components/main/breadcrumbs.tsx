@@ -23,7 +23,9 @@ const MainBreadcrumbs: FC<Props> = () => {
     return (
       <BreadcrumbItem className='hidden md:block'>
         <BreadcrumbLink>
-          <Link to={routes.home.url}>{t(routes.home.breadcrumb)}</Link>
+          <Link to={routes.home.url}>
+            {t(`sidebar.${routes.home.breadcrumb}`)}
+          </Link>
         </BreadcrumbLink>
       </BreadcrumbItem>
     );
@@ -41,7 +43,9 @@ const MainBreadcrumbs: FC<Props> = () => {
         <>
           <BreadcrumbItem key={i} className='hidden md:block'>
             <BreadcrumbLink>
-              <Link to={absoluteRoutes[segmentKey]}>{t(route.breadcrumb)}</Link>
+              <Link to={absoluteRoutes[segmentKey]}>
+                {t(`sidebar.${route.breadcrumb}`)}
+              </Link>
             </BreadcrumbLink>
           </BreadcrumbItem>
           {segments.length - 2 !== i && <BreadcrumbSeparator />}

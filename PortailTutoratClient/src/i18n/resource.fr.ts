@@ -1,0 +1,37 @@
+export default {
+  sidebar: {
+    menu: 'Menu',
+    my_space: 'Mon espace',
+    my_appointments: 'Mes rendez-vous',
+    my_hours: 'Mes heures',
+    tutor_center: 'Espace Tutorat',
+    explore_requests: 'Explorer les demandes',
+    help: 'Aides',
+    language: 'Français',
+    dark_theme: 'Thème sombre',
+    light_theme: 'Thème clair',
+  },
+  home: {
+    welcome: 'Bienvenue, {{name}}!',
+  },
+  appointmentsWidget: {
+    title: 'Mes rendez-vous ({{count}})',
+    date: '{{date, long}}',
+    button: 'Rendez-vous',
+  },
+  tutorsWidget: {
+    title: 'Nos tuteurs',
+    searchButton: 'Rechercher',
+    tutorInfo: 'Tuteur en {{course}}',
+  },
+  tutorialWidget: {
+    title: 'Comment utiliser la plateforme ?',
+    step1: 'Remplir le formulaire',
+    step2: 'Trouver un tuteur',
+    step3: 'Confirmer une date de rencontre',
+    step4: 'Rencontre ton tuteur',
+  },
+  resourcesWidget: {
+    title: 'Ressources utiles',
+  },
+};

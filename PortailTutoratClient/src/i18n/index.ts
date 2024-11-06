@@ -10,21 +10,27 @@ import {
   formatDistance,
 } from 'date-fns';
 
+import frTranslate from './resource.fr';
+import enTranslate from './resource.en';
+
 export const defaultNS = 'translation';
 const locales = { fr: frCA, en: enUS };
+
+export type Translation = typeof frTranslate & typeof enTranslate;
+export type Language = 'fr' | 'en';
+
+export const resources: Record<Language, { translation: Translation }> = {
+  fr: { translation: frTranslate },
+  en: { translation: enTranslate },
+};
 
 i18n
   .use(HttpApi)
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    defaultNS,
+    resources,
     fallbackLng: 'fr',
-    debug: true,
-    supportedLngs: ['fr', 'en'],
-    detection: {
-      caches: ['localStorage'],
-    },
     interpolation: {
       escapeValue: false,
       format: (
@@ -48,9 +54,6 @@ i18n
         }
         return '';
       },
-    },
-    backend: {
-      loadPath: '/locales/{{lng}}/translation.json',
     },
   });
 

@@ -1,9 +1,9 @@
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Card, CardContent } from '../ui/card';
-import { Typography } from '../ui/typography';
-import { Separator } from '../ui/separator';
-import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { Card } from '../../ui/card';
+import { Typography } from '../../typography/typography';
+import { Separator } from '../../ui/separator';
+import { Avatar, AvatarFallback, AvatarImage } from '../../ui/avatar';
 import { format } from 'date-fns';
 import { ChevronRight } from 'lucide-react';
 
@@ -33,21 +33,17 @@ const AppointmentsCard: FC<Props> = ({ user, subject, datetime }) => {
             <AvatarImage src={user.avatar} />
             <AvatarFallback>{user.firstname}</AvatarFallback>
           </Avatar>
-          <div className='flex flex-col gap-1'>
-            <Typography className='line-clamp-1 leading-none'>
-              {name}
-            </Typography>
-            <Typography variant='muted' className='leading-none'>
-              {t('longDate', { date: datetime })}
+          <div className='flex flex-col'>
+            <Typography className='line-clamp-1'>{name}</Typography>
+            <Typography variant='muted' size='small' className='line-clamp-1'>
+              {t('appointmentsWidget.date', { date: datetime })}
             </Typography>
           </div>
         </div>
         <Separator orientation='vertical' />
-        <div className='flex flex-col basis-full gap-1'>
-          <Typography className=' line-clamp-1 leading-none'>
-            {subject.course}
-          </Typography>
-          <Typography variant='muted' className='leading-none'>
+        <div className='flex flex-col basis-full'>
+          <Typography className=' line-clamp-1'>{subject.course}</Typography>
+          <Typography variant='muted' size='small' className='line-clamp-1'>
             {format(datetime, "HH'h'mm")}
           </Typography>
         </div>

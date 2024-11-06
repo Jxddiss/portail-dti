@@ -1,4 +1,4 @@
-import { Typography } from '@/components/ui/typography';
+import { Typography } from '@/components/typography/typography';
 import { useTranslation } from 'react-i18next';
 
 const AppointmentsPage = () => {

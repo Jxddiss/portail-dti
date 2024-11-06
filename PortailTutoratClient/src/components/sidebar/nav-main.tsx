@@ -41,10 +41,10 @@ export function NavMain({ items }: { items: TNavItem[] }) {
             <SidebarMenuItem>
               <CollapsibleTrigger asChild>
                 <Link to={item.url}>
-                  <SidebarMenuButton tooltip={t(item.title)}>
+                  <SidebarMenuButton tooltip={t(`sidebar.${item.title}`)}>
                     {item.icon && <item.icon />}
 
-                    <span>{t(item.title)}</span>
+                    <span>{t(`sidebar.${item.title}`)}</span>
                     <ChevronRight className='ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90' />
                   </SidebarMenuButton>
                 </Link>
@@ -55,7 +55,7 @@ export function NavMain({ items }: { items: TNavItem[] }) {
                     <SidebarMenuSubItem key={subItem.title}>
                       <SidebarMenuSubButton asChild>
                         <Link to={subItem.url}>
-                          <span>{t(subItem.title)}</span>
+                          <span>{t(`sidebar.${subItem.title}`)}</span>
                         </Link>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>

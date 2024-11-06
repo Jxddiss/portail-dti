@@ -1,4 +1,4 @@
-import Resources from '@/@types/resources';
+import { Translation } from '@/i18n';
 import { LucideIcon } from 'lucide-react';
 
 export type TNavUser = {
@@ -13,7 +13,7 @@ export type TNavData = {
 };
 
 export type TNavItem = {
-  title: keyof Resources['translation'];
+  title: keyof Translation['sidebar'];
   url: string;
   icon?: LucideIcon;
   isActive?: boolean;
@@ -21,6 +21,6 @@ export type TNavItem = {
 };
 
 export type TNavSubItem = {
-  title: keyof Resources['translation'];
+  title: keyof Translation['sidebar'];
   url: string;
 };

@@ -1,8 +1,8 @@
-import Resources from '@/@types/resources';
+import { Translation } from '@/i18n';
 
 type TRoute = {
   url: string;
-  breadcrumb: keyof Resources['translation'];
+  breadcrumb: keyof Translation['sidebar'];
 };
 
 const defineRoutes = <T extends Record<string, TRoute>>(routes: T) => routes;

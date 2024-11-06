@@ -16,7 +16,8 @@ const ThemeToggle: FC<Props> = ({}) => {
     setTheme(theme === 'dark' ? 'light' : 'dark');
   };
 
-  const label = theme === 'dark' ? t('dark_theme') : t('light_theme');
+  const label =
+    theme === 'dark' ? t('sidebar.dark_theme') : t('sidebar.light_theme');
   const Icon = theme === 'dark' ? Moon : Sun;
 
   return (
