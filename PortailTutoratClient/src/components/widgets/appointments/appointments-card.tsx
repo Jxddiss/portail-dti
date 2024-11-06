@@ -19,13 +19,16 @@ type Props = {
   datetime: Date;
 };
 
-const AppointmentsCard: FC<Props> = ({ user, subject, datetime }) => {
+const AppointmentsCard: FC<Props> = ({ user, subject, datetime, ...props }) => {
   const { t } = useTranslation();
 
   const name = `${user.firstname} ${user.lastname}`;
 
   return (
-    <Card className='h-14 flex overflow-hidden items-center bg-secondary flex-shrink-0'>
+    <Card
+      className='h-14 flex overflow-hidden items-center bg-secondary flex-shrink-0'
+      {...props}
+    >
       <span className='min-w-2 h-full bg-primary' />
       <div className='flex flex-grow h-full p-2 items-center gap-4'>
         <div className='flex basis-full items-center gap-2'>

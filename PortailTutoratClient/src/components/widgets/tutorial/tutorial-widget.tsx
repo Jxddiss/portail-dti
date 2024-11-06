@@ -39,13 +39,14 @@ const steps: TStep[] = [
   },
 ];
 
-const TutorialWidget: FC<Props> = ({ className }) => {
+const TutorialWidget: FC<Props> = ({ className, ...props }) => {
   const { t } = useTranslation();
 
   return (
     <Widget
       variant='rounded'
-      className={cn('p-8 flex flex-col gap-4 bg-secondary', className)}
+      className={cn('flex flex-col gap-4 bg-secondary', className)}
+      {...props}
     >
       <Typography tag='h3' variant='title'>
         {t('tutorialWidget.title')}
@@ -55,7 +56,7 @@ const TutorialWidget: FC<Props> = ({ className }) => {
           <div key={i} className='flex items-center gap-6'>
             <div
               className={cn(
-                'w-11 h-11 flex justify-center items-center rounded-full text-background',
+                'w-11 h-11 flex-shrink-0 flex justify-center items-center rounded-full text-background',
                 s.color
               )}
             >

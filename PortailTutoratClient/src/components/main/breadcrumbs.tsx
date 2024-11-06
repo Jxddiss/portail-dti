@@ -42,7 +42,7 @@ const MainBreadcrumbs: FC<Props> = () => {
       return (
         <>
           <BreadcrumbItem key={i} className='hidden md:block'>
-            <BreadcrumbLink>
+            <BreadcrumbLink asChild>
               <Link to={absoluteRoutes[segmentKey]}>
                 {t(`sidebar.${route.breadcrumb}`)}
               </Link>

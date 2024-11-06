@@ -19,11 +19,11 @@ const HomePage = () => {
       <Typography tag='h2' variant='title' size='xlarge' className='px-4 pb-4'>
         {t('home.welcome', { name: user.firstname })}
       </Typography>
-      <GridLayout className='sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-9'>
-        <AppointmentsWidget className='col-span-2 md:col-span-4 lg:col-span-4 xl:col-span-6 2xl:col-span-5' />
-        <TutorsWidget className='col-span-2 md:col-span-4 lg:col-span-2 xl:col-span-3 2xl:col-span-4' />
-        <TutorialWidget className='col-span-2 md:col-span-4 lg:col-span-2 xl:col-span-3 2xl:col-span-4' />
-        <ResourcesWidget className='col-span-2 md:col-span-4 lg:col-span-4 xl:col-span-6 2xl:col-span-5' />
+      <GridLayout>
+        <AppointmentsWidget widthSize='large' />
+        <TutorsWidget widthSize='medium' />
+        <TutorialWidget widthSize='medium' />
+        <ResourcesWidget widthSize='large' />
       </GridLayout>
     </Page>
   );

@@ -12,7 +12,6 @@ export const routes = defineRoutes({
     url: '/',
     breadcrumb: 'my_space',
   },
-  my_space: { url: 'home/', breadcrumb: 'my_space' },
   appointments: { url: 'appointments/', breadcrumb: 'my_appointments' },
   hours: { url: 'hours/', breadcrumb: 'my_hours' },
   tutor: { url: 'tutor/', breadcrumb: 'tutor_center' },
@@ -22,9 +21,8 @@ export const routes = defineRoutes({
 
 export const absoluteRoutes: Record<keyof typeof routes, string> = {
   home: `${routes.home.url}`,
-  my_space: `/${routes.my_space.url}`,
-  appointments: `${routes.my_space.url}${routes.appointments.url}`,
-  hours: `${routes.my_space.url}${routes.hours.url}`,
+  appointments: `${routes.home.url}${routes.appointments.url}`,
+  hours: `${routes.home.url}${routes.hours.url}`,
   tutor: `/${routes.tutor.url}`,
   requests: `/${routes.tutor.url}${routes.requests.url}`,
   help: `/${routes.help.url}`,

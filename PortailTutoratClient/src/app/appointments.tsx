@@ -1,13 +1,15 @@
-import { Typography } from '@/components/typography/typography';
-import { useTranslation } from 'react-i18next';
+import { GridLayout } from '@/components/grid/grid-layout';
+import { Page } from '@/components/page/page';
+import { AppointmentsWidget } from '@/components/widgets/appointments/appointments-widget';
 
 const AppointmentsPage = () => {
-  const { t } = useTranslation();
-
   return (
-    <div>
-      <Typography tag='h3'>{t('my_appointments')}</Typography>
-    </div>
+    <Page>
+      <GridLayout>
+        <AppointmentsWidget widthSize='medium' />
+        <AppointmentsWidget widthSize='medium' variant='rounded' />
+      </GridLayout>
+    </Page>
   );
 };
 

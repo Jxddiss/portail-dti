@@ -102,11 +102,15 @@ const fakeAppointmentsData = [
 
 type Props = ComponentProps<typeof Widget>;
 
-const AppointmentsWidget: FC<Props> = ({ className }) => {
+const AppointmentsWidget: FC<Props> = ({ className, ...props }) => {
   const { t } = useTranslation();
 
   return (
-    <Widget variant='box' className={cn('p-8 flex flex-col gap-4', className)}>
+    <Widget
+      variant='box'
+      className={cn('flex flex-col gap-4', className)}
+      {...props}
+    >
       <Typography tag='h3' variant='title'>
         {t('appointmentsWidget.title', {
           count: fakeAppointmentsData.length,
@@ -114,9 +118,9 @@ const AppointmentsWidget: FC<Props> = ({ className }) => {
       </Typography>
       <div className='flex-col flex gap-8 items-center justify-center h-full lg:flex-row'>
         <Calendar className='h-72' />
-        <List className=' lg:h-0 min-h-0 lg:min-h-full h-[24rem]'>
-          {fakeAppointmentsData.map((a) => (
-            <AppointmentsCard key={a.datetime.toString()} {...a} />
+        <List className=' lg:h-0 min-h-0 lg:min-h-full h-full max-h-64'>
+          {fakeAppointmentsData.map((a, i) => (
+            <AppointmentsCard key={i} {...a} />
           ))}
         </List>
       </div>

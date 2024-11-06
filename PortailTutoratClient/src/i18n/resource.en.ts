@@ -34,4 +34,9 @@ export default {
   resourcesWidget: {
     title: 'Useful resources',
   },
+  tags: {
+    french: 'French',
+    programming: 'Programming',
+    math: 'Math',
+  },
 };
