@@ -1,6 +1,6 @@
 ﻿@inject IJSRuntime JS
 
-<MudThemeProvider @bind-IsDarkMode="@_isDarkMode" Theme="_theme" />
+<MudThemeProvider @bind-IsDarkMode="@_isDarkMode" Theme="_theme" DefaultScrollbar="true" />
 
 <MudSwitch Value="_isDarkMode" ValueChanged="OnThemeChanged" Color="Color.Primary" Class="ma-4" T="bool" Label="@(_isDarkMode ? "Thème sombre" : "Thème clair")" />
 
