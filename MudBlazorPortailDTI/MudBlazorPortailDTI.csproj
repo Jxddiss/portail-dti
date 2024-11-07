@@ -47,6 +47,12 @@
 	    <Watch Include="**\*.cs" />
 	    <Watch Include="**\*.css" />
 	    <Watch Include="**\*.js" />
+	    <Content Remove="Components\Pages\Tutoriels\TutorielItem.razor" />
+	    <None Remove="Components\Shared\Tutoriels\TutorielItem.razor.css" />
+	    <Watch Remove="Components\Pages\Tutoriels\TutorielItem.razor" />
+	    <Watch Remove="Components\Shared\Tutoriels\TutorielItem.razor.css" />
+	    <Content Include="Components\Shared\Tutoriels\TutorielItem.razor.css" />
+	    <None Include="Components\Shared\Tutoriels\TutorielItem.razor" />
 	    <None Update="**\*.css" CopyToOutputDirectory="PreserveNewest" />
 	    <None Update="**\*.js" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
