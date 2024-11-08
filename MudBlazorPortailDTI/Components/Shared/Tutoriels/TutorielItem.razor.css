@@ -99,3 +99,20 @@ hr {
     padding : 0.1em 1em;
     color : aliceblue;
 }
+
+@media (max-width : 741px) {
+    .tutoriel-item {
+        flex-direction : column;
+        height: auto;
+        gap : 1em;
+    }
+
+    .description {
+        gap: 1em;
+    }
+
+    img {
+        width : 100%;
+        height : auto;
+    }
+}

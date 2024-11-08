@@ -3,30 +3,17 @@
 
 <PageTitle>Tutoriel</PageTitle>
 
-<MudPaper Width="100%" Height="97vh" Style="border-radius:10px">
-    <MudPaper Class="d-flex flex-wrap flex-row " Width="100%" Style="box-shadow:none;border-radius:10px">
-        <MudPaper Variant="Variant.Filled" Style="border-radius:unset;box-shadow:none;border-right:solid lightgrey 2px;background-color:inherit;margin:15px;"><a><img src="/images/grid.png" style="width: 20px; height:20px;margin-right:10px;" /></a></MudPaper>
-        <MudBreadcrumbs Style="padding-left:0px;" Items="_itemsTableau" Separator=">"></MudBreadcrumbs>
-    </MudPaper>
-    <div style="padding: 0.5em 2em 0.5em; width:80%; max-height: 92%; display:flex;flex-direction:column;">
-        <h3>Tutoriels</h3>
-        <CustomSearchInput @bind-SearchText="_searchText"  BorderRadius="10000px" />
-        <hr />
-        <div class="list-tutos">
-            @for (var i = 0; i < 5; i++)
-            {
-                <TutorielItem />
-            }
-        </div>
+<ContentPage Titre="Tutoriels">
+    <CustomSearchInput @bind-SearchText="_searchText" BorderRadius="10000px" />
+    <hr />
+    <div class="list-tutos">
+        @for (var i = 0; i < 5; i++)
+        {
+            <TutorielItem />
+        }
     </div>
-</MudPaper>
+</ContentPage>
 
 @code {
-    private List<BreadcrumbItem> _itemsTableau = new List<BreadcrumbItem>
-    {
-        new BreadcrumbItem("Acceuil",href:"/"),
-        new BreadcrumbItem("Tutoriels",href:null,disabled:true)
-    };
-
     private string _searchText = "";
 }

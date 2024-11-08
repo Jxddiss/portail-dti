@@ -1,22 +1,21 @@
-﻿
-.list-tutos {
+﻿.list-tutos {
     overflow-y: scroll;
     flex: 1;
     display: flex;
     flex-direction: column;
 }
 
-::-webkit-scrollbar {
+.list-tutos::-webkit-scrollbar {
     background-color: var(--mud-palette-text-disabled);
     width: 5px;
     border-radius: 10px;
 }
 
-::-webkit-scrollbar-track {
+.list-tutos::-webkit-scrollbar-track {
     border-radius: 10px;
 }
 
-::-webkit-scrollbar-thumb {
+.list-tutos::-webkit-scrollbar-thumb {
     background: var(--mud-ripple-color);
     border-radius: 10px;
 }
