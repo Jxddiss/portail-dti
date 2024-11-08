@@ -6,10 +6,10 @@
     @if (SignInManager.IsSignedIn(User))
     {
         <li class="nav-item">
-            <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">Hello @User.Identity!.Name!</a>
+            <img src="@User.FindFirst("Avatar")?.Value" alt="@User.Identity!.Name" class="avatar" title="@User.FindFirst("Prénom")?.Value">
         </li>
         <li class="nav-item">
-            <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="Identity/Account/Login">
+            <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout">
                 <button type="submit" class="btn btn-danger">Logout</button>
             </form>
         </li>
