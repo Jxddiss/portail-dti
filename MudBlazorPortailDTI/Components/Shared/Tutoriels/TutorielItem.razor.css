@@ -1,0 +1,118 @@
+﻿.tutoriel-item{
+    display : flex;
+    gap : 2em;
+    height : 14em;
+    padding : 0.5em;
+}
+
+.tuto-img-container{
+    height : 95%;
+    align-self : center;
+    border-radius : 15px;
+    overflow : hidden;
+    position : relative;
+}
+
+img {
+    height : 100%;
+    object-fit : cover;
+    z-index : 0;
+    position : relative;
+}
+
+.img-overlay {
+    box-shadow : inset -3px -3px 20px 2px rgba(0, 0, 0, 0.4);
+    z-index : 2;
+    position: absolute;
+    top : 0;
+    bottom : 0;
+    right: 0;
+    left : 0;
+}
+
+.durée {
+    position : absolute;
+    left : 1em;
+    bottom : 1em;
+    z-index : 1;
+    background-color : rgba(0, 0, 0, 0.6);
+    border-radius : 5px;
+    font-size : 1rem;
+    padding: 1em;
+    color : aliceblue;
+    line-height : 0;
+}
+
+.description {
+    display : flex;
+    flex-direction : column;
+}
+
+.titre-container {
+    display: flex;
+    align-items : center;
+}
+
+h4 {
+    margin : 0;
+    flex : 1;
+}
+
+.info-sup {
+    display : flex;
+    align-items : center;
+    gap : 0.5em;
+    opacity : 0.6;
+    margin-bottom: 1em;
+    line-height : 0;
+}
+
+.point {
+    height: 5px;
+    width: 5px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.description-text {
+    flex: 1;
+    font-size : 1rem;
+}
+
+hr {
+    margin : 0;
+    margin-bottom : 0.5em;
+}
+
+.auteur {
+    font-weight : 500;
+}
+
+.tag-container {
+    display : flex;
+    width : 100%;
+}
+
+.tag {
+    background-color: rgba(0, 0, 0, 0.6);
+    border-radius: 100000px;
+    padding : 0.1em 1em;
+    color : aliceblue;
+}
+
+@media (max-width : 741px) {
+    .tutoriel-item {
+        flex-direction : column;
+        height: auto;
+        gap : 1em;
+    }
+
+    .description {
+        gap: 1em;
+    }
+
+    img {
+        width : 100%;
+        height : auto;
+    }
+}
