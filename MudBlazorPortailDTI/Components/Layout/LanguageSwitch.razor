@@ -1,0 +1,38 @@
+﻿@inject NavigationManager Navigation
+@using Blazicons;
+
+<MudToggleIconButton @bind-Toggled="_culture" Icon="@Lucide.Globe.Markup" Color="Color.Primary" Class="ma-4" title="@(_culture ? "English" : "Français")" />
+<span>@(_culture ? "English" : "Français")</span>
+
+@code {
+    Dictionary<string, bool> cultures = new()
+    {
+        {"fr-CA", false},
+        {"en-US", true}
+    };
+
+    protected override void OnInitialized()
+    {
+        _culture = cultures[CultureInfo.CurrentCulture.Name];
+    }
+
+    private bool _culture
+    {
+        get
+        {
+            return cultures[CultureInfo.CurrentCulture.Name];
+        }
+        set
+        {
+            if (cultures[CultureInfo.CurrentCulture.Name] != value)
+            {
+                var currentCulture = cultures.FirstOrDefault(c => c.Value == value).Key;
+                var uri = new Uri(Navigation.Uri).GetComponents(UriComponents.PathAndQuery, UriFormat.Unescaped);
+                var cultureEscaped = Uri.EscapeDataString(currentCulture);
+                var uriEscaped = Uri.EscapeDataString(uri);
+
+                Navigation.NavigateTo($"Culture/Set?culture={cultureEscaped}&redirectUri={uriEscaped}", forceLoad: true);
+            }
+        }
+    }
+}

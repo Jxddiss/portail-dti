@@ -1,0 +1,13 @@
+﻿
+<div>
+	<h3>@Titre</h3>
+	@ChildContent
+</div>
+
+@code {
+	[Parameter]
+	public RenderFragment? ChildContent { get; set; }
+
+	[Parameter]
+	public string Titre { get; set; } = "Titre de la page";
+}

@@ -1,30 +1,87 @@
-﻿<div class="top-row ps-3 navbar navbar-dark">
+﻿@using Blazicons
+@inject IStringLocalizer<Resource> localizer
+
+<div class="top-row ps-3 navbar navbar-dark">
     <div class="container-fluid">
-        <a class="navbar-brand" href="">MudBlazorTemplateStyle</a>
+        <MudImage Src="/images/LogoRosemont.png" Alt="Logo de Rosemont" Class="logoRosemont" Width="23" Height="28" />
+        <MudIconButton Icon="@Lucide.Ellipsis.Markup" Color="Color.Inherit" Size="Size.Medium" Edge="Edge.End" Class="iconMoreOption" />
     </div>
 </div>
+<div class="bottom-border" style="margin-top:-20px;"></div>
 
 <input type="checkbox" title="Navigation menu" class="navbar-toggler" />
 
 <div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
+    <MudPaper Elevation="0" Class="d-flex justify-center" Width="100%" style="background-color:inherit;margin-top:10px;">
+        <MudAvatar object-center Style="  height:110px; width:110px;  ">
+            <MudImage Src="images/avatar_profil.png" />
+
+        </MudAvatar>
+    </MudPaper>
+    <MudText Align="Align.Center" Typo="Typo.h5" Style="font-weight: bold;">Teddy Cabrel</MudText>
+    <MudText Align="Align.Center" Style="font-size:12px;font-weight: bold; color:grey">2050927@crosemont.qc.ca</MudText>
+
+    <div class="bottom-border"></div>
+    <ThemeSwitch />
+    <LanguageSwitch />
+
+    <MudText Typo="Typo.h6" Style="color:grey;margin-left:39px;margin-top:25px;margin-bottom:-10px;"><b>Menu</b></MudText>
     <nav class="flex-column">
         <div class="nav-item px-3">
             <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
+                <MudPaper Height="44px" Width="44px" Elevation="0" Class="mr-4 d-flex flex-wrap justify-center align-content-center" Style=" border-radius:15px;background-color:lightgray; ">
+                    <MudIcon object-contain Style="  height:25px; width:25px;" Icon="@Icons.Material.Outlined.Dashboard"></MudIcon>
+                </MudPaper><MudText Style="font-weight: bold;">@localizer["Home"]</MudText>
             </NavLink>
         </div>
 
         <div class="nav-item px-3">
-            <NavLink class="nav-link" href="counter">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Counter
+            <NavLink class="nav-link" href="cours" Match="NavLinkMatch.All">
+                <MudPaper Height="44px" Width="44px" Elevation="0" Class="mr-4 d-flex flex-wrap justify-center align-content-center" Style=" border-radius:15px;background-color:lightgray ">
+                    <MudIcon object-contain Style="  height:25px; width:25px;" Icon="@Icons.Material.Outlined.School"></MudIcon>
+                </MudPaper><MudText Style="font-weight: bold;">@localizer["Class"]</MudText>
+            </NavLink>
+        </div>
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="tutoriels" Match="NavLinkMatch.All">
+                <MudPaper Height="44px" Width="44px" Elevation="0" Class="mr-4 d-flex flex-wrap justify-center align-content-center" Style=" border-radius:15px;background-color:lightgray; ">
+                    <MudIcon object-contain Style="  height:25px; width:25px;" Icon="@Icons.Material.Outlined.Class"></MudIcon>
+                </MudPaper> <MudText Style="font-weight: bold;">@localizer["Tutorial"]</MudText>
+            </NavLink>
+        </div>
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" target="`_blank" href="https://crosemont.moodle.decclic.qc.ca/" Match="NavLinkMatch.All">
+                <MudPaper Height="44px" Width="44px" Elevation="0" Class="mr-4 d-flex flex-wrap justify-center align-content-center" Style=" border-radius:15px;background-color:lightgray;">
+                    <MudIcon object-contain Style="  height:25px; width:25px;" Icon="@Icons.Material.Outlined.PermContactCalendar"></MudIcon>
+                </MudPaper> <MudText Style="font-weight: bold;">@localizer["Tutoring"]</MudText>
+            </NavLink>
+        </div>
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="projets" Match="NavLinkMatch.All">
+                <MudPaper Height="44px" Width="44px" Elevation="0" Class="mr-4 d-flex flex-wrap justify-center align-content-center" Style=" border-radius:15px;background-color:lightgray;">
+                    <MudIcon object-contain Style="  height:25px; width:25px;" Icon="@Icons.Material.Outlined.PeopleAlt"></MudIcon>
+                </MudPaper> <MudText Style="font-weight: bold;">@localizer["Project"]</MudText>
+            </NavLink>
+        </div>
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="conversations" Match="NavLinkMatch.All">
+                <MudPaper Height="44px" Width="44px" Elevation="0" Class="mr-4 d-flex flex-wrap justify-center align-content-center" Style=" border-radius:15px;background-color:lightgray; ">
+                    <MudIcon object-contain Style="  height:25px; width:25px;" Icon="@Icons.Material.Outlined.Chat"></MudIcon>
+                </MudPaper> <MudText Style="font-weight: bold;">@localizer["Conversation"]</MudText>
             </NavLink>
         </div>
 
         <div class="nav-item px-3">
-            <NavLink class="nav-link" href="weather">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Weather
+            <NavLink class="nav-link" href="parametre">
+                <MudPaper Height="44px" Width="44px" Elevation="0" Class="mr-4 d-flex flex-wrap justify-center align-content-center" Style=" border-radius:15px;background-color:lightgray; ">
+                    <MudIcon object-contain Style="  height:25px; width:25px;" Icon="@Icons.Material.Outlined.Settings"></MudIcon>
+                </MudPaper><MudText Style="font-weight: bold;">@localizer["Settings"]</MudText>
             </NavLink>
         </div>
     </nav>
+    <div class="bottom-border"></div>
+
+    <MudPaper Elevation="0" Style="width:100%;padding-top:50px; background-color:inherit" Class="d-flex justify-center"><MudButton Variant="Variant.Filled" Style="box-shadow: none;text-transform:none; border-radius:15px ;background-color:#423f71; color:white; padding:13px 70px 13px 70px;">@localizer["Help"]</MudButton></MudPaper>
+    <MudPaper Elevation="0" Style="width:100%;padding:10px 0 20px 0; background-color:inherit" Class="d-flex justify-center"><MudButton Variant="Variant.Filled" Style="box-shadow: none;text-transform:none; background-color:inherit;border-radius:15px ;border:lightgrey solid ;color:gray; padding:13px 70px 13px 70px;">@localizer["Logout"]</MudButton></MudPaper>
 </div>
 

@@ -1,26 +1,35 @@
 ﻿@inherits LayoutComponentBase
 @* Required *@
-<MudThemeProvider />
-<MudPopoverProvider />
+
+<MudThemeProvider DefaultScrollbar="true" />
+
+<MudPopoverProvider @rendermode="InteractiveServer" />
 
 @* Needed for dialogs *@
-<MudDialogProvider />
+<MudDialogProvider @rendermode="InteractiveServer" />
 
 @* Needed for snackbars *@
-<MudSnackbarProvider />
+<MudSnackbarProvider @rendermode="InteractiveServer" />
 
 <div class="page">
+    <input type="checkbox" id="icon-navbar-colapse" hidden>
     <div class="sidebar">
         <NavMenu />
     </div>
 
     <main>
-        <div class="top-row px-4">
-            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
-        </div>
-
-        <article class="content px-4">
-            @Body
+        <article>
+            <MudPaper Width="100%" Height="97vh" Style="border-radius:10px">
+                <MudPaper Class="d-flex flex-wrap flex-row " Width="100%" Style="box-shadow:none;border-radius:10px">
+                    <MudPaper Variant="Variant.Filled" Style="border-radius:unset;box-shadow:none;border-right:solid lightgrey 2px;background-color:inherit;margin:15px;">
+                        <label for="icon-navbar-colapse">
+                            <MudIcon Icon="@Lucide.PanelLeft.Markup" Style="margin-right: 0.5em;"/>
+                        </label>
+                    </MudPaper>
+                    <MudBreadcrumbs Style="padding-left:0px;" Items="_itemsTableau" Separator=">"></MudBreadcrumbs>
+                </MudPaper>
+                @Body
+            </MudPaper>
         </article>
     </main>
 </div>
@@ -30,3 +39,11 @@
     <a href="" class="reload">Reload</a>
     <a class="dismiss">🗙</a>
 </div>
+
+@code {
+    private List<BreadcrumbItem> _itemsTableau = new List<BreadcrumbItem>
+    {
+        new BreadcrumbItem("Acceuil",href:"/"),
+        new BreadcrumbItem("Tutoriels",href:null,disabled:true)
+    };
+}

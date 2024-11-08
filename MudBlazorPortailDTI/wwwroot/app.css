@@ -13,7 +13,7 @@ a, .btn-link {
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
 .content {
@@ -48,4 +48,61 @@ h1:focus {
 
 .darker-border-checkbox.form-check-input {
     border-color: #929292;
+}
+
+#icon-navbar-colapse:not(:checked) ~ .sidebar {
+    animation: fadeIn 0.5s forwards ease-in-out;
+}
+
+#icon-navbar-colapse:checked ~ .sidebar {
+    animation: fadeOut 0.5s forwards ease-in-out;
+}
+
+@keyframes fadeOut {
+    30% {
+        opacity: 0;
+    }
+
+    95% {
+        opacity: 0;
+        width: 0;
+    }
+
+    100% {
+        display: none;
+        opacity: 0;
+        width: 0;
+    }
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+        width: 0;
+        display: block;
+    }
+
+    30% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+        width: 350px;
+    }
+}
+
+@media (max-width: 641px) {
+    @keyframes fadeIn {
+        0% {
+            opacity: 0;
+            width: 0;
+            display: block;
+        }
+
+        100% {
+            opacity: 1;
+            width: 100%;
+        }
+    }
 }

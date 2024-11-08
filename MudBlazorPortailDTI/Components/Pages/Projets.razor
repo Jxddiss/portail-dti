@@ -1,0 +1,16 @@
+﻿@page "/projets"
+
+<PageTitle>Mes Projets</PageTitle>
+
+<h3>Projets</h3>
+
+
+
+@code {
+    private List<BreadcrumbItem> _itemsTableau = new List<BreadcrumbItem>
+    {
+        new BreadcrumbItem("Acceuil",href:"/"),
+        new BreadcrumbItem("Mes projets",href:null,disabled:true)
+
+    };
+}
