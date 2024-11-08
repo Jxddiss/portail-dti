@@ -28,6 +28,7 @@ builder.Services.AddQuartz(options =>
 });
 
 builder.Services.AddQuartzHostedService(options => options.WaitForJobsToComplete = true);
+builder.Services.AddScoped<IUserClaimsPrincipalFactory<ApplicationUser>, ApplicationUserClaimsPrincipalFactory>();
 
 builder.Services.AddOpenIddict()
 	 .AddCore(options =>
@@ -104,12 +105,20 @@ app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapControllerRoute(
-	name: "default",
-	pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.UseEndpoints(endpoints =>
 {
+    endpoints.MapGet("/", context =>
+    {
+        context.Response.Redirect("/Identity/Account/Manage");
+        return Task.CompletedTask;
+    });
+
+    endpoints.MapControllerRoute(
+        name: "default",
+        pattern: "{area=Identity}/{controller=Account}/{action=Manage}/{id?}"
+	);
+
     endpoints.MapControllers();
     endpoints.MapDefaultControllerRoute();
     endpoints.MapRazorPages();
