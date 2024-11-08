@@ -5,8 +5,10 @@
 <ul class="navbar-nav">
     @if (SignInManager.IsSignedIn(User))
     {
-        <li class="nav-item">
-            <img src="@User.FindFirst("Avatar")?.Value" alt="@User.Identity!.Name" class="avatar" title="@User.FindFirst("Prénom")?.Value">
+        <li class="nav-item me-3">
+            <a href="/">
+                <img src="@User.FindFirst("Avatar")?.Value" alt="@User.Identity!.Name" class="avatar" title="@User.FindFirst("Prénom")?.Value">
+            </a>
         </li>
         <li class="nav-item">
             <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout">
