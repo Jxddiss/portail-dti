@@ -10,7 +10,7 @@ const authSettings = {
     // this is for getting user.profile data, when open id connect is implemented
     //scope: 'api1 openid profile'
     // this is just for OAuth2 flow
-    scope: 'openid email offline_access'
+    scope: 'openid email offline_access profile'
 };
 
 export const authConfig = {

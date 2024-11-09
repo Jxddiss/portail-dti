@@ -58,9 +58,16 @@ namespace AuthPortal.Controllers
 				claims[Claims.Role] = await _userManager.GetRolesAsync(user);
 			}
 
-			// Note: the complete list of standard claims supported by the OpenID Connect specification
-			// can be found here: http://openid.net/specs/openid-connect-core-1_0.html#StandardClaims
-			return Ok(claims);
+			if (User.HasScope(Scopes.Profile))
+            {
+                claims[Claims.GivenName] = user.Prénom;
+                claims[Claims.FamilyName] = user.Nom;
+                claims[Claims.Picture] = user.Avatar;
+            }
+
+            // Note: the complete list of standard claims supported by the OpenID Connect specification
+            // can be found here: http://openid.net/specs/openid-connect-core-1_0.html#StandardClaims
+            return Ok(claims);
 		}
 	}
 }
