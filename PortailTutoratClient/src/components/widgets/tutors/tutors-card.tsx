@@ -21,7 +21,6 @@ const TutorsCard: FC<Props> = ({ user, subject, stars, ...props }) => {
   const { t } = useTranslation();
 
   const name = `${user.firstname} ${user.lastname}`;
-  console.log(user.avatar);
 
   return (
     <>

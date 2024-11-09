@@ -11,6 +11,10 @@ export default {
     dark_theme: 'Thème sombre',
     light_theme: 'Thème clair',
   },
+  user: {
+    logoutButton: 'Déconnexion',
+    profile: 'Éditer le profil',
+  },
   home: {
     welcome: 'Bienvenue, {{name}}!',
   },
