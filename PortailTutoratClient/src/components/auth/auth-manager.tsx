@@ -1,4 +1,4 @@
-import { useAuthentication } from '@/hooks/use-authentication';
+import { useAuthentication } from '@/components/auth/use-authentication';
 import { FC, PropsWithChildren, useEffect, useState } from 'react';
 import { hasAuthParams } from 'react-oidc-context';
 

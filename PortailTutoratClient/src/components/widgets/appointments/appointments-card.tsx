@@ -6,13 +6,10 @@ import { Separator } from '../../ui/separator';
 import { Avatar, AvatarFallback, AvatarImage } from '../../ui/avatar';
 import { format } from 'date-fns';
 import { ChevronRight } from 'lucide-react';
+import { TUser } from '@/components/auth/auth.types';
 
 type Props = {
-  user: {
-    avatar: string;
-    firstname: string;
-    lastname: string;
-  };
+  user: TUser;
   subject: {
     course: string;
   };
@@ -21,8 +18,6 @@ type Props = {
 
 const AppointmentsCard: FC<Props> = ({ user, subject, datetime, ...props }) => {
   const { t } = useTranslation();
-
-  const name = `${user.firstname} ${user.lastname}`;
 
   return (
     <Card
@@ -37,7 +32,7 @@ const AppointmentsCard: FC<Props> = ({ user, subject, datetime, ...props }) => {
             <AvatarFallback>{user.firstname}</AvatarFallback>
           </Avatar>
           <div className='flex flex-col'>
-            <Typography className='line-clamp-1'>{name}</Typography>
+            <Typography className='line-clamp-1'>{user.fullname}</Typography>
             <Typography variant='muted' size='small' className='line-clamp-1'>
               {t('appointmentsWidget.date', { date: datetime })}
             </Typography>

@@ -19,7 +19,7 @@ import {
 import { Skeleton } from '../ui/skeleton';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useAuthentication } from '@/hooks/use-authentication';
+import { useAuthentication } from '@/components/auth/use-authentication';
 
 export function NavUser() {
   const { auth, user } = useAuthentication();
@@ -83,7 +83,7 @@ export function NavUser() {
             <DropdownMenuSeparator />
             <DropdownMenuItem
               className='cursor-pointer'
-              onClick={() => void auth.signoutRedirect()}
+              onClick={() => auth.signoutRedirect()}
             >
               <LogOut />
               {t('user.logoutButton')}

@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, Fragment } from 'react';
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -19,9 +19,9 @@ const MainBreadcrumbs: FC<Props> = () => {
 
   const isRoot = pathname == routes.home.url;
 
-  const displayHomeBreadcrumb = () => {
+  const DisplayHomeBreadcrumb = () => {
     return (
-      <BreadcrumbItem className='hidden md:block'>
+      <BreadcrumbItem key={'rootBreadcrumb'} className='hidden md:block'>
         <BreadcrumbLink>
           <Link to={routes.home.url}>
             {t(`sidebar.${routes.home.breadcrumb}`)}
@@ -31,8 +31,8 @@ const MainBreadcrumbs: FC<Props> = () => {
     );
   };
 
-  const displayBreadcrumbs = () => {
-    const segments = pathname.split('/');
+  const DisplayBreadcrumbs = () => {
+    const segments = pathname.split('/').filter((s) => s);
 
     return segments.map((segment, i) => {
       const segmentKey = segment as keyof typeof routes;
@@ -40,16 +40,16 @@ const MainBreadcrumbs: FC<Props> = () => {
       if (!route) return;
 
       return (
-        <>
-          <BreadcrumbItem key={i} className='hidden md:block'>
-            <BreadcrumbLink asChild>
+        <Fragment key={i}>
+          <BreadcrumbItem className='hidden md:block'>
+            <BreadcrumbLink>
               <Link to={absoluteRoutes[segmentKey]}>
                 {t(`sidebar.${route.breadcrumb}`)}
               </Link>
             </BreadcrumbLink>
           </BreadcrumbItem>
-          {segments.length - 2 !== i && <BreadcrumbSeparator />}
-        </>
+          {segments.length - 1 !== i && <BreadcrumbSeparator />}
+        </Fragment>
       );
     });
   };
@@ -57,7 +57,7 @@ const MainBreadcrumbs: FC<Props> = () => {
   return (
     <Breadcrumb>
       <BreadcrumbList>
-        {isRoot ? displayHomeBreadcrumb() : displayBreadcrumbs()}
+        {isRoot ? <DisplayHomeBreadcrumb /> : <DisplayBreadcrumbs />}
       </BreadcrumbList>
     </Breadcrumb>
   );
