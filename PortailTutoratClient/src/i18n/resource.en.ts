@@ -1,0 +1,46 @@
+export default {
+  sidebar: {
+    menu: 'Menu',
+    my_space: 'My space',
+    my_appointments: 'My appointments',
+    my_hours: 'My hours',
+    tutor_center: 'Tutor Center',
+    explore_requests: 'Explore requests',
+    help: 'Help',
+    language: 'English',
+    dark_theme: 'Dark theme',
+    light_theme: 'Light theme',
+  },
+  user: {
+    logoutButton: 'Log Out',
+    profile: 'Edit profile',
+  },
+  home: {
+    welcome: 'Welcome, {{name}}!',
+  },
+  appointmentsWidget: {
+    title: 'My appointments ({{count}})',
+    date: '{{date, long}}',
+    button: 'Appointments',
+  },
+  tutorsWidget: {
+    title: 'Our tutors',
+    searchButton: 'Search',
+    tutorInfo: 'Tutor in {{course}}',
+  },
+  tutorialWidget: {
+    title: 'How to use the platform ?',
+    step1: 'Fill the form',
+    step2: 'Find a tutor',
+    step3: 'Confirm a meeting date',
+    step4: 'Meet your tutor',
+  },
+  resourcesWidget: {
+    title: 'Useful resources',
+  },
+  tags: {
+    french: 'French',
+    programming: 'Programming',
+    math: 'Math',
+  },
+};
