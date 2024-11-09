@@ -11,7 +11,8 @@ const widgetWidthSizesStyles = {
   xsmall: 'col-span-1 sm:col-span-1 lg:col-span-2',
   small: 'col-span-full lg:col-span-2 xl:col-span-2 2xl:col-span-3',
   medium: 'col-span-full lg:col-span-6 2xl:col-span-5',
-  large: 'col-span-full 2xl:col-span-7',
+  large: 'col-span-full 2xl:col-span-6',
+  xlarge: 'col-span-full 2xl:col-span-7',
 };
 
 type TWidgetVariant = keyof typeof widgetVariantsStyles;

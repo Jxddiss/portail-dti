@@ -69,15 +69,21 @@ const fakeAppointmentsData = [
   },
 ];
 
-type Props = ComponentProps<typeof Widget>;
+type Props = ComponentProps<typeof Widget> & {
+  showVertical?: boolean;
+};
 
-const AppointmentsWidget: FC<Props> = ({ className, ...props }) => {
+const AppointmentsWidget: FC<Props> = ({
+  className,
+  showVertical = false,
+  ...props
+}) => {
   const { t } = useTranslation();
 
   return (
     <Widget
       variant='box'
-      className={cn('flex flex-col gap-4', className)}
+      className={cn('flex flex-col gap-4 @container', className)}
       {...props}
     >
       <div className='flex justify-between flex-wrap gap-2'>
@@ -86,15 +92,21 @@ const AppointmentsWidget: FC<Props> = ({ className, ...props }) => {
             count: fakeAppointmentsData.length,
           })}
         </Typography>
-        <Button className='sm:w-fit w-full'>
+        <Button className='@sm:w-fit w-full'>
           <Plus />
           {t('appointmentsWidget.button')}
         </Button>
       </div>
 
-      <div className='flex-col flex gap-4 lg:gap-8 items-center justify-center h-full lg:flex-row'>
-        <Calendar className='lg:h-80' />
-        <List className=' lg:h-0 min-h-0 lg:min-h-full h-full max-h-64'>
+      <div
+        className={cn(
+          'flex-col flex gap-4 @2xl:gap-8 items-center justify-center h-full @2xl:flex-row'
+        )}
+      >
+        <Calendar className='@2xl:h-80' />
+        <List
+          className={cn('min-h-0 h-full max-h-64 @2xl:h-0 @2xl:min-h-full')}
+        >
           {fakeAppointmentsData.map((a, i) => (
             <AppointmentsCard key={i} {...a} />
           ))}

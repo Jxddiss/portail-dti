@@ -19,10 +19,10 @@ const HomePage = () => {
         {t('home.welcome', { name: user.firstname })}
       </Typography>
       <GridLayout>
-        <AppointmentsWidget widthSize='large' />
+        <AppointmentsWidget widthSize='xlarge' />
         <TutorsWidget widthSize='medium' />
         <TutorialWidget widthSize='medium' />
-        <ResourcesWidget widthSize='large' />
+        <ResourcesWidget widthSize='xlarge' />
       </GridLayout>
     </>
   );
