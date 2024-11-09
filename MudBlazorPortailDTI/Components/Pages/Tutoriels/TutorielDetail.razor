@@ -1,0 +1,26 @@
+﻿@page "/tutoriels/{id:int}"
+@using MudBlazorPortailDTI.Components.Tutoriels
+
+<PageTitle>Comment faire une application MVC en Spring?</PageTitle>
+
+<ContentPage Titre="Comment faire une application MVC en Spring?">
+
+    <div class="video-holder">
+        <iframe width="560"
+                height="315"
+                src="https://www.youtube.com/embed/k6Nmt-l1Bzc"
+                frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+        </iframe>
+    </div>
+    <div class="description">
+    </div>
+    <TutorielRessources />
+</ContentPage>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    
+}
