@@ -20,107 +20,117 @@ namespace AuthPortal
 
 			var manager = scope.ServiceProvider.GetRequiredService<IOpenIddictApplicationManager>();
 
-            if (await manager.FindByClientIdAsync("client-mvc") is null)
+			var clientMvc = await manager.FindByClientIdAsync("client-mvc");
+			if (clientMvc is not null)
 			{
-				await manager.CreateAsync(new OpenIddictApplicationDescriptor
-				{
-					ClientId = "client-mvc",
-					ConsentType = ConsentTypes.Implicit,
-					DisplayName = "MVC client application",
-					RedirectUris =
-				{
-					new Uri("https://localhost:7002/callback/login/local")
-				},
-					PostLogoutRedirectUris =
-				{
-					new Uri("https://localhost:7002/callback/logout/local")
-				},
-					Permissions =
-				{
-					Permissions.Endpoints.Authorization,
-					Permissions.Endpoints.Logout,
-					Permissions.Endpoints.Token,
-					Permissions.GrantTypes.AuthorizationCode,
-                    Permissions.GrantTypes.RefreshToken,
-                    Permissions.ResponseTypes.Code,
-					Permissions.Scopes.Email,
-					Permissions.Scopes.Profile,
-					Permissions.Scopes.Roles
-				},
-					Requirements =
-				{
-					Requirements.Features.ProofKeyForCodeExchange
-				}
-				});
-			}
-
-            if (await manager.FindByClientIdAsync("client-blazor") is null)
-            {
-                await manager.CreateAsync(new OpenIddictApplicationDescriptor
-                {
-                    ClientId = "client-blazor",
-                    ConsentType = ConsentTypes.Implicit,
-                    DisplayName = "Blazor client application",
-                    RedirectUris =
-                {
-                    new Uri("https://localhost:7002/callback/login/local")
-                },
-                    PostLogoutRedirectUris =
-                {
-                    new Uri("https://localhost:7002/callback/logout/local")
-                },
-                    Permissions =
-                {
-                    Permissions.Endpoints.Authorization,
-                    Permissions.Endpoints.Logout,
-                    Permissions.Endpoints.Token,
-                    Permissions.GrantTypes.AuthorizationCode,
-                    Permissions.GrantTypes.RefreshToken,
-                    Permissions.ResponseTypes.Code,
-                    Permissions.Scopes.Email,
-                    Permissions.Scopes.Profile,
-                    Permissions.Scopes.Roles
-                },
-                    Requirements =
-                {
-                    Requirements.Features.ProofKeyForCodeExchange
-                }
-                });
+				await manager.DeleteAsync(clientMvc);
             }
 
-            if (await manager.FindByClientIdAsync("client-react") is null)
+			await manager.CreateAsync(new OpenIddictApplicationDescriptor
 			{
-                await manager.CreateAsync(new OpenIddictApplicationDescriptor
-				{
-					ClientId = "client-react",
-					ConsentType = ConsentTypes.Implicit,
-					DisplayName = "React client application",
-					RedirectUris =
-				{
-					new Uri("http://localhost:3000/")
-				},
-					PostLogoutRedirectUris =
-				{
-					new Uri("http://localhost:3000/")
-				},
-					Permissions =
-				{
-					Permissions.Endpoints.Authorization,
-					Permissions.Endpoints.Logout,
-					Permissions.Endpoints.Token,
-					Permissions.GrantTypes.AuthorizationCode,
-					Permissions.GrantTypes.RefreshToken,
-					Permissions.ResponseTypes.Code,
-					Permissions.Scopes.Email,
-					Permissions.Scopes.Profile,
-					Permissions.Scopes.Roles
-				},
-					Requirements =
-				{
-					Requirements.Features.ProofKeyForCodeExchange
-				}
-				});
+				ClientId = "client-mvc",
+				ConsentType = ConsentTypes.Implicit,
+				DisplayName = "MVC client application",
+				RedirectUris =
+			{
+				new Uri("https://localhost:7002/callback/login/local")
+			},
+				PostLogoutRedirectUris =
+			{
+				new Uri("https://localhost:7002/callback/logout/local")
+			},
+				Permissions =
+			{
+				Permissions.Endpoints.Authorization,
+				Permissions.Endpoints.Logout,
+				Permissions.Endpoints.Token,
+				Permissions.GrantTypes.AuthorizationCode,
+                Permissions.GrantTypes.RefreshToken,
+                Permissions.ResponseTypes.Code,
+				Permissions.Scopes.Email,
+				Permissions.Scopes.Profile,
+				Permissions.Scopes.Roles
+			},
+				Requirements =
+			{
+				Requirements.Features.ProofKeyForCodeExchange
 			}
+			});
+			
+			var clientBlazor = await manager.FindByClientIdAsync("client-blazor");
+            if (clientBlazor is not null)
+            {
+                await manager.DeleteAsync(clientBlazor);
+            }
+            
+            await manager.CreateAsync(new OpenIddictApplicationDescriptor
+            {
+                ClientId = "client-blazor",
+                ConsentType = ConsentTypes.Implicit,
+                DisplayName = "Blazor client application",
+                RedirectUris =
+            {
+                new Uri("https://localhost:7002/callback/login/local")
+            },
+                PostLogoutRedirectUris =
+            {
+                new Uri("https://localhost:7002/callback/logout/local")
+            },
+                Permissions =
+            {
+                Permissions.Endpoints.Authorization,
+                Permissions.Endpoints.Logout,
+                Permissions.Endpoints.Token,
+                Permissions.GrantTypes.AuthorizationCode,
+                Permissions.GrantTypes.RefreshToken,
+                Permissions.ResponseTypes.Code,
+                Permissions.Scopes.Email,
+                Permissions.Scopes.Profile,
+                Permissions.Scopes.Roles
+            },
+                Requirements =
+            {
+                Requirements.Features.ProofKeyForCodeExchange
+            }
+            });
+            
+			var clientReact = await manager.FindByClientIdAsync("client-react");
+            if (clientReact is not null)
+            {
+                await manager.DeleteAsync(clientReact);
+            }
+            
+            await manager.CreateAsync(new OpenIddictApplicationDescriptor
+			{
+				ClientId = "client-react",
+				ConsentType = ConsentTypes.Implicit,
+				DisplayName = "React client application",
+				RedirectUris =
+			{
+				new Uri("http://localhost:3000/")
+			},
+				PostLogoutRedirectUris =
+			{
+				new Uri("http://localhost:3000/")
+			},
+				Permissions =
+			{
+				Permissions.Endpoints.Authorization,
+				Permissions.Endpoints.Logout,
+				Permissions.Endpoints.Token,
+				Permissions.GrantTypes.AuthorizationCode,
+				Permissions.GrantTypes.RefreshToken,
+				Permissions.ResponseTypes.Code,
+				Permissions.Scopes.Email,
+				Permissions.Scopes.Profile,
+				Permissions.Scopes.Roles
+			},
+				Requirements =
+			{
+				Requirements.Features.ProofKeyForCodeExchange
+			}
+			});
+			
 		}
 
 		public Task StopAsync(CancellationToken cancellationToken) => Task.CompletedTask;
