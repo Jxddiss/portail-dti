@@ -1,5 +1,5 @@
 import { ComponentProps, FC } from 'react';
-import { Widget } from '../../grid/widget';
+import { Widget } from '../widget';
 import { useTranslation } from 'react-i18next';
 import { Typography } from '../../typography/typography';
 import { List } from '../../list/list';
@@ -7,49 +7,34 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Search } from 'lucide-react';
 import { TutorsCard } from './tutors-card';
+import { Tutors } from '@/data/fake-data';
 
 type Props = ComponentProps<typeof Widget>;
 
 const fakeTutorsData = [
   {
-    user: {
-      avatar: '/profile_picture.svg',
-      firstname: 'Nicholson',
-      lastname: 'Rainville Jacques',
-    },
+    user: Tutors.user1,
     subject: {
       course: 'Programmation web et mobile',
     },
     stars: 4,
   },
   {
-    user: {
-      avatar: '/profile_picture.svg',
-      firstname: 'Ali',
-      lastname: 'Benkarrouch',
-    },
+    user: Tutors.user2,
     subject: {
       course: 'Programmation web et mobile',
     },
     stars: 5,
   },
   {
-    user: {
-      avatar: '/profile_picture.svg',
-      firstname: 'Teddy',
-      lastname: 'Cabrel Ekeu Mbouatchi',
-    },
+    user: Tutors.user3,
     subject: {
       course: 'Portfolio (5 semaines minimum)',
     },
     stars: 2,
   },
   {
-    user: {
-      avatar: '/profile_picture.svg',
-      firstname: 'Philippe',
-      lastname: 'Lafrance',
-    },
+    user: Tutors.user4,
     subject: {
       course: 'Jeux vidéo et simulations',
     },

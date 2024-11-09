@@ -1,15 +1,12 @@
 import './App.css';
-import { Layout } from './app/layout';
+import { Layout } from './components/layout/layout';
 import { Router } from './components/router/router';
-import { ThemeProvider } from './components/theme/theme-provider';
 
 function App() {
   return (
-    <ThemeProvider defaultTheme='dark' storageKey='tutorat-theme'>
-      <Layout>
-        <Router />
-      </Layout>
-    </ThemeProvider>
+    <Layout>
+      <Router />
+    </Layout>
   );
 }
 

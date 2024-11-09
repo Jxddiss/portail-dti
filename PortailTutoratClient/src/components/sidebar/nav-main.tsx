@@ -20,7 +20,7 @@ import {
 } from '@/components/ui/sidebar';
 import { TNavItem } from './app-sidebar.types';
 import { ThemeToggle } from '../theme/theme-toggle';
-import { LanguageToggle } from '../internationalization/language-toggle';
+import { LanguageToggle } from '../i18n/language-toggle';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 

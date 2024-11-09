@@ -5,7 +5,6 @@ import {
   SidebarContent,
   SidebarFooter,
   SidebarHeader,
-  SidebarRail,
   useSidebar,
 } from '@/components/ui/sidebar';
 import { Separator } from '../ui/separator';
@@ -35,7 +34,7 @@ const AppSidebar: FC<Props> = ({ ...props }) => {
         <NavMain items={sidebarData.items} />
       </SidebarContent>
       <SidebarFooter>
-        <NavUser user={sidebarData.user} />
+        <NavUser />
       </SidebarFooter>
     </Sidebar>
   );

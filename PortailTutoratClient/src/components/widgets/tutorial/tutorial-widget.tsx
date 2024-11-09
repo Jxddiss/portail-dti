@@ -1,5 +1,5 @@
 import { ComponentProps, FC } from 'react';
-import { Widget } from '../../grid/widget';
+import { Widget } from '../widget';
 import { useTranslation } from 'react-i18next';
 import { Typography } from '../../typography/typography';
 import { List } from '../../list/list';

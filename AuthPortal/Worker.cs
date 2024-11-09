@@ -97,7 +97,7 @@ namespace AuthPortal
 					DisplayName = "React client application",
 					RedirectUris =
 				{
-					new Uri("http://localhost:3000/oauth/callback/")
+					new Uri("http://localhost:3000/")
 				},
 					PostLogoutRedirectUris =
 				{

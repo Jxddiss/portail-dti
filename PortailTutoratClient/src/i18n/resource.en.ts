@@ -11,6 +11,10 @@ export default {
     dark_theme: 'Dark theme',
     light_theme: 'Light theme',
   },
+  user: {
+    logoutButton: 'Log Out',
+    profile: 'Edit profile',
+  },
   home: {
     welcome: 'Welcome, {{name}}!',
   },
