@@ -4,8 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { Typography } from '../../typography/typography';
 import { List } from '../../list/list';
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
-import { Search } from 'lucide-react';
 import { HorizontalCard } from '@/components/cards/horizontal-card';
 import { FakeTutors } from '@/data/fake-users';
 

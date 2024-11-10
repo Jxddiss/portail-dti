@@ -129,6 +129,7 @@ const StatsWidget: FC<Props> = ({ className, ...props }) => {
               variant={'navigation'}
               size={'nav'}
               onClick={() => setWeek((prev) => prev + 1)}
+              disabled={week >= 0}
             >
               <ChevronRight />
             </Button>
