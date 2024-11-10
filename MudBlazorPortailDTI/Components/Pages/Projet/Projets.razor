@@ -1,0 +1,31 @@
+﻿@page "/projets"
+@using MudBlazorPortailDTI.Components.Projets
+
+<ContentPage Titre="Mes projets">
+    <div class="projetsContent">
+        <h4>Session</h4>
+        <select>
+            <option value="1">Automne 2024</option>
+            <option value="2">Hiver 2024</option>
+            <option value="3">Automne 2023</option>
+        </select>
+        <CustomSearchInput @bind-SearchText="_searchText" BorderRadius="10000px" />
+        <hr />
+        <div class="list-projets">
+            @for (var i = 0; i < 8; i++)
+            {
+                <ProjetItem />
+            }
+        </div>
+    </div>
+</ContentPage>
+
+@code {
+    private string _searchText = "";
+    private List<BreadcrumbItem> _itemsTableau = new List<BreadcrumbItem>
+    {
+        new BreadcrumbItem("Acceuil",href:"/"),
+        new BreadcrumbItem("Mes projets",href:null,disabled:true)
+
+    };
+}
