@@ -4,9 +4,9 @@ import { AppointmentsWidget } from '@/components/widgets/appointments/appointmen
 const AppointmentsPage = () => {
   return (
     <GridLayout>
-      <AppointmentsWidget widthSize='large' showVertical />
+      <AppointmentsWidget widthSize='medium' />
       <AppointmentsWidget
-        widthSize='large'
+        widthSize='xlarge'
         variant='rounded'
         className='bg-accent'
       />

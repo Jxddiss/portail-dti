@@ -4,70 +4,14 @@ import { Widget } from '../widget';
 import { Typography } from '../../typography/typography';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../../ui/button';
-import { Plus } from 'lucide-react';
-import { AppointmentsCard } from './appointments-card';
+import { ChevronRight, Plus } from 'lucide-react';
 import { List } from '../../list/list';
 import { cn } from '@/lib/utils';
-import { Tutors } from '@/data/fake-data';
+import { format } from 'date-fns';
+import { HorizontalCard } from '@/components/cards/horizontal-card';
+import { generateFakeAppointments } from '@/data/fake-appointments';
 
-const fakeAppointmentsData = [
-  {
-    user: Tutors.user1,
-    subject: {
-      course: 'Programmation 1',
-    },
-    datetime: new Date(2024, 9, 28, 18, 0, 0),
-  },
-  {
-    user: Tutors.user3,
-    subject: {
-      course: 'Méthode de conception 1 etc...',
-    },
-    datetime: new Date(2024, 9, 28, 18, 0, 0),
-  },
-  {
-    user: Tutors.user2,
-    subject: {
-      course: 'Jeux vidéos et simulations',
-    },
-    datetime: new Date(2024, 9, 28, 18, 0, 0),
-  },
-  {
-    user: Tutors.user1,
-    subject: {
-      course: 'Programmation 1',
-    },
-    datetime: new Date(2024, 9, 28, 18, 0, 0),
-  },
-  {
-    user: Tutors.user4,
-    subject: {
-      course: 'Programmation 1',
-    },
-    datetime: new Date(2024, 9, 28, 18, 0, 0),
-  },
-  {
-    user: Tutors.user3,
-    subject: {
-      course: 'Programmation 1',
-    },
-    datetime: new Date(2024, 9, 28, 18, 0, 0),
-  },
-  {
-    user: Tutors.user4,
-    subject: {
-      course: 'Programmation 1',
-    },
-    datetime: new Date(2024, 9, 28, 18, 0, 0),
-  },
-  {
-    user: Tutors.user2,
-    subject: {
-      course: 'Programmation 1',
-    },
-    datetime: new Date(2024, 9, 28, 18, 0, 0),
-  },
-];
+const appointments = generateFakeAppointments(0, new Date());
 
 type Props = ComponentProps<typeof Widget> & {
   showVertical?: boolean;
@@ -89,7 +33,7 @@ const AppointmentsWidget: FC<Props> = ({
       <div className='flex justify-between flex-wrap gap-2'>
         <Typography tag='h3' variant='title'>
           {t('appointmentsWidget.title', {
-            count: fakeAppointmentsData.length,
+            count: appointments.length,
           })}
         </Typography>
         <Button className='@sm:w-fit w-full'>
@@ -107,8 +51,16 @@ const AppointmentsWidget: FC<Props> = ({
         <List
           className={cn('min-h-0 h-full max-h-64 @2xl:h-0 @2xl:min-h-full')}
         >
-          {fakeAppointmentsData.map((a, i) => (
-            <AppointmentsCard key={i} {...a} />
+          {appointments.map((a, i) => (
+            <HorizontalCard
+              key={i}
+              avatar={a.user.avatar}
+              nameLabel={a.user.fullname}
+              nameSubLabel={t('appointmentsWidget.date', { date: a.datetime })}
+              courseLabel={a.course}
+              courseSubLabel={format(a.datetime, "HH'h'mm")}
+              icon={ChevronRight}
+            />
           ))}
         </List>
       </div>

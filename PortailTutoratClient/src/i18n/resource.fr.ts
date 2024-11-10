@@ -38,6 +38,16 @@ export default {
   resourcesWidget: {
     title: 'Ressources utiles',
   },
+  requestsWidget: {
+    title: 'Demandes ({{count}})',
+  },
+  statsWidget: {
+    title: 'Statistiques',
+    studentsHelped: 'Étudiants aidés',
+    hours: 'Heures',
+    currentWeek: 'Semaine du {{date, long}}',
+    day: '{{date, abbreviate}}',
+  },
   tags: {
     french: 'Français',
     programming: 'Programmation',
