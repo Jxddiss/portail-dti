@@ -2,52 +2,45 @@
     <!-- tabbed window avec fichier et exercices -->
     <MudTabs Rounded="true" ApplyEffectsToContainer="true" PanelClass="pa-6 custom-bg" TabHeaderClass="custom-bg" Border="true" Outlined="true">
         <MudTabPanel Text="Fichiers" Icon="@Lucide.Folder.Markup">
-                <div class="ressource-item">
-                    <div class="ressource-item-title">
-                        <MudText Typo="Typo.h6">Fichier 1</MudText>
-                    </div>
-                    <div class="ressource-item-content">
-                        <MudText Typo="Typo.body1">Description du fichier 1</MudText>
-                    </div>
-                    <div class="ressource-item-action">
-                        <MudButton Variant="Variant.Filled" Color="Color.Primary">Télécharger</MudButton>
-                    </div>
+            <div class="panel-content">
+                <div class="item-container mud-ripple">
+                    <MudIcon Icon="@Lucide.FolderArchive.Markup" Style="font-size: 4rem;" />
+                    <span>fileName.ext</span>
                 </div>
-                <div class="ressource-item">
-                    <div class="ressource-item-title">
-                        <MudText Typo="Typo.h6">Fichier 2</MudText>
-                    </div>
-                    <div class="ressource-item-content">
-                        <MudText Typo="Typo.body1">Description du fichier 2</MudText>
-                    </div>
-                    <div class="ressource-item-action">
-                        <MudButton Variant="Variant.Filled" Color="Color.Primary">Télécharger</MudButton>
-                    </div>
+                <div class="item-container mud-ripple">
+                    <MudIcon Icon="@Lucide.FolderArchive.Markup" Style="font-size: 4rem;" />
+                    <span>fileName.ext</span>
                 </div>
+                <div class="item-container mud-ripple">
+                    <MudIcon Icon="@Lucide.Image.Markup" Style="font-size: 4rem;" />
+                    <span>fileName.ext</span>
+                </div>
+                <MudIconButton 
+                    Icon="@Lucide.Plus.Markup" 
+                    Variant="Variant.Filled"
+                    Size="Size.Large" 
+                    Style="width: 60px; height: 60px"/>
+            </div>
         </MudTabPanel>
         <MudTabPanel Text="Exercices" Icon="@Lucide.Pencil.Markup">
-                <div class="ressource-item">
-                    <div class="ressource-item-title">
-                        <MudText Typo="Typo.h6">Exercice 1</MudText>
-                    </div>
-                    <div class="ressource-item-content">
-                        <MudText Typo="Typo.body1">Description de l'exercice 1</MudText>
-                    </div>
-                    <div class="ressource-item-action">
-                        <MudButton Variant="Variant.Filled" Color="Color.Primary">Télécharger</MudButton>
-                    </div>
+            <div class="panel-content">
+                <div class="item-container mud-ripple">
+                    <MudIcon Icon="@Lucide.FolderArchive.Markup" Style="font-size: 4rem;" />
+                    <span>fileName.ext</span>
                 </div>
-                <div class="ressource-item">
-                    <div class="ressource-item-title">
-                        <MudText Typo="Typo.h6">Exercice 2</MudText>
-                    </div>
-                    <div class="ressource-item-content">
-                        <MudText Typo="Typo.body1">Description de l'exercice 2</MudText>
-                    </div>
-                    <div class="ressource-item-action">
-                        <MudButton Variant="Variant.Filled" Color="Color.Primary">Télécharger</MudButton>
-                    </div>
+                <div class="item-container mud-ripple">
+                    <MudIcon Icon="@Lucide.FolderArchive.Markup" Style="font-size: 4rem;" />
+                    <span>fileName.ext</span>
                 </div>
+                <div class="item-container mud-ripple">
+                    <MudIcon Icon="@Lucide.FolderArchive.Markup" Style="font-size: 4rem;" />
+                    <span>fileName.ext</span>
+                </div>
+                <MudIconButton Icon="@Lucide.Plus.Markup"
+                               Variant="Variant.Filled"
+                               Size="Size.Large"
+                               Style="width: 60px; height: 60px" />
+            </div>
         </MudTabPanel>
     </MudTabs>
 </div>

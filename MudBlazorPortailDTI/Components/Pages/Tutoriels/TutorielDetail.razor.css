@@ -85,3 +85,7 @@
     background-color: var(--mud-palette-table-lines);
     padding: 1em;
 }
+
+::deep .mud-typography-body1 {
+    flex: 1;
+}
