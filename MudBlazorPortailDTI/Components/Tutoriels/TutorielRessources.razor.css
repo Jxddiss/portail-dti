@@ -1,3 +1,7 @@
 ﻿::deep .custom-bg {
-    background-color: var(--mud-palette-gray-lighter);
+    background-color: var(--mud-palette-table-lines);
+}
+
+.ressources-container {
+    width: 100%;
 }
