@@ -1,0 +1,3 @@
+﻿::deep .mud-input-outlined-border {
+    border-radius: var(--mud-default-borderradius);
+}

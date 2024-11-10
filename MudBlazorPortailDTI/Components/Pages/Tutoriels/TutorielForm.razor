@@ -1,0 +1,108 @@
+﻿@page "/tutoriels/creer"
+@using MudBlazorPortailDTI.Components.Tutoriels
+@inject ISnackbar Snackbar
+
+<PageTitle>Créer un tutoriel</PageTitle>
+
+<ContentPage Titre="Créer un tutoriel">
+    <form class="tutoriel-form">
+        <MudTextField @bind-Value="PlaceHolderInput" Variant="Variant.Outlined" Label="Titre" />
+        <MudTextField @bind-Value="PlaceHolderInput" Variant="Variant.Outlined" Label="Description" AutoGrow="true" Lines="5" />
+        
+        <MudStack Style="width: 100%">
+            <MudFileUpload T="IReadOnlyList<IBrowserFile>"
+                           @ref="@_fileUpload"
+                           OnFilesChanged="OnInputFileChanged"
+                           Hidden="@false"
+                           InputClass="absolute mud-width-full mud-height-full overflow-hidden z-10"
+                           InputStyle="opacity:0"
+                           tabindex="-1"
+                           AppendMultipleFiles="false"
+                           @ondrop="@ClearDragClass"
+                           @ondragenter="@SetDragClass"
+                           @ondragleave="@ClearDragClass"
+                           @ondragend="@ClearDragClass">
+                <ActivatorContent>
+                    <MudPaper Height="300px"
+                              Outlined="true"
+                              Class="@_dragClass">
+                        <MudIcon Icon="@Lucide.Upload.Markup" Style="font-size: 5rem;"/>
+                        @if (!string.IsNullOrEmpty(_fileName))
+                        {
+                            <MudChip T="string"
+                                     Color="Color.Dark"
+                                     Text="@_fileName" />
+                        }
+                        else
+                        {
+                            <MudText Typo="Typo.h5">
+                                Télécharger une vidéo
+                            </MudText>
+                        }
+                    </MudPaper>
+                </ActivatorContent>
+            </MudFileUpload>
+            <MudToolBar Gutters="@false"
+                        Class="relative d-flex justify-end gap-4">
+                <MudButton Color="Color.Primary"
+                           OnClick="@OpenFilePickerAsync"
+                           Variant="Variant.Filled">
+                    Open file picker
+                </MudButton>
+                <MudButton Color="Color.Primary"
+                           Disabled="@(string.IsNullOrEmpty(_fileName))"
+                           OnClick="@Upload"
+                           Variant="Variant.Filled">
+                    Upload
+                </MudButton>
+                <MudButton Color="Color.Error"
+                           Disabled="@(string.IsNullOrEmpty(_fileName))"
+                           OnClick="@ClearAsync"
+                           Variant="Variant.Filled">
+                    Clear
+                </MudButton>
+            </MudToolBar>
+        </MudStack>
+    </form>
+</ContentPage>
+@code {
+    [Parameter]
+    public string PlaceHolderInput { get; set; }
+    private const string DefaultDragClass = 
+        "relative rounded-lg border-2 border-dashed pa-4 mt-4 " +
+        "mud-width-full mud-height-full d-flex flex-column "+
+        "align-items-center justify-content-center";
+    private string _dragClass = DefaultDragClass;
+    private string _fileName = "";
+    private MudFileUpload<IReadOnlyList<IBrowserFile>>? _fileUpload;
+
+    private async Task ClearAsync()
+    {
+        await (_fileUpload?.ClearAsync() ?? Task.CompletedTask);
+        _fileName = "";
+        ClearDragClass();
+    }
+
+    private Task OpenFilePickerAsync()
+        => _fileUpload?.OpenFilePickerAsync() ?? Task.CompletedTask;
+
+    private void OnInputFileChanged(InputFileChangeEventArgs e)
+    {
+        ClearDragClass();
+        var file = e.File;
+        _fileName = file.Name;
+    }
+
+    private void Upload()
+    {
+        // Upload the files here
+        Snackbar.Configuration.PositionClass = Defaults.Classes.Position.TopCenter;
+        Snackbar.Add("TODO: Upload your files!");
+    }
+
+    private void SetDragClass()
+        => _dragClass = $"{DefaultDragClass} mud-border-primary";
+
+    private void ClearDragClass()
+        => _dragClass = DefaultDragClass;
+}
