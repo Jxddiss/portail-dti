@@ -19,7 +19,7 @@ import {
 } from '@/components/ui/chart';
 import { TUser } from '@/components/auth/auth.types';
 import { Badge } from '@/components/ui/badge';
-import StatsDownloadButton from './stats-download-button';
+import { TimesheetGenerator } from './timesheet-generator';
 
 const getChartDataForDay = (
   startDate: Date,
@@ -76,13 +76,13 @@ const fakeAppointments = generateFakeAppointments(0);
 
 type Props = ComponentProps<typeof Widget> & {
   graphClassnames?: string;
-  showDownloadButton?: boolean;
+  showGenerateButton?: boolean;
 };
 
 const StatsWidget: FC<Props> = ({
   className,
   graphClassnames,
-  showDownloadButton = false,
+  showGenerateButton = false,
   ...props
 }) => {
   const [appointments, setAppointments] =
@@ -209,8 +209,8 @@ const StatsWidget: FC<Props> = ({
           </ChartContainer>
         </div>
         <div className='self-end'>
-          {showDownloadButton && (
-            <StatsDownloadButton
+          {showGenerateButton && (
+            <TimesheetGenerator
               date={date}
               appointments={appointments}
               totalStudents={totalStudentsHelped}

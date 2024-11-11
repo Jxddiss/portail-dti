@@ -40,6 +40,7 @@
     "react-dom": "^18.3.1",
     "react-i18next": "^15.1.0",
     "react-oidc-context": "^3.2.0",
+    "react-pdf-tailwind": "^2.3.0",
     "react-router-dom": "^6.27.0",
     "recharts": "^2.13.3",
     "tailwind-merge": "^2.5.4",

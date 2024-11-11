@@ -21,7 +21,7 @@ const HoursPage = () => {
         <StatsWidget
           widthSize='full'
           className='aspect-auto'
-          showDownloadButton
+          showGenerateButton
         />
       </GridLayout>
     </Fragment>
