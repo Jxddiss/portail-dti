@@ -4,15 +4,13 @@
 
 <PageTitle>Créer un tutoriel</PageTitle>
 
-<ContentPage Titre="Créer un tutoriel">
+<ContentPage Titre="Titre">
     <form class="tutoriel-form">
         <MudTextField @bind-Value="PlaceHolderInput" Variant="Variant.Outlined" Label="Titre" />
-        <MudTextField @bind-Value="PlaceHolderInput" Variant="Variant.Outlined" Label="Description" AutoGrow="true" Lines="5" />
-        
         <MudStack Style="width: 100%">
-            <MudFileUpload T="IReadOnlyList<IBrowserFile>"
-                           @ref="@_fileUpload"
-                           OnFilesChanged="OnInputFileChanged"
+            <MudFileUpload T="IBrowserFile"
+                           @ref="@_videoFileUpload"
+                           OnFilesChanged="OnVideoInputFileChanged"
                            Hidden="@false"
                            InputClass="absolute mud-width-full mud-height-full overflow-hidden z-10"
                            InputStyle="opacity:0"
@@ -27,11 +25,11 @@
                               Outlined="true"
                               Class="@_dragClass">
                         <MudIcon Icon="@Lucide.Upload.Markup" Style="font-size: 5rem;"/>
-                        @if (!string.IsNullOrEmpty(_fileName))
+                        @if (!string.IsNullOrEmpty(_videoFileName))
                         {
                             <MudChip T="string"
                                      Color="Color.Dark"
-                                     Text="@_fileName" />
+                                     Text="@_videoFileName" />
                         }
                         else
                         {
@@ -49,48 +47,94 @@
                            Variant="Variant.Filled">
                     Open file picker
                 </MudButton>
-                <MudButton Color="Color.Primary"
-                           Disabled="@(string.IsNullOrEmpty(_fileName))"
-                           OnClick="@Upload"
-                           Variant="Variant.Filled">
-                    Upload
-                </MudButton>
                 <MudButton Color="Color.Error"
-                           Disabled="@(string.IsNullOrEmpty(_fileName))"
-                           OnClick="@ClearAsync"
+                           Disabled="@(string.IsNullOrEmpty(_videoFileName))"
+                           OnClick="@ClearVideoFileInputAsync"
                            Variant="Variant.Filled">
                     Clear
                 </MudButton>
             </MudToolBar>
         </MudStack>
+        <h3>Description</h3>
+        <MudTextField @bind-Value="PlaceHolderInput" Variant="Variant.Outlined" Label="Description" AutoGrow="true" Lines="5" />
+        <h3 class="mt-4">Fichiers supplémentaires</h3>
+        <MudFileUpload 
+            T="IReadOnlyList<IBrowserFile>" 
+                AppendMultipleFiles 
+                @ref="_ressourceFileUploads"
+                OnFilesChanged="OnRessourceInputFileChanged"
+                Class="ressource-file-input">
+            <ActivatorContent>
+                <MudButton Variant="Variant.Filled"
+                           Color="Color.Primary"
+                           StartIcon="@Lucide.Upload.Markup">
+                    Ajouter
+                </MudButton>
+            </ActivatorContent>
+            <SelectedTemplate>
+                @if (context != null)
+                {
+                    @foreach (var file in context)
+                    {
+                        <MudChip T="string"
+                                 Color="Color.Dark"
+                                 Text="@file.Name" />
+                    }
+                }
+                else
+                {
+                    <MudText>No Files</MudText>
+                }
+            </SelectedTemplate>
+        </MudFileUpload>
+        <MudButton Color="Color.Error"
+                   Disabled="@(!_ressourceFileNames.Any())"
+                   OnClick="@ClearRessourcesFileInputAsync"
+                   Variant="Variant.Filled" Class="mt-2">
+            Clear
+        </MudButton>
     </form>
 </ContentPage>
 @code {
     [Parameter]
-    public string PlaceHolderInput { get; set; }
+    public string PlaceHolderInput { get; set; } = "";
     private const string DefaultDragClass = 
         "relative rounded-lg border-2 border-dashed pa-4 mt-4 " +
         "mud-width-full mud-height-full d-flex flex-column "+
         "align-items-center justify-content-center";
     private string _dragClass = DefaultDragClass;
-    private string _fileName = "";
-    private MudFileUpload<IReadOnlyList<IBrowserFile>>? _fileUpload;
+    private string _videoFileName = "";
+    private MudFileUpload<IBrowserFile>? _videoFileUpload;
+    private List<string> _ressourceFileNames = new();
+    private MudFileUpload<IReadOnlyList<IBrowserFile>>? _ressourceFileUploads;
 
-    private async Task ClearAsync()
+    private async Task ClearVideoFileInputAsync()
     {
-        await (_fileUpload?.ClearAsync() ?? Task.CompletedTask);
-        _fileName = "";
+        await (_videoFileUpload?.ClearAsync() ?? Task.CompletedTask);
+        _videoFileName = "";
         ClearDragClass();
     }
 
-    private Task OpenFilePickerAsync()
-        => _fileUpload?.OpenFilePickerAsync() ?? Task.CompletedTask;
+    private async Task ClearRessourcesFileInputAsync()
+    {
+        await (_ressourceFileUploads?.ClearAsync() ?? Task.CompletedTask);
+        _ressourceFileNames.Clear();
+    }
 
-    private void OnInputFileChanged(InputFileChangeEventArgs e)
+    private Task OpenFilePickerAsync()
+        => _videoFileUpload?.OpenFilePickerAsync() ?? Task.CompletedTask;
+
+    private void OnVideoInputFileChanged(InputFileChangeEventArgs e)
     {
         ClearDragClass();
         var file = e.File;
-        _fileName = file.Name;
+        _videoFileName = file.Name;
+    }
+
+    private void OnRessourceInputFileChanged(InputFileChangeEventArgs e)
+    {
+        var files = e.GetMultipleFiles();
+        _ressourceFileNames = files.Select(f => f.Name).ToList();
     }
 
     private void Upload()
