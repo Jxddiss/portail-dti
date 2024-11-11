@@ -1,30 +1,14 @@
 ﻿@page "/Cours/DetailsCour"
+@using MudBlazorPortailDTI.Components.Shared.Cours
 
 <ContentPage Titre="Programmation">
     <MudText Typo="Typo.h6" Style="color: gray;">420-RO-24</MudText>
-    <MudPaper Elevation="0" Class="d-flex flex-wrap align-items-center  mt-5">
-
-        <MudButton Style="width:150px;height:30px;box-shadow:none;background-color:lightgrey" Class="pt-0 pb-0 rounded-9" Variant="Variant.Filled">
-            <MudIcon Class="mr-1" Icon="@Icons.Material.Outlined.Source" Title="Ressource" />Ressources
-            </MudButton>
-
-        <MudBadge Dot="true" Color="Color.Error" Style="font-size: 1.5rem;" Class="mx-6 my-4 ">
-            <MudButton Style="width:150px;height:30px;box-shadow:none;" Class="pt-0 pb-0" Variant="Variant.Filled">
-                <MudIcon Class="ml-1" Icon="@Icons.Material.Outlined.Notes" Title="note" />Notes
-            </MudButton>
-        </MudBadge>
-
-        <MudButton Style="width:150px;height:30px;box-shadow:none;" Class="pt-0 pb-0" Variant="Variant.Filled">
-            <MudIcon Class="ml-1" Icon="@Icons.Material.Outlined.People" Title="member" />Membre
-        </MudButton>
-
-    </MudPaper>
-    <MudDivider DividerType="DividerType.FullWidth"  Style="border-color:black" />
+    
     <MudText Typo="Typo.h5" Class="m-3 mt-10" Style="">Travaux</MudText>
     <MudPaper Elevation="0" Class="d-flex flex-wrap ml-2 ">
     @for (var i = 0; i < 4; i++) 
     {
-    <MudCard Style="width:180px;height:200px;border-radius:10px; overflow: hidden;" Class="mt-2 m-3  ">
+    <MudCard Style="width:165px;height:180px;border-radius:10px; overflow: hidden;" Class="mt-2 m-3  ">
         
         <div class="icon-container">
             <MudIcon Style="width:65%;height:65%" Icon="@Icons.Material.Outlined.Folder" />
@@ -44,7 +28,7 @@
     <MudPaper Elevation="0" Class="d-flex flex-wrap ml-2 ">
         @for (var i = 0; i < 6; i++)
         {
-            <MudCard Style="width:180px;height:200px;border-radius:10px; overflow: hidden;" Class="mt-2 m-3  ">
+            <MudCard Style="width:165px;height:180px;border-radius:10px; overflow: hidden;" Class="mt-2 m-3  ">
 
                 <div class="icon-container" style="background-color:#404072;">
                     <MudIcon Color="Color.Warning" Style="width:65%;height:65%" Icon="@Icons.Material.Outlined.TextSnippet" />
