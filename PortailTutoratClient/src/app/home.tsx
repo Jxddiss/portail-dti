@@ -13,7 +13,12 @@ const HomePage = () => {
 
   return (
     <>
-      <Typography tag='h2' variant='title' size='xlarge' className='pb-4'>
+      <Typography
+        tag='h2'
+        variant='title'
+        size='xlarge'
+        className='p-4 md:p-0 md:pb-4'
+      >
         {t('home.welcome', { name: user?.firstname })}
       </Typography>
       <GridLayout>

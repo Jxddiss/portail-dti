@@ -7,7 +7,7 @@ import { addDays, addWeeks, startOfToday, startOfWeek } from 'date-fns';
 import { Bar, BarChart, LabelList, ResponsiveContainer, XAxis } from 'recharts';
 import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Timer } from 'lucide-react';
 import { generateFakeAppointments } from '@/data/fake-appointments';
 import { TAppointment } from '../appointments/appointments.types';
 import { TFunction } from 'i18next';
@@ -19,6 +19,7 @@ import {
 } from '@/components/ui/chart';
 import { TUser } from '@/components/auth/auth.types';
 import { Badge } from '@/components/ui/badge';
+import StatsDownloadButton from './stats-download-button';
 
 const getChartDataForDay = (
   startDate: Date,
@@ -75,9 +76,15 @@ const fakeAppointments = generateFakeAppointments(0);
 
 type Props = ComponentProps<typeof Widget> & {
   graphClassnames?: string;
+  showDownloadButton?: boolean;
 };
 
-const StatsWidget: FC<Props> = ({ className, graphClassnames, ...props }) => {
+const StatsWidget: FC<Props> = ({
+  className,
+  graphClassnames,
+  showDownloadButton = false,
+  ...props
+}) => {
   const [appointments, setAppointments] =
     useState<TAppointment[]>(fakeAppointments);
   const [week, setWeek] = useState(0);
@@ -125,7 +132,7 @@ const StatsWidget: FC<Props> = ({ className, graphClassnames, ...props }) => {
             <Typography
               variant='muted'
               size='xsmall'
-              className='w-44 text-center'
+              className='@md:w-48 text-center'
             >
               {t('statsWidget.currentWeek', { date: date })}
             </Typography>
@@ -200,6 +207,16 @@ const StatsWidget: FC<Props> = ({ className, graphClassnames, ...props }) => {
               </BarChart>
             </ResponsiveContainer>
           </ChartContainer>
+        </div>
+        <div className='self-end'>
+          {showDownloadButton && (
+            <StatsDownloadButton
+              date={date}
+              appointments={appointments}
+              totalStudents={totalStudentsHelped}
+              totalHours={totalHours}
+            />
+          )}
         </div>
       </div>
     </Widget>

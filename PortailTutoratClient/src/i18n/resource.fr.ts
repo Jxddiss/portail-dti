@@ -18,6 +18,9 @@ export default {
   home: {
     welcome: 'Bienvenue, {{name}}!',
   },
+  hours: {
+    title: 'Détails hebdomadaire des heures de tuteur',
+  },
   appointmentsWidget: {
     title: 'Mes rendez-vous ({{count}})',
     date: '{{date, long}}',
@@ -47,6 +50,8 @@ export default {
     hours: 'Heures',
     currentWeek: 'Semaine du {{date, long}}',
     day: '{{date, abbreviate}}',
+    generateButton: 'Générer ma feuille de temps',
+    generatedFilename: 'Feuille_Temps_Tuteur_{{date, short}}',
   },
   tags: {
     french: 'Français',

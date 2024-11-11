@@ -18,6 +18,9 @@ export default {
   home: {
     welcome: 'Welcome, {{name}}!',
   },
+  hours: {
+    title: 'Weekly tutor hours details',
+  },
   appointmentsWidget: {
     title: 'My appointments ({{count}})',
     date: '{{date, long}}',
@@ -47,6 +50,8 @@ export default {
     hours: 'Hours',
     currentWeek: 'Week of {{date, long}}',
     day: '{{date, abbreviate}}',
+    generateButton: 'Generate my timesheet',
+    generatedFilename: 'Tutor_Timesheet_{{date,short}}',
   },
   tags: {
     french: 'French',

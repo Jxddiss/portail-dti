@@ -22,7 +22,7 @@ const GridLayout: FC<Props> = ({
     <div className='flex flex-col h-full'>
       <section
         className={cn(
-          'grid gap-8 grid-flow-row h-full auto-rows-auto',
+          'grid md:gap-8 grid-flow-row h-full auto-rows-auto',
           GridLayoutVariantsStyles[variant],
           className
         )}
