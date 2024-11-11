@@ -2,9 +2,19 @@
 @inject IStringLocalizer<Resource> localizer
 
 <div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
+    <div class="container-fluid nav-menu">
         <MudImage Src="/images/LogoRosemont.png" Alt="Logo de Rosemont" Class="logoRosemont" Width="23" Height="28" />
-        <MudIconButton Icon="@Lucide.Ellipsis.Markup" Color="Color.Inherit" Size="Size.Medium" Edge="Edge.End" Class="iconMoreOption" />
+        <MudIconButton 
+            Icon="@Lucide.Ellipsis.Markup" 
+            Color="Color.Inherit" 
+            Size="Size.Medium" 
+            Class="iconMoreOption"
+            Edge="Edge.End"
+            popovertarget="menu-personalisation" />
+        <div popover id="menu-personalisation">
+            <LanguageSwitch />
+            <ThemeSwitch />
+        </div>
     </div>
 </div>
 <div class="bottom-border" style="margin-top:-20px;"></div>
@@ -22,8 +32,6 @@
     <MudText Align="Align.Center" Style="font-size:12px;font-weight: bold; color:grey">2050927@crosemont.qc.ca</MudText>
 
     <div class="bottom-border"></div>
-    <ThemeSwitch />
-    <LanguageSwitch />
 
     <MudText Typo="Typo.h6" Style="color:grey;margin-left:39px;margin-top:25px;margin-bottom:-10px;"><b>Menu</b></MudText>
     <nav class="flex-column">
@@ -85,3 +93,11 @@
     <MudPaper Elevation="0" Style="width:100%;padding:10px 0 20px 0; background-color:inherit" Class="d-flex justify-center"><MudButton Variant="Variant.Filled" Style="box-shadow: none;text-transform:none; background-color:inherit;border-radius:15px ;border:lightgrey solid ;color:gray; padding:13px 70px 13px 70px;">@localizer["Logout"]</MudButton></MudPaper>
 </div>
 
+@code {
+    private bool isPopoverOpen;
+
+    private void TogglePopover()
+    {
+        isPopoverOpen = !isPopoverOpen;
+    }
+}
