@@ -1,6 +1,6 @@
 ﻿.list-tutos {
     overflow-y: scroll;
-    flex: 1;
+    height: 80%;
     display: flex;
     flex-direction: column;
 }

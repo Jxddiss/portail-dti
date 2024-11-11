@@ -1,0 +1,9 @@
+﻿::deep .mud-input-outlined-border {
+    border-radius: var(--mud-default-borderradius);
+}
+
+::deep .ressource-file-input.mud-file-upload > .mud-input-control-input-container {
+    display: flex !important;
+    flex-direction: row;
+    gap: 1em;
+}
