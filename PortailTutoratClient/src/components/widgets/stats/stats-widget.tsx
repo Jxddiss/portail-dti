@@ -7,7 +7,7 @@ import { addDays, addWeeks, startOfToday, startOfWeek } from 'date-fns';
 import { Bar, BarChart, LabelList, ResponsiveContainer, XAxis } from 'recharts';
 import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft, ChevronRight, Timer } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { generateFakeAppointments } from '@/data/fake-appointments';
 import { TAppointment } from '../appointments/appointments.types';
 import { TFunction } from 'i18next';
@@ -43,8 +43,8 @@ const getChartDataForDay = (
     day: t('statsWidget.day', {
       date: addDays(startDate, dayIndex),
     }),
-    hours: hours,
-    students: uniqueStudents.size,
+    hours: hours > 0 ? hours : null,
+    students: uniqueStudents.size > 0 ? uniqueStudents.size : null,
   };
 };
 

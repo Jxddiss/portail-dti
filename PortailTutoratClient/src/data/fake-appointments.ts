@@ -47,7 +47,7 @@ function generateFakeAppointments(
       continue;
     }
 
-    const numAppointments = getRandomInt(1, 10);
+    const numAppointments = getRandomInt(0, 3);
 
     for (let j = 0; j < numAppointments; j++) {
       const randomHour = getRandomInt(8, 18);
