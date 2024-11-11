@@ -1,0 +1,141 @@
+﻿@page "/conversations"
+
+<div class="main-page">
+    <div class="liste-contact">
+        <div class="contact active mud-ripple">
+            <div class="contact-image">
+                <MudAvatar Style="height:55px; width:55px; font-size:2rem;">
+                    <MudImage Src="https://robohash.org/1" Alt="contact-image"  />
+                </MudAvatar>
+            </div>
+            <div class="contact-info">
+                <div class="contact-name">Nom Prenom</div>
+                <div class="contact-message">Message</div>
+                <span class="last-message-time">4m</span>
+            </div>
+        </div>
+        <div class="contact mud-ripple">
+            <div class="contact-image">
+                <MudAvatar Style="height:55px; width:55px; font-size:2rem;">
+                    <MudImage Src="https://robohash.org/2" Alt="contact-image" />
+                </MudAvatar>
+            </div>
+            <div class="contact-info">
+                <div class="contact-name">Nom Prenom</div>
+                <div class="contact-message">Message</div>
+            </div>
+        </div> 
+        <div class="contact mud-ripple">
+            <div class="contact-image">
+                <MudAvatar Style="height:55px; width:55px; font-size:2rem;">
+                    <MudImage Src="https://robohash.org/3" Alt="contact-image" />
+                </MudAvatar>
+            </div>
+            <div class="contact-info">
+                <div class="contact-name">Nom Prenom</div>
+                <div class="contact-message">Message</div>
+            </div>
+        </div>
+        <div class="contact mud-ripple">
+            <div class="contact-image">
+                <MudAvatar Style="height:55px; width:55px; font-size:2rem;">
+                    <MudImage Src="https://robohash.org/4" Alt="contact-image" />
+                </MudAvatar>
+            </div>
+            <div class="contact-info">
+                <div class="contact-name">Nom Prenom</div>
+                <div class="contact-message">Message</div>
+            </div>
+        </div>
+        <div class="contact mud-ripple">
+            <div class="contact-image">
+                <MudAvatar Style="height:55px; width:55px; font-size:2rem;">
+                    <MudImage Src="https://robohash.org/5" Alt="contact-image" />
+                </MudAvatar>
+            </div>
+            <div class="contact-info">
+                <div class="contact-name">Nom Prenom</div>
+                <div class="contact-message">Message</div>
+            </div>
+        </div>
+        <div class="contact mud-ripple">
+            <div class="contact-image">
+                <MudAvatar Style="height:55px; width:55px; font-size:2rem;">
+                    <MudImage Src="https://robohash.org/6" Alt="contact-image" />
+                </MudAvatar>
+            </div>
+            <div class="contact-info">
+                <div class="contact-name">Nom Prenom</div>
+                <div class="contact-message">Message</div>
+            </div>
+        </div>
+    </div>
+    <div class="current-chat">
+        <div class="current-contact">
+            <div class="current-contact-image">
+                <MudAvatar Style="height:70px; width:70px; font-size:2rem;">
+                    <MudImage Src="https://robohash.org/7" Alt="contact-image" />
+                </MudAvatar>
+            </div>
+            <div class="current-contact-info">
+                <h3 class="current-contact-name">Nom Prenom</h3>
+                <div class="current-contact-status">En ligne</div>
+            </div>
+        </div>
+        <div class="chat-holder">
+            <div class="chat-item left">
+                <div class="chat-item-image">
+                    <MudAvatar Style="height:40px; width:40px; font-size:1.5rem;">
+                        <MudImage Src="https://robohash.org/8" Alt="contact-image" />
+                    </MudAvatar>
+                </div>
+                <div class="chat-item-content">
+                    <div class="chat-item-text">J’ai une question concernant la feuille de temps pour le tutorat</div>
+                    <div class="chat-item-time">4m</div>
+                </div>
+            </div>
+            <div class="chat-item">
+                <div class="chat-item-image">
+                    <MudAvatar Style="height:40px; width:40px; font-size:1.5rem;">
+                        <MudImage Src="https://robohash.org/8" Alt="contact-image" />
+                    </MudAvatar>
+                </div>
+                <div class="chat-item-content">
+                    <div class="chat-item-text">J’ai aidé 4 étudiants cette semaine, la plupart avait besoin d’aide en application native. Teddy m’a prit un bon 4 heures pour l’aider...</div>
+                    <div class="chat-item-time">4m</div>
+                </div>
+            </div>
+            <div class="chat-item left">
+                <div class="chat-item-image">
+                    <MudAvatar Style="height:40px; width:40px; font-size:1.5rem;">
+                        <MudImage Src="https://robohash.org/8" Alt="contact-image" />
+                    </MudAvatar>
+                </div>
+                <div class="chat-item-content">
+                    <div class="chat-item-text">Il faut juste que tu remplis le document word avec les noms des étudiants que t’as aidé et le nombre d’heure</div>
+                    <div class="chat-item-time">4m</div>
+                </div>
+            </div>
+            <div class="chat-item left">
+                <div class="chat-item-image">
+                    <MudAvatar Style="height:40px; width:40px; font-size:1.5rem;">
+                        <MudImage Src="https://robohash.org/8" Alt="contact-image" />
+                    </MudAvatar>
+                </div>
+                <div class="chat-item-content">
+                    <div class="chat-item-text">Message</div>
+                    <div class="chat-item-time">4m</div>
+                </div>
+            </div>
+        </div>
+        <div class="input-holder">
+            <MudIconButton Icon="@Lucide.Paperclip.Markup"/>
+            <input type="text" @bind-value="_nextChat" />
+            <MudIconButton Icon="@Lucide.Send.Markup" />
+        </div>
+    </div>
+</div>
+
+@code {
+    private string _nextChat;
+}
