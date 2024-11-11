@@ -2,10 +2,10 @@ using MudBlazorPortailDTI.Components;
 using MudBlazor.Services;
 using Microsoft.EntityFrameworkCore;
 using MudBlazorPortailDTI.Data;
-using Microsoft.Extensions.Hosting;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.IdentityModel.Protocols.OpenIdConnect;
+using Microsoft.AspNetCore.Authentication;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -42,6 +42,8 @@ builder.Services.AddAuthentication(options =>
     options.Scope.Add("profile");
     options.Scope.Add("roles");
     options.Scope.Add("offline_access");
+    options.GetClaimsFromUserInfoEndpoint = true;
+    options.ClaimActions.MapJsonKey("picture", "picture");
 });
 
 var app = builder.Build();
