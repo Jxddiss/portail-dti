@@ -1,0 +1,7 @@
+﻿.icon-container {
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #e1e1e1;
+}

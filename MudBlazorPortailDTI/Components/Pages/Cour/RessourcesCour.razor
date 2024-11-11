@@ -1,0 +1,50 @@
+﻿@page "/Cours/DetailsCour"
+@using MudBlazorPortailDTI.Components.Shared.Cours
+
+<ContentPage Titre="Programmation">
+    <HeaderCour/>
+    
+    <MudText Typo="Typo.h5" Class="m-3 mt-10" Style="">Travaux</MudText>
+    <MudPaper Elevation="0" Class="d-flex flex-wrap ml-2 ">
+    @for (var i = 0; i < 4; i++) 
+    {
+    <MudCard Style="width:165px;height:180px;border-radius:10px; overflow: hidden;" Class="mt-2 m-3  ">
+        
+        <div class="icon-container">
+            <MudIcon Style="width:65%;height:65%" Icon="@Icons.Material.Outlined.Folder" />
+        </div>
+
+        <MudCardContent Style="padding: 0; display: flex; flex-direction: column; align-items: flex-start;">
+            <MudText Style="font-weight:500; font-size:0.9em; margin-left: 8px;">Plan de cours</MudText>
+            <MudText Style="color:grey;font-weight:500; font-size:0.8em; margin-left: 8px;margin-bottom:30px">20 novembre 2024</MudText>
+        </MudCardContent>
+
+        
+    </MudCard>
+    }
+    </MudPaper>
+
+    <MudText Typo="Typo.h5" Class="m-3 mt-10" Style="">Notes de cours</MudText>
+    <MudPaper Elevation="0" Class="d-flex flex-wrap ml-2 ">
+        @for (var i = 0; i < 6; i++)
+        {
+            <MudCard Style="width:165px;height:180px;border-radius:10px; overflow: hidden;" Class="mt-2 m-3  ">
+
+                <div class="icon-container" style="background-color:#404072;">
+                    <MudIcon Color="Color.Warning" Style="width:65%;height:65%" Icon="@Icons.Material.Outlined.TextSnippet" />
+                </div>
+
+                <MudCardContent Style="padding: 0; display: flex; flex-direction: column; align-items: flex-start;">
+                    <MudText Style="font-weight:500; font-size:0.9em; margin-left: 8px;">Projet tournois de soccer</MudText>
+                    <MudText Style="color:grey;font-weight:500; font-size:0.8em; margin-left: 8px;margin-bottom:30px">20 novembre 2024</MudText>
+                </MudCardContent>
+
+
+            </MudCard>
+        }
+    </MudPaper>
+</ContentPage>
+
+@code {
+
+}
