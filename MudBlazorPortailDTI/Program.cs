@@ -3,6 +3,9 @@ using MudBlazor.Services;
 using Microsoft.EntityFrameworkCore;
 using MudBlazorPortailDTI.Data;
 using Microsoft.Extensions.Hosting;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.OpenIdConnect;
+using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -22,16 +25,23 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("LocalSqlServerConnection"));
 });
 
-builder.Services.AddOidcAuthentication(options =>
+builder.Services.AddAuthentication(options =>
 {
-    options.ProviderOptions.Authority = "https://localhost:7120";
-    options.ProviderOptions.ClientId = "client-blazor";
-    options.ProviderOptions.ResponseMode = "query";
-    options.AuthenticationPaths.RemoteRegisterPath = "https://localhost:44310/Identity/Account/Register";
-    options.ProviderOptions.DefaultScopes.Add("openid");
-    options.ProviderOptions.DefaultScopes.Add("profile");
-    options.ProviderOptions.DefaultScopes.Add("roles");
-    options.UserOptions.RoleClaim = "role";
+    options.DefaultScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = OpenIdConnectDefaults.AuthenticationScheme;
+})
+.AddCookie()
+.AddOpenIdConnect(options =>
+{
+    options.Authority = "https://localhost:7000";
+    options.ClientId = "client-blazor";
+    options.ResponseMode = "query";
+    options.ResponseType = OpenIdConnectResponseType.Code;
+    options.SaveTokens = true;
+    options.Scope.Add("openid");
+    options.Scope.Add("profile");
+    options.Scope.Add("roles");
+    options.Scope.Add("offline_access");
 });
 
 var app = builder.Build();

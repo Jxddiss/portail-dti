@@ -1,0 +1,10 @@
+@inject NavigationManager Navigation
+
+@code {
+    [Parameter] public string ReturnUrl { get; set; } = "/";
+
+    protected override void OnInitialized()
+    {
+        Navigation.NavigateTo($"/authentication/login?ReturnUrl={Uri.EscapeDataString(Navigation.Uri)}", forceLoad: true);
+    }
+}
