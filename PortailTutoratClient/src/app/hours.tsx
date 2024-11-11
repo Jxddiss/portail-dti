@@ -1,21 +1,30 @@
-import { Button } from "@/components/ui/button";
-import { Typography } from "@/components/typography/typography";
-import { useState } from "react";
-import { useTranslation } from "react-i18next";
+import { useTranslation } from 'react-i18next';
+import { GridLayout } from '@/components/grid/grid-layout';
+import { StatsWidget } from '@/components/widgets/stats/stats-widget';
+import { Fragment } from 'react/jsx-runtime';
+import { Typography } from '@/components/typography/typography';
 
 const HoursPage = () => {
-  const [count, setCount] = useState(0);
-
   const { t } = useTranslation();
 
   return (
-    <div>
-      <Typography tag="h3">{t("sidebar.my_hours")}</Typography>
-      <Typography>Compteur de clic: {count}</Typography>
-      <Button onClick={() => setCount((prev) => prev + 1)} variant={"default"}>
-        Bouton shadcn
-      </Button>
-    </div>
+    <Fragment>
+      <Typography
+        tag='h2'
+        variant='title'
+        size='xlarge'
+        className='p-4 md:p-0 md:pb-4'
+      >
+        {t('hours.title')}
+      </Typography>
+      <GridLayout variant='singleElement'>
+        <StatsWidget
+          widthSize='full'
+          className='aspect-auto'
+          showDownloadButton
+        />
+      </GridLayout>
+    </Fragment>
   );
 };
 

@@ -7,34 +7,34 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Search } from 'lucide-react';
 import { TutorsCard } from './tutors-card';
-import { Tutors } from '@/data/fake-data';
+import { FakeTutors } from '@/data/fake-users';
 
 type Props = ComponentProps<typeof Widget>;
 
 const fakeTutorsData = [
   {
-    user: Tutors.user1,
+    user: FakeTutors.user1,
     subject: {
       course: 'Programmation web et mobile',
     },
     stars: 4,
   },
   {
-    user: Tutors.user2,
+    user: FakeTutors.user2,
     subject: {
       course: 'Programmation web et mobile',
     },
     stars: 5,
   },
   {
-    user: Tutors.user3,
+    user: FakeTutors.user3,
     subject: {
       course: 'Portfolio (5 semaines minimum)',
     },
     stars: 2,
   },
   {
-    user: Tutors.user4,
+    user: FakeTutors.user4,
     subject: {
       course: 'Jeux vidéo et simulations',
     },
