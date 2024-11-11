@@ -1,10 +1,10 @@
-import { StatsPdfDocument } from '@/components/widgets/stats/stats-pdf-document';
+import { TimesheetDocument } from '@/components/widgets/stats/timesheet-document';
 import { Button } from '@/components/ui/button';
-import { pdf, usePDF } from '@react-pdf/renderer';
+import { pdf } from '@react-pdf/renderer';
 import { Timer } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { TAppointment } from '../appointments/appointments.types';
-import { FC, useEffect, useState } from 'react';
+import { FC, useState } from 'react';
 import { useAuthentication } from '@/components/auth/use-authentication';
 
 type Props = {
@@ -22,7 +22,7 @@ const TimesheetGenerator: FC<Props> = ({ ...props }) => {
   const handleDownload = async () => {
     setDisabled(true);
     const blob = await pdf(
-      <StatsPdfDocument {...props} user={user!} />
+      <TimesheetDocument {...props} user={user!} />
     ).toBlob();
 
     if (!blob) {

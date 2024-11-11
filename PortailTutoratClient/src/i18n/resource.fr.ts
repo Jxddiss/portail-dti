@@ -58,4 +58,33 @@ export default {
     programming: 'Programmation',
     math: 'Mathématique',
   },
+  timesheet: {
+    title: 'CAIR - Déclaration de temps pour les tuteurs et tutrices',
+    warningMessage:
+      "À compléter chaque fin de semaine, s'il y a aide, et à transmettre à votre responsable de tutorat à chaque fin de semaine svp",
+    tutor: {
+      lastname: 'Nom',
+      firstname: 'Prénom',
+      employeeNumber: "Numéro d'employé",
+    },
+    table: {
+      weekNumber: 'Numéro de semaine/jour',
+      date: 'Date',
+      from: 'De',
+      to: 'À',
+      duration: 'Durée',
+      tutoredStudent: 'Étudiant tutoré',
+      course: 'Cours',
+      group: 'Groupe',
+      subject: "Sujet(s) de l'intervention",
+    },
+    totalHours: 'Total heures',
+    appointmentsCount: 'Nombre de rencontres',
+    studentsCount: "Nombre d'étudiants",
+    tutorSignature: 'Signature du salarié-élève',
+    teacherSignature: 'Signature de l’enseignant-superviseur',
+    managerSignature: 'Signature du gestionnaire',
+    formattedDay: '{{date, day}}',
+    formattedDate: '{{date, short}}',
+  },
 };

@@ -58,4 +58,33 @@ export default {
     programming: 'Programming',
     math: 'Math',
   },
+  timesheet: {
+    title: 'CAIR - Time declaration for tutorers',
+    warningMessage:
+      'To be filled each weekend, if there is help, and to be transmitted to your tutoring leader each weekend please',
+    tutor: {
+      lastname: 'Last name',
+      firstname: 'First name',
+      employeeNumber: 'Employee number',
+    },
+    table: {
+      weekNumber: 'Week number/day',
+      date: 'Date',
+      from: 'From',
+      to: 'To',
+      duration: 'Duration',
+      tutoredStudent: 'Tutored student',
+      course: 'Course',
+      group: 'Group',
+      subject: 'Intervention subject',
+    },
+    totalHours: 'Total hours',
+    appointmentsCount: 'Number of appointments',
+    studentsCount: 'Number of students',
+    tutorSignature: 'Signature of the employee-student',
+    teacherSignature: 'Signature of the teacher-supervisor',
+    managerSignature: 'Manager signature',
+    formattedDay: '{{date, day}}',
+    formattedDate: '{{date, short}}',
+  },
 };

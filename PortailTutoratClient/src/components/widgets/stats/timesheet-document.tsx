@@ -6,6 +6,7 @@ import { createTw } from 'react-pdf-tailwind';
 import { themeConfig } from '@/tailwind/theme.config';
 import { TUser } from '@/components/auth/auth.types';
 import { TAppointment } from '../appointments/appointments.types';
+import { add, format } from 'date-fns';
 
 type Props = ComponentProps<typeof TimesheetGenerator> & { user: TUser };
 
@@ -14,6 +15,8 @@ const tw = createTw({
 });
 
 const PageHeader = () => {
+  const { t } = useTranslation();
+
   const styles = {
     container: 'flex gap-4 pb-4',
     text: 'text-center border-y p-4 border-orange-400 text-lg font-bold leading-none',
@@ -21,18 +24,17 @@ const PageHeader = () => {
 
   return (
     <View style={tw(styles.container)}>
-      <Text style={tw(styles.text)}>
-        CAIR - DÉCLARATION DE TEMPS POUR LES TUTEURS ET TUTRICES
-      </Text>
+      <Text style={tw(styles.text)}>{t('timesheet.title').toUpperCase()}</Text>
       <Text style={tw('text-xs text-red-500 text-center mb-4')}>
-        À COMPLÉTER CHAQUE FIN DE SEMAINE, S'IL Y A AIDE, ET À TRANSMETTRE À
-        VOTRE RESPONSABLE DE TUTORAT À CHAQUE FIN DE SEMAINE SVP
+        {t('timesheet.warningMessage').toUpperCase()}
       </Text>
     </View>
   );
 };
 
 const TutorInformations = ({ firstname, lastname, email }: TUser) => {
+  const { t } = useTranslation();
+
   const employeeNumber = email.split('@')[0];
 
   const styles = {
@@ -45,15 +47,17 @@ const TutorInformations = ({ firstname, lastname, email }: TUser) => {
   return (
     <View style={tw(styles.container)}>
       <View style={tw(styles.column)}>
-        <Text style={tw(styles.label)}>Nom</Text>
+        <Text style={tw(styles.label)}>{t('timesheet.tutor.lastname')}</Text>
         <Text style={tw(styles.value)}>{lastname}</Text>
       </View>
       <View style={tw(styles.column)}>
-        <Text style={tw(styles.label)}>Prénom</Text>
+        <Text style={tw(styles.label)}>{t('timesheet.tutor.firstname')}</Text>
         <Text style={tw(styles.value)}>{firstname}</Text>
       </View>
       <View style={tw(styles.column)}>
-        <Text style={tw(styles.label)}>Numéro d'employé</Text>
+        <Text style={tw(styles.label)}>
+          {t('timesheet.tutor.employeeNumber')}
+        </Text>
         <Text style={tw(styles.value)}>{employeeNumber}</Text>
       </View>
     </View>
@@ -72,34 +76,41 @@ const AppointmentsTableHeader = ({}) => {
   return (
     <View style={tw(styles.container)}>
       <View style={tw(styles.column)}>
-        <Text>{t('appointmentsWidget.button')}</Text>
+        <Text>{t('timesheet.table.weekNumber')}</Text>
       </View>
       <View style={tw(styles.column)}>
-        <Text>Date</Text>
+        <Text>{t('timesheet.table.date')}</Text>
       </View>
       <View style={tw(styles.column)}>
-        <Text>De</Text>
+        <Text>{t('timesheet.table.from')}</Text>
       </View>
       <View style={tw(styles.column)}>
-        <Text>A</Text>
+        <Text>{t('timesheet.table.to')}</Text>
       </View>
       <View style={tw(styles.column)}>
-        <Text>Durée</Text>
+        <Text>{t('timesheet.table.duration')}</Text>
       </View>
       <View style={tw(styles.column)}>
-        <Text>Étudiant tutoré</Text>
+        <Text>{t('timesheet.table.tutoredStudent')}</Text>
       </View>
       <View style={tw(styles.column)}>
-        <Text>Cours</Text>
+        <Text>{t('timesheet.table.course')}</Text>
       </View>
       <View style={tw(styles.column)}>
-        <Text>Groupe</Text>
+        <Text>{t('timesheet.table.group')}</Text>
       </View>
       <View style={tw(styles.column)}>
-        <Text>Sujet(s) de l’intervention</Text>
+        <Text>{t('timesheet.table.subject')}</Text>
       </View>
     </View>
   );
+};
+
+const formatDuration = (minutes: number) => {
+  const hours = Math.floor(minutes / 60);
+  const remainingMinutes = minutes % 60;
+
+  return `${hours}h ${remainingMinutes}m`;
 };
 
 const AppointmentsTableRow = (appointment: TAppointment, { ...props }) => {
@@ -113,19 +124,28 @@ const AppointmentsTableRow = (appointment: TAppointment, { ...props }) => {
   return (
     <View style={tw(styles.container)} {...props}>
       <View style={tw(styles.column)}>
-        <Text>{appointment.datetime.getDate()}</Text>
+        <Text>
+          {t('timesheet.formattedDay', { date: appointment.datetime })}
+        </Text>
       </View>
       <View style={tw(styles.column)}>
-        <Text>{appointment.datetime.toLocaleDateString()}</Text>
+        <Text>
+          {t('timesheet.formattedDate', { date: appointment.datetime })}
+        </Text>
       </View>
       <View style={tw(styles.column)}>
-        <Text>{'12:00'}</Text>
+        <Text>{format(appointment.datetime, "HH'h'mm")}</Text>
       </View>
       <View style={tw(styles.column)}>
-        <Text>{'15:00'}</Text>
+        <Text>
+          {format(
+            add(appointment.datetime, { minutes: appointment.duration }),
+            "HH'h'mm"
+          )}
+        </Text>
       </View>
       <View style={tw(styles.column)}>
-        <Text>{appointment.duration}</Text>
+        <Text>{formatDuration(appointment.duration)}</Text>
       </View>
       <View style={tw(styles.column)}>
         <Text>{appointment.user.fullname}</Text>
@@ -143,7 +163,7 @@ const AppointmentsTableRow = (appointment: TAppointment, { ...props }) => {
   );
 };
 
-const StatsPdfDocument: FC<Props> = ({
+const TimesheetDocument: FC<Props> = ({
   date,
   appointments,
   totalHours,
@@ -174,15 +194,23 @@ const StatsPdfDocument: FC<Props> = ({
           {/* Totals and Signatures */}
           <View style={tw('mt-4')}>
             <View style={tw('flex flex-row justify-between text-xs')}>
-              <Text>Total heures: {totalHours}</Text>
-              <Text>Nombre de rencontres: {appointments.length}</Text>
-              <Text>Nombre d’étudiants : {totalStudents}</Text>
+              <Text>
+                {t('timesheet.totalHours')}: {totalHours}
+              </Text>
+              <Text>
+                {t('timesheet.appointmentsCount')}: {appointments.length}
+              </Text>
+              <Text>
+                {t('timesheet.studentsCount')}: {totalStudents}
+              </Text>
             </View>
             <View style={tw('mt-4 text-xs')}>
-              <Text>Signature du salarié-élève : {user.fullname}</Text>
-              <Text>Signature de l’enseignant-superviseur :</Text>
-              <Text>Signature du gestionnaire :</Text>
-              <Text>Date : {date.toLocaleDateString()}</Text>
+              <Text>
+                {t('timesheet.tutorSignature')}: {user.fullname}
+              </Text>
+              <Text>{t('timesheet.teacherSignature')}:</Text>
+              <Text>{t('timesheet.managerSignature')}:</Text>
+              <Text>Date : {t('timesheet.formattedDate', { date: date })}</Text>
             </View>
           </View>
         </View>
@@ -191,4 +219,4 @@ const StatsPdfDocument: FC<Props> = ({
   );
 };
 
-export { StatsPdfDocument };
+export { TimesheetDocument };

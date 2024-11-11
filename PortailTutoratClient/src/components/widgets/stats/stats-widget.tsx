@@ -37,7 +37,7 @@ const getChartDataForDay = (
     }
   });
 
-  const hours = Math.round(minutes / 60);
+  const hours = minutes / 60;
 
   return {
     day: t('statsWidget.day', {
@@ -95,7 +95,10 @@ const StatsWidget: FC<Props> = ({
 
   const chartData = getChartData(date, appointments, t);
   const totalStudentsHelped = getTotalStudents(appointments);
-  const totalHours = chartData.reduce((d, { hours }) => d + hours, 0);
+  const totalHours = appointments.reduce(
+    (d, { duration }) => d + duration / 60,
+    0
+  );
 
   const chartConfig = {
     hours: {
