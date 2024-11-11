@@ -1,8 +1,9 @@
-import { cn } from "@/lib/utils";
-import { FC, PropsWithChildren } from "react";
+import { cn } from '@/lib/utils';
+import { FC, PropsWithChildren } from 'react';
 
 const GridLayoutVariantsStyles = {
-  bentoBox: "grid-cols-12",
+  bentoBox: 'grid-cols-12',
+  singleElement: 'grid-cols-1',
 };
 
 type TVariants = keyof typeof GridLayoutVariantsStyles;
@@ -14,14 +15,14 @@ type Props = PropsWithChildren & {
 
 const GridLayout: FC<Props> = ({
   children,
-  variant = "bentoBox",
+  variant = 'bentoBox',
   className,
 }) => {
   return (
-    <div className="flex flex-col h-full">
+    <div className='flex flex-col h-full'>
       <section
         className={cn(
-          "grid gap-8 grid-flow-row h-full auto-rows-auto",
+          'grid gap-8 grid-flow-row h-full auto-rows-auto',
           GridLayoutVariantsStyles[variant],
           className
         )}

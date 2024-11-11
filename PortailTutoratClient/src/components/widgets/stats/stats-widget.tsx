@@ -73,9 +73,11 @@ const getTotalStudents = (appointments: TAppointment[]) => {
 
 const fakeAppointments = generateFakeAppointments(0);
 
-type Props = ComponentProps<typeof Widget>;
+type Props = ComponentProps<typeof Widget> & {
+  graphClassnames?: string;
+};
 
-const StatsWidget: FC<Props> = ({ className, ...props }) => {
+const StatsWidget: FC<Props> = ({ className, graphClassnames, ...props }) => {
   const [appointments, setAppointments] =
     useState<TAppointment[]>(fakeAppointments);
   const [week, setWeek] = useState(0);
@@ -109,10 +111,10 @@ const StatsWidget: FC<Props> = ({ className, ...props }) => {
       className={cn('@container', className)}
       {...props}
     >
-      <div className='flex flex-col justify-center flex-grow gap-4'>
+      <div className='flex flex-col justify-center flex-grow gap-4 h-full w-full'>
         <div className='flex flex-col gap-1 justify-between @md:flex-row @md:items-center @md:gap-2'>
           <Typography variant='title'>{t('statsWidget.title')}</Typography>
-          <div className='flex items-center gap-4'>
+          <div className='flex items-center gap-1 justify-between'>
             <Button
               variant={'navigation'}
               size={'nav'}
@@ -120,11 +122,13 @@ const StatsWidget: FC<Props> = ({ className, ...props }) => {
             >
               <ChevronLeft />
             </Button>
-            <div>
-              <Typography variant='muted' size='xsmall'>
-                {t('statsWidget.currentWeek', { date: date })}
-              </Typography>
-            </div>
+            <Typography
+              variant='muted'
+              size='xsmall'
+              className='w-44 text-center'
+            >
+              {t('statsWidget.currentWeek', { date: date })}
+            </Typography>
             <Button
               variant={'navigation'}
               size={'nav'}
@@ -136,7 +140,7 @@ const StatsWidget: FC<Props> = ({ className, ...props }) => {
           </div>
         </div>
 
-        <div className='flex flex-col-reverse gap-2 2xl:flex-row 2xl:items-center'>
+        <div className='flex flex-col-reverse gap-2 2xl:flex-row 2xl:items-center h-full w-full'>
           <div className='flex gap-8 2xl:gap-4 2xl:flex-col 2xl:min-w-32 2xl:pt-4'>
             <div>
               <Badge className=' bg-chart-1 rounded-sm'>
@@ -151,13 +155,12 @@ const StatsWidget: FC<Props> = ({ className, ...props }) => {
               <Typography className=' px-2.5'>{totalStudentsHelped}</Typography>
             </div>
           </div>
-          <Separator
-            orientation={'vertical'}
-            className=' hidden 2xl:flex h-[150px] '
-          />
+          <Separator orientation={'vertical'} className=' hidden 2xl:flex ' />
           <Separator orientation={'horizontal'} className='flex 2xl:hidden' />
           <ChartContainer config={chartConfig}>
-            <ResponsiveContainer height={200}>
+            <ResponsiveContainer
+              className={cn('aspect-video 2xl:aspect-auto', graphClassnames)}
+            >
               <BarChart data={chartData} margin={{ top: 20 }}>
                 <XAxis
                   dataKey={'day'}
@@ -173,7 +176,7 @@ const StatsWidget: FC<Props> = ({ className, ...props }) => {
                 <Bar
                   dataKey='hours'
                   fill='var(--color-hours)'
-                  radius={[4, 4, 0, 0]}
+                  radius={[4, 4, 4, 4]}
                 >
                   <LabelList
                     position='top'
@@ -185,7 +188,7 @@ const StatsWidget: FC<Props> = ({ className, ...props }) => {
                 <Bar
                   dataKey='students'
                   fill='var(--color-students)'
-                  radius={[4, 4, 0, 0]}
+                  radius={[4, 4, 4, 4]}
                 >
                   <LabelList
                     position='top'
