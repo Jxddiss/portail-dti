@@ -1,0 +1,12 @@
+﻿.list-evenements {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 1rem;
+    max-width:70rem;
+    margin:0 auto;
+
+}
+
+
+

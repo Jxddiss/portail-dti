@@ -1,0 +1,20 @@
+﻿@page "/evenements"
+@using MudBlazorPortailDTI.Components.Evenements
+
+<PageTitle>Événements</PageTitle>
+
+<ContentPage Titre="Événements">
+    <CustomSearchInput @bind-SearchText="_searchText" BorderRadius="10000px" />
+    <hr />
+    <Carousel Titre="À ne pas rater !" />
+    <div class="list-evenements">
+        @for (var i = 0; i < 12; i++)
+        {
+            <EvenementItem />
+        }
+    </div>
+</ContentPage>
+
+@code {
+    private string _searchText = "";
+}
