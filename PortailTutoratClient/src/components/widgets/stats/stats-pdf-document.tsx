@@ -179,12 +179,10 @@ const StatsPdfDocument: FC<Props> = ({
               <Text>Nombre d’étudiants : {totalStudents}</Text>
             </View>
             <View style={tw('mt-4 text-xs')}>
-              <Text>
-                Signature du salarié-élève : Nicholson Rainville Jacques
-              </Text>
+              <Text>Signature du salarié-élève : {user.fullname}</Text>
               <Text>Signature de l’enseignant-superviseur :</Text>
               <Text>Signature du gestionnaire :</Text>
-              <Text>Date : 2024-04-19</Text>
+              <Text>Date : {date.toLocaleDateString()}</Text>
             </View>
           </View>
         </View>
