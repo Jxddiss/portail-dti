@@ -6,9 +6,12 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using Microsoft.AspNetCore.Authentication;
+using MudBlazorPortailDTI.Services;
 
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddHttpContextAccessor();
+
 builder.Services.AddMudServices();
 
 builder.Services.AddLocalization();
@@ -45,6 +48,15 @@ builder.Services.AddAuthentication(options =>
     options.GetClaimsFromUserInfoEndpoint = true;
     options.ClaimActions.MapJsonKey("picture", "picture");
 });
+
+builder.Services.AddScoped<UserService>();
+
+builder.Services.AddHttpClient<UserService>(client =>
+{
+    client.BaseAddress = new Uri("https://localhost:7000/");
+});
+
+builder.Services.AddMemoryCache();
 
 var app = builder.Build();
 
