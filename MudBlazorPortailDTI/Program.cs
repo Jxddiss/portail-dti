@@ -10,7 +10,6 @@ using MudBlazorPortailDTI.Services;
 
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddMudServices();
 
