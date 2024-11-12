@@ -24,21 +24,32 @@ namespace MudBlazorPortailDTI.Services
             _httpContextAccessor = httpContextAccessor;
         }
 
-        public async Task<UserDTO> GetUserInfo(string userId)
+        public async Task<UserDTO?> GetUserInfo(string userId)
         {
-
             var cacheKey = $"user_{userId}";
-            if (_cache.TryGetValue(cacheKey, out UserDTO cachedUser))
+            if (_cache.TryGetValue(cacheKey, out UserDTO? cachedUser))
                 return cachedUser;
 
+            var token = await GetToken();
+            if (token == null)
+            {
+                _logger.LogError("Token is null");
+                return null;
+            }
+
             _httpClient.DefaultRequestHeaders.Authorization =
-                new AuthenticationHeaderValue("Bearer", await GetToken());
+                new AuthenticationHeaderValue("Bearer", token);
 
             var response = await _httpClient.GetAsync($"api/userinfo/{userId}");
-            _logger.LogInformation("Response status: {Status}", response.StatusCode);
-            if (response.IsSuccessStatusCode)
+            if (!response.IsSuccessStatusCode)
             {
-                var user = await response.Content.ReadFromJsonAsync<UserDTO>();
+                _logger.LogError("Error fetching user info, status code : {statusCode}", response.StatusCode);
+                return null;
+            }
+
+            var user = await response.Content.ReadFromJsonAsync<UserDTO>();
+            if (user != null)
+            {
                 _cache.Set(cacheKey, user, TimeSpan.FromMinutes(5));
                 return user;
             }
@@ -55,9 +66,12 @@ namespace MudBlazorPortailDTI.Services
             foreach (var id in distinctIds)
             {
                 var cacheKey = $"user_{id}";
-                if (_cache.TryGetValue(cacheKey, out UserDTO cachedUser))
+                if (_cache.TryGetValue(cacheKey, out UserDTO? cachedUser))
                 {
-                    result.Add(cachedUser);
+                    if (cachedUser != null)
+                    {
+                        result.Add(cachedUser);
+                    }
                 }
                 else
                 {
@@ -65,23 +79,36 @@ namespace MudBlazorPortailDTI.Services
                 }
             }
 
-            if (idsToFetch.Any())
+            if (idsToFetch.Count > 0)
             {
                 try
                 {
+                    var token = await GetToken();
+                    if (token == null)
+                    {
+                        _logger.LogError("Token is null");
+                        throw new Exception("Token is null");
+                    }
+
                     _httpClient.DefaultRequestHeaders.Authorization =
-                        new AuthenticationHeaderValue("Bearer", await GetToken());
+                        new AuthenticationHeaderValue("Bearer", token);
 
                     var response = await _httpClient.PostAsJsonAsync("api/userinfo/batch", idsToFetch);
-                    _logger.LogInformation("Response status: {Status}", response.StatusCode);
-                    if (response.IsSuccessStatusCode)
+                    if (!response.IsSuccessStatusCode)
                     {
-                        var fetchedUsers = await response.Content.ReadFromJsonAsync<List<UserDTO>>();
+                        _logger.LogError("Error fetching batch user info, status code : {statusCode}", response.StatusCode);
+                        throw new Exception("Error fetching batch user info");
+                    }
+
+                    var fetchedUsers = await response.Content.ReadFromJsonAsync<List<UserDTO>>();
+                    if (fetchedUsers != null)
+                    {
                         foreach (var user in fetchedUsers)
                         {
-                            _cache.Set($"user_{user.Id}", user, TimeSpan.FromMinutes(5));
-                            result.Add(user);
+                            var cacheKey = $"user_{user.Id}";
+                            _cache.Set(cacheKey, user, TimeSpan.FromMinutes(5));
                         }
+                        result.AddRange(fetchedUsers);
                     }
                 }
                 catch (Exception ex)
@@ -93,8 +120,15 @@ namespace MudBlazorPortailDTI.Services
             return result;
         }
 
-        private async Task<string> GetToken()
-            => await _httpContextAccessor.HttpContext.GetTokenAsync("access_token");
-
+        private async Task<string?> GetToken()
+        {
+            var context = _httpContextAccessor.HttpContext;
+            if (context == null)
+            {
+                _logger.LogError("HttpContext is null");
+                return null;
+            }
+            return await context.GetTokenAsync("access_token");
+        }
     }
 }
