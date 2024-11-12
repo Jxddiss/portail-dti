@@ -5,7 +5,11 @@ const AppointmentsPage = () => {
   return (
     <GridLayout>
       <AppointmentsWidget widthSize='medium' />
-      <AppointmentsWidget widthSize='medium' variant='rounded' />
+      <AppointmentsWidget
+        widthSize='xlarge'
+        variant='rounded'
+        className='bg-accent'
+      />
     </GridLayout>
   );
 };

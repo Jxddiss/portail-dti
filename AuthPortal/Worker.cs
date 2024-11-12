@@ -70,11 +70,11 @@ namespace AuthPortal
                 DisplayName = "Blazor client application",
                 RedirectUris =
             {
-                new Uri("https://localhost:7002/callback/login/local")
+                new Uri("https://localhost:7131/signin-oidc")
             },
                 PostLogoutRedirectUris =
             {
-                new Uri("https://localhost:7002/callback/logout/local")
+                new Uri("https://localhost:7131/signout-callback-oidc")
             },
                 Permissions =
             {

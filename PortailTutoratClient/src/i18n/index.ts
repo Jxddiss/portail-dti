@@ -8,6 +8,7 @@ import {
   format as formatDate,
   formatRelative,
   formatDistance,
+  add,
 } from 'date-fns';
 
 import frTranslate from './resource.fr';
@@ -40,6 +41,9 @@ i18n
       ): string => {
         if (isDate(value)) {
           const locale = locales[lng as keyof typeof locales];
+          if (format === 'abbreviate')
+            return formatDate(value, 'EEE', { locale });
+          if (format === 'day') return formatDate(value, 'EEEE', { locale });
           if (format === 'short') return formatDate(value, 'P', { locale });
           if (format === 'long') return formatDate(value, 'PPP', { locale });
           if (format === 'relative')
