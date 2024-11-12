@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { pdf } from '@react-pdf/renderer';
 import { CheckCircle, Timer } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { TAppointment } from '../appointments/appointments.types';
+import { TAppointment } from '../../../types/appointments.types';
 import { FC, useState } from 'react';
 import { useAuthentication } from '@/components/auth/use-authentication';
 import { useToast } from '@/hooks/use-toast';

@@ -2,7 +2,7 @@ import { ComponentProps, FC } from 'react';
 import { Switch } from '../ui/switch';
 import { SidebarMenuButton, SidebarMenuItem } from '../ui/sidebar';
 import { Moon, Sun } from 'lucide-react';
-import { useTheme } from './theme-provider';
+import { useTheme } from '../../providers/theme-provider';
 import { useTranslation } from 'react-i18next';
 
 type Props = ComponentProps<typeof Switch>;

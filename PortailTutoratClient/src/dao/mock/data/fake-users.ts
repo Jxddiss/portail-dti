@@ -1,4 +1,4 @@
-import { TUser } from '@/components/auth/auth.types';
+import { TUser } from '@/types/auth.types';
 
 const user1: TUser = {
   avatar: 'https://robohash.org/NicholsonRainvilleJacques',

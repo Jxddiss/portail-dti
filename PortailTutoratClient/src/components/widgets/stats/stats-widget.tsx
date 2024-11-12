@@ -3,13 +3,18 @@ import { Widget } from '../widget';
 import { useTranslation } from 'react-i18next';
 import { Typography } from '../../typography/typography';
 import { cn } from '@/lib/utils';
-import { addDays, addWeeks, startOfToday, startOfWeek } from 'date-fns';
+import {
+  addDays,
+  addWeeks,
+  endOfWeek,
+  startOfToday,
+  startOfWeek,
+} from 'date-fns';
 import { Bar, BarChart, LabelList, ResponsiveContainer, XAxis } from 'recharts';
 import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { generateFakeAppointments } from '@/data/fake-appointments';
-import { TAppointment } from '../appointments/appointments.types';
+import { TAppointment } from '../../../types/appointments.types';
 import { TFunction } from 'i18next';
 import {
   ChartConfig,
@@ -17,9 +22,10 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from '@/components/ui/chart';
-import { TUser } from '@/components/auth/auth.types';
+import { TUser } from '@/types/auth.types';
 import { Badge } from '@/components/ui/badge';
 import { TimesheetGenerator } from './timesheet-generator';
+import { useData } from '@/providers/data-provider';
 
 const getChartDataForDay = (
   startDate: Date,
@@ -72,8 +78,6 @@ const getTotalStudents = (appointments: TAppointment[]) => {
   return uniqueStudents.size;
 };
 
-const fakeAppointments = generateFakeAppointments(0);
-
 type Props = ComponentProps<typeof Widget> & {
   graphClassnames?: string;
   showGenerateButton?: boolean;
@@ -85,13 +89,14 @@ const StatsWidget: FC<Props> = ({
   showGenerateButton = false,
   ...props
 }) => {
-  const [appointments, setAppointments] =
-    useState<TAppointment[]>(fakeAppointments);
+  const [appointments, setAppointments] = useState<TAppointment[]>([]);
   const [week, setWeek] = useState(0);
   const { t } = useTranslation();
+  const { appointmentService } = useData();
 
   const weekStart = startOfWeek(startOfToday(), { weekStartsOn: 1 });
   const date = addWeeks(weekStart, week);
+  const weekEnd = endOfWeek(date, { weekStartsOn: 1 });
 
   const chartData = getChartData(date, appointments, t);
   const totalStudentsHelped = getTotalStudents(appointments);
@@ -111,8 +116,17 @@ const StatsWidget: FC<Props> = ({
     },
   } satisfies ChartConfig;
 
+  const getAppointments = async () => {
+    const { data } = await appointmentService.getAppointmentsFromDates(
+      date,
+      weekEnd
+    );
+
+    if (data) setAppointments(data);
+  };
+
   useEffect(() => {
-    setAppointments(generateFakeAppointments(week));
+    getAppointments();
   }, [week]);
 
   return (
