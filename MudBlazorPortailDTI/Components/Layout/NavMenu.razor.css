@@ -106,4 +106,20 @@
     }
 }
 
+.nav-menu {
+    position: relative !important;
+}
 
+[popover] {
+    position: fixed !important;
+    inset: auto !important;
+    top: var(--popover-top, 48px) !important;
+    left: 15% !important;
+    padding: 8px;
+    margin: 0;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    border: none;
+    background: var(--mud-palette-surface);
+    color: var(--mud-palette-text-primary);
+}

@@ -25,11 +25,11 @@ const convertToUser = (user: User | null | undefined): TUser | undefined => {
 const useAuthentication = () => {
   const auth = useAuth();
 
-  const ignoreSignIn = false;
+  const ignoreAuth = true;
 
-  auth.isAuthenticated = auth.isAuthenticated || ignoreSignIn;
+  auth.isAuthenticated = auth.isAuthenticated || ignoreAuth;
   const authUser = convertToUser(auth.user);
-  const user = ignoreSignIn ? fakeUser : authUser;
+  const user = ignoreAuth ? fakeUser : authUser;
 
   return { auth, user };
 };

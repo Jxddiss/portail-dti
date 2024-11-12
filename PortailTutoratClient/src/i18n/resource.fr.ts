@@ -18,6 +18,9 @@ export default {
   home: {
     welcome: 'Bienvenue, {{name}}!',
   },
+  hours: {
+    title: 'Détails hebdomadaire des heures de tuteur',
+  },
   appointmentsWidget: {
     title: 'Mes rendez-vous ({{count}})',
     date: '{{date, long}}',
@@ -38,9 +41,56 @@ export default {
   resourcesWidget: {
     title: 'Ressources utiles',
   },
+  requestsWidget: {
+    title: 'Demandes ({{count}})',
+  },
+  statsWidget: {
+    title: 'Statistiques',
+    studentsHelped: 'Étudiants aidés',
+    hours: 'Heures',
+    currentWeek: 'Semaine du {{date, long}}',
+    day: '{{date, abbreviate}}',
+    generateButton: 'Générer ma feuille de temps',
+    generatedFilename: 'Feuille_Temps_Tuteur_{{date, short}}',
+    generateErrorTitle: 'Un problème est survenu',
+    generateErrorDescription:
+      "Une erreur s'est produite lors de la génération de la feuille de temps, veuillez réessayer",
+    generateSuccessTitle: 'Votre feuille de temps a été générée',
+    generateSuccessDescription:
+      'La feuille de temps a été générée avec succès, vous pouvez la récupérer depuis votre dossier de téléchargement',
+  },
   tags: {
     french: 'Français',
     programming: 'Programmation',
     math: 'Mathématique',
+  },
+  timesheet: {
+    title: 'CAIR - Déclaration de temps pour les tuteurs et tutrices',
+    warningMessage:
+      "À compléter chaque fin de semaine, s'il y a aide, et à transmettre à votre responsable de tutorat à chaque fin de semaine svp",
+    tutor: {
+      lastname: 'Nom',
+      firstname: 'Prénom',
+      employeeNumber: "Numéro d'employé",
+    },
+    table: {
+      weekNumber: 'Numéro de semaine/jour',
+      date: 'Date',
+      from: 'De',
+      to: 'À',
+      duration: 'Durée',
+      tutoredStudent: 'Étudiant tutoré',
+      course: 'Cours',
+      group: 'Groupe',
+      subject: "Sujet(s) de l'intervention",
+    },
+    totalHours: 'Total heures',
+    appointmentsCount: 'Nombre de rencontres',
+    studentsCount: "Nombre d'étudiants",
+    tutorSignature: 'Signature du salarié-élève',
+    teacherSignature: 'Signature de l’enseignant-superviseur',
+    managerSignature: 'Signature du gestionnaire',
+    formattedDay: '{{date, day}}',
+    formattedDate: '{{date, short}}',
   },
 };

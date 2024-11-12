@@ -18,6 +18,9 @@ export default {
   home: {
     welcome: 'Welcome, {{name}}!',
   },
+  hours: {
+    title: 'Weekly tutor hours details',
+  },
   appointmentsWidget: {
     title: 'My appointments ({{count}})',
     date: '{{date, long}}',
@@ -38,9 +41,56 @@ export default {
   resourcesWidget: {
     title: 'Useful resources',
   },
+  requestsWidget: {
+    title: 'Requests ({{count}})',
+  },
+  statsWidget: {
+    title: 'Stats',
+    studentsHelped: 'Students helped',
+    hours: 'Hours',
+    currentWeek: 'Week of {{date, long}}',
+    day: '{{date, abbreviate}}',
+    generateButton: 'Generate my timesheet',
+    generatedFilename: 'Tutor_Timesheet_{{date,short}}',
+    generateErrorTitle: 'A problem has occured',
+    generateErrorDescription:
+      'An error occurred while generating the timesheet, please try again',
+    generateSuccessTitle: 'Your timesheet has been generated',
+    generateSuccessDescription:
+      'The timesheet has been successfully generated, you can retrieve it from your download folder',
+  },
   tags: {
     french: 'French',
     programming: 'Programming',
     math: 'Math',
+  },
+  timesheet: {
+    title: 'CAIR - Time declaration for tutorers',
+    warningMessage:
+      'To be filled each weekend, if there is help, and to be transmitted to your tutoring leader each weekend please',
+    tutor: {
+      lastname: 'Last name',
+      firstname: 'First name',
+      employeeNumber: 'Employee number',
+    },
+    table: {
+      weekNumber: 'Week number/day',
+      date: 'Date',
+      from: 'From',
+      to: 'To',
+      duration: 'Duration',
+      tutoredStudent: 'Tutored student',
+      course: 'Course',
+      group: 'Group',
+      subject: 'Intervention subject',
+    },
+    totalHours: 'Total hours',
+    appointmentsCount: 'Number of appointments',
+    studentsCount: 'Number of students',
+    tutorSignature: 'Signature of the employee-student',
+    teacherSignature: 'Signature of the teacher-supervisor',
+    managerSignature: 'Manager signature',
+    formattedDay: '{{date, day}}',
+    formattedDate: '{{date, short}}',
   },
 };
