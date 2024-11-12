@@ -1,11 +1,12 @@
 import { TimesheetDocument } from '@/components/widgets/stats/timesheet-document';
 import { Button } from '@/components/ui/button';
 import { pdf } from '@react-pdf/renderer';
-import { Timer } from 'lucide-react';
+import { CheckCircle, Timer } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { TAppointment } from '../appointments/appointments.types';
 import { FC, useState } from 'react';
 import { useAuthentication } from '@/components/auth/use-authentication';
+import { useToast } from '@/hooks/use-toast';
 
 type Props = {
   date: Date;
@@ -18,6 +19,7 @@ const TimesheetGenerator: FC<Props> = ({ ...props }) => {
   const [disabled, setDisabled] = useState(false);
   const { user } = useAuthentication();
   const { t } = useTranslation();
+  const { toast } = useToast();
 
   const handleDownload = async () => {
     setDisabled(true);
@@ -26,7 +28,11 @@ const TimesheetGenerator: FC<Props> = ({ ...props }) => {
     ).toBlob();
 
     if (!blob) {
-      console.log('Error when trying to download timesheet');
+      toast({
+        variant: 'destructive',
+        title: t('statsWidget.generateErrorTitle'),
+        description: t('statsWidget.generateErrorDescription'),
+      });
       return;
     }
 
@@ -41,6 +47,10 @@ const TimesheetGenerator: FC<Props> = ({ ...props }) => {
     URL.revokeObjectURL(url);
 
     setDisabled(false);
+    toast({
+      title: t('statsWidget.generateSuccessTitle'),
+      description: t('statsWidget.generateSuccessDescription'),
+    });
   };
 
   return (

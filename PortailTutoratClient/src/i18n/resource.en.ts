@@ -52,6 +52,12 @@ export default {
     day: '{{date, abbreviate}}',
     generateButton: 'Generate my timesheet',
     generatedFilename: 'Tutor_Timesheet_{{date,short}}',
+    generateErrorTitle: 'A problem has occured',
+    generateErrorDescription:
+      'An error occurred while generating the timesheet, please try again',
+    generateSuccessTitle: 'Your timesheet has been generated',
+    generateSuccessDescription:
+      'The timesheet has been successfully generated, you can retrieve it from your download folder',
   },
   tags: {
     french: 'French',

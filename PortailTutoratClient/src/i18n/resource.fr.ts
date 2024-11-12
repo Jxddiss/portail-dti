@@ -52,6 +52,12 @@ export default {
     day: '{{date, abbreviate}}',
     generateButton: 'Générer ma feuille de temps',
     generatedFilename: 'Feuille_Temps_Tuteur_{{date, short}}',
+    generateErrorTitle: 'Un problème est survenu',
+    generateErrorDescription:
+      "Une erreur s'est produite lors de la génération de la feuille de temps, veuillez réessayer",
+    generateSuccessTitle: 'Votre feuille de temps a été générée',
+    generateSuccessDescription:
+      'La feuille de temps a été générée avec succès, vous pouvez la récupérer depuis votre dossier de téléchargement',
   },
   tags: {
     french: 'Français',
