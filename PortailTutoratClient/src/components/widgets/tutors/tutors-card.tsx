@@ -1,4 +1,4 @@
-import { TUser } from '@/components/auth/auth.types';
+import { TUser } from '@/types/auth.types';
 import { Typography } from '@/components/typography/typography';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';

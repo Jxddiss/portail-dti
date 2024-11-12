@@ -1,5 +1,5 @@
 import { FakeTutors } from './fake-users';
-import { startOfWeek, addDays, set, isSameDay } from 'date-fns';
+import { addDays, set, differenceInDays } from 'date-fns';
 
 const tutors = [
   FakeTutors.user1,
@@ -30,24 +30,17 @@ function getRandomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-function generateFakeAppointments(
-  weekOffset = 0,
-  specificDate: Date | undefined = undefined
-) {
+function generateFakeAppointments(startDate: Date, endDate: Date) {
   const fakeAppointments = [];
-  const startOfTargetWeek = addDays(
-    startOfWeek(new Date(), { weekStartsOn: 1 }),
-    weekOffset * 7
-  );
 
-  for (let i = 0; i < 7; i++) {
-    const appointmentDate = addDays(startOfTargetWeek, i);
+  const daysDifference = differenceInDays(endDate, startDate) + 1;
 
-    if (specificDate && !isSameDay(appointmentDate, specificDate)) {
-      continue;
-    }
+  console.log(daysDifference);
 
-    const numAppointments = getRandomInt(0, 3);
+  for (let i = 0; i < daysDifference; i++) {
+    const appointmentDate = addDays(startDate, i);
+
+    const numAppointments = getRandomInt(1, 10);
 
     for (let j = 0; j < numAppointments; j++) {
       const randomHour = getRandomInt(8, 18);
@@ -70,8 +63,6 @@ function generateFakeAppointments(
 
       fakeAppointments.push(appointment);
     }
-
-    if (specificDate) break;
   }
 
   return fakeAppointments.sort(

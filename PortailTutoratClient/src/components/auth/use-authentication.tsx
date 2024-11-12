@@ -1,6 +1,6 @@
 import { User } from 'oidc-client-ts';
 import { useAuth } from 'react-oidc-context';
-import { TUser } from './auth.types';
+import { TUser } from '../../types/auth.types';
 
 const fakeUser: TUser = {
   email: '1365587@crosemont.qc.ca',

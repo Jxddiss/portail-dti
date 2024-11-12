@@ -4,8 +4,8 @@ import { TimesheetGenerator } from './timesheet-generator';
 import { useTranslation } from 'react-i18next';
 import { createTw } from 'react-pdf-tailwind';
 import { themeConfig } from '@/tailwind/theme.config';
-import { TUser } from '@/components/auth/auth.types';
-import { TAppointment } from '../appointments/appointments.types';
+import { TUser } from '@/types/auth.types';
+import { TAppointment } from '../../../types/appointments.types';
 import { add, format } from 'date-fns';
 
 type Props = ComponentProps<typeof TimesheetGenerator> & { user: TUser };
