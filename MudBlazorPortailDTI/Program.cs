@@ -40,6 +40,7 @@ builder.Services.AddAuthentication(options =>
     options.ResponseMode = "query";
     options.ResponseType = OpenIdConnectResponseType.Code;
     options.SaveTokens = true;
+    options.Scope.Add("email");
     options.Scope.Add("openid");
     options.Scope.Add("profile");
     options.Scope.Add("roles");
