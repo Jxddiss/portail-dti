@@ -32,8 +32,6 @@ const AppointmentsWidget: FC<Props> = ({
       new Date()
     );
 
-    console.log(data);
-
     if (data) setAppointments(data);
   };
 

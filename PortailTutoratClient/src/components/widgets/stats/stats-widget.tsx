@@ -117,14 +117,11 @@ const StatsWidget: FC<Props> = ({
   } satisfies ChartConfig;
 
   const getAppointments = async () => {
-    console.log(date);
-
     const { data } = await appointmentService.getAppointmentsFromDates(
       date,
       weekEnd
     );
 
-    console.log(data);
     if (data) setAppointments(data);
   };
 

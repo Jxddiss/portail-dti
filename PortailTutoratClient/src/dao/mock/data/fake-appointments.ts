@@ -35,8 +35,6 @@ function generateFakeAppointments(startDate: Date, endDate: Date) {
 
   const daysDifference = differenceInDays(endDate, startDate) + 1;
 
-  console.log(daysDifference);
-
   for (let i = 0; i < daysDifference; i++) {
     const appointmentDate = addDays(startDate, i);
 
