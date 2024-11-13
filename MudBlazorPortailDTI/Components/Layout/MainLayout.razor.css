@@ -22,8 +22,7 @@ main {
     }
 
     .sidebar {
-        width: 350px;
-        
+        width: 15%;
         position: sticky;
         top: 0;
     }

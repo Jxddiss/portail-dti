@@ -81,7 +81,7 @@
 .nav-portail {
     display: none;
     flex-direction: column;
-    padding: 1em;
+    padding-left: 1em;
     overflow: hidden;
     flex:1;
 }
