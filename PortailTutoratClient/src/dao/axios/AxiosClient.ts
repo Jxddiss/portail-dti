@@ -8,10 +8,11 @@ export abstract class HttpClient {
   protected createInstance(): AxiosInstance {
     this.instance = axios.create({
       baseURL: CURRENT_API_URL,
+      withCredentials: true,
       headers: {
         'Content-Type': 'application/json',
+        Test: 'Value test',
       },
-      withCredentials: true,
     });
     this.initializeResponseInterceptor();
     return this.instance;

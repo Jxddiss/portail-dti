@@ -1,10 +1,46 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using OpenIddict.Abstractions;
 using OpenIddict.Validation.AspNetCore;
+
+var AllowSpecificOrigins = "_allowSpecificOrigins";
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddHttpContextAccessor();
+
 builder.Services.AddControllers();
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowClient", policy =>
+    {
+        policy.WithOrigins("http://localhost:3000")
+        .AllowCredentials()
+        .AllowAnyHeader()
+        .AllowAnyMethod();
+    });
+});
+
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = OpenIddictValidationAspNetCoreDefaults.AuthenticationScheme;
+}).AddCookie(options =>
+{
+    options.Cookie.Name = "MyAuthCookie";  // Name of the authentication cookie
+    options.Cookie.HttpOnly = true;        // Make sure the cookie is not accessible via JavaScript
+    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;  // Use Secure cookies for HTTPS
+    options.Cookie.SameSite = SameSiteMode.None;  // Ensure SameSite policy to restrict cross-site requests
+});
+
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("ReadAccess", policy =>
+        policy.RequireAuthenticatedUser()
+              .RequireClaim("scope", "profile"));
+});
 
 builder.Services.AddOpenIddict()
     .AddValidation(options =>
@@ -19,9 +55,6 @@ builder.Services.AddOpenIddict()
 
         options.UseAspNetCore();
     });
-
-builder.Services.AddAuthentication(OpenIddictValidationAspNetCoreDefaults.AuthenticationScheme);
-builder.Services.AddAuthorization();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
@@ -65,6 +98,8 @@ app.UseSwaggerUI(c =>
 });
 
 app.UseHttpsRedirection();
+
+app.UseCors("AllowClient");
 
 app.UseAuthentication();
 app.UseAuthorization();

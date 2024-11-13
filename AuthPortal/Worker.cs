@@ -123,15 +123,42 @@ namespace AuthPortal
 				Permissions.ResponseTypes.Code,
 				Permissions.Scopes.Email,
 				Permissions.Scopes.Profile,
-				Permissions.Scopes.Roles
+				Permissions.Scopes.Roles,
+				"scp:apitutorat"
 			},
 				Requirements =
 			{
 				Requirements.Features.ProofKeyForCodeExchange
 			}
 			});
-			
-		}
+
+            var apiTutorat = await manager.FindByClientIdAsync("apitutorat");
+            if (apiTutorat is not null)
+            {
+                await manager.DeleteAsync(apiTutorat);
+            }
+
+            await manager.CreateAsync(new OpenIddictApplicationDescriptor
+            {
+                ClientId = "apitutorat",
+                DisplayName = "Tutorat API",
+                RedirectUris =
+            {
+                new Uri("http://localhost:7241/")
+            },
+                PostLogoutRedirectUris =
+            {
+                new Uri("http://localhost:7241/")
+            },
+                Permissions =
+            {
+                Permissions.Endpoints.Introspection,
+                Permissions.GrantTypes.ClientCredentials,
+                "scp:apitutorat"
+            }
+            });
+
+        }
 
 		public Task StopAsync(CancellationToken cancellationToken) => Task.CompletedTask;
 	}

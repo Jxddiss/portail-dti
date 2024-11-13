@@ -1,4 +1,4 @@
-export const CURRENT_API_URL = 'http://localhost:7001';
+export const CURRENT_API_URL = 'https://localhost:7241';
 
 export enum ApiCollection {
   Users = 'users',

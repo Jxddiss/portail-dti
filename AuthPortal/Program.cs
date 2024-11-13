@@ -5,6 +5,9 @@ using Quartz;
 using static OpenIddict.Abstractions.OpenIddictConstants;
 using AuthPortal;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.Build.Construction;
+using OpenIddict.Abstractions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -30,6 +33,14 @@ builder.Services.AddQuartz(options =>
 builder.Services.AddQuartzHostedService(options => options.WaitForJobsToComplete = true);
 builder.Services.AddScoped<IUserClaimsPrincipalFactory<ApplicationUser>, ApplicationUserClaimsPrincipalFactory>();
 
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.Cookie.HttpOnly = true;
+        options.Cookie.SameSite = SameSiteMode.None; // Allows cross-origin
+        options.Cookie.SecurePolicy = CookieSecurePolicy.Always; // Use `Always` for HTTPS
+    });
+
 builder.Services.AddOpenIddict()
 	 .AddCore(options =>
 	 {
@@ -40,12 +51,14 @@ builder.Services.AddOpenIddict()
 	 })
 	.AddServer(options =>
 	{
-		options.SetAuthorizationEndpointUris("connect/authorize")
-				.SetLogoutEndpointUris("connect/logout")
-				.SetTokenEndpointUris("connect/token")
-				.SetUserinfoEndpointUris("connect/userinfo");
+        options.SetAuthorizationEndpointUris("connect/authorize")
+                .SetLogoutEndpointUris("connect/logout")
+                .SetTokenEndpointUris("connect/token")
+                .SetUserinfoEndpointUris("connect/userinfo")
+                .AllowAuthorizationCodeFlow()
+                .AddEphemeralSigningKey();
 
-		options.RegisterScopes(Scopes.Email, Scopes.Profile, Scopes.Roles);
+		options.RegisterScopes(Scopes.Email, Scopes.Profile, Scopes.Roles, "apitutorat");
 
 		options.AllowAuthorizationCodeFlow()
 				.AllowRefreshTokenFlow();
@@ -61,15 +74,24 @@ builder.Services.AddOpenIddict()
 				.EnableLogoutEndpointPassthrough()
 				.EnableTokenEndpointPassthrough()
 				.EnableUserinfoEndpointPassthrough();
-	})
+    })
 	.AddValidation(options =>
     {
         // Import the configuration from the local OpenIddict server instance.
         options.UseLocalServer();
 
+        options.AddAudiences("apitutorat");
+
         // Register the ASP.NET Core host.
         options.UseAspNetCore();
     });
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.Cookie.Name = "MyAuthCookie";
+    options.Cookie.SameSite = SameSiteMode.None;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.Always; // Enforce HTTPS
+});
 
 builder.Services.AddHostedService<Worker>();
 
@@ -105,6 +127,16 @@ app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();
 
+app.Use(async (context, next) =>
+{
+    var logger = app.Services.GetRequiredService<ILogger<Program>>();
+    logger.LogInformation("Request: {Method} {Path} {QueryString} {Cookies}",
+        context.Request.Method,
+        context.Request.Path,
+        context.Request.QueryString,
+        context.Request.Headers["Cookie"]);
+    await next.Invoke();
+});
 
 app.UseEndpoints(endpoints =>
 {
