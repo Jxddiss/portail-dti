@@ -1,15 +1,16 @@
 ﻿@page "/Cours/MembresCour"
 
+@using MudBlazorPortailDTI.Components.Cour
 @using MudBlazorPortailDTI.Components.Shared.Cours
 
 <ContentPage Titre="Programmation">
     <HeaderCour/>
     <CustomSearchInput @bind-SearchText="_searchText" BorderRadius="10000px"/>
-    <CourProfilEnseignant/>
+    <ProfilEnseignantItem/>
 
     @for (var i = 0; i < 4; i++)
     {
-        <CourProfilEtudiant />
+        <ProfilEtudiantItem />
     }
 </ContentPage>
 
