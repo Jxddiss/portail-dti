@@ -8,12 +8,92 @@
     padding: 0.5em 2em 0.5em;
     width: 80%;
     height: 100%;
-    overflow-y: auto;
+    overflow-y: hidden;
     overflow-x: hidden;
 }
 
 .widget{
+    margin: 0 auto;
     width: 20%;
+    min-width:22rem;
     height:100%;
-    border: 1px solid red;
 }
+
+.coursHolder {
+    background-color: var(--mud-palette-surface);
+    box-shadow: 4px 4px 10px 4px rgb(0,0,0,0.1);
+    border-radius: 10px;
+    padding-block: 1rem;
+    margin: auto;
+    width: 90%;
+}
+
+.coursHeader {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--mud-palette-drawer-text);
+    width:90%;
+    margin: 0 auto;
+    padding-bottom:0.5rem;
+}
+.coursHeader h4 {
+}
+
+.coursHeader svg {
+    height: 2rem;
+    width: 2rem;
+    fill: var(--mud-palette-drawer-text)
+}
+
+.cours{
+    border:1px solid rgb(0,0,0,0.25);
+    border-radius:5px;
+    width:90%;
+    display:flex;
+    padding-inline:1rem;
+    padding-block:0.5rem;
+    margin:0 auto;
+    margin-block:0.5rem;
+    align-items:center;
+    transition: 0.15s ease-in-out;
+    cursor:pointer;
+    gap:1rem;
+    overflow:hidden;
+}
+.cours:hover{
+    background-color:rgb(0,0,0,0.15);
+}
+.cours img{
+    height:3rem;
+    width:3rem;
+    object-fit:cover;
+    border-radius:5px;
+}
+.coursInfo{
+    display:flex;
+    flex-direction:column;
+    gap:0
+}
+.coursInfo p{
+    margin:0;
+}
+.cours a {
+    margin: 0;
+    margin-left: auto;
+}
+.cours svg {
+    height: 1.65rem;
+    width: 1.65rem;
+    fill: var(--mud-palette-drawer-text);
+}
+.dateHolder {
+    margin: 0 auto;
+    width: 90%;
+    background-color: var(--mud-palette-background);
+    box-shadow: 4px 4px 10px 4px rgb(0,0,0,0.1);
+    margin-bottom:2rem;
+    border-radius:10px;
+    padding:0.1rem;
+ 
+}
+
