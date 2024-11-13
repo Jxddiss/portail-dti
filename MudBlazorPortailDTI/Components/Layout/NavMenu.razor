@@ -26,54 +26,57 @@
     <input type="checkbox" title="Navigation menu" id="navbar-toggler" hidden/>
 
     <div class="nav-portail" >
-        <MudText Typo="Typo.h6" Class="px-3" ><b>Menu</b></MudText>
+        <MudText Typo="Typo.h5" Class="px-3 mb-5" Style="font-weight:500;" >Menu</MudText>
         <nav class="d-flex flex-column flex-grow-1 gap-2 overflow-auto">
-                <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                    <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.Dashboard"></MudIcon>
-                    <MudText Style="font-weight: bold;">@localizer["Home"]</MudText>
-                </NavLink>
-                <NavLink class="nav-link" href="cours" Match="NavLinkMatch.All">
-                     <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.School"></MudIcon>
-                    <MudText Style="font-weight: bold;">@localizer["Class"]</MudText>
-                </NavLink>
-                <NavLink class="nav-link" href="tutoriels" Match="NavLinkMatch.All">
-                    <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.Class"></MudIcon>
-                    <MudText Style="font-weight: bold;">@localizer["Tutorial"]</MudText>
-                </NavLink>
-                <NavLink class="nav-link" target="`_blank" href="https://crosemont.moodle.decclic.qc.ca/" Match="NavLinkMatch.All">
-                    <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.PermContactCalendar"></MudIcon>
-                    <MudText Style="font-weight: bold;">@localizer["Tutoring"]</MudText>
-                </NavLink>
-                <NavLink class="nav-link" href="projets" Match="NavLinkMatch.All">
-                    <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.PeopleAlt"></MudIcon>
-                    <MudText Style="font-weight: bold;">@localizer["Project"]</MudText>
-                </NavLink>
-                <NavLink class="nav-link" href="conversations" Match="NavLinkMatch.All">
-                    <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.Chat"></MudIcon>
-                    <MudText Style="font-weight: bold;">@localizer["Conversation"]</MudText>
-                </NavLink>
-
-                <NavLink class="nav-link" href="parametre">
-                    <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.Settings"></MudIcon>
-                    <MudText Style="font-weight: bold;">@localizer["Settings"]</MudText>
-                </NavLink>
+            <NavLink class="nav-link mud-ripple" href="" Match="NavLinkMatch.All">
+                <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.Dashboard"></MudIcon>
+                <MudText Style="font-weight: bold;">@localizer["Home"]</MudText>
+            </NavLink>
+            <NavLink class="nav-link mud-ripple" href="cours" Match="NavLinkMatch.All">
+                <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.School"></MudIcon>
+                <MudText Style="font-weight: bold;">@localizer["Class"]</MudText>
+            </NavLink>
+            <NavLink class="nav-link mud-ripple" href="tutoriels" Match="NavLinkMatch.All">
+                <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.Class"></MudIcon>
+                <MudText Style="font-weight: bold;">@localizer["Tutorial"]</MudText>
+            </NavLink>
+            <NavLink class="nav-link mud-ripple" target="`_blank" href="https://crosemont.moodle.decclic.qc.ca/" Match="NavLinkMatch.All">
+                <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.PermContactCalendar"></MudIcon>
+                <MudText Style="font-weight: bold;">@localizer["Tutoring"]</MudText>
+            </NavLink>
+            <NavLink class="nav-link mud-ripple" href="projets" Match="NavLinkMatch.All">
+                <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.PeopleAlt"></MudIcon>
+                <MudText Style="font-weight: bold;">@localizer["Project"]</MudText>
+            </NavLink>
+            <NavLink class="nav-link mud-ripple" href="conversations" Match="NavLinkMatch.All">
+                <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.Chat"></MudIcon>
+                <MudText Style="font-weight: bold;">@localizer["Conversation"]</MudText>
+            </NavLink>
+            <NavLink class="nav-link mud-ripple" href="parametre">
+                <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.Settings"></MudIcon>
+                <MudText Style="font-weight: bold;">@localizer["Settings"]</MudText>
+            </NavLink>
         </nav>
-        <hr />
-        <MudPaper Elevation="0" Class="d-flex justify-content-around px-3  align-items-center gap-3" Width="100%" style="background-color:inherit;margin-top:10px;">
-            <MudAvatar object-center Size="Size.Large"
-                       Rounded
-                       Variant="Variant.Outlined">
+        <MudMenu 
+            AriaLabel="Open user menu" 
+            Class="d-flex justify-content-around px-3 p-2 align-items-center gap-3 mud-ripple"
+            AnchorOrigin="Origin.TopRight">
+            <ActivatorContent>
+                <MudAvatar object-center Size="Size.Large"
+                           Rounded
+                           Variant="Variant.Outlined">
 
-                <MudImage Src="@_userDTO.Avatar" />
-            </MudAvatar>
-            <div class="flex-grow-1">
-                <MudText Typo="Typo.h5" Style="font-weight: bold;">
-                    @_userDTO.Prénom @_userDTO.Nom
-                </MudText>
-                <MudText>@_userDTO.Email</MudText>
-            </div>
-            <MudMenu Icon="@Icons.Material.Filled.MoreVert"
-                     AriaLabel="Open user menu">
+                    <MudImage Src="@_userDTO.Avatar" />
+                </MudAvatar>
+                <div class="flex-grow-1">
+                    <MudText Typo="Typo.h6" Style="font-weight: 500;">
+                        @_userDTO.Prénom @_userDTO.Nom
+                    </MudText>
+                    <MudText>@_userDTO.Email</MudText>
+                </div>
+                <MudIcon Icon="@Lucide.ChevronsUpDown.Markup" />
+            </ActivatorContent>
+            <ChildContent>
                 <MudMenuItem Icon="@Lucide.User.Markup">
                     Profile
                 </MudMenuItem>
@@ -83,8 +86,8 @@
                 <MudMenuItem Icon="@Lucide.BadgeHelp.Markup">
                     @localizer["Help"]
                 </MudMenuItem>
-            </MudMenu>
-        </MudPaper>
+            </ChildContent>
+        </MudMenu>
     </div>
 </div>
 
