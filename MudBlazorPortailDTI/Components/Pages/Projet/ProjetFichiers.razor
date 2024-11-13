@@ -1,0 +1,27 @@
+﻿@page "/projets/{id:int}/fichiers"
+@using MudBlazorPortailDTI.Components.Projets
+
+<ContentPage Titre="">
+    <div class="projetContent">
+        <ProjetNavItem/>
+    </div>
+    <div class="fileContent">
+        <div class="fileHolder">
+            @for (var i = 0; i < 8; i++)
+            {
+               <FichierItem/>
+            }
+        </div>
+    </div>
+</ContentPage>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+    private List<BreadcrumbItem> _itemsTableau = new List<BreadcrumbItem>
+    {
+        new BreadcrumbItem("Acceuil",href:"/"),
+        new BreadcrumbItem("Mes projets",href:null,disabled:true)
+
+    };
+}
