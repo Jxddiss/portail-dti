@@ -11,7 +11,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AuthPortal", "AuthPortal\Au
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MudBlazorPortailDTI", "MudBlazorPortailDTI\MudBlazorPortailDTI.csproj", "{8330EF5B-0BE1-4232-8CA8-34CFF1D81BE2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SharedClasses", "SharedClasses\SharedClasses.csproj", "{A6D0FD89-8AD5-4442-A273-A2307A4246E8}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SharedClasses", "SharedClasses\SharedClasses.csproj", "{A6D0FD89-8AD5-4442-A273-A2307A4246E8}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
