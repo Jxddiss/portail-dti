@@ -40,7 +40,7 @@
                 <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.Class"></MudIcon>
                 <MudText Style="font-weight: bold;">@localizer["Tutorial"]</MudText>
             </NavLink>
-            <NavLink class="nav-link mud-ripple" target="`_blank" href="https://crosemont.moodle.decclic.qc.ca/" Match="NavLinkMatch.All">
+            <NavLink class="nav-link mud-ripple" target="`_blank" href="http://localhost:3000" Match="NavLinkMatch.All">
                 <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.PermContactCalendar"></MudIcon>
                 <MudText Style="font-weight: bold;">@localizer["Tutoring"]</MudText>
             </NavLink>
@@ -60,6 +60,7 @@
         <MudMenu 
             AriaLabel="Open user menu" 
             Class="d-flex justify-content-around px-3 p-2 align-items-center gap-3 mud-ripple"
+            Style="width: 100%;"
             AnchorOrigin="Origin.TopRight">
             <ActivatorContent>
                 <MudAvatar object-center Size="Size.Large"
