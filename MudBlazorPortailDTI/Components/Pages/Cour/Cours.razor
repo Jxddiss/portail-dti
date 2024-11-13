@@ -27,31 +27,31 @@
     <MudPaper Class="d-flex flex-wrap justify-content-between" Elevation="0">
     @for (var i = 0; i < 4; i++)
     {
-        <MudCard Style="width:280px"Class="mt-10 ">
+            <MudCard Style="width:280px;border-radius:10px;background-color:#fef7ff" Class="mt-10 ">
             <MudCardMedia Image="images/hackathon.jpg" Height="170" />
         <MudCardContent>
             <MudText Typo="Typo.body1">Programmation</MudText>
             <MudText Typo="Typo.body2">420-RO-24</MudText>
         </MudCardContent>
 
-        <MudDivider DividerType="DividerType.Middle" Class="my-3 fw-bold" />
+        <MudDivider DividerType="DividerType.Middle" Class=" fw-bold" />
+   
+        <div class="ml-4 mt-2 mb-2">
+                    <MudText Typo="Typo.body2">
+                        <MudIcon Class="mr-1" Icon="@Icons.Material.Outlined.Person" Title="FPerson" />Dini Ahamada
+                    </MudText>
 
-        <MudCardActions Class="ml-1">
-            <MudIcon Icon="@Icons.Material.Outlined.Person" Title="FPerson" />
-            <MudText Class=" ml-2" Typo="Typo.body2">Dini Ahamada</MudText>
-            
-        </MudCardActions>
-       
+                    <MudText Typo="Typo.body2">
+                        <MudIcon Class="mr-1" Icon="@Icons.Material.Outlined.Groups" Title="Group" />gr.00002
+                    </MudText>
 
-        <MudCardActions Class="ml-1">
-            <MudIcon Icon="@Icons.Material.Outlined.Groups" Title="Group" />
-            <MudText Class=" ml-2" Typo="Typo.body2">gr.00002</MudText>
-        </MudCardActions>
+        </div>
 
-        <MudDivider DividerType="DividerType.Middle" Class="my-3" Style="border-color:black" />
+
+        <MudDivider DividerType="DividerType.Middle"  Style="border-color:black" />
 
         <MudCardActions>
-            <MudIcon Class="ml-1" Icon="@Icons.Material.Outlined.StarPurple500" Title="Group" />
+            <MudIcon Class="ml-2" Icon="@Icons.Material.Outlined.StarPurple500" Title="Group" />
             <MudText Typo="Typo.body2" Class="ml-2">82%</MudText>
         </MudCardActions>
     </MudCard>
