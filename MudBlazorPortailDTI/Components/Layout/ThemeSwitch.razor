@@ -2,13 +2,19 @@
 
 <MudThemeProvider @bind-IsDarkMode="@_isDarkMode" Theme="_theme" DefaultScrollbar="true" />
 
-<MudSwitch Value="_isDarkMode" ValueChanged="OnThemeChanged" Color="Color.Primary" Class="ma-4" T="bool" Label="@(_isDarkMode ? "Thème sombre" : "Thème clair")" />
+<MudSwitch Value="_isDarkMode" 
+    ValueChanged="OnThemeChanged" Color="Color.Primary" 
+    Class="ma-4" T="bool" 
+    Label="@(_isDarkMode ? "Thème sombre" : "Thème clair")"
+    ThumbIcon="@(_isDarkMode ? Lucide.CloudMoon.Markup : Lucide.Sun.Markup)"
+    />
 
 
 @code {
     MudTheme _theme = new MudTheme();
     private bool _isDarkMode;
     private bool _initialized;
+    private string _thumbIcon;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {

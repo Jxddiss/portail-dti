@@ -1,0 +1,91 @@
+﻿
+.page-container {
+    display: flex;
+    height: 95%;
+    gap: 2em;
+}
+
+.tutoriel-container {
+    align-items: center;
+    width: 100%;
+    gap: 1em;
+    height: 100%;
+    overflow-y: auto;
+    padding: 0.5em;
+}
+
+.description{
+    height:30%;
+    display: flex;
+    flex-direction: column;
+}
+
+.author-holder{
+    display: flex;
+    gap : 1em;
+}
+
+.author-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.primary-info {
+    font-weight: 600;
+}
+
+.video-container {
+    display:flex;
+    flex-direction:column;
+    gap:1em;
+    width: 100%;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+.video-holder {
+    width: 100%;
+    aspect-ratio: 16/9;
+    position: relative;
+    border-radius: 1.5rem;
+    overflow: hidden;
+}
+
+.info-sup {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    opacity: 0.6;
+    margin-bottom: 1em;
+    line-height: 0;
+}
+
+.point {
+    height: 5px;
+    width: 5px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.comments-holder {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    width: 35%;
+    height: 100%;
+    overflow-y: auto;
+    padding: 0.5em;
+}
+
+.commentaire {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    border-radius: 10px;
+    background-color: var(--mud-palette-table-lines);
+    padding: 1em;
+}
+
+::deep .mud-typography-body1 {
+    flex: 1;
+}

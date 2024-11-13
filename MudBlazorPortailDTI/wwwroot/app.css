@@ -106,3 +106,22 @@ h1:focus {
         }
     }
 }
+
+body:has(#navbar-toggler:checked), .page:has(#navbar-toggler:checked) {
+    overflow: hidden;
+}
+
+::-webkit-scrollbar {
+    background-color: var(--mud-palette-text-disabled);
+    width: 5px;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--mud-ripple-color);
+    border-radius: 10px;
+}

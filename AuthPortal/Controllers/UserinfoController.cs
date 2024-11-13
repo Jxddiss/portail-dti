@@ -6,20 +6,23 @@ using OpenIddict.Abstractions;
 using AuthPortal.Data;
 using OpenIddict.Server.AspNetCore;
 using static OpenIddict.Abstractions.OpenIddictConstants;
+using SharedClasses;
+using OpenIddict.Validation.AspNetCore;
 
 namespace AuthPortal.Controllers
 {
-	public class UserinfoController : Controller
+    
+    public class UserinfoController : Controller
 	{
 		private readonly UserManager<ApplicationUser> _userManager;
 
 		public UserinfoController(UserManager<ApplicationUser> userManager)
 			=> _userManager = userManager;
 
-		//
-		// GET: /api/userinfo
-		[Authorize(AuthenticationSchemes = OpenIddictServerAspNetCoreDefaults.AuthenticationScheme)]
-		[HttpGet("~/connect/userinfo"), HttpPost("~/connect/userinfo"), Produces("application/json")]
+        //
+        // GET: /api/userinfo
+        [Authorize(AuthenticationSchemes = OpenIddictServerAspNetCoreDefaults.AuthenticationScheme)]
+        [HttpGet("~/connect/userinfo"), HttpPost("~/connect/userinfo"), Produces("application/json")]
 		public async Task<IActionResult> Userinfo()
 		{
 			var user = await _userManager.FindByIdAsync(User.GetClaim(Claims.Subject));
@@ -69,5 +72,47 @@ namespace AuthPortal.Controllers
             // can be found here: http://openid.net/specs/openid-connect-core-1_0.html#StandardClaims
             return Ok(claims);
 		}
-	}
+
+        [Authorize(AuthenticationSchemes = OpenIddictValidationAspNetCoreDefaults.AuthenticationScheme)]
+        [HttpGet("~/api/userinfo/{id}"), Produces("application/json")]
+        public async Task<ActionResult<UserDTO>> GetUser(string id)
+        {
+            var user = await _userManager.FindByIdAsync(id);
+            if (user == null) return NotFound();
+
+            return new UserDTO
+            {
+                Id = user.Id,
+                UserName = user.UserName ?? "",
+                Email = user.Email ?? "",
+                Avatar = user.Avatar,
+                Nom = user.Nom,
+                Prénom = user.Prénom
+            };
+        }
+
+        [Authorize(AuthenticationSchemes = OpenIddictValidationAspNetCoreDefaults.AuthenticationScheme)]
+        [HttpPost("~/api/userinfo/batch"), Produces("application/json")]
+        public async Task<ActionResult<List<UserDTO>>> GetUsers([FromBody] string[] userIds)
+        {
+            var users = new List<UserDTO>();
+            foreach (var id in userIds.Distinct())
+            {
+                var user = await _userManager.FindByIdAsync(id);
+                if (user != null)
+                {
+                    users.Add(new UserDTO
+                    {
+                        Id = user.Id,
+                        UserName = user.UserName ?? "",
+                        Email = user.Email ?? "",
+                        Avatar = user.Avatar,
+                        Nom = user.Nom,
+                        Prénom = user.Prénom
+                    });
+                }
+            }
+            return users;
+        }
+    }
 }

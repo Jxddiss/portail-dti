@@ -1,21 +1,33 @@
-import { Button } from "@/components/ui/button";
-import { Typography } from "@/components/typography/typography";
-import { useState } from "react";
-import { useTranslation } from "react-i18next";
+import { Typography } from '@/components/typography/typography';
+import { useTranslation } from 'react-i18next';
+import { useAuthentication } from '@/components/auth/use-authentication';
+import { GridLayout } from '@/components/grid/grid-layout';
+import { AppointmentsWidget } from '@/components/widgets/appointments/appointments-widget';
+import { RequestsWidget } from '@/components/widgets/requests/requests-widget';
+import { ResourcesWidget } from '@/components/widgets/resources/resources-widget';
+import { StatsWidget } from '@/components/widgets/stats/stats-widget';
 
 const TutorCenterPage = () => {
-  const [count, setCount] = useState(0);
-
   const { t } = useTranslation();
+  const { user } = useAuthentication();
 
   return (
-    <div>
-      <Typography tag="h3">{t("sidebar.tutor_center")}</Typography>
-      <Typography>Compteur de clic: {count}</Typography>
-      <Button onClick={() => setCount((prev) => prev + 1)} variant={"default"}>
-        Bouton shadcn
-      </Button>
-    </div>
+    <>
+      <Typography
+        tag='h2'
+        variant='title'
+        size='xlarge'
+        className='p-4 md:p-0 md:pb-4'
+      >
+        {t('home.welcome', { name: user?.firstname })}
+      </Typography>
+      <GridLayout>
+        <AppointmentsWidget widthSize='xlarge' />
+        <RequestsWidget widthSize='medium' />
+        <StatsWidget widthSize='medium' />
+        <ResourcesWidget widthSize='xlarge' />
+      </GridLayout>
+    </>
   );
 };
 
