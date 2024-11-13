@@ -1,0 +1,30 @@
+﻿@page "/projets/{id:int}/taches"
+@using MudBlazorPortailDTI.Components.Projets
+<ContentPage Titre="">
+    <div class="projetContent">
+        
+        <ProjetNavItem/>
+
+    </div>
+    <div class="tacheContent">
+        <CustomSearchInput/>
+        <div class="tacheHolder">
+            @for (var i = 0; i < 8; i++)
+            {
+               <Task2Item/>
+            }
+        </div>
+    </div>
+</ContentPage>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+    private string _searchText = "";
+    private List<BreadcrumbItem> _itemsTableau = new List<BreadcrumbItem>
+    {
+        new BreadcrumbItem("Acceuil",href:"/"),
+        new BreadcrumbItem("Mes projets",href:null,disabled:true)
+
+    };
+}
