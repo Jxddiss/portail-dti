@@ -1,4 +1,4 @@
-﻿@page "/detailEvenements"
+﻿@page "/evenements/{id:int}"
 @using MudBlazorPortailDTI.Components.Evenements
 
 <ContentPage Titre="GameJam">
@@ -27,5 +27,7 @@
 </ContentPage>
 
 @code {
-    private string _searchText = "";
+    [Parameter]
+    public int Id { get; set; }
+
 }
