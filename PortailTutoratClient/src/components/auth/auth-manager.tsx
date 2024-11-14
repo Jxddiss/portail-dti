@@ -26,6 +26,10 @@ const AuthManager: FC<Props> = ({ children }) => {
     return <div className='w-full h-full bg-background'></div>;
   }
 
+  if(auth.user != null){
+    localStorage.setItem("access_token", auth.user.access_token)
+  }
+
   return children;
 };
 

@@ -11,6 +11,7 @@ export abstract class HttpClient {
       withCredentials: true,
       headers: {
         'Content-Type': 'application/json',
+        Authorization: `Bearer ${localStorage.getItem("access_token")}`,
         Test: 'Value test',
       },
     });

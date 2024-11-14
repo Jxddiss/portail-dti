@@ -6,8 +6,6 @@ using static OpenIddict.Abstractions.OpenIddictConstants;
 using AuthPortal;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.Build.Construction;
-using OpenIddict.Abstractions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -80,18 +78,9 @@ builder.Services.AddOpenIddict()
         // Import the configuration from the local OpenIddict server instance.
         options.UseLocalServer();
 
-        options.AddAudiences("apitutorat");
-
         // Register the ASP.NET Core host.
         options.UseAspNetCore();
     });
-
-builder.Services.ConfigureApplicationCookie(options =>
-{
-    options.Cookie.Name = "MyAuthCookie";
-    options.Cookie.SameSite = SameSiteMode.None;
-    options.Cookie.SecurePolicy = CookieSecurePolicy.Always; // Enforce HTTPS
-});
 
 builder.Services.AddHostedService<Worker>();
 

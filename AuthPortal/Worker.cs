@@ -14,6 +14,25 @@ namespace AuthPortal
 		public async Task StartAsync(CancellationToken cancellationToken)
 		{
 			await using var scope = _serviceProvider.CreateAsyncScope();
+			var scopemanager = scope.ServiceProvider.GetRequiredService<IOpenIddictScopeManager>();
+
+			var apiScope = await scopemanager.FindByNameAsync("apitutorat");
+
+			if (apiScope != null)
+			{
+				await scopemanager.DeleteAsync(apiScope);
+			}
+
+			await scopemanager.CreateAsync(new OpenIddictScopeDescriptor
+			{
+				DisplayName = "Api Tutorat scope",
+				Name = "apitutorat",
+				Resources =
+				{
+					"apitutorat"
+				}
+			});
+
 
 			var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 			await context.Database.EnsureCreatedAsync();
@@ -124,7 +143,7 @@ namespace AuthPortal
 				Permissions.Scopes.Email,
 				Permissions.Scopes.Profile,
 				Permissions.Scopes.Roles,
-				"scp:apitutorat"
+				"scp:apitutorat",
 			},
 				Requirements =
 			{

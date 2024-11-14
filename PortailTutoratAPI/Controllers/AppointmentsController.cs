@@ -1,10 +1,11 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using OpenIddict.Validation.AspNetCore;
 
 namespace PortailTutoratAPI.Controllers
 {
-    [Authorize("ReadAccess")]
-    [ApiController]
+	[Authorize]
+	[ApiController]
     [Route("[controller]")]
     public class AppointmentsController : ControllerBase
     {
@@ -23,14 +24,7 @@ namespace PortailTutoratAPI.Controllers
         [HttpGet(Name = "appointments")]
         public IEnumerable<WeatherForecast> Get()
         {
-            if (Request.Cookies.TryGetValue(".AspNetCore.Identity.Application", out var token))
-            {
-                _logger.LogInformation($"Token from cookie: {token}");
-            }
-            else
-            {
-                _logger.LogWarning("Token cookie not found.");
-            }
+
 
             return Enumerable.Range(1, 5).Select(index => new WeatherForecast
             {
