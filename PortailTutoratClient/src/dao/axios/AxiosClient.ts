@@ -1,6 +1,6 @@
-import axios, { AxiosInstance, AxiosResponse } from 'axios';
-import { CURRENT_API_URL } from '../constants/api.const';
-import { TApiResponse } from '../Repository';
+import axios, { AxiosInstance, AxiosResponse } from "axios";
+import { CURRENT_API_URL } from "../constants/api.const";
+import { TApiResponse } from "../Repository";
 
 export abstract class HttpClient {
   protected instance: AxiosInstance | undefined;
@@ -10,9 +10,8 @@ export abstract class HttpClient {
       baseURL: CURRENT_API_URL,
       withCredentials: true,
       headers: {
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
         Authorization: `Bearer ${localStorage.getItem("access_token")}`,
-        Test: 'Value test',
       },
     });
     this.initializeResponseInterceptor();
