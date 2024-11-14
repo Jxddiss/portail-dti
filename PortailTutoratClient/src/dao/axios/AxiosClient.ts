@@ -1,6 +1,12 @@
 import axios, { AxiosInstance, AxiosResponse } from "axios";
 import { CURRENT_API_URL } from "../constants/api.const";
 import { TApiResponse } from "../Repository";
+import { useAuthentication } from "@/components/auth/use-authentication";
+
+const getUserToken = () => {
+  const { auth } = useAuthentication();
+  return auth;
+};
 
 export abstract class HttpClient {
   protected instance: AxiosInstance | undefined;
@@ -11,7 +17,7 @@ export abstract class HttpClient {
       withCredentials: true,
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${localStorage.getItem("access_token")}`,
+        Authorization: `Bearer ${getUserToken().user?.access_token}`,
       },
     });
     this.initializeResponseInterceptor();
