@@ -31,14 +31,6 @@ builder.Services.AddQuartz(options =>
 builder.Services.AddQuartzHostedService(options => options.WaitForJobsToComplete = true);
 builder.Services.AddScoped<IUserClaimsPrincipalFactory<ApplicationUser>, ApplicationUserClaimsPrincipalFactory>();
 
-builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-    .AddCookie(options =>
-    {
-        options.Cookie.HttpOnly = true;
-        options.Cookie.SameSite = SameSiteMode.None; // Allows cross-origin
-        options.Cookie.SecurePolicy = CookieSecurePolicy.Always; // Use `Always` for HTTPS
-    });
-
 builder.Services.AddOpenIddict()
 	 .AddCore(options =>
 	 {
