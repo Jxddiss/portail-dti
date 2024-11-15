@@ -1,12 +1,7 @@
-import axios, { AxiosInstance, AxiosResponse } from "axios";
-import { CURRENT_API_URL } from "../constants/api.const";
-import { TApiResponse } from "../Repository";
-import { useAuthentication } from "@/components/auth/use-authentication";
-
-const getUserToken = () => {
-  const { auth } = useAuthentication();
-  return auth;
-};
+import axios, { AxiosInstance, AxiosResponse } from 'axios';
+import { CURRENT_API_URL } from '../constants/api.const';
+import { TApiResponse } from '../Repository';
+import { getAccessToken } from '@/components/auth/auth.config';
 
 export abstract class HttpClient {
   protected instance: AxiosInstance | undefined;
@@ -16,8 +11,8 @@ export abstract class HttpClient {
       baseURL: CURRENT_API_URL,
       withCredentials: true,
       headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${getUserToken().user?.access_token}`,
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${getAccessToken()}`,
       },
     });
     this.initializeResponseInterceptor();
@@ -43,7 +38,7 @@ export const convertToApiResponse = (
     const result: TApiResponse<any> = {
       data: response.data,
       success: response.status >= 200 && response.status < 300,
-      errors: response.data.errors,
+      errors: response.data?.errors,
     };
     resolve(result);
   });
