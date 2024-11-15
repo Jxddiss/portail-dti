@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Search } from 'lucide-react';
 import { TutorsCard } from './tutors-card';
-import { FakeTutors } from '@/data/fake-users';
+import { FakeTutors } from '@/dao/mock/data/fake-users';
 
 type Props = ComponentProps<typeof Widget>;
 

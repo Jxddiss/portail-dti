@@ -1,6 +1,6 @@
-import { useAuthentication } from '@/components/auth/use-authentication';
-import { FC, PropsWithChildren, useEffect, useState } from 'react';
-import { hasAuthParams } from 'react-oidc-context';
+import { useAuthentication } from "@/components/auth/use-authentication";
+import { FC, PropsWithChildren, useEffect, useState } from "react";
+import { hasAuthParams } from "react-oidc-context";
 
 type Props = PropsWithChildren;
 
@@ -23,7 +23,7 @@ const AuthManager: FC<Props> = ({ children }) => {
   }, [auth, hasTriedSignin]);
 
   if (!auth.isAuthenticated) {
-    return <div className='w-full h-full bg-background'></div>;
+    return <div className="w-full h-full bg-background"></div>;
   }
 
   return children;
