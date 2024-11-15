@@ -1,3 +1,4 @@
+import { AppointmentRepositoryImplAxios } from '@/dao/axios/AppointmentRepositoryImplAxios';
 import { AppointmentRepositoryImplMock } from '@/dao/mock/AppointmentRepositoryImplMock';
 import { UserRepositoryImplMock } from '@/dao/mock/UserRepositoryImplMock';
 import { AppointmentService } from '@/services/AppointmentService';
@@ -14,7 +15,7 @@ type DataProviderState = {
 const initialState: DataProviderState = {
   userService: new UserService(new UserRepositoryImplMock()),
   appointmentService: new AppointmentService(
-    new AppointmentRepositoryImplMock()
+    new AppointmentRepositoryImplAxios()
   ),
 };
 

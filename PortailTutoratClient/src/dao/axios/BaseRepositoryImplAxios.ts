@@ -1,4 +1,3 @@
-import { AxiosResponse } from 'axios';
 import { TApiResponse, TBaseRepository } from '../Repository';
 import { convertToApiResponse, HttpClient } from './AxiosClient';
 import { ApiCollection, CURRENT_API_URL } from '../constants/api.const';

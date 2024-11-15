@@ -1,6 +1,7 @@
 import axios, { AxiosInstance, AxiosResponse } from 'axios';
 import { CURRENT_API_URL } from '../constants/api.const';
 import { TApiResponse } from '../Repository';
+import { getAccessToken } from '@/components/auth/auth.config';
 
 export abstract class HttpClient {
   protected instance: AxiosInstance | undefined;
@@ -8,10 +9,11 @@ export abstract class HttpClient {
   protected createInstance(): AxiosInstance {
     this.instance = axios.create({
       baseURL: CURRENT_API_URL,
+      withCredentials: true,
       headers: {
         'Content-Type': 'application/json',
+        Authorization: `Bearer ${getAccessToken()}`,
       },
-      withCredentials: true,
     });
     this.initializeResponseInterceptor();
     return this.instance;
@@ -36,7 +38,7 @@ export const convertToApiResponse = (
     const result: TApiResponse<any> = {
       data: response.data,
       success: response.status >= 200 && response.status < 300,
-      errors: response.data.errors,
+      errors: response.data?.errors,
     };
     resolve(result);
   });
