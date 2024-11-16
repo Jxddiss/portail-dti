@@ -15,7 +15,7 @@ type DataProviderState = {
 const initialState: DataProviderState = {
   userService: new UserService(new UserRepositoryImplMock()),
   appointmentService: new AppointmentService(
-    new AppointmentRepositoryImplAxios()
+    new AppointmentRepositoryImplMock()
   ),
 };
 
