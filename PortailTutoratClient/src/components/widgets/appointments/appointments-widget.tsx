@@ -21,23 +21,24 @@ const AppointmentsWidget: FC<Props> = ({
   showVertical = false,
   ...props
 }) => {
+  const [date, setDate] = useState<Date>(new Date());
   const [appointments, setAppointments] = useState<TAppointment[]>([]);
 
   const { appointmentService } = useData();
   const { t } = useTranslation();
 
-  const getAppointments = async () => {
+  const getAppointments = async (date: Date) => {
     const { data } = await appointmentService.getAppointmentsFromDates(
-      new Date(),
-      new Date()
+      date,
+      date
     );
 
     if (data) setAppointments(data);
   };
 
   useEffect(() => {
-    getAppointments();
-  }, []);
+    getAppointments(date);
+  }, [date]);
 
   return (
     <Widget
@@ -62,7 +63,12 @@ const AppointmentsWidget: FC<Props> = ({
           'flex-col flex gap-4 @2xl:gap-8 items-center justify-center h-full @2xl:flex-row'
         )}
       >
-        <Calendar className='@2xl:h-80' />
+        <Calendar
+          className='@2xl:h-80'
+          mode='single'
+          selected={date}
+          onSelect={(d) => setDate(d!)}
+        />
         <List
           className={cn('min-h-0 h-full max-h-64 @2xl:h-0 @2xl:min-h-full')}
         >
