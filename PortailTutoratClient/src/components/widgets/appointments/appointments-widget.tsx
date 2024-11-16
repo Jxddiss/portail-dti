@@ -27,6 +27,12 @@ const AppointmentsWidget: FC<Props> = ({
   const { appointmentService } = useData();
   const { t } = useTranslation();
 
+  const handleSelectedDate = (date: Date | undefined) => {
+    if (!date) return;
+
+    setDate(date);
+  };
+
   const getAppointments = async (date: Date) => {
     const { data } = await appointmentService.getAppointmentsFromDates(
       date,
@@ -67,7 +73,7 @@ const AppointmentsWidget: FC<Props> = ({
           className='@2xl:h-80'
           mode='single'
           selected={date}
-          onSelect={(d) => setDate(d!)}
+          onSelect={handleSelectedDate}
         />
         <List
           className={cn('min-h-0 h-full max-h-64 @2xl:h-0 @2xl:min-h-full')}
