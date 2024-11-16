@@ -2,23 +2,24 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import HttpApi from 'i18next-http-backend';
 import LanguageDetector from 'i18next-browser-languagedetector';
-import { frCA, enUS } from 'date-fns/locale';
+import { frCA, enUS, Locale } from 'date-fns/locale';
 import {
   isDate,
   format as formatDate,
   formatRelative,
   formatDistance,
-  add,
 } from 'date-fns';
 
 import frTranslate from './resource.fr';
 import enTranslate from './resource.en';
 
 export const defaultNS = 'translation';
-const locales = { fr: frCA, en: enUS };
+
+export type Language = 'fr' | 'en';
+
+export const locales: Record<Language, Locale> = { fr: frCA, en: enUS };
 
 export type Translation = typeof frTranslate & typeof enTranslate;
-export type Language = 'fr' | 'en';
 
 export const resources: Record<Language, { translation: Translation }> = {
   fr: { translation: frTranslate },
