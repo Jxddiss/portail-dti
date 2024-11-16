@@ -2,9 +2,10 @@ import { TAppointment } from '@/types/appointments.types';
 import { TApiResponse, TAppointmentRepository } from '../Repository';
 import { FakeTutors } from './data/fake-users';
 import { generateFakeAppointments } from './data/fake-appointments';
+import { mockDelay } from './utils/mock-utils';
 
 export class AppointmentRepositoryImplMock implements TAppointmentRepository {
-  get(id: string): Promise<TApiResponse<TAppointment>> {
+  async get(id: string): Promise<TApiResponse<TAppointment>> {
     const appointment: TAppointment = {
       user: FakeTutors.user1,
       course: 'Fake course',
@@ -17,19 +18,23 @@ export class AppointmentRepositoryImplMock implements TAppointmentRepository {
       success: true,
       errors: null,
     };
+
+    await mockDelay();
     return new Promise((resolve) => resolve(response));
   }
 
-  getMany(): Promise<TApiResponse<TAppointment[]>> {
+  async getMany(): Promise<TApiResponse<TAppointment[]>> {
     const response: TApiResponse<TAppointment[]> = {
       data: generateFakeAppointments(new Date(), new Date()),
       success: true,
       errors: null,
     };
+
+    await mockDelay();
     return new Promise((resolve) => resolve(response));
   }
 
-  getFromDates(
+  async getFromDates(
     startDate: Date,
     endDate: Date
   ): Promise<TApiResponse<TAppointment[]>> {
@@ -38,10 +43,12 @@ export class AppointmentRepositoryImplMock implements TAppointmentRepository {
       success: true,
       errors: null,
     };
+
+    await mockDelay();
     return new Promise((resolve) => resolve(response));
   }
 
-  create(appointment: TAppointment): Promise<TApiResponse<TAppointment>> {
+  async create(appointment: TAppointment): Promise<TApiResponse<TAppointment>> {
     const newAppointment: TAppointment = {
       user: FakeTutors.user1,
       course: 'Fake course',
@@ -54,10 +61,12 @@ export class AppointmentRepositoryImplMock implements TAppointmentRepository {
       success: true,
       errors: null,
     };
+
+    await mockDelay();
     return new Promise((resolve) => resolve(response));
   }
 
-  update(
+  async update(
     id: string,
     appointment: TAppointment
   ): Promise<TApiResponse<TAppointment>> {
@@ -73,10 +82,12 @@ export class AppointmentRepositoryImplMock implements TAppointmentRepository {
       success: true,
       errors: null,
     };
+
+    await mockDelay();
     return new Promise((resolve) => resolve(response));
   }
 
-  delete(id: any): Promise<TApiResponse<TAppointment>> {
+  async delete(id: any): Promise<TApiResponse<TAppointment>> {
     const deletedAppointment: TAppointment = {
       user: FakeTutors.user2,
       course: 'Deleted fake course',
@@ -89,6 +100,8 @@ export class AppointmentRepositoryImplMock implements TAppointmentRepository {
       success: true,
       errors: null,
     };
+
+    await mockDelay();
     return new Promise((resolve) => resolve(response));
   }
 }
