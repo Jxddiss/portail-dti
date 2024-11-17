@@ -1,4 +1,4 @@
-import { TUser } from '@/components/auth/auth.types';
+import { TUser } from '@/types/auth.types';
 
 export type TAppointment = {
   user: TUser;

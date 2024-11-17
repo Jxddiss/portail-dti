@@ -1,0 +1,92 @@
+﻿@page "/cours"
+
+<ContentPage Titre="Mes Cours">
+    <MudText Class="pt-5">Session</MudText>
+    @using MudBlazor
+
+    <MudStack Row Class="justify-space-between mud-width-full">
+        <MudStack Style="width: 300px">
+            <MudSelect @bind-Value="_value"
+                       Variant="Variant.Outlined" 
+                       Label="Année"
+                       Margin="_margin"
+                       Dense="_dense"
+                       Disabled="_disabled"
+                       ReadOnly="_readonly"
+                       Placeholder="@(_placeholder ? "Placeholder" : null)"
+                       HelperText="@(_helperText ? "Helper Text" : null)"
+                       HelperTextOnFocus="_helperTextOnFocus"
+                       Clearable="_clearable">
+                @foreach (var state in _states)
+                {
+                    <MudSelectItem Value="state">@state</MudSelectItem>
+                }
+            </MudSelect>
+        </MudStack>
+    </MudStack>
+    <MudPaper Class="d-flex flex-wrap justify-content-between" Elevation="0">
+    @for (var i = 0; i < 4; i++)
+    {
+            <MudCard Style="width:280px;border-radius:10px;background-color:#fef7ff" Class="mt-10 ">
+            <MudCardMedia Image="images/hackathon.jpg" Height="170" />
+        <MudCardContent>
+            <MudText Typo="Typo.body1">Programmation</MudText>
+            <MudText Typo="Typo.body2">420-RO-24</MudText>
+        </MudCardContent>
+
+        <MudDivider DividerType="DividerType.Middle" Class=" fw-bold" />
+   
+        <div class="ml-4 mt-2 mb-2">
+                    <MudText Typo="Typo.body2">
+                        <MudIcon Class="mr-1" Icon="@Icons.Material.Outlined.Person" Title="FPerson" />Dini Ahamada
+                    </MudText>
+
+                    <MudText Typo="Typo.body2">
+                        <MudIcon Class="mr-1" Icon="@Icons.Material.Outlined.Groups" Title="Group" />gr.00002
+                    </MudText>
+
+        </div>
+
+
+        <MudDivider DividerType="DividerType.Middle"  Style="border-color:black" />
+
+        <MudCardActions>
+            <MudIcon Class="ml-2" Icon="@Icons.Material.Outlined.StarPurple500" Title="Group" />
+            <MudText Typo="Typo.body2" Class="ml-2">82%</MudText>
+        </MudCardActions>
+    </MudCard>
+    }
+    </MudPaper>
+    
+</ContentPage>
+
+
+
+@code{
+    private List<BreadcrumbItem> _itemsTableau = new List<BreadcrumbItem>
+    {
+        new BreadcrumbItem("Acceuil",href:"/"),
+        new BreadcrumbItem("Cours",href:null,disabled:true)
+
+    };
+}
+@code {
+    string _value;
+    Margin _margin;
+    bool _dense;
+    bool _disabled;
+    bool _readonly;
+    bool _placeholder;
+    bool _helperText;
+    bool _helperTextOnFocus;
+    bool _clearable;
+
+    private string[] _states =
+    {
+    "Hiver 2024", "Printemps 2024", "Été 2024",
+    "Automne 2023", "Hiver 2023", "Printemps 2023", "Été 2023",
+    "Automne 2022", "Hiver 2022", "Printemps 2022", "Été 2022",
+    "Automne 2021", "Hiver 2021", "Printemps 2021", "Été 2021",
+    "Automne 2020", "Hiver 2020", "Printemps 2020", "Été 2020"
+    };
+}

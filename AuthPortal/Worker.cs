@@ -14,6 +14,25 @@ namespace AuthPortal
 		public async Task StartAsync(CancellationToken cancellationToken)
 		{
 			await using var scope = _serviceProvider.CreateAsyncScope();
+			var scopemanager = scope.ServiceProvider.GetRequiredService<IOpenIddictScopeManager>();
+
+			var apiScope = await scopemanager.FindByNameAsync("apitutorat");
+
+			if (apiScope != null)
+			{
+				await scopemanager.DeleteAsync(apiScope);
+			}
+
+			await scopemanager.CreateAsync(new OpenIddictScopeDescriptor
+			{
+				DisplayName = "Api Tutorat scope",
+				Name = "apitutorat",
+				Resources =
+				{
+					"apitutorat"
+				}
+			});
+
 
 			var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 			await context.Database.EnsureCreatedAsync();
@@ -123,15 +142,42 @@ namespace AuthPortal
 				Permissions.ResponseTypes.Code,
 				Permissions.Scopes.Email,
 				Permissions.Scopes.Profile,
-				Permissions.Scopes.Roles
+				Permissions.Scopes.Roles,
+				"scp:apitutorat",
 			},
 				Requirements =
 			{
 				Requirements.Features.ProofKeyForCodeExchange
 			}
 			});
-			
-		}
+
+            var apiTutorat = await manager.FindByClientIdAsync("apitutorat");
+            if (apiTutorat is not null)
+            {
+                await manager.DeleteAsync(apiTutorat);
+            }
+
+            await manager.CreateAsync(new OpenIddictApplicationDescriptor
+            {
+                ClientId = "apitutorat",
+                DisplayName = "Tutorat API",
+                RedirectUris =
+            {
+                new Uri("http://localhost:7241/")
+            },
+                PostLogoutRedirectUris =
+            {
+                new Uri("http://localhost:7241/")
+            },
+                Permissions =
+            {
+                Permissions.Endpoints.Introspection,
+                Permissions.GrantTypes.ClientCredentials,
+                "scp:apitutorat"
+            }
+            });
+
+        }
 
 		public Task StopAsync(CancellationToken cancellationToken) => Task.CompletedTask;
 	}

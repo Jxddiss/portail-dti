@@ -1,4 +1,4 @@
-import { ComponentProps, FC } from 'react';
+import { ComponentProps, FC, useEffect, useState } from 'react';
 import { Calendar } from '../../ui/calendar';
 import { Widget } from '../widget';
 import { Typography } from '../../typography/typography';
@@ -9,9 +9,8 @@ import { List } from '../../list/list';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { HorizontalCard } from '@/components/cards/horizontal-card';
-import { generateFakeAppointments } from '@/data/fake-appointments';
-
-const appointments = generateFakeAppointments(0, new Date());
+import { useData } from '@/providers/data-provider';
+import { TAppointment } from '@/types/appointments.types';
 
 type Props = ComponentProps<typeof Widget> & {
   showVertical?: boolean;
@@ -22,7 +21,23 @@ const AppointmentsWidget: FC<Props> = ({
   showVertical = false,
   ...props
 }) => {
+  const [appointments, setAppointments] = useState<TAppointment[]>([]);
+
+  const { appointmentService } = useData();
   const { t } = useTranslation();
+
+  const getAppointments = async () => {
+    const { data } = await appointmentService.getAppointmentsFromDates(
+      new Date(),
+      new Date()
+    );
+
+    if (data) setAppointments(data);
+  };
+
+  useEffect(() => {
+    getAppointments();
+  }, []);
 
   return (
     <Widget

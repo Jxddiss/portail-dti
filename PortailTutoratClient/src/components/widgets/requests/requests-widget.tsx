@@ -5,7 +5,7 @@ import { Typography } from '../../typography/typography';
 import { List } from '../../list/list';
 import { cn } from '@/lib/utils';
 import { HorizontalCard } from '@/components/cards/horizontal-card';
-import { FakeTutors } from '@/data/fake-users';
+import { FakeTutors } from '@/dao/mock/data/fake-users';
 
 const fakeRequestsData = [
   {
