@@ -27,9 +27,8 @@ import { Badge } from '@/components/ui/badge';
 import { TimesheetGenerator } from './timesheet-generator';
 import { useData } from '@/providers/data-provider';
 
-const getChartDataForDay = (
-  startDate: Date,
-  dayIndex: number,
+const getChartDataForDate = (
+  date: Date,
   appointments: TAppointment[],
   t: TFunction<'translation', undefined>
 ) => {
@@ -37,7 +36,7 @@ const getChartDataForDay = (
   const uniqueStudents = new Set<TUser>();
 
   appointments.forEach((a) => {
-    if (a.datetime.getDay() == dayIndex) {
+    if (a.datetime.getDay() == date.getDay()) {
       minutes += a.duration;
       uniqueStudents.add(a.user);
     }
@@ -47,7 +46,7 @@ const getChartDataForDay = (
 
   return {
     day: t('statsWidget.day', {
-      date: addDays(startDate, dayIndex),
+      date: date,
     }),
     hours: hours > 0 ? hours : null,
     students: uniqueStudents.size > 0 ? uniqueStudents.size : null,
@@ -62,7 +61,8 @@ const getChartData = (
   const chartData = [];
 
   for (let i = 0; i < 7; i++) {
-    chartData.push(getChartDataForDay(startDate, i, appointments, t));
+    const date = addDays(startDate, i);
+    chartData.push(getChartDataForDate(date, appointments, t));
   }
 
   return chartData;
@@ -94,11 +94,11 @@ const StatsWidget: FC<Props> = ({
   const { t } = useTranslation();
   const { appointmentService } = useData();
 
-  const weekStart = startOfWeek(startOfToday(), { weekStartsOn: 1 });
-  const date = addWeeks(weekStart, week);
+  const date = addWeeks(startOfToday(), week);
+  const weekStart = startOfWeek(date, { weekStartsOn: 1 });
   const weekEnd = endOfWeek(date, { weekStartsOn: 1 });
 
-  const chartData = getChartData(date, appointments, t);
+  const chartData = getChartData(weekStart, appointments, t);
   const totalStudentsHelped = getTotalStudents(appointments);
   const totalHours = appointments.reduce(
     (d, { duration }) => d + duration / 60,
@@ -118,9 +118,11 @@ const StatsWidget: FC<Props> = ({
 
   const getAppointments = async () => {
     const { data } = await appointmentService.getAppointmentsFromDates(
-      date,
+      weekStart,
       weekEnd
     );
+
+    console.log(data);
 
     if (data) setAppointments(data);
   };
@@ -141,7 +143,7 @@ const StatsWidget: FC<Props> = ({
           <div className='flex items-center gap-1 justify-between'>
             <Button
               variant={'navigation'}
-              size={'nav'}
+              size={'smIcon'}
               onClick={() => setWeek((prev) => prev - 1)}
             >
               <ChevronLeft />
@@ -155,7 +157,7 @@ const StatsWidget: FC<Props> = ({
             </Typography>
             <Button
               variant={'navigation'}
-              size={'nav'}
+              size={'smIcon'}
               onClick={() => setWeek((prev) => prev + 1)}
               disabled={week >= 0}
             >

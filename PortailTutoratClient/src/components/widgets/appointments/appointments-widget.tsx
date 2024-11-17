@@ -7,21 +7,27 @@ import { Button } from '../../ui/button';
 import { ChevronRight, Plus } from 'lucide-react';
 import { List } from '../../list/list';
 import { cn } from '@/lib/utils';
-import { format } from 'date-fns';
+import { endOfDay, format, startOfDay } from 'date-fns';
 import { HorizontalCard } from '@/components/cards/horizontal-card';
 import { useData } from '@/providers/data-provider';
 import { TAppointment } from '@/types/appointments.types';
+import { Link } from 'react-router-dom';
+import { absoluteRoutes } from '@/components/router/routes.data';
 
 type Props = ComponentProps<typeof Widget> & {
   showVertical?: boolean;
+  defaultDate?: Date;
+  onDateChanged?: (date: Date) => void;
 };
 
 const AppointmentsWidget: FC<Props> = ({
   className,
   showVertical = false,
+  defaultDate,
+  onDateChanged,
   ...props
 }) => {
-  const [date, setDate] = useState<Date>(new Date());
+  const [date, setDate] = useState<Date>(defaultDate ?? new Date());
   const [appointments, setAppointments] = useState<TAppointment[]>([]);
 
   const { appointmentService } = useData();
@@ -31,12 +37,13 @@ const AppointmentsWidget: FC<Props> = ({
     if (!date) return;
 
     setDate(date);
+    onDateChanged?.(date);
   };
 
   const getAppointments = async (date: Date) => {
     const { data } = await appointmentService.getAppointmentsFromDates(
-      date,
-      date
+      startOfDay(date),
+      endOfDay(date)
     );
 
     if (data) setAppointments(data);
@@ -66,28 +73,35 @@ const AppointmentsWidget: FC<Props> = ({
 
       <div
         className={cn(
-          'flex-col flex gap-4 @2xl:gap-8 items-center justify-center h-full @2xl:flex-row'
+          'flex-col flex gap-4  items-center justify-center h-full',
+          !showVertical && '@2xl:gap-8 @2xl:flex-row'
         )}
       >
         <Calendar
-          className='@2xl:h-80'
+          className={cn(!showVertical && '@2xl:max-h-[19.5rem]')}
           mode='single'
           selected={date}
           onSelect={handleSelectedDate}
         />
         <List
-          className={cn('min-h-0 h-full max-h-64 @2xl:h-0 @2xl:min-h-full')}
+          className={cn(
+            'min-h-0 h-full max-h-64 ',
+            !showVertical && '@2xl:h-0 @2xl:min-h-full'
+          )}
         >
           {appointments.map((a, i) => (
-            <HorizontalCard
-              key={i}
-              avatar={a.user.avatar}
-              nameLabel={a.user.fullname}
-              nameSubLabel={t('appointmentsWidget.date', { date: a.datetime })}
-              courseLabel={a.course}
-              courseSubLabel={format(a.datetime, "HH'h'mm")}
-              icon={ChevronRight}
-            />
+            <Link key={i} to={`${absoluteRoutes.appointments}${a.id}`}>
+              <HorizontalCard
+                avatar={a.user.avatar}
+                nameLabel={a.user.fullname}
+                nameSubLabel={t('appointmentsWidget.date', {
+                  date: a.datetime,
+                })}
+                courseLabel={a.course}
+                courseSubLabel={format(a.datetime, "HH'h'mm")}
+                icon={ChevronRight}
+              />
+            </Link>
           ))}
         </List>
       </div>

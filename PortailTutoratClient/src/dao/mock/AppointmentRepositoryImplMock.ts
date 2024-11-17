@@ -1,17 +1,12 @@
 import { TAppointment } from '@/types/appointments.types';
 import { TApiResponse, TAppointmentRepository } from '../Repository';
 import { FakeTutors } from './data/fake-users';
-import { generateFakeAppointments } from './data/fake-appointments';
+import { getBetweenDates, mockAppointments } from './data/fake-appointments';
 import { mockDelay } from './utils/mock-utils';
 
 export class AppointmentRepositoryImplMock implements TAppointmentRepository {
   async get(id: string): Promise<TApiResponse<TAppointment>> {
-    const appointment: TAppointment = {
-      user: FakeTutors.user1,
-      course: 'Fake course',
-      datetime: new Date(),
-      duration: 30,
-    };
+    const appointment = mockAppointments.find((a) => a.id == id);
 
     const response: TApiResponse<TAppointment> = {
       data: appointment,
@@ -25,7 +20,7 @@ export class AppointmentRepositoryImplMock implements TAppointmentRepository {
 
   async getMany(): Promise<TApiResponse<TAppointment[]>> {
     const response: TApiResponse<TAppointment[]> = {
-      data: generateFakeAppointments(new Date(), new Date()),
+      data: mockAppointments,
       success: true,
       errors: null,
     };
@@ -39,7 +34,7 @@ export class AppointmentRepositoryImplMock implements TAppointmentRepository {
     endDate: Date
   ): Promise<TApiResponse<TAppointment[]>> {
     const response: TApiResponse<TAppointment[]> = {
-      data: generateFakeAppointments(startDate, endDate),
+      data: getBetweenDates(startDate, endDate),
       success: true,
       errors: null,
     };
@@ -54,6 +49,7 @@ export class AppointmentRepositoryImplMock implements TAppointmentRepository {
       course: 'Fake course',
       datetime: new Date(),
       duration: 30,
+      files: [],
     };
 
     const response: TApiResponse<TAppointment> = {
@@ -75,6 +71,7 @@ export class AppointmentRepositoryImplMock implements TAppointmentRepository {
       course: 'Updated fake course',
       datetime: new Date(),
       duration: 60,
+      files: [],
     };
 
     const response: TApiResponse<TAppointment> = {
@@ -93,6 +90,7 @@ export class AppointmentRepositoryImplMock implements TAppointmentRepository {
       course: 'Deleted fake course',
       datetime: new Date(),
       duration: 60,
+      files: [],
     };
 
     const response: TApiResponse<TAppointment> = {

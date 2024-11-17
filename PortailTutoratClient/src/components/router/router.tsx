@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 import { routes } from './routes.data';
 import HomePage from '@/app/home';
 import AppointmentsPage from '@/app/appointments';
@@ -15,7 +15,10 @@ const Router: FC<Props> = () => {
     <Routes>
       <Route path='/oauth/callback' element={<HomePage />} />
       <Route path={routes.home.url} element={<HomePage />} />
-      <Route path={routes.appointments.url} element={<AppointmentsPage />} />
+      <Route
+        path={`${routes.appointments.url}:id?`}
+        element={<AppointmentsPage />}
+      />
       <Route path={routes.hours.url} element={<HoursPage />} />
       <Route path={routes.tutor.url}>
         <Route path='' element={<TutorCenterPage />} />
