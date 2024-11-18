@@ -60,6 +60,7 @@ function generateFakeAppointments(startDate: Date, endDate: Date) {
         id: crypto.randomUUID(),
         user: randomTutor,
         course: randomCourse,
+        subject: 'Fake subject',
         datetime: set(appointmentDate, {
           hours: randomHour,
           minutes: randomMinute,
@@ -87,6 +88,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a1',
       user: FakeTutors.user1,
       course: courses[0],
+      subject: 'Fake subject',
       datetime: addDays(today, -3),
       duration: 30,
       files: [
@@ -98,6 +100,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a2',
       user: FakeTutors.user2,
       course: courses[1],
+      subject: 'Fake subject',
       datetime: addDays(today, -3),
       duration: 60,
       files: [
@@ -109,6 +112,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a3',
       user: FakeTutors.user3,
       course: courses[2],
+      subject: 'Fake subject',
       datetime: addDays(today, -3),
       duration: 45,
       files: [
@@ -120,6 +124,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a4',
       user: FakeTutors.user4,
       course: courses[3],
+      subject: 'Fake subject',
       datetime: addDays(today, -2),
       duration: 90,
       files: [
@@ -131,6 +136,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a5',
       user: FakeTutors.user1,
       course: courses[4],
+      subject: 'Fake subject',
       datetime: addDays(today, -2),
       duration: 60,
       files: [
@@ -142,6 +148,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a6',
       user: FakeTutors.user3,
       course: courses[0],
+      subject: 'Fake subject',
       datetime: addDays(today, -2),
       duration: 30,
       files: [
@@ -153,6 +160,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a7',
       user: FakeTutors.user2,
       course: courses[1],
+      subject: 'Fake subject',
       datetime: addDays(today, -1),
       duration: 60,
       files: [
@@ -164,6 +172,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a8',
       user: FakeTutors.user4,
       course: courses[2],
+      subject: 'Fake subject',
       datetime: addDays(today, -1),
       duration: 90,
       files: [
@@ -175,6 +184,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a9',
       user: FakeTutors.user1,
       course: courses[3],
+      subject: 'Fake subject',
       datetime: addDays(today, -1),
       duration: 45,
       files: [
@@ -186,6 +196,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a10',
       user: FakeTutors.user2,
       course: courses[4],
+      subject: 'Fake subject',
       datetime: today,
       duration: 60,
       files: [
@@ -197,6 +208,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a11',
       user: FakeTutors.user3,
       course: courses[0],
+      subject: 'Fake subject',
       datetime: today,
       duration: 30,
       files: [
@@ -208,6 +220,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a12',
       user: FakeTutors.user4,
       course: courses[1],
+      subject: 'Fake subject',
       datetime: today,
       duration: 90,
       files: [
@@ -219,6 +232,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a13',
       user: FakeTutors.user1,
       course: courses[2],
+      subject: 'Fake subject',
       datetime: today,
       duration: 60,
       files: [
@@ -230,6 +244,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a14',
       user: FakeTutors.user2,
       course: courses[3],
+      subject: 'Fake subject',
       datetime: today,
       duration: 45,
       files: [
@@ -241,6 +256,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a15',
       user: FakeTutors.user4,
       course: courses[4],
+      subject: 'Fake subject',
       datetime: today,
       duration: 90,
       files: [
@@ -252,6 +268,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a16',
       user: FakeTutors.user1,
       course: courses[0],
+      subject: 'Fake subject',
       datetime: today,
       duration: 30,
       files: [
@@ -263,6 +280,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a17',
       user: FakeTutors.user3,
       course: courses[1],
+      subject: 'Fake subject',
       datetime: addDays(today, 1),
       duration: 60,
       files: [
@@ -274,6 +292,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a18',
       user: FakeTutors.user2,
       course: courses[2],
+      subject: 'Fake subject',
       datetime: addDays(today, 1),
       duration: 90,
       files: [
@@ -285,6 +304,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a19',
       user: FakeTutors.user4,
       course: courses[3],
+      subject: 'Fake subject',
       datetime: addDays(today, 1),
       duration: 60,
       files: [
@@ -296,6 +316,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a20',
       user: FakeTutors.user1,
       course: courses[4],
+      subject: 'Fake subject',
       datetime: addDays(today, 2),
       duration: 45,
       files: [
@@ -307,6 +328,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a21',
       user: FakeTutors.user3,
       course: courses[0],
+      subject: 'Fake subject',
       datetime: addDays(today, 2),
       duration: 90,
       files: [
@@ -318,6 +340,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a22',
       user: FakeTutors.user2,
       course: courses[1],
+      subject: 'Fake subject',
       datetime: addDays(today, 2),
       duration: 60,
       files: [
@@ -329,6 +352,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a23',
       user: FakeTutors.user4,
       course: courses[2],
+      subject: 'Fake subject',
       datetime: addDays(today, 2),
       duration: 30,
       files: [
@@ -340,6 +364,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a24',
       user: FakeTutors.user1,
       course: courses[3],
+      subject: 'Fake subject',
       datetime: addDays(today, 2),
       duration: 45,
       files: [
@@ -351,6 +376,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a25',
       user: FakeTutors.user2,
       course: courses[4],
+      subject: 'Fake subject',
       datetime: addDays(today, 3),
       duration: 90,
       files: [
@@ -362,6 +388,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a26',
       user: FakeTutors.user3,
       course: courses[0],
+      subject: 'Fake subject',
       datetime: addDays(today, 3),
       duration: 60,
       files: [
@@ -373,6 +400,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a27',
       user: FakeTutors.user4,
       course: courses[1],
+      subject: 'Fake subject',
       datetime: addDays(today, 3),
       duration: 30,
       files: [
@@ -384,6 +412,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a28',
       user: FakeTutors.user1,
       course: courses[2],
+      subject: 'Fake subject',
       datetime: addDays(today, 3),
       duration: 45,
       files: [
@@ -395,6 +424,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a29',
       user: FakeTutors.user2,
       course: courses[3],
+      subject: 'Fake subject',
       datetime: addDays(today, 3),
       duration: 90,
       files: [
@@ -406,6 +436,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a30',
       user: FakeTutors.user4,
       course: courses[4],
+      subject: 'Fake subject',
       datetime: addDays(today, 4),
       duration: 60,
       files: [
@@ -417,6 +448,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a31',
       user: FakeTutors.user1,
       course: courses[0],
+      subject: 'Fake subject',
       datetime: addDays(today, 4),
       duration: 45,
       files: [
@@ -428,6 +460,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a32',
       user: FakeTutors.user3,
       course: courses[1],
+      subject: 'Fake subject',
       datetime: addDays(today, 4),
       duration: 90,
       files: [
@@ -439,6 +472,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a33',
       user: FakeTutors.user2,
       course: courses[2],
+      subject: 'Fake subject',
       datetime: addDays(today, 4),
       duration: 60,
       files: [
@@ -450,6 +484,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a34',
       user: FakeTutors.user4,
       course: courses[3],
+      subject: 'Fake subject',
       datetime: addDays(today, 4),
       duration: 30,
       files: [
@@ -461,6 +496,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a35',
       user: FakeTutors.user1,
       course: courses[4],
+      subject: 'Fake subject',
       datetime: addDays(today, 5),
       duration: 90,
       files: [
@@ -472,6 +508,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a36',
       user: FakeTutors.user2,
       course: courses[0],
+      subject: 'Fake subject',
       datetime: addDays(today, 5),
       duration: 60,
       files: [
@@ -483,6 +520,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a37',
       user: FakeTutors.user3,
       course: courses[1],
+      subject: 'Fake subject',
       datetime: addDays(today, 5),
       duration: 45,
       files: [
@@ -494,6 +532,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a38',
       user: FakeTutors.user4,
       course: courses[2],
+      subject: 'Fake subject',
       datetime: addDays(today, 5),
       duration: 90,
       files: [
@@ -505,6 +544,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a39',
       user: FakeTutors.user1,
       course: courses[3],
+      subject: 'Fake subject',
       datetime: addDays(today, 6),
       duration: 60,
       files: [
@@ -516,6 +556,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a40',
       user: FakeTutors.user2,
       course: courses[4],
+      subject: 'Fake subject',
       datetime: addDays(today, 6),
       duration: 30,
       files: [
@@ -527,6 +568,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a41',
       user: FakeTutors.user3,
       course: courses[0],
+      subject: 'Fake subject',
       datetime: addDays(today, 6),
       duration: 90,
       files: [
@@ -538,6 +580,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a42',
       user: FakeTutors.user4,
       course: courses[1],
+      subject: 'Fake subject',
       datetime: addDays(today, 6),
       duration: 60,
       files: [
@@ -549,6 +592,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a43',
       user: FakeTutors.user1,
       course: courses[2],
+      subject: 'Fake subject',
       datetime: addDays(today, 6),
       duration: 45,
       files: [
@@ -560,6 +604,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a44',
       user: FakeTutors.user2,
       course: courses[3],
+      subject: 'Fake subject',
       datetime: addDays(today, 7),
       duration: 90,
       files: [
@@ -571,6 +616,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a45',
       user: FakeTutors.user3,
       course: courses[4],
+      subject: 'Fake subject',
       datetime: addDays(today, 7),
       duration: 60,
       files: [
@@ -582,6 +628,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a46',
       user: FakeTutors.user4,
       course: courses[0],
+      subject: 'Fake subject',
       datetime: addDays(today, 7),
       duration: 45,
       files: [
@@ -593,6 +640,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a47',
       user: FakeTutors.user1,
       course: courses[1],
+      subject: 'Fake subject',
       datetime: addDays(today, 7),
       duration: 90,
       files: [
@@ -604,6 +652,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a48',
       user: FakeTutors.user2,
       course: courses[2],
+      subject: 'Fake subject',
       datetime: addDays(today, 7),
       duration: 60,
       files: [
@@ -615,6 +664,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a49',
       user: FakeTutors.user4,
       course: courses[3],
+      subject: 'Fake subject',
       datetime: addDays(today, 7),
       duration: 30,
       files: [
@@ -626,6 +676,7 @@ export const generateMockAppointments = (): TAppointment[] => {
       id: 'a50',
       user: FakeTutors.user3,
       course: courses[4],
+      subject: 'Fake subject',
       datetime: addDays(today, 7),
       duration: 45,
       files: [

@@ -15,6 +15,7 @@ const AppointmentCard: FC<Props> = ({
   user,
   datetime,
   course,
+  subject,
   files,
   ...props
 }) => {
@@ -53,7 +54,7 @@ const AppointmentCard: FC<Props> = ({
           <Typography className='text-primary-foreground'>Sujet</Typography>
         </div>
         <div className='bg-secondary flex-grow h-full py-2 px-2'>
-          <Typography>{course}</Typography>
+          <Typography>{subject}</Typography>
         </div>
       </div>
       <div className='w-full'>

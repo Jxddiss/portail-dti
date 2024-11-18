@@ -13,6 +13,8 @@ import { useData } from '@/providers/data-provider';
 import { TAppointment } from '@/types/appointments.types';
 import { Link } from 'react-router-dom';
 import { absoluteRoutes } from '@/components/router/routes.data';
+import { FormDialog } from '@/components/forms/form-dialog';
+import { AppointmentForm } from '@/components/forms/appointment-form';
 
 type Props = ComponentProps<typeof Widget> & {
   showVertical?: boolean;
@@ -65,10 +67,17 @@ const AppointmentsWidget: FC<Props> = ({
             count: appointments.length,
           })}
         </Typography>
-        <Button className='@sm:w-fit w-full'>
-          <Plus />
-          {t('appointmentsWidget.button')}
-        </Button>
+        <FormDialog
+          trigger={
+            <Button className='@sm:w-fit w-full'>
+              <Plus />
+              {t('appointmentsWidget.button')}
+            </Button>
+          }
+          title={t('appointmentsWidget.button')}
+          description={t('appointmentsWidget.button')}
+          form={AppointmentForm}
+        />
       </div>
 
       <div

@@ -47,6 +47,7 @@ export class AppointmentRepositoryImplMock implements TAppointmentRepository {
     const newAppointment: TAppointment = {
       user: FakeTutors.user1,
       course: 'Fake course',
+      subject: 'Fake subject',
       datetime: new Date(),
       duration: 30,
       files: [],
@@ -69,6 +70,7 @@ export class AppointmentRepositoryImplMock implements TAppointmentRepository {
     const updatedAppointment: TAppointment = {
       user: FakeTutors.user2,
       course: 'Updated fake course',
+      subject: 'Fake subject',
       datetime: new Date(),
       duration: 60,
       files: [],
@@ -88,6 +90,7 @@ export class AppointmentRepositoryImplMock implements TAppointmentRepository {
     const deletedAppointment: TAppointment = {
       user: FakeTutors.user2,
       course: 'Deleted fake course',
+      subject: 'Fake subject',
       datetime: new Date(),
       duration: 60,
       files: [],
