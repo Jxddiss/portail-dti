@@ -15,6 +15,7 @@ import { Link } from 'react-router-dom';
 import { absoluteRoutes } from '@/components/router/routes.data';
 import { FormDialog } from '@/components/forms/form-dialog';
 import { AppointmentForm } from '@/components/forms/appointment-form';
+import { useGetAppointmentsFromDates } from '@/hooks/use-appointments-data';
 
 type Props = ComponentProps<typeof Widget> & {
   showVertical?: boolean;
@@ -30,9 +31,10 @@ const AppointmentsWidget: FC<Props> = ({
   ...props
 }) => {
   const [date, setDate] = useState<Date>(defaultDate ?? new Date());
-  const [appointments, setAppointments] = useState<TAppointment[]>([]);
-
-  const { appointmentService } = useData();
+  const { appointments } = useGetAppointmentsFromDates({
+    start: startOfDay(date),
+    end: endOfDay(date),
+  });
   const { t } = useTranslation();
 
   const handleSelectedDate = (date: Date | undefined) => {
@@ -41,19 +43,6 @@ const AppointmentsWidget: FC<Props> = ({
     setDate(date);
     onDateChanged?.(date);
   };
-
-  const getAppointments = async (date: Date) => {
-    const { data } = await appointmentService.getAppointmentsFromDates(
-      startOfDay(date),
-      endOfDay(date)
-    );
-
-    if (data) setAppointments(data);
-  };
-
-  useEffect(() => {
-    getAppointments(date);
-  }, [date]);
 
   return (
     <Widget

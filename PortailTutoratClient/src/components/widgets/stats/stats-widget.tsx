@@ -26,6 +26,7 @@ import { TUser } from '@/types/auth.types';
 import { Badge } from '@/components/ui/badge';
 import { TimesheetGenerator } from './timesheet-generator';
 import { useData } from '@/providers/data-provider';
+import { useGetAppointmentsFromDates } from '@/hooks/use-appointments-data';
 
 const getChartDataForDate = (
   date: Date,
@@ -89,14 +90,17 @@ const StatsWidget: FC<Props> = ({
   showGenerateButton = false,
   ...props
 }) => {
-  const [appointments, setAppointments] = useState<TAppointment[]>([]);
   const [week, setWeek] = useState(0);
   const { t } = useTranslation();
-  const { appointmentService } = useData();
 
   const date = addWeeks(startOfToday(), week);
   const weekStart = startOfWeek(date, { weekStartsOn: 1 });
   const weekEnd = endOfWeek(date, { weekStartsOn: 1 });
+
+  const { appointments } = useGetAppointmentsFromDates({
+    start: weekStart,
+    end: weekEnd,
+  });
 
   const chartData = getChartData(weekStart, appointments, t);
   const totalStudentsHelped = getTotalStudents(appointments);
@@ -115,21 +119,6 @@ const StatsWidget: FC<Props> = ({
       color: 'hsl(var(--chart-2))',
     },
   } satisfies ChartConfig;
-
-  const getAppointments = async () => {
-    const { data } = await appointmentService.getAppointmentsFromDates(
-      weekStart,
-      weekEnd
-    );
-
-    console.log(data);
-
-    if (data) setAppointments(data);
-  };
-
-  useEffect(() => {
-    getAppointments();
-  }, [week]);
 
   return (
     <Widget
