@@ -5,6 +5,7 @@ using Quartz;
 using static OpenIddict.Abstractions.OpenIddictConstants;
 using AuthPortal;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.AspNetCore.Authentication.Cookies;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -40,12 +41,14 @@ builder.Services.AddOpenIddict()
 	 })
 	.AddServer(options =>
 	{
-		options.SetAuthorizationEndpointUris("connect/authorize")
-				.SetLogoutEndpointUris("connect/logout")
-				.SetTokenEndpointUris("connect/token")
-				.SetUserinfoEndpointUris("connect/userinfo");
+        options.SetAuthorizationEndpointUris("connect/authorize")
+                .SetLogoutEndpointUris("connect/logout")
+                .SetTokenEndpointUris("connect/token")
+                .SetUserinfoEndpointUris("connect/userinfo")
+                .AllowAuthorizationCodeFlow()
+                .AddEphemeralSigningKey();
 
-		options.RegisterScopes(Scopes.Email, Scopes.Profile, Scopes.Roles);
+		options.RegisterScopes(Scopes.Email, Scopes.Profile, Scopes.Roles, "apitutorat");
 
 		options.AllowAuthorizationCodeFlow()
 				.AllowRefreshTokenFlow();
@@ -61,7 +64,7 @@ builder.Services.AddOpenIddict()
 				.EnableLogoutEndpointPassthrough()
 				.EnableTokenEndpointPassthrough()
 				.EnableUserinfoEndpointPassthrough();
-	})
+    })
 	.AddValidation(options =>
     {
         // Import the configuration from the local OpenIddict server instance.
@@ -105,6 +108,16 @@ app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();
 
+app.Use(async (context, next) =>
+{
+    var logger = app.Services.GetRequiredService<ILogger<Program>>();
+    logger.LogInformation("Request: {Method} {Path} {QueryString} {Cookies}",
+        context.Request.Method,
+        context.Request.Path,
+        context.Request.QueryString,
+        context.Request.Headers["Cookie"]);
+    await next.Invoke();
+});
 
 app.UseEndpoints(endpoints =>
 {

@@ -134,5 +134,16 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
+app.Use(async (context, next) =>
+{
+    var logger = app.Services.GetRequiredService<ILogger<Program>>();
+    logger.LogInformation("Request: {Method} {Path} {QueryString} {Cookies}",
+        context.Request.Method,
+        context.Request.Path,
+        context.Request.QueryString,
+        context.Request.Headers["Cookie"]);
+    await next.Invoke();
+});
+
 
 app.Run();
