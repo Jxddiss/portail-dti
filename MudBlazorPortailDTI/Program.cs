@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using Microsoft.AspNetCore.Authentication;
 using MudBlazorPortailDTI.Services;
+using System.Security.Claims;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -26,6 +27,9 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 {
     options.UseSqlServer(builder.Configuration.GetConnectionString("LocalSqlServerConnection"));
 });
+
+builder.Services.AddScoped<DTIUserService>();
+
 
 builder.Services.AddAuthentication(options =>
 {
@@ -47,6 +51,22 @@ builder.Services.AddAuthentication(options =>
     options.Scope.Add("offline_access");
     options.GetClaimsFromUserInfoEndpoint = true;
     options.ClaimActions.MapJsonKey("picture", "picture");
+	options.Events = new OpenIdConnectEvents
+	{
+		OnTokenValidated = async context =>
+		{
+			var userService = context.HttpContext.RequestServices.GetRequiredService<DTIUserService>();
+			var authServerId = context.Principal.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+			if (authServerId == null)
+			{
+				throw new Exception("Authentication failed: missing sub claim.");
+			}
+
+			// Get or create the user
+			await userService.GetOrCreateUserAsync(authServerId);
+		}
+	};
 });
 
 builder.Services.AddScoped<UserService>();
