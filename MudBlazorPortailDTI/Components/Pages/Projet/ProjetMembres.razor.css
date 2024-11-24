@@ -1,0 +1,7 @@
+﻿.memberHolder {
+    padding-top: 1rem;
+    padding-left: 1rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}

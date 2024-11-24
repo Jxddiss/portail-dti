@@ -1,0 +1,28 @@
+﻿@page "/projets/{id:int}/membres"
+@using MudBlazorPortailDTI.Components.Projets
+<ContentPage Titre="">
+    <div class="projetContent">
+        
+        <ProjetNavItem/>
+
+        <div class="memberHolder">
+            @for (var i = 0; i < 8; i++)
+            {
+                <MemberItem />
+            }
+        </div>
+    </div>
+
+</ContentPage>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private List<BreadcrumbItem> _itemsTableau = new List<BreadcrumbItem>
+    {
+        new BreadcrumbItem("Acceuil",href:"/"),
+        new BreadcrumbItem("Mes projets",href:null,disabled:true)
+
+    };
+}
