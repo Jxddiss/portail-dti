@@ -14,6 +14,8 @@ namespace MudBlazorPortailDTI.Models
 		[Required]
 		public required DTIUser Auteur { get; set; }
 		public string? UrlVideo { get; set; }
+		public DateTime DateDePublication { get; set; }
+		public int NbVues {  get; set; } = 0;
 		public List<Fichier> Ressources { get; set; } = new List<Fichier>();
 	}
 }
