@@ -29,6 +29,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 });
 
 builder.Services.AddScoped<DTIUserService>();
+builder.Services.AddScoped<EvenementService>();
 
 
 builder.Services.AddAuthentication(options =>

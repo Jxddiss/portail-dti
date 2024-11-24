@@ -1,5 +1,7 @@
 ﻿@page "/evenements"
 @using MudBlazorPortailDTI.Components.Evenements
+@using MudBlazorPortailDTI.Models
+@inject EvenementService evenementService
 
 <PageTitle>Événements</PageTitle>
 
@@ -8,13 +10,20 @@
     <hr />
     <Carousel Titre="À ne pas rater !" />
     <div class="list-evenements">
-        @for (var i = 0; i < 12; i++)
+        @foreach (var evenement in _evenements)
         {
-            <EvenementItem />
+            <EvenementItem Evenement="evenement" />
         }
     </div>
 </ContentPage>
 
 @code {
     private string _searchText = "";
+    
+    private List<Evenement> _evenements = new List<Evenement>();
+    
+    protected override async Task OnInitializedAsync()
+    {
+        _evenements = await evenementService.GetEvenementsAsync();
+    }
 }

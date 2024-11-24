@@ -32,5 +32,11 @@ namespace MudBlazorPortailDTI.Services
 
 			return user;
 		}
+
+		public async Task<DTIUser> GetUserByAuthIdAsync(string? userId)
+		{
+			return await _context.Users
+                .FirstOrDefaultAsync(u => u.AuthServerId == userId);
+		}
 	}
 }

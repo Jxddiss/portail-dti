@@ -39,6 +39,38 @@ namespace MudBlazorPortailDTI.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("MudBlazorPortailDTI.Models.Evenement", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("AuteurId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Tags")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Titre")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UrlImage")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AuteurId");
+
+                    b.ToTable("Evenements");
+                });
+
             modelBuilder.Entity("MudBlazorPortailDTI.Models.Fichier", b =>
                 {
                     b.Property<string>("Id")
@@ -89,6 +121,17 @@ namespace MudBlazorPortailDTI.Migrations
                     b.HasIndex("AuteurId");
 
                     b.ToTable("Tutoriels");
+                });
+
+            modelBuilder.Entity("MudBlazorPortailDTI.Models.Evenement", b =>
+                {
+                    b.HasOne("MudBlazorPortailDTI.Models.DTIUser", "Auteur")
+                        .WithMany()
+                        .HasForeignKey("AuteurId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Auteur");
                 });
 
             modelBuilder.Entity("MudBlazorPortailDTI.Models.Fichier", b =>

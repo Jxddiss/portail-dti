@@ -8,6 +8,7 @@ namespace MudBlazorPortailDTI.Data
         public DbSet<DTIUser> Users { get; set; }
         public DbSet<Fichier> Fichiers { get; set; }
         public DbSet<Tutoriel> Tutoriels { get; set; }
+        public DbSet<Evenement> Evenements { get; set; }
 
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
             : base(options)
