@@ -1,0 +1,35 @@
+﻿.form-container {
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 300px;
+}
+.a-header{
+    background-color : var(--mud-palette-info-lighten);
+    color : var(--mud-palette-dark-text) ;
+}
+.taskCreateContent h2 {
+    margin-bottom: 1rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.taskCreateContent label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #555;
+}
+
+.taskCreateContent input[type="text"],
+.taskCreateContent input[type="date"],
+.taskCreateContent textarea,
+.taskCreateContent select {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}

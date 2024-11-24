@@ -6,3 +6,25 @@
     gap:1rem;
     flex-wrap:wrap;
 }
+.createTask{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 6rem;
+    height: 16.5rem;
+    width: 17rem;
+    background-color: rgba(142, 170, 211, 0.51);
+    border: 4px dashed rgba(92, 145, 225, 0.73);
+    border-radius: 7px;
+}
+.createTask:hover{
+    transition: 0.25s;
+    scale: 1.025;
+    cursor: pointer;
+}
+
+.createTask button{
+    border: none;
+    background-color: transparent;
+    color: rgba(92, 145, 225, 0.73);
+}

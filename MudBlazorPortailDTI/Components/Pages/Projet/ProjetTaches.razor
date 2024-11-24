@@ -9,10 +9,13 @@
     <div class="tacheContent">
         <CustomSearchInput/>
         <div class="tacheHolder">
-            @for (var i = 0; i < 8; i++)
+            @for (var i = 0; i < 7; i++)
             {
                <Task2Item/>
             }
+            <a href="/projets/2/taches/create" class="createTask" id="createTask">
+                <button id="openFichier" class="bi bi-plus-square"></button>
+            </a>
         </div>
     </div>
 </ContentPage>
