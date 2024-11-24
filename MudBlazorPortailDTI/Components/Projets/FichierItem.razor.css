@@ -22,19 +22,25 @@
 }
 
 .folderImgHolder {
+    display: flex;
+    gap: 1rem;
     position: relative;
     z-index: 1;
     top: 17%;
-    left: -25%;
-    height: 3rem;
-    width: 3rem;
-    border: 1px solid black;
-    border-radius: 50%;
+    left: -72%;
 }
 
 .folderImgHolder img {
     height: 3rem;
     width: 3rem;
+    border: 1px solid black;
     object-fit:cover;
     border-radius: 50%;
+}
+.folderImgHolder p{
+    width: max-content;
+    position: absolute;
+    bottom: -51%;
+    left: 98%;
+    color: var(--mud-palette-text-primary);
 }
