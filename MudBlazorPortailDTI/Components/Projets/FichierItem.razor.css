@@ -42,4 +42,5 @@
     position: absolute;
     bottom: -51%;
     left: 98%;
+    color: var(--mud-palette-text-primary);
 }
