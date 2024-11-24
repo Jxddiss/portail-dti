@@ -1,0 +1,58 @@
+﻿@page "/projets/{id:int}/taches/create"
+@using MudBlazorPortailDTI.Components.Projets
+<ContentPage Titre="">
+    <div class="projetContent">
+
+        <ProjetNavItem/>
+
+    </div>
+    <div class="taskCreateContent">
+        <div class="container mt-5">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header a-header">
+                            <h2>Créer une nouvelle tâche</h2>
+                        </div>
+                        <div class="card-body">
+                            <form>
+                                <div class="form-group">
+                                    <label for="title">Titre</label>
+                                    <input type="text" class="form-control" id="title" name="title" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="description">Description</label>
+                                    <textarea class="form-control" id="description" name="description" rows="4" required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="end-date">Date de fin</label>
+                                    <input type="date" class="form-control" id="end-date" name="end-date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tags">Étiquettes</label>
+                                    <select class="form-control" id="tags" name="tags" required>
+                                        <option value="en-cours" class="tag-en-cours">En cours</option>
+                                        <option value="termine" class="tag-termine">Terminé</option>
+                                        <option value="en-retard" class="tag-en-retard">En Retard</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block">Créer</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</ContentPage>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+    private List<BreadcrumbItem> _itemsTableau = new List<BreadcrumbItem>
+    {
+        new BreadcrumbItem("Acceuil",href:"/"),
+        new BreadcrumbItem("Mes projets",href:null,disabled:true)
+
+    };
+}

@@ -1,0 +1,51 @@
+﻿.task {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border-radius: 8px;
+    background-color: var(--mud-palette-drawer-background);
+    box-shadow: 3px 3px 8px 5px rgb(0,0,0,0.1);
+    height: 8rem !important;
+}
+.taskTitle {
+    margin-top:1rem !important;
+    padding-inline: 1rem;
+    font-size:18px;
+}
+.taskType {
+    width: 8rem;
+    text-align: center;
+    color: rgb(43, 143, 56, 0.8);
+    border: 2px solid rgb(43, 143, 56, 0.20);
+    border-radius: 15px;
+}
+.task p {
+    margin: 0;
+}
+.task hr{
+    margin-top: auto;
+}
+.taskInfo {
+    display: flex;
+    justify-content: space-between;
+    padding-inline: 1rem;
+    align-items:center;
+}
+.taskInfo img{
+    height:2rem;
+    width:2rem;
+    border-radius:50%;
+    object-fit:cover;
+}
+.taskFooter{
+    display:flex;
+    justify-content:space-between;
+    padding-inline:1rem;
+    transform:translateY(-0.5rem);
+
+}
+.dateInfo{
+    display:flex;
+    gap:0.5rem;
+}

@@ -1,0 +1,77 @@
+﻿.fichierHolder{
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    height: 30rem;
+    width: 100%;
+    flex-wrap: wrap;
+}
+.createFichier{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 6rem;
+    height: 19rem;
+    width: 14rem;
+    background-color: rgba(142, 170, 211, 0.51);
+    border: 4px dashed rgba(92, 145, 225, 0.73);
+    border-radius: 7px;
+}
+.createFichier:hover{
+    transition: 0.25s;
+    scale: 1.025;
+    cursor: pointer;
+}
+
+.createFichier button{
+    border: none;
+    background-color: transparent;
+    color: rgba(92, 145, 225, 0.73);
+}
+.dialogFichier{
+    padding: 1%;
+    flex-direction: column;
+    align-items: center;
+    height: 32rem;
+    width: 25rem;
+    border: none;
+    border-radius: 7px;
+}
+.closeX{
+    font-size: 1.5rem !important;
+}
+.dialogHeaderFichier{
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+}
+.uploadHolder{
+    margin-top: 2rem;
+    border: 1px solid black;
+    height: 70%;
+    width: 67%;
+    border-radius: 7px;
+}
+.uploadHolder img{
+    height: 100%;
+    width: 100%;
+    border-radius: 7px;
+
+}
+#ajouterFile{
+    margin-top: 1rem;
+    border: none;
+    color: white;
+    background-color: rgba(92, 145, 225, 0.73);
+    border-radius: 7px;
+    font-size: 1rem;
+}
+#ajouterFile:hover{
+    background-color: rgba(92, 145, 225, 0.9);
+    scale: 1.05 ;
+    transition: 0.25s;
+}
+#fileUploadInput{
+    font-size: 1rem;
+}

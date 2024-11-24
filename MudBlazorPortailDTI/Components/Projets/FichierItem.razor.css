@@ -1,0 +1,40 @@
+﻿.folder {
+    text-decoration: none;
+    color: black;
+    display: flex;
+    height: 10rem;
+    width: 10rem;
+    justify-content: center;
+    align-items: center;
+}
+
+.folder:hover {
+    cursor: pointer;
+    transition: 0.25s;
+    scale: 1.1;
+}
+
+
+
+.folder ::deep svg {
+    font-size:6rem;
+    margin-left: 4rem;
+}
+
+.folderImgHolder {
+    position: relative;
+    z-index: 1;
+    top: 17%;
+    left: -25%;
+    height: 3rem;
+    width: 3rem;
+    border: 1px solid black;
+    border-radius: 50%;
+}
+
+.folderImgHolder img {
+    height: 3rem;
+    width: 3rem;
+    object-fit:cover;
+    border-radius: 50%;
+}
