@@ -49,3 +49,12 @@
     display:flex;
     gap:0.5rem;
 }
+#deleteTaskBtnAsync{
+    cursor: pointer;
+    transition: 0.15s ease-in-out;
+    color:var(--mud-palette-error) !important;
+}
+#deleteTaskBtnAsync:hover{
+
+    cursor: pointer;
+}

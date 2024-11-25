@@ -1,6 +1,8 @@
-﻿<div class="fichier">
+﻿@inject IDialogService DialogService
 
-    <button class="deleteFichierBtn bi bi-x"></button>
+<div class="fichier">
+
+    <button @onclick="DeleteFileAsync" class="deleteFichierBtn bi bi-x"></button>
 
     <div class="fichierImg">
         <!--<img src="" alt="">-->
@@ -10,7 +12,7 @@
                style="color: blue"
             >
             </i>
-        <!--
+            <!--
             <i th:case="'docx'"
                class="bi bi-file-earmark-word icon-fichier"
                style="color: blue"
@@ -49,3 +51,10 @@
         </div>
     </div>
 </div>
+
+@code{
+    private Task DeleteFileAsync()
+    {
+        return DialogService.ShowMessageBox("Voulez-vous vraiment supprimer ce fichier ?", "Suppression de fichier", yesText: "Supprimer", cancelText: "Annuler");
+    }
+}

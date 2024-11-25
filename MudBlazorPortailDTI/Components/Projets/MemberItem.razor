@@ -1,4 +1,6 @@
-﻿ <div class="userCard">
+﻿@inject IDialogService DialogService
+
+<div class="userCard">
     <a class="userImgHolder">
         <img src="https://wallpapers.com/images/hd/water-droplet-pictures-x4iddp91y7fqsalq.jpg" alt="test">
     </a>
@@ -9,7 +11,14 @@
         <b>@@AliBaba</b>
         <p>Étudiant</p>
     </div>
-    <div class="optionBtn">
-        <a href="">SUPPRIMER</a>
+    <div @onclick="DeleteFileAsync" class="optionBtn">
+        <a>EXPULSER</a>
     </div>
 </div>
+
+@code{
+    private Task DeleteFileAsync()
+    {
+        return DialogService.ShowMessageBox("Voulez-vous vraiment expulser ce membre du projet?", "Expulsion de membre", yesText: "Expulser", cancelText: "Annuler");
+    }
+}
