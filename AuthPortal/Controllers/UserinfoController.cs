@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using OpenIddict.Abstractions;
 using AuthPortal.Data;
+using Microsoft.EntityFrameworkCore;
 using OpenIddict.Server.AspNetCore;
 using static OpenIddict.Abstractions.OpenIddictConstants;
 using SharedClasses;
@@ -113,6 +114,24 @@ namespace AuthPortal.Controllers
                 }
             }
             return users;
+        }
+        
+        [Authorize(AuthenticationSchemes = OpenIddictValidationAspNetCoreDefaults.AuthenticationScheme)]
+        [HttpGet("~/api/userinfo"), Produces("application/json")]
+        public async Task<ActionResult<List<UserDTO>>> GetAllUsers()
+        {
+	        var users = await _userManager.Users.ToListAsync();
+	        var userDTOs = users.Select(user => new UserDTO
+	        {
+		        Id = user.Id,
+		        UserName = user.UserName ?? "",
+		        Email = user.Email ?? "",
+		        Avatar = user.Avatar,
+		        Nom = user.Nom,
+		        Prénom = user.Prénom
+	        }).ToList();
+
+	        return userDTOs;
         }
     }
 }

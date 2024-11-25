@@ -1,29 +1,42 @@
 ﻿using Microsoft.AspNetCore.SignalR;
+using MudBlazorPortailDTI.Data;
 using MudBlazorPortailDTI.Models;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 
 namespace MudBlazorPortailDTI.Hubs
 {
     public class ChatHub : Hub
     {
-        private static List<UserMessage> _messages = new List<UserMessage>();
+        private readonly ApplicationDbContext _context;
 
-        public async Task SendMessage(string user, string message)
+        public ChatHub(ApplicationDbContext context)
         {
-            var userMessage = new UserMessage
-            {
-                Username = user,
-                Message = message,
-                DateSent = DateTime.Now
-            };
-            _messages.Add(userMessage);
-            await Clients.All.SendAsync("ReceiveMessage", user, message);
+            _context = context;
         }
 
-        public Task<List<UserMessage>> FetchMessages()
+        public async Task SendMessage(string user, string message, string conversationId)
         {
-            return Task.FromResult(_messages);
+            var userMessage = new Message
+            {
+                Content = message,
+                DateSent = DateTime.Now,
+                UserId = user,
+                ConversationId = conversationId
+            };
+
+            _context.Messages.Add(userMessage);
+            await _context.SaveChangesAsync();
+
+            await Clients.All.SendAsync("ReceiveMessage", user, message, conversationId);
+        }
+
+        public async Task<List<Message>> FetchMessages(string conversationId)
+        {
+            return await _context.Messages
+                .Where(m => m.ConversationId == conversationId)
+                .ToListAsync();
         }
     }
 }

@@ -22,6 +22,28 @@ namespace MudBlazorPortailDTI.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("MudBlazorPortailDTI.Models.Conversation", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Utilisateur1Id")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Utilisateur2Id")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Utilisateur1Id");
+
+                    b.HasIndex("Utilisateur2Id");
+
+                    b.ToTable("Conversations");
+                });
+
             modelBuilder.Entity("MudBlazorPortailDTI.Models.DTIUser", b =>
                 {
                     b.Property<string>("Id")
@@ -90,6 +112,101 @@ namespace MudBlazorPortailDTI.Migrations
                     b.ToTable("Fichiers");
                 });
 
+            modelBuilder.Entity("MudBlazorPortailDTI.Models.Message", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ConversationId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("DateSent")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ConversationId");
+
+                    b.ToTable("Messages");
+                });
+
+            modelBuilder.Entity("MudBlazorPortailDTI.Models.Projet", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("AdminId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Cours")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UrlImage")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AdminId");
+
+                    b.ToTable("Projets");
+                });
+
+            modelBuilder.Entity("MudBlazorPortailDTI.Models.Tache", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("AuteurId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime?>("DateFin")
+                        .IsRequired()
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Etat")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ProjetId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Titre")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AuteurId");
+
+                    b.ToTable("Taches");
+                });
+
             modelBuilder.Entity("MudBlazorPortailDTI.Models.Tutoriel", b =>
                 {
                     b.Property<string>("Id")
@@ -123,6 +240,25 @@ namespace MudBlazorPortailDTI.Migrations
                     b.ToTable("Tutoriels");
                 });
 
+            modelBuilder.Entity("MudBlazorPortailDTI.Models.Conversation", b =>
+                {
+                    b.HasOne("MudBlazorPortailDTI.Models.DTIUser", "Utilisateur1")
+                        .WithMany()
+                        .HasForeignKey("Utilisateur1Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("MudBlazorPortailDTI.Models.DTIUser", "Utilisateur2")
+                        .WithMany()
+                        .HasForeignKey("Utilisateur2Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Utilisateur1");
+
+                    b.Navigation("Utilisateur2");
+                });
+
             modelBuilder.Entity("MudBlazorPortailDTI.Models.Evenement", b =>
                 {
                     b.HasOne("MudBlazorPortailDTI.Models.DTIUser", "Auteur")
@@ -141,6 +277,37 @@ namespace MudBlazorPortailDTI.Migrations
                         .HasForeignKey("TutorielId");
                 });
 
+            modelBuilder.Entity("MudBlazorPortailDTI.Models.Message", b =>
+                {
+                    b.HasOne("MudBlazorPortailDTI.Models.Conversation", null)
+                        .WithMany("Messages")
+                        .HasForeignKey("ConversationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("MudBlazorPortailDTI.Models.Projet", b =>
+                {
+                    b.HasOne("MudBlazorPortailDTI.Models.DTIUser", "Admin")
+                        .WithMany()
+                        .HasForeignKey("AdminId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Admin");
+                });
+
+            modelBuilder.Entity("MudBlazorPortailDTI.Models.Tache", b =>
+                {
+                    b.HasOne("MudBlazorPortailDTI.Models.DTIUser", "Auteur")
+                        .WithMany()
+                        .HasForeignKey("AuteurId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Auteur");
+                });
+
             modelBuilder.Entity("MudBlazorPortailDTI.Models.Tutoriel", b =>
                 {
                     b.HasOne("MudBlazorPortailDTI.Models.DTIUser", "Auteur")
@@ -150,6 +317,11 @@ namespace MudBlazorPortailDTI.Migrations
                         .IsRequired();
 
                     b.Navigation("Auteur");
+                });
+
+            modelBuilder.Entity("MudBlazorPortailDTI.Models.Conversation", b =>
+                {
+                    b.Navigation("Messages");
                 });
 
             modelBuilder.Entity("MudBlazorPortailDTI.Models.Tutoriel", b =>

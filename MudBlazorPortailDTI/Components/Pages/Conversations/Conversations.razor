@@ -1,87 +1,102 @@
 ﻿@page "/conversations"
+@using System.Security.Claims
 @using Microsoft.AspNetCore.SignalR.Client
 @using MudBlazorPortailDTI.Models
+@using SharedClasses
 @inject NavigationManager NavigationManager
 @implements IAsyncDisposable
+@inject UserService UserService
+@inject ConversationService ConversationService
+@inject AuthenticationStateProvider AuthenticationStateProvider
 
 <div class="main-page">
     <div class="liste-contact">
-        <!--TEMPORAIRE-->
-        <input @bind="_usernameInput" type="text" placeholder="Nom d'utilisateur" @oninput="OnUsernameInput" readonly="@(isUserReadOnly ? "readonly" : null)" />
-        <button class="btn btn-primary" @onclick="SubmitUsername" disabled="@(string.IsNullOrEmpty(_usernameInput) || isUserReadOnly)">Submit</button><!--FIN TEMPORAIRE-->
-        <div class="contact active mud-ripple">
-            <div class="contact-image">
-                <MudAvatar Style="height:55px; width:55px; font-size:2rem;">
-                    <MudImage Src="https://robohash.org/1" Alt="contact-image"/>
-                </MudAvatar>
-            </div>
-            <div class="contact-info">
-                <div class="contact-name">Nom Prenom</div>
-                <div class="contact-message">Message</div>
-                <span class="last-message-time">4m</span>
-            </div>
-        </div>
-        <!-- Ajoutez d'autres contacts ici -->
-    </div>
-    <div class="current-chat">
-        <div class="current-contact">
-            <div class="current-contact-image">
-                <MudAvatar Style="height:70px; width:70px; font-size:2rem;">
-                    <MudImage Src="https://robohash.org/7" Alt="contact-image" />
-                </MudAvatar>
-            </div>
-            <div class="current-contact-info">
-                <h3 class="current-contact-name">Nom Prenom</h3>
-                <div class="current-contact-status">En ligne</div>
-            </div>
-        </div>
-        <div class="chat-holder">
-            @foreach (var message in _messages)
-            {
-            <div class="chat-item @(message.IsCurrentUser ? "left" : "")">
-                <div class="chat-item-image">
-                    <MudAvatar Style="height:40px; width:40px; font-size:1.5rem;">
-                        <MudImage Src="https://robohash.org/8" Alt="contact-image" />
+        @foreach (var user in _users)
+        {
+            <div class="contact active mud-ripple" @onclick="() => OnUserClick(user)">
+                <div class="contact-image">
+                    <MudAvatar Style="height:55px; width:55px; font-size:2rem;">
+                        <MudImage Src="@user.Avatar" Alt="contact-image"/>
                     </MudAvatar>
                 </div>
-                <div class="chat-item-content">
-                    <div class="chat-item-text">@message.Message</div>
-                    <div class="chat-item-time">@message.DateSent.ToShortTimeString()</div>
+                <div class="contact-info">
+                    <div class="contact-name">@user.Prénom @user.Nom</div>
+                    <div class="contact-message">Message</div>
+                    <span class="last-message-time">4m</span>
                 </div>
             </div>
-            }
-        </div>
-        <div class="input-holder">
-            <MudIconButton Icon="@Lucide.Paperclip.Markup"/>
-            <input @bind="_messageInput" type="text" placeholder="Envoyer un message" />
-            <MudIconButton Icon="@Lucide.Send.Markup" @onclick="Send" Disabled="!isConnected"/>
-        </div>
+        }
     </div>
+    @if (_selectedConversation != null)
+    {
+        <div class="current-chat">
+            <div class="current-contact">
+                <div class="current-contact-image">
+                    <MudAvatar Style="height:70px; width:70px; font-size:2rem;">
+                        <MudImage Src="https://robohash.org/7" Alt="contact-image" />
+                    </MudAvatar>
+                </div>
+                <div class="current-contact-info">
+                    <h3 class="current-contact-name">Nom Prenom</h3>
+                    <div class="current-contact-status">En ligne</div>
+                </div>
+            </div>
+            <div class="chat-holder">
+                @foreach (var message in _messages)
+                {
+                    <div class="chat-item @(message.UserId == _currentUserId ? "left" : "")">
+                        <div class="chat-item-image">
+                            <MudAvatar Style="height:40px; width:40px; font-size:1.5rem;">
+                                <MudImage Src="https://robohash.org/8" Alt="contact-image" />
+                            </MudAvatar>
+                        </div>
+                        <div class="chat-item-content">
+                            <div class="chat-item-text">@message.Content</div>
+                            <div class="chat-item-time">@message.DateSent.ToShortTimeString()</div>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="input-holder">
+                <MudIconButton Icon="@Lucide.Paperclip.Markup"/>
+                <input @bind="_messageInput" type="text" placeholder="Envoyer un message" />
+                <MudIconButton Icon="@Lucide.Send.Markup" @onclick="Send" Disabled="!isConnected"/>
+            </div>
+        </div>
+    }
 </div>
 
 @code {
     private HubConnection _hubConnection;
-    private List<UserMessage> _messages = new();
-    private string _usernameInput;
+    private List<Message> _messages = new();
+    private List<UserDTO> _users = new();
     private string _messageInput;
-    private bool isUserReadOnly = false;
+    private string _currentUserId;
+    private Conversation? _selectedConversation;
 
     public bool isConnected => _hubConnection?.State == HubConnectionState.Connected;
 
-    private void OnUsernameInput(ChangeEventArgs e)
+    protected override async Task OnInitializedAsync()
     {
-        _usernameInput = e.Value.ToString();
-        isUserReadOnly = false;
+        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        var user = authState.User;
+        _currentUserId = user.FindFirst(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
+
+        await LoadUsers();
     }
 
-    private async Task SubmitUsername()
+    private async Task LoadUsers()
     {
-        if (!string.IsNullOrEmpty(_usernameInput))
-        {
-            isUserReadOnly = true;
-            await ConnectToWebSocket();
-            await FetchMessages();
-        }
+        var allUsers = await UserService.GetAllUsers();
+        _users = allUsers.Where(user => user.Id != _currentUserId).ToList();
+        StateHasChanged();
+    }
+
+    private async Task OnUserClick(UserDTO user)
+    {
+        _selectedConversation = await ConversationService.GetOrCreateConversationAsync(_currentUserId, user.Id);
+        await ConnectToWebSocket();
+        await LoadMessages(_selectedConversation.Id);
     }
 
     private async Task ConnectToWebSocket()
@@ -90,10 +105,13 @@
             .WithUrl(NavigationManager.ToAbsoluteUri("/chatHub"))
             .Build();
 
-        _hubConnection.On<string, string>("ReceiveMessage", (user, message) =>
+        _hubConnection.On<string, string, string>("ReceiveMessage", (user, message, conversationId) =>
         {
-            _messages.Add(new UserMessage { Username = user, Message = message, IsCurrentUser = user == _usernameInput, DateSent = DateTime.Now });
-            InvokeAsync(StateHasChanged);
+            if (conversationId == _selectedConversation?.Id)
+            {
+                _messages.Add(new Message { UserId = user, Content = message, DateSent = DateTime.Now, ConversationId = conversationId });
+                InvokeAsync(StateHasChanged);
+            }
         });
 
         _hubConnection.Closed += async (error) =>
@@ -107,41 +125,33 @@
             {
                 Console.WriteLine("Connection closed without error.");
             }
-        await Task.Delay(new Random().Next(0, 5) * 1000);
-        await _hubConnection.StartAsync();
+            await Task.Delay(new Random().Next(0, 5) * 1000);
+            await _hubConnection.StartAsync();
         };
 
-    await _hubConnection.StartAsync();
+        await _hubConnection.StartAsync();
     }
 
-    private async Task FetchMessages()
+    private async Task LoadMessages(string conversationId)
     {
-    var fetchedMessages = await _hubConnection.InvokeAsync<List<UserMessage>>("FetchMessages");
-    _messages = fetchedMessages.Select(m => new UserMessage
-    {
-    Username = m.Username,
-    Message = m.Message,
-    IsCurrentUser = m.Username == _usernameInput,
-    DateSent = m.DateSent
-    }).ToList();
-    InvokeAsync(StateHasChanged);
+        _messages = await _hubConnection.InvokeAsync<List<Message>>("FetchMessages", conversationId);
+        StateHasChanged();
     }
 
     private async Task Send()
     {
-    if (!string.IsNullOrEmpty(_usernameInput) && !string.IsNullOrEmpty(_messageInput))
-    {
-    await _hubConnection.SendAsync("SendMessage", _usernameInput, _messageInput);
-    _messageInput = string.Empty;
-    isUserReadOnly = true;
-    }
+        if (!string.IsNullOrEmpty(_messageInput) && _selectedConversation != null)
+        {
+            await _hubConnection.SendAsync("SendMessage", _currentUserId, _messageInput, _selectedConversation.Id);
+            _messageInput = string.Empty;
+        }
     }
 
     public async ValueTask DisposeAsync()
     {
-    if (_hubConnection is not null)
-    {
-    await _hubConnection.DisposeAsync();
-    }
+        if (_hubConnection is not null)
+        {
+            await _hubConnection.DisposeAsync();
+        }
     }
 }

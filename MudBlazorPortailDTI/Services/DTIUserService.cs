@@ -12,15 +12,16 @@ namespace MudBlazorPortailDTI.Services
 		{
 			_context = context;
 		}
-
+		public async Task<List<DTIUser>> GetAllUsersAsync()
+		{
+			return await _context.Users.ToListAsync();
+		}
 		public async Task<DTIUser> GetOrCreateUserAsync(string authServerId)
 		{
-			// Check if the user exists
 			var user = await _context.Users.FirstOrDefaultAsync(u => u.AuthServerId == authServerId);
 
 			if (user == null)
 			{
-				// User does not exist, create a new one
 				user = new DTIUser
 				{
 					AuthServerId = authServerId

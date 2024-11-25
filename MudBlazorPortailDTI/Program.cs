@@ -42,6 +42,7 @@ builder.Services.AddScoped<DTIUserService>();
 builder.Services.AddScoped<EvenementService>();
 builder.Services.AddScoped<ProjetService>();
 builder.Services.AddScoped<TacheService>();
+builder.Services.AddScoped<ConversationService>();
 
 builder.Services.AddAuthentication(options =>
 {
