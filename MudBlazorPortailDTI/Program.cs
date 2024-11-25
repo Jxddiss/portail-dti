@@ -30,7 +30,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 
 builder.Services.AddScoped<DTIUserService>();
 builder.Services.AddScoped<EvenementService>();
-
+builder.Services.AddScoped<ProjetService>();
 
 builder.Services.AddAuthentication(options =>
 {
