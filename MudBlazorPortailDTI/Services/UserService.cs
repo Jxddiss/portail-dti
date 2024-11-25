@@ -23,6 +23,33 @@ namespace MudBlazorPortailDTI.Services
             _logger = logger;
             _httpContextAccessor = httpContextAccessor;
         }
+        public async Task<List<UserDTO?>> GetAllUsers()
+        {
+            var token = await GetToken();
+            if (token == null)
+            {
+                _logger.LogError("Token is null");
+                return new List<UserDTO?>();
+            }
+
+            _httpClient.DefaultRequestHeaders.Authorization =
+                new AuthenticationHeaderValue("Bearer", token);
+
+            var response = await _httpClient.GetAsync("api/userinfo");
+            if (!response.IsSuccessStatusCode)
+            {
+                _logger.LogError("Error fetching all users, status code : {statusCode}", response.StatusCode);
+                return new List<UserDTO?>();
+            }
+
+            var users = await response.Content.ReadFromJsonAsync<List<UserDTO>>();
+            if (users != null)
+            {
+                return users;
+            }
+
+            return new List<UserDTO?>();
+        }
 
         public async Task<UserDTO?> GetUserInfo(string userId)
         {

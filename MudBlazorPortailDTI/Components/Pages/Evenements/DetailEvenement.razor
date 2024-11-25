@@ -1,33 +1,47 @@
-﻿@page "/evenements/{id:int}"
+﻿@page "/evenements/{id}"
 @using MudBlazorPortailDTI.Components.Evenements
+@using MudBlazorPortailDTI.Models
+@using SharedClasses
+@inject EvenementService evenementService
+@inject UserService UserService
 
 <ContentPage Titre="GameJam">
     <div class="detailContainer">
-        <img src="https://miro.medium.com/v2/resize:fit:1400/1*f7LmgGp95hZR9X7314qGcg.png" />
-        <h2>Summer Game Jam 2024 Édition Rosemont!</h2>
+        <img src="@_evenement.UrlImage" />
+        <h2>@_evenement.Titre</h2>
         <div class="evenementInfo">
             <ul>
-                <li>Eric Dufour</li>
+                <li>@_auteurDto?.Prénom @_auteurDto?.Nom</li>
                 <span></span>
                 <li>23 octobre 2024</li>
             </ul>
         </div>
         <div class="detailInfo">
             <div class="tagHolder">
-                <p>GameJam</p>
-                <p>Compétition</p>
+                @foreach(var tag in _evenement.Tags)
+                {
+                    <p>@tag</p>
+                }
             </div>
             <p>
-                Participez au tout premier GameJam du Collège de Rosemont en partenariat avec Unity ! Cet événement unique se déroulera le 28 octobre 2024, au local B-123, et accueillera des passionnés de jeux vidéo et de développement de tous niveaux. Que vous soyez étudiant en informatique, en design, ou simplement un amateur de jeux, cette journée intense vous permettra de collaborer en équipe pour créer un jeu original en moins de 24 heures, avec l'appui de mentors expérimentés.
-                <br /> <br />
-                Au programme : brainstorming, développement, et présentation des projets devant un jury composé de professeurs et de professionnels d'Unity. De nombreux prix sont à gagner, ainsi que la chance de voir votre jeu exposé lors des événements futurs du collège. Venez relever le défi et laissez libre cours à votre créativité dans une ambiance conviviale et stimulante !
+                @_evenement.Description
             </p>
         </div>
     </div>
 </ContentPage>
 
 @code {
-    [Parameter]
-    public int Id { get; set; }
-
+    [Parameter] public string? Id { get; set; }
+    private Evenement _evenement = new Evenement();
+    private UserDTO? _auteurDto;
+    
+    protected override async Task OnInitializedAsync()
+    {
+        _evenement = await evenementService.GetEvenementByIdAsync(Id);
+        if (_evenement.Auteur?.AuthServerId != null)
+        {
+            _auteurDto = await UserService.GetUserInfo(_evenement.Auteur.AuthServerId);
+        }
+    }
+    
 }
