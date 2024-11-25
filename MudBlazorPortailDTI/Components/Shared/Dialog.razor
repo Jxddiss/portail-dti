@@ -1,0 +1,53 @@
+﻿<MudDialog Style="height: 32rem; width: 24rem">
+    <TitleContent>
+        Creation d'un projet
+    </TitleContent>
+    <DialogContent>
+        <MudForm>
+            <MudImage Src="@imageUrl" Alt="Uploaded Image" Style="border:3px dotted rgb(0,0,0,0.15); object-fit: cover; height: 130px; width: 130px; border-radius: 5px; margin-bottom: 0.5rem" />
+            <MudFileUpload T="IBrowserFile" Accept=".png, .jpg" FilesChanged="UploadFiles" MaximumFileCount="1">
+                <ActivatorContent>
+                    <MudButton Variant="Variant.Filled"
+                               Color="Color.Primary"
+                               StartIcon="@Icons.Material.Filled.CloudUpload">
+                        Ajouter une image
+                    </MudButton>
+                </ActivatorContent>
+            </MudFileUpload>
+            <MudSelect Style="margin-top: 1rem" Label="Cours" @bind-Value="selectedCourse">
+                <MudSelectItem Value="1">Cours 1</MudSelectItem>
+                <MudSelectItem Value="2">Cours 2</MudSelectItem>
+                <MudSelectItem Value="3">Cours 3</MudSelectItem>
+            </MudSelect>
+            <MudTextField Style="margin-top: 1.5rem" Label="Titre" @bind-Value="projectTitle"/>
+            <MudTextField Style="margin-top: 1rem" Label="Description" @bind-Value="projectDescription" TextArea="true"/>
+        </MudForm>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Annuler</MudButton>
+        <MudButton Color="Color.Primary" OnClick="Submit">Confirmer</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter]
+    private MudDialogInstance MudDialog { get; set; }
+
+    private int selectedCourse;
+    private string projectTitle;
+    private string projectDescription;
+
+    private void Submit() => MudDialog.Close(DialogResult.Ok(new { selectedCourse, projectTitle, projectDescription }));
+
+    private void Cancel() => MudDialog.Cancel();
+    
+    IList<IBrowserFile> files = new List<IBrowserFile>();
+    private string imageUrl="https://cdn-icons-png.flaticon.com/512/4503/4503859.png";
+    private async Task UploadFiles(IBrowserFile file)
+    {
+        files.Add(file);
+        var buffer = new byte[file.Size];
+        await file.OpenReadStream().ReadAsync(buffer);
+        imageUrl = $"data:{file.ContentType};base64,{Convert.ToBase64String(buffer)}";
+    }
+}

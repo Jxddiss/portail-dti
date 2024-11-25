@@ -1,4 +1,6 @@
-﻿<div class="tacheCard mud-ripple" style="transform: translate(0px); translate: none; rotate: none; scale: none; filter: blur(0px); opacity: 1;">
+﻿@inject IDialogService DialogService
+
+<div class="tacheCard mud-ripple" style="transform: translate(0px); translate: none; rotate: none; scale: none; filter: blur(0px); opacity: 1;">
     <a class="tacheCardHeader">
         <div class="d-flex align-item-center justify-content-between">
             <h4>Ajout de spring security</h4>
@@ -17,11 +19,14 @@
             <b>Ali</b>
         </div>
         <div class="tacheOptionsRight">
-            <a href="/groupe/group-tache/1/3" class="tacheCardFooterRightBtn"><i class="bi bi-trash"></i></a>
+            <a @onclick="DeleteFileAsync" class="tacheCardFooterRightBtn"><i class="bi bi-trash"></i></a>
         </div>
     </div>
 </div>
 
-@code {
-
+@code{
+    private Task DeleteFileAsync()
+    {
+        return DialogService.ShowMessageBox("Voulez-vous vraiment supprimer cette tâche ?", "Suppression de tâche", yesText: "Supprimer", cancelText: "Annuler");
+    }
 }

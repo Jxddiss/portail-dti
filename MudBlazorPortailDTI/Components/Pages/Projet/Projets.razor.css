@@ -1,7 +1,20 @@
 ﻿.projetsContent{
     display:flex;
-    flex-direction:column;
+    flex-direction: column;
     width:100%;
+}
+.projetHeader{
+    display:flex;
+    justify-content: space-between;
+    align-content: end;
+    align-items: end;
+    width:100%;
+    margin-bottom: 1rem;
+}
+.projetHeader button{
+    width: 5rem;
+    height: 2rem;
+    
 }
 .projetsContent h4{
     font-size:20px;
@@ -10,8 +23,7 @@
     margin-top:2rem;
 }
 .projetsContent select {
-    width: 20%;
-    margin-bottom: 1rem;
+    width: 100%;
     border: 1.5px solid rgb(0,0,0,0.35);
     padding-inline:0.5rem;
     padding-block:0.35rem;
