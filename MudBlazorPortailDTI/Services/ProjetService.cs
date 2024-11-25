@@ -8,7 +8,6 @@ namespace MudBlazorPortailDTI.Services
     {
         private readonly ApplicationDbContext _context;
         
-        
         public ProjetService(ApplicationDbContext context)
         {
             _context = context;
