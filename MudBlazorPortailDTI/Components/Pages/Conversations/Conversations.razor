@@ -33,21 +33,21 @@
             <div class="current-contact">
                 <div class="current-contact-image">
                     <MudAvatar Style="height:70px; width:70px; font-size:2rem;">
-                        <MudImage Src="https://robohash.org/7" Alt="contact-image" />
+                        <MudImage Src="@_selectedUser.Avatar" Alt="contact-image" />
                     </MudAvatar>
                 </div>
                 <div class="current-contact-info">
-                    <h3 class="current-contact-name">Nom Prenom</h3>
+                    <h3 class="current-contact-name">@_selectedUser.Prénom @_selectedUser.Nom</h3>
                     <div class="current-contact-status">En ligne</div>
                 </div>
             </div>
             <div class="chat-holder">
                 @foreach (var message in _messages)
                 {
-                    <div class="chat-item @(message.UserId == _currentUserId ? "left" : "")">
+                    <div class="chat-item @(message.UserId == _userDTO.Id ? "left" : "")">
                         <div class="chat-item-image">
                             <MudAvatar Style="height:40px; width:40px; font-size:1.5rem;">
-                                <MudImage Src="https://robohash.org/8" Alt="contact-image" />
+                                <MudImage Src="@(message.UserId == _userDTO.Id ? _userDTO.Avatar : _selectedUser.Avatar)" Alt="contact-image" />
                             </MudAvatar>
                         </div>
                         <div class="chat-item-content">
@@ -71,30 +71,52 @@
     private List<Message> _messages = new();
     private List<UserDTO> _users = new();
     private string _messageInput;
-    private string _currentUserId;
     private Conversation? _selectedConversation;
+    private UserDTO _selectedUser;
+
+    private UserDTO _userDTO = new UserDTO()
+    {
+        Id = "1",
+        UserName = "@1875595",
+        Email = "1875595@crosemont.qc.ca",
+        Avatar = "https://robohash.org/teddy",
+        Prénom = "Teddy",
+        Nom = "Cabrel"
+    };
+    private ClaimsPrincipal _user;
+    private bool _isAuthentified = false;
 
     public bool isConnected => _hubConnection?.State == HubConnectionState.Connected;
 
     protected override async Task OnInitializedAsync()
     {
         var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
-        var user = authState.User;
-        _currentUserId = user.FindFirst(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
-
+        _user  = authState.User;
+        _isAuthentified = _user.Identity?.IsAuthenticated ?? false;
+        if (_isAuthentified)
+        {
+            var claims = _user.Claims;
+            _userDTO.Id = claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
+            _userDTO.UserName = claims.FirstOrDefault(c => c.Type == ClaimTypes.Name)?.Value;
+            _userDTO.Email = claims.FirstOrDefault(c => c.Type == ClaimTypes.Email)?.Value;
+            _userDTO.Avatar = claims.FirstOrDefault(c => c.Type == "picture")?.Value;
+            _userDTO.Prénom = claims.FirstOrDefault(c => c.Type == "given_name")?.Value;
+            _userDTO.Nom = claims.FirstOrDefault(c => c.Type == "family_name")?.Value;
+        }
         await LoadUsers();
     }
 
     private async Task LoadUsers()
     {
         var allUsers = await UserService.GetAllUsers();
-        _users = allUsers.Where(user => user.Id != _currentUserId).ToList();
+        _users = allUsers.Where(user => user.Id != _userDTO.Id).ToList();
         StateHasChanged();
     }
 
     private async Task OnUserClick(UserDTO user)
     {
-        _selectedConversation = await ConversationService.GetOrCreateConversationAsync(_currentUserId, user.Id);
+        _selectedConversation = await ConversationService.GetOrCreateConversationAsync(_userDTO.Id, user.Id);
+        _selectedUser = user;
         await ConnectToWebSocket();
         await LoadMessages(_selectedConversation.Id);
     }
@@ -135,6 +157,7 @@
     private async Task LoadMessages(string conversationId)
     {
         _messages = await _hubConnection.InvokeAsync<List<Message>>("FetchMessages", conversationId);
+        _messages.Reverse();
         StateHasChanged();
     }
 
@@ -142,7 +165,7 @@
     {
         if (!string.IsNullOrEmpty(_messageInput) && _selectedConversation != null)
         {
-            await _hubConnection.SendAsync("SendMessage", _currentUserId, _messageInput, _selectedConversation.Id);
+            await _hubConnection.SendAsync("SendMessage", _userDTO.Id, _messageInput, _selectedConversation.Id);
             _messageInput = string.Empty;
         }
     }
