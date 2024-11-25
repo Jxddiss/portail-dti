@@ -1,11 +1,18 @@
 ﻿@page "/conversations"
+@using Microsoft.AspNetCore.SignalR.Client
+@using MudBlazorPortailDTI.Models
+@inject NavigationManager NavigationManager
+@implements IAsyncDisposable
 
 <div class="main-page">
     <div class="liste-contact">
+        <!--TEMPORAIRE-->
+        <input @bind="_usernameInput" type="text" placeholder="Nom d'utilisateur" @oninput="OnUsernameInput" readonly="@(isUserReadOnly ? "readonly" : null)" />
+        <button class="btn btn-primary" @onclick="SubmitUsername" disabled="@(string.IsNullOrEmpty(_usernameInput) || isUserReadOnly)">Submit</button><!--FIN TEMPORAIRE-->
         <div class="contact active mud-ripple">
             <div class="contact-image">
                 <MudAvatar Style="height:55px; width:55px; font-size:2rem;">
-                    <MudImage Src="https://robohash.org/1" Alt="contact-image"  />
+                    <MudImage Src="https://robohash.org/1" Alt="contact-image"/>
                 </MudAvatar>
             </div>
             <div class="contact-info">
@@ -14,61 +21,7 @@
                 <span class="last-message-time">4m</span>
             </div>
         </div>
-        <div class="contact mud-ripple">
-            <div class="contact-image">
-                <MudAvatar Style="height:55px; width:55px; font-size:2rem;">
-                    <MudImage Src="https://robohash.org/2" Alt="contact-image" />
-                </MudAvatar>
-            </div>
-            <div class="contact-info">
-                <div class="contact-name">Nom Prenom</div>
-                <div class="contact-message">Message</div>
-            </div>
-        </div> 
-        <div class="contact mud-ripple">
-            <div class="contact-image">
-                <MudAvatar Style="height:55px; width:55px; font-size:2rem;">
-                    <MudImage Src="https://robohash.org/3" Alt="contact-image" />
-                </MudAvatar>
-            </div>
-            <div class="contact-info">
-                <div class="contact-name">Nom Prenom</div>
-                <div class="contact-message">Message</div>
-            </div>
-        </div>
-        <div class="contact mud-ripple">
-            <div class="contact-image">
-                <MudAvatar Style="height:55px; width:55px; font-size:2rem;">
-                    <MudImage Src="https://robohash.org/4" Alt="contact-image" />
-                </MudAvatar>
-            </div>
-            <div class="contact-info">
-                <div class="contact-name">Nom Prenom</div>
-                <div class="contact-message">Message</div>
-            </div>
-        </div>
-        <div class="contact mud-ripple">
-            <div class="contact-image">
-                <MudAvatar Style="height:55px; width:55px; font-size:2rem;">
-                    <MudImage Src="https://robohash.org/5" Alt="contact-image" />
-                </MudAvatar>
-            </div>
-            <div class="contact-info">
-                <div class="contact-name">Nom Prenom</div>
-                <div class="contact-message">Message</div>
-            </div>
-        </div>
-        <div class="contact mud-ripple">
-            <div class="contact-image">
-                <MudAvatar Style="height:55px; width:55px; font-size:2rem;">
-                    <MudImage Src="https://robohash.org/6" Alt="contact-image" />
-                </MudAvatar>
-            </div>
-            <div class="contact-info">
-                <div class="contact-name">Nom Prenom</div>
-                <div class="contact-message">Message</div>
-            </div>
-        </div>
+        <!-- Ajoutez d'autres contacts ici -->
     </div>
     <div class="current-chat">
         <div class="current-contact">
@@ -83,59 +36,112 @@
             </div>
         </div>
         <div class="chat-holder">
-            <div class="chat-item left">
+            @foreach (var message in _messages)
+            {
+            <div class="chat-item @(message.IsCurrentUser ? "left" : "")">
                 <div class="chat-item-image">
                     <MudAvatar Style="height:40px; width:40px; font-size:1.5rem;">
                         <MudImage Src="https://robohash.org/8" Alt="contact-image" />
                     </MudAvatar>
                 </div>
                 <div class="chat-item-content">
-                    <div class="chat-item-text">J’ai une question concernant la feuille de temps pour le tutorat</div>
-                    <div class="chat-item-time">4m</div>
+                    <div class="chat-item-text">@message.Message</div>
+                    <div class="chat-item-time">@message.DateSent.ToShortTimeString()</div>
                 </div>
             </div>
-            <div class="chat-item">
-                <div class="chat-item-image">
-                    <MudAvatar Style="height:40px; width:40px; font-size:1.5rem;">
-                        <MudImage Src="https://robohash.org/8" Alt="contact-image" />
-                    </MudAvatar>
-                </div>
-                <div class="chat-item-content">
-                    <div class="chat-item-text">J’ai aidé 4 étudiants cette semaine, la plupart avait besoin d’aide en application native. Teddy m’a prit un bon 4 heures pour l’aider...</div>
-                    <div class="chat-item-time">4m</div>
-                </div>
-            </div>
-            <div class="chat-item left">
-                <div class="chat-item-image">
-                    <MudAvatar Style="height:40px; width:40px; font-size:1.5rem;">
-                        <MudImage Src="https://robohash.org/8" Alt="contact-image" />
-                    </MudAvatar>
-                </div>
-                <div class="chat-item-content">
-                    <div class="chat-item-text">Il faut juste que tu remplis le document word avec les noms des étudiants que t’as aidé et le nombre d’heure</div>
-                    <div class="chat-item-time">4m</div>
-                </div>
-            </div>
-            <div class="chat-item left">
-                <div class="chat-item-image">
-                    <MudAvatar Style="height:40px; width:40px; font-size:1.5rem;">
-                        <MudImage Src="https://robohash.org/8" Alt="contact-image" />
-                    </MudAvatar>
-                </div>
-                <div class="chat-item-content">
-                    <div class="chat-item-text">Message</div>
-                    <div class="chat-item-time">4m</div>
-                </div>
-            </div>
+            }
         </div>
         <div class="input-holder">
             <MudIconButton Icon="@Lucide.Paperclip.Markup"/>
-            <input type="text" @bind-value="_nextChat" />
-            <MudIconButton Icon="@Lucide.Send.Markup" />
+            <input @bind="_messageInput" type="text" placeholder="Envoyer un message" />
+            <MudIconButton Icon="@Lucide.Send.Markup" @onclick="Send" Disabled="!isConnected"/>
         </div>
     </div>
 </div>
 
 @code {
-    private string _nextChat;
+    private HubConnection _hubConnection;
+    private List<UserMessage> _messages = new();
+    private string _usernameInput;
+    private string _messageInput;
+    private bool isUserReadOnly = false;
+
+    public bool isConnected => _hubConnection?.State == HubConnectionState.Connected;
+
+    private void OnUsernameInput(ChangeEventArgs e)
+    {
+        _usernameInput = e.Value.ToString();
+        isUserReadOnly = false;
+    }
+
+    private async Task SubmitUsername()
+    {
+        if (!string.IsNullOrEmpty(_usernameInput))
+        {
+            isUserReadOnly = true;
+            await ConnectToWebSocket();
+            await FetchMessages();
+        }
+    }
+
+    private async Task ConnectToWebSocket()
+    {
+        _hubConnection = new HubConnectionBuilder()
+            .WithUrl(NavigationManager.ToAbsoluteUri("/chatHub"))
+            .Build();
+
+        _hubConnection.On<string, string>("ReceiveMessage", (user, message) =>
+        {
+            _messages.Add(new UserMessage { Username = user, Message = message, IsCurrentUser = user == _usernameInput, DateSent = DateTime.Now });
+            InvokeAsync(StateHasChanged);
+        });
+
+        _hubConnection.Closed += async (error) =>
+        {
+            if (error != null)
+            {
+                Console.WriteLine($"Connection closed with error: {error.Message}");
+                Console.WriteLine($"Error details: {error.StackTrace}");
+            }
+            else
+            {
+                Console.WriteLine("Connection closed without error.");
+            }
+        await Task.Delay(new Random().Next(0, 5) * 1000);
+        await _hubConnection.StartAsync();
+        };
+
+    await _hubConnection.StartAsync();
+    }
+
+    private async Task FetchMessages()
+    {
+    var fetchedMessages = await _hubConnection.InvokeAsync<List<UserMessage>>("FetchMessages");
+    _messages = fetchedMessages.Select(m => new UserMessage
+    {
+    Username = m.Username,
+    Message = m.Message,
+    IsCurrentUser = m.Username == _usernameInput,
+    DateSent = m.DateSent
+    }).ToList();
+    InvokeAsync(StateHasChanged);
+    }
+
+    private async Task Send()
+    {
+    if (!string.IsNullOrEmpty(_usernameInput) && !string.IsNullOrEmpty(_messageInput))
+    {
+    await _hubConnection.SendAsync("SendMessage", _usernameInput, _messageInput);
+    _messageInput = string.Empty;
+    isUserReadOnly = true;
+    }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+    if (_hubConnection is not null)
+    {
+    await _hubConnection.DisposeAsync();
+    }
+    }
 }

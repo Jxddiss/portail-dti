@@ -8,7 +8,7 @@ using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using Microsoft.AspNetCore.Authentication;
 using MudBlazorPortailDTI.Services;
 using System.Security.Claims;
-
+using MudBlazorPortailDTI.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,10 +18,20 @@ builder.Services.AddLocalization();
 builder.Services.AddControllers();
 builder.Services.AddHttpContextAccessor();
 
+//Pour tout ce qui est bug
+builder.Logging.ClearProviders();
+builder.Logging.AddConsole();
+builder.Logging.SetMinimumLevel(LogLevel.Debug);
+
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
+builder.Services.AddSignalR(options =>
+{
+    options.MaximumReceiveMessageSize = 32 * 1024;
+    options.EnableDetailedErrors = true;
+});
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
 {
@@ -53,22 +63,22 @@ builder.Services.AddAuthentication(options =>
     options.Scope.Add("offline_access");
     options.GetClaimsFromUserInfoEndpoint = true;
     options.ClaimActions.MapJsonKey("picture", "picture");
-	options.Events = new OpenIdConnectEvents
-	{
-		OnTokenValidated = async context =>
-		{
-			var userService = context.HttpContext.RequestServices.GetRequiredService<DTIUserService>();
-			var authServerId = context.Principal.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+    options.Events = new OpenIdConnectEvents
+    {
+        OnTokenValidated = async context =>
+        {
+            var userService = context.HttpContext.RequestServices.GetRequiredService<DTIUserService>();
+            var authServerId = context.Principal.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
-			if (authServerId == null)
-			{
-				throw new Exception("Authentication failed: missing sub claim.");
-			}
+            if (authServerId == null)
+            {
+                throw new Exception("Authentication failed: missing sub claim.");
+            }
 
-			// Get or create the user
-			await userService.GetOrCreateUserAsync(authServerId);
-		}
-	};
+            // Get or create the user
+            await userService.GetOrCreateUserAsync(authServerId);
+        }
+    };
 });
 
 builder.Services.AddScoped<UserService>();
@@ -82,7 +92,7 @@ builder.Services.AddMemoryCache();
 
 var app = builder.Build();
 
-string[] supportedCultures = ["en-US", "fr-CA"];
+string[] supportedCultures = { "en-US", "fr-CA" };
 var localizationOptions = new RequestLocalizationOptions()
     .SetDefaultCulture(supportedCultures[1])
     .AddSupportedCultures(supportedCultures)
@@ -101,7 +111,6 @@ using (var scope = app.Services.CreateScope())
     // dbContext.Database.Migrate();  // Uncomment this if you're using migrations
 }
 
-
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
@@ -113,11 +122,19 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseStaticFiles();
+
+app.UseRouting();
+
+app.UseAuthentication();
+app.UseAuthorization();
+
 app.UseAntiforgery();
 
 app.MapControllers();
-
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
+
+app.MapHub<ChatHub>("/chatHub");
+
 
 app.Run();
