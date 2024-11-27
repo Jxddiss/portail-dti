@@ -1,6 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using ServiceEcole.Models;
-using SharedClasses;
+using System;
+using System.Linq;
+using System.Collections.Generic;
 
 namespace ServiceEcole.Data
 {
@@ -26,7 +29,9 @@ namespace ServiceEcole.Data
                         new Classe
                         {
                             Id = Guid.NewGuid().ToString(),
-                            Professeur = new UserDTO { Id = Guid.NewGuid().ToString(), Nom = "LaFrance", Prénom = "Patrick", Avatar = "default.png", Email = "patrick.lafrance@example.com", UserName = "patrick.lafrance" }
+                            ProfesseurId = "1",
+                            Groupe = "1",
+                            StudentIds = new List<string> { "1", "2" }
                         }
                     }
                 };
@@ -41,7 +46,9 @@ namespace ServiceEcole.Data
                         new Classe
                         {
                             Id = Guid.NewGuid().ToString(),
-                            Professeur = new UserDTO { Id = Guid.NewGuid().ToString(), Nom = "Anoual", Prénom = "Hinde", Avatar = "default.png", Email = "hinde.anoual@example.com", UserName = "hinde.anoual" }
+                            ProfesseurId = "2",
+                            Groupe = "2",
+                            StudentIds = new List<string> { "3", "4" }
                         }
                     }
                 };
@@ -56,7 +63,9 @@ namespace ServiceEcole.Data
                         new Classe
                         {
                             Id = Guid.NewGuid().ToString(),
-                            Professeur = new UserDTO { Id = Guid.NewGuid().ToString(), Nom = "Burns", Prénom = "Anne-Marie", Avatar = "default.png", Email = "anne-marie.burns@example.com", UserName = "anne-marie.burns" }
+                            ProfesseurId = "3",
+                            Groupe = "3",
+                            StudentIds = new List<string> { "5", "6" }
                         }
                     }
                 };

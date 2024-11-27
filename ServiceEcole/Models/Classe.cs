@@ -11,10 +11,11 @@ namespace ServiceEcole.Models
         public string CoursId { get; set; }
         [ForeignKey("CoursId")]
         public Cours Cours { get; set; }
-        public UserDTO Professeur { get; set; }
-        public List<UserDTO> Students { get; set; }
-        public List<AnnonceDTO> Annonces { get; set; }
-        public List<RemiseDTO> Remises { get; set; }
-        public List<FichierDTO> Documents { get; set; }
+        public string ProfesseurId { get; set; }
+        public string Groupe { get; set; }
+        public List<string> StudentIds { get; set; } = new List<string>();
+        public List<AnnonceDTO> Annonces { get; set; } = new List<AnnonceDTO>();
+        public List<RemiseDTO> Remises { get; set; } = new List<RemiseDTO>();
+        public List<FichierDTO> Documents { get; set; } = new List<FichierDTO>();
     }
 }

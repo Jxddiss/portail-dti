@@ -43,6 +43,8 @@ builder.Services.AddScoped<EvenementService>();
 builder.Services.AddScoped<ProjetService>();
 builder.Services.AddScoped<TacheService>();
 builder.Services.AddScoped<ConversationService>();
+builder.Services.AddScoped<CoursService>();
+builder.Services.AddScoped<ClasseService>();
 
 builder.Services.AddAuthentication(options =>
 {
