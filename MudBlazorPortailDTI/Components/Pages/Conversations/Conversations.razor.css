@@ -20,6 +20,7 @@
     gap: 1em;
     padding: 0.5em;
     border-radius: var(--mud-default-borderradius);
+    min-height: fit-content;
 }
 
 .contact.active {

@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Authentication;
 using MudBlazorPortailDTI.Services;
 using System.Security.Claims;
 using MudBlazorPortailDTI.Hubs;
+using MudBlazorPortailDTI;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -92,6 +93,8 @@ builder.Services.AddHttpClient<UserService>(client =>
 });
 
 builder.Services.AddMemoryCache();
+
+builder.Services.AddHostedService<Worker>();
 
 var app = builder.Build();
 

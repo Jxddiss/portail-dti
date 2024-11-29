@@ -273,8 +273,6 @@ namespace AuthPortal
 			}
 		}
 
-
-
 		public Task StopAsync(CancellationToken cancellationToken) => Task.CompletedTask;
 	}
 }
