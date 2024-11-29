@@ -12,8 +12,8 @@ using ServiceEcole.Data;
 namespace ServiceEcole.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20241127003049_RemoveUserDTO")]
-    partial class RemoveUserDTO
+    [Migration("20241129020928_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -34,7 +34,15 @@ namespace ServiceEcole.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<string>("Groupe")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("ProfesseurId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.PrimitiveCollection<string>("StudentIds")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -141,41 +149,6 @@ namespace ServiceEcole.Migrations
                     b.ToTable("RemiseDTO");
                 });
 
-            modelBuilder.Entity("SharedClasses.UserDTO", b =>
-                {
-                    b.Property<string>("Id")
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<string>("Avatar")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("ClasseId")
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<string>("Email")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Nom")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Prénom")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("UserName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ClasseId");
-
-                    b.ToTable("UserDTO");
-                });
-
             modelBuilder.Entity("ServiceEcole.Models.Classe", b =>
                 {
                     b.HasOne("ServiceEcole.Models.Cours", "Cours")
@@ -212,13 +185,6 @@ namespace ServiceEcole.Migrations
                         .HasForeignKey("ClasseId");
                 });
 
-            modelBuilder.Entity("SharedClasses.UserDTO", b =>
-                {
-                    b.HasOne("ServiceEcole.Models.Classe", null)
-                        .WithMany("Students")
-                        .HasForeignKey("ClasseId");
-                });
-
             modelBuilder.Entity("ServiceEcole.Models.Classe", b =>
                 {
                     b.Navigation("Annonces");
@@ -226,8 +192,6 @@ namespace ServiceEcole.Migrations
                     b.Navigation("Documents");
 
                     b.Navigation("Remises");
-
-                    b.Navigation("Students");
                 });
 
             modelBuilder.Entity("ServiceEcole.Models.Cours", b =>
