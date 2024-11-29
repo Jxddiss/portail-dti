@@ -85,6 +85,9 @@ builder.Services.AddCors(options =>
 
         policy.WithOrigins("http://localhost:3000")
             .AllowAnyHeader();
+
+        policy.WithOrigins("https://localhost:7241")
+            .AllowAnyHeader();
     });
 });
 

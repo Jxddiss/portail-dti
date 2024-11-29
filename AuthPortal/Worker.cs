@@ -162,6 +162,7 @@ namespace AuthPortal
             {
                 ClientId = "apitutorat",
                 ClientSecret = "901564A5-E7FE-42CB-B10D-61EF6A8F3654",
+                ConsentType = ConsentTypes.Explicit,
                 DisplayName = "Tutorat API",
                 RedirectUris =
             {
@@ -173,8 +174,6 @@ namespace AuthPortal
             },
                 Permissions =
             {
-                Permissions.Endpoints.Introspection,
-                Permissions.GrantTypes.ClientCredentials,
                 Permissions.Endpoints.Authorization,
                 Permissions.Endpoints.Logout,
                 Permissions.Endpoints.Token,
