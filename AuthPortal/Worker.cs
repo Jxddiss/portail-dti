@@ -161,19 +161,28 @@ namespace AuthPortal
             await manager.CreateAsync(new OpenIddictApplicationDescriptor
             {
                 ClientId = "apitutorat",
+                ClientSecret = "901564A5-E7FE-42CB-B10D-61EF6A8F3654",
                 DisplayName = "Tutorat API",
                 RedirectUris =
             {
-                new Uri("http://localhost:7241/")
+                new Uri("https://localhost:7241/swagger/oauth2-redirect.html")
             },
                 PostLogoutRedirectUris =
             {
-                new Uri("http://localhost:7241/")
+                new Uri("https://localhost:7241/ressources")
             },
                 Permissions =
             {
                 Permissions.Endpoints.Introspection,
                 Permissions.GrantTypes.ClientCredentials,
+                Permissions.Endpoints.Authorization,
+                Permissions.Endpoints.Logout,
+                Permissions.Endpoints.Token,
+                Permissions.GrantTypes.AuthorizationCode,
+                Permissions.ResponseTypes.Code,
+                Permissions.Scopes.Email,
+                Permissions.Scopes.Profile,
+                Permissions.Scopes.Roles,
                 "scp:apitutorat"
             }
             });
