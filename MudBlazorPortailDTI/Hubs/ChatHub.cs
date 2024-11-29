@@ -4,6 +4,7 @@ using MudBlazorPortailDTI.Models;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
+using MudBlazor;
 
 namespace MudBlazorPortailDTI.Hubs
 {
@@ -36,6 +37,7 @@ namespace MudBlazorPortailDTI.Hubs
         {
             return await _context.Messages
                 .Where(m => m.ConversationId == conversationId)
+                .OrderByDescending(m => m.DateSent)
                 .ToListAsync();
         }
     }
