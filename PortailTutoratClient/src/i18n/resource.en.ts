@@ -3,6 +3,7 @@ export default {
     menu: 'Menu',
     my_space: 'My space',
     my_appointments: 'My appointments',
+    appointmentsCreation: 'Create an appointment',
     my_hours: 'My hours',
     tutor_center: 'Tutor Center',
     explore_requests: 'Explore requests',

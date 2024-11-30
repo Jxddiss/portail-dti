@@ -12,9 +12,17 @@ import {
 } from '@/components/ui/popover';
 import { TimePicker } from './time-picker';
 
-export const DateTimePicker = () => {
-  const [date, setDate] = React.useState<Date>();
+type Props = {
+  date: Date;
+  setDate: (date: Date | undefined) => void;
+  className?: string;
+};
 
+export const DateTimePicker: React.FC<Props> = ({
+  date,
+  setDate,
+  className,
+}) => {
   /**
    * carry over the current time when a user clicks a new day
    * instead of resetting to 00:00
@@ -38,7 +46,8 @@ export const DateTimePicker = () => {
           variant={'outline'}
           className={cn(
             'w-[280px] justify-start text-left font-normal',
-            !date && 'text-muted-foreground'
+            !date && 'text-muted-foreground',
+            className
           )}
         >
           <CalendarIcon className='mr-2 h-4 w-4' />

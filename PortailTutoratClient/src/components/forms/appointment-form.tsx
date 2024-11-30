@@ -15,14 +15,27 @@ import {
 import { Input } from '../ui/input';
 import { Button } from '../ui/button';
 import { DateTimePicker } from '../ui/date-time-picker';
+import {
+  Select,
+  SelectItem,
+  SelectValue,
+  SelectContent,
+  SelectTrigger,
+} from '../ui/select';
 
 export const schema = z.object({
   subject: z.string().min(2, {
     message: 'Un erreur est survenue',
   }),
+  course: z.string({ required_error: 'Veuillez choisir le cours concerné' }),
+  tutor: z.string({ required_error: 'Veuillez choisir le tuteur' }),
   datetime: z.date().min(new Date(), {
     message: 'Vous ne pouvez avoir une date dans le passé',
   }),
+  duration: z.coerce
+    .number({ invalid_type_error: 'Doit être un nombre valide' })
+    .gt(0, 'Doit être supérieur à 0')
+    .lte(120, 'Ne peut pas dépasser 120 minutes (2 heures)'),
 });
 
 type Props = TForm & {};
@@ -49,18 +62,65 @@ const AppointmentForm: FC<Props> = ({ onSubmitSuccess }) => {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className=' space-y-8'>
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        className=' space-y-8 max-w-xl p-2 md:p-0'
+      >
         <FormField
           control={form.control}
           name='subject'
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Subject</FormLabel>
+              <FormLabel>Sujet</FormLabel>
               <FormControl>
                 <Input {...field} />
               </FormControl>
-              <FormDescription>The reason for the appointment</FormDescription>
+              <FormDescription>Le sujet de la rencontre</FormDescription>
               <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name='course'
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Cours</FormLabel>
+              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormControl>
+                  <SelectTrigger>
+                    <SelectValue placeholder='Choisir le cours concerné' />
+                  </SelectTrigger>
+                </FormControl>
+                <FormMessage />
+                <SelectContent>
+                  <SelectItem value='idCours1'>Cours 1</SelectItem>
+                  <SelectItem value='idCours2'>Cours 2</SelectItem>
+                  <SelectItem value='idCours3'>Cours 3</SelectItem>
+                </SelectContent>
+              </Select>
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name='tutor'
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Tuteur</FormLabel>
+              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormControl>
+                  <SelectTrigger>
+                    <SelectValue placeholder='Choisir le tuteur' />
+                  </SelectTrigger>
+                </FormControl>
+                <FormMessage />
+                <SelectContent>
+                  <SelectItem value='idTuteur1'>Tuteur 1</SelectItem>
+                  <SelectItem value='idTuteur2'>Tuteur 2</SelectItem>
+                  <SelectItem value='idTuteur3'>Tuteur 3</SelectItem>
+                </SelectContent>
+              </Select>
             </FormItem>
           )}
         />
@@ -70,7 +130,29 @@ const AppointmentForm: FC<Props> = ({ onSubmitSuccess }) => {
           render={({ field }) => (
             <FormItem>
               <FormLabel>Date et heure</FormLabel>
-              <FormControl></FormControl>
+              <FormControl>
+                <DateTimePicker
+                  date={field.value}
+                  setDate={field.onChange}
+                  className='flex'
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name='duration'
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Durée en minutes</FormLabel>
+              <FormControl>
+                <Input {...field} />
+              </FormControl>
+              <FormDescription>
+                La durée souhaitée pour la rencontre
+              </FormDescription>
               <FormMessage />
             </FormItem>
           )}

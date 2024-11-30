@@ -7,6 +7,7 @@ import HoursPage from '@/app/hours';
 import TutorCenterPage from '@/app/tutor-center';
 import TutorRequestsPage from '@/app/tutor-requests';
 import HelpPage from '@/app/help';
+import AppointmentCreationPage from '@/app/appointment-creation';
 
 type Props = {};
 
@@ -18,6 +19,10 @@ const Router: FC<Props> = () => {
       <Route
         path={`${routes.appointments.url}:id?`}
         element={<AppointmentsPage />}
+      />
+      <Route
+        path={`${routes.appointmentsCreation.url}`}
+        element={<AppointmentCreationPage />}
       />
       <Route path={routes.hours.url} element={<HoursPage />} />
       <Route path={routes.tutor.url}>

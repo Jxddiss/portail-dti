@@ -9,11 +9,8 @@ import { List } from '../../list/list';
 import { cn } from '@/lib/utils';
 import { endOfDay, format, startOfDay } from 'date-fns';
 import { HorizontalCard } from '@/components/cards/horizontal-card';
-import { useData } from '@/providers/data-provider';
-import { TAppointment } from '@/types/appointments.types';
 import { Link } from 'react-router-dom';
 import { absoluteRoutes } from '@/components/router/routes.data';
-import { FormDialog } from '@/components/forms/form-dialog';
 import { AppointmentForm } from '@/components/forms/appointment-form';
 import { useGetAppointmentsFromDates } from '@/hooks/use-appointments-data';
 
@@ -56,17 +53,12 @@ const AppointmentsWidget: FC<Props> = ({
             count: appointments.length,
           })}
         </Typography>
-        <FormDialog
-          trigger={
-            <Button className='@sm:w-fit w-full'>
-              <Plus />
-              {t('appointmentsWidget.button')}
-            </Button>
-          }
-          title={t('appointmentsWidget.button')}
-          description={t('appointmentsWidget.button')}
-          form={AppointmentForm}
-        />
+        <Link to={absoluteRoutes.appointmentsCreation}>
+          <Button className='@sm:w-fit w-full'>
+            <Plus />
+            {t('appointmentsWidget.button')}
+          </Button>
+        </Link>
       </div>
 
       <div
