@@ -11,9 +11,9 @@ namespace ServiceEcole.Models
         public string CoursId { get; set; }
         [ForeignKey("CoursId")]
         public Cours Cours { get; set; }
-        public string ProfesseurId { get; set; }
+        public User Professeur { get; set; }
         public string Groupe { get; set; }
-        public List<string> StudentIds { get; set; } = new List<string>();
+        public List<User> Students { get; set; } = new List<User>();
         public List<AnnonceDTO> Annonces { get; set; } = new List<AnnonceDTO>();
         public List<RemiseDTO> Remises { get; set; } = new List<RemiseDTO>();
         public List<FichierDTO> Documents { get; set; } = new List<FichierDTO>();

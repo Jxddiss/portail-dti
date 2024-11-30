@@ -1,5 +1,6 @@
 ﻿@page "/cours"
 @inject ClasseService ClasseService
+@inject UserService UserService
 
 <ContentPage Titre="Mes Classes">
     <MudText Class="pt-5">Session</MudText>
@@ -40,7 +41,7 @@
 
             <div class="ml-4 mt-2 mb-2">
                 <MudText Typo="Typo.body2">
-                    <MudIcon Class="mr-1" Icon="@Icons.Material.Outlined.Person" Title="FPerson" />@classe.Professeur.Id
+                    <MudIcon Class="mr-1" Icon="@Icons.Material.Outlined.Person" Title="FPerson" />@classe.Professeur?.Prénom @classe.Professeur?.Nom.
                 </MudText>
 
                 <MudText Typo="Typo.body2">
@@ -51,8 +52,7 @@
             <MudDivider DividerType="DividerType.Middle"  Style="border-color:black" />
 
             <MudCardActions>
-                <MudIcon Class="ml-2" Icon="@Icons.Material.Outlined.StarPurple500" Title="Group" />
-                <MudText Typo="Typo.body2" Class="ml-2">82%</MudText>
+                <p>Session Hiver 2024</p>
             </MudCardActions>
         </MudCard>
         }
@@ -61,10 +61,13 @@
 
 @code {
     private List<ClasseDTO> ClasseList = new List<ClasseDTO>();
-
     protected override async Task OnInitializedAsync()
     {
-    ClasseList = await ClasseService.GetAllClassesAsync();
+        ClasseList = await ClasseService.GetAllClassesAsync();
+        foreach (var classe in ClasseList)
+        {
+            classe.Professeur = await UserService.GetUserInfo(classe.ProfesseurAuthId);
+        }
     }
 
     string _value;

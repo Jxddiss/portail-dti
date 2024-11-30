@@ -23,43 +23,29 @@ namespace ServiceEcole.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<ClasseDTO>>> GetClasses()
         {
-            var classes = await Task.FromResult(new List<ClasseDTO>
+            var classes = await _context.Classes.Include(c => c.Cours).Include(p=>p.Professeur).ToListAsync();
+            var classesDTO = new List<ClasseDTO>();
+            foreach (var classe in classes)
             {
-                new ClasseDTO
+                var classeDTO = new ClasseDTO
                 {
-                    Id = "1",
-                    Cours = new CoursDTO
+                    Id = classe.Id,
+                    Cours = classe.Cours != null ? new CoursDTO
                     {
-                        Id = "1",
-                        Title = "Wallah c'est pas facile",
-                        CourseCode = "420-G55-RO"
-                    },
-                    Professeur = new UserDTO
-                    {
-                        Id = "1"
-                    },
-                    Groupe = "1",
-                    Students = new List<UserDTO>
-                    {
-                        new UserDTO { Id = "2" },
-                        new UserDTO { Id = "3" }
-                    },
-                    Annonces = new List<AnnonceDTO>
-                    {
-                        new AnnonceDTO { Id = "1" }
-                    },
-                    Remises = new List<RemiseDTO>
-                    {
-                        new RemiseDTO { Id = "1" }
-                    },
-                    Documents = new List<FichierDTO>
-                    {
-                        new FichierDTO { Id = "1" }
-                    }
-                }
-            });
-
-            return Ok(classes);
+                        Id = classe.Cours.Id,
+                        Title = classe.Cours.Title,
+                        CourseCode = classe.Cours.CourseCode
+                    } : null,
+                    ProfesseurAuthId = classe.Professeur?.AuthServerId,
+                    Groupe = classe.Groupe,
+                    StudentsAuthId = classe.Students?.Select(s => s.AuthServerId).ToList() ?? new List<string>(),
+                    Annonces = classe.Annonces ?? new List<AnnonceDTO>(),
+                    Remises = classe.Remises ?? new List<RemiseDTO>(),
+                    Documents = classe.Documents ?? new List<FichierDTO>()
+                };
+                classesDTO.Add(classeDTO);
+            }
+            return Ok(classesDTO);
         }
     }
 }
