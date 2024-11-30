@@ -37,15 +37,13 @@ namespace ServiceEcole.Migrations
 
                     b.Property<string>("ProfesseurId")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.PrimitiveCollection<string>("StudentIds")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
 
                     b.HasIndex("CoursId");
+
+                    b.HasIndex("ProfesseurId");
 
                     b.ToTable("Classes");
                 });
@@ -77,10 +75,15 @@ namespace ServiceEcole.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<string>("ClasseId")
+                        .HasColumnType("nvarchar(450)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("AuthServerId")
                         .IsUnique();
+
+                    b.HasIndex("ClasseId");
 
                     b.ToTable("Users");
                 });
@@ -171,7 +174,22 @@ namespace ServiceEcole.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("ServiceEcole.Models.User", "Professeur")
+                        .WithMany()
+                        .HasForeignKey("ProfesseurId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Cours");
+
+                    b.Navigation("Professeur");
+                });
+
+            modelBuilder.Entity("ServiceEcole.Models.User", b =>
+                {
+                    b.HasOne("ServiceEcole.Models.Classe", null)
+                        .WithMany("Students")
+                        .HasForeignKey("ClasseId");
                 });
 
             modelBuilder.Entity("SharedClasses.AnnonceDTO", b =>
@@ -206,6 +224,8 @@ namespace ServiceEcole.Migrations
                     b.Navigation("Documents");
 
                     b.Navigation("Remises");
+
+                    b.Navigation("Students");
                 });
 
             modelBuilder.Entity("ServiceEcole.Models.Cours", b =>

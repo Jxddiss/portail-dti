@@ -12,7 +12,7 @@ using ServiceEcole.Data;
 namespace ServiceEcole.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20241129020928_InitialCreate")]
+    [Migration("20241130231849_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -40,15 +40,13 @@ namespace ServiceEcole.Migrations
 
                     b.Property<string>("ProfesseurId")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.PrimitiveCollection<string>("StudentIds")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
 
                     b.HasIndex("CoursId");
+
+                    b.HasIndex("ProfesseurId");
 
                     b.ToTable("Classes");
                 });
@@ -69,6 +67,28 @@ namespace ServiceEcole.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Cours");
+                });
+
+            modelBuilder.Entity("ServiceEcole.Models.User", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("AuthServerId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ClasseId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AuthServerId")
+                        .IsUnique();
+
+                    b.HasIndex("ClasseId");
+
+                    b.ToTable("Users");
                 });
 
             modelBuilder.Entity("SharedClasses.AnnonceDTO", b =>
@@ -157,7 +177,22 @@ namespace ServiceEcole.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("ServiceEcole.Models.User", "Professeur")
+                        .WithMany()
+                        .HasForeignKey("ProfesseurId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Cours");
+
+                    b.Navigation("Professeur");
+                });
+
+            modelBuilder.Entity("ServiceEcole.Models.User", b =>
+                {
+                    b.HasOne("ServiceEcole.Models.Classe", null)
+                        .WithMany("Students")
+                        .HasForeignKey("ClasseId");
                 });
 
             modelBuilder.Entity("SharedClasses.AnnonceDTO", b =>
@@ -192,6 +227,8 @@ namespace ServiceEcole.Migrations
                     b.Navigation("Documents");
 
                     b.Navigation("Remises");
+
+                    b.Navigation("Students");
                 });
 
             modelBuilder.Entity("ServiceEcole.Models.Cours", b =>

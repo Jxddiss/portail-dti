@@ -12,7 +12,11 @@ namespace ServiceEcole.Data
             {
                 if (context.Cours.Any())
                 {
-                    return;
+                    foreach (var cours in context.Cours)
+                    {
+                        context.Cours.Remove(cours);
+                    }
+                    context.SaveChanges();
                 }
 
                 var cours1 = new Cours
@@ -25,9 +29,8 @@ namespace ServiceEcole.Data
                         new Classe
                         {
                             Id = Guid.NewGuid().ToString(),
-                            ProfesseurId = "1",
-                            Groupe = "1",
-                            StudentIds = new List<string> { "1", "2" }
+                            Professeur = context.Users.FirstOrDefault(u => u.AuthServerId == "da3f5d7c-1f4c-498a-8f24-cbc29b7e7ec8"),
+                            Groupe = "1"
                         }
                     }
                 };
@@ -42,9 +45,8 @@ namespace ServiceEcole.Data
                         new Classe
                         {
                             Id = Guid.NewGuid().ToString(),
-                            ProfesseurId = "2",
-                            Groupe = "2",
-                            StudentIds = new List<string> { "3", "4" }
+                            Professeur = context.Users.FirstOrDefault(u => u.AuthServerId == "ec73b8a4-fbaf-474d-8c67-2b7e8bfa6ac7"),
+                            Groupe = "2"
                         }
                     }
                 };
@@ -59,9 +61,8 @@ namespace ServiceEcole.Data
                         new Classe
                         {
                             Id = Guid.NewGuid().ToString(),
-                            ProfesseurId = "3",
-                            Groupe = "3",
-                            StudentIds = new List<string> { "5", "6" }
+                            Professeur = context.Users.FirstOrDefault(u => u.AuthServerId == "af9c47db-267c-4efb-b7fc-5ebfb6a6eac5"),
+                            Groupe = "3"
                         }
                     }
                 };

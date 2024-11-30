@@ -25,27 +25,6 @@ namespace ServiceEcole.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Classes",
-                columns: table => new
-                {
-                    Id = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    CoursId = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    ProfesseurId = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Groupe = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    StudentIds = table.Column<string>(type: "nvarchar(max)", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Classes", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_Classes_Cours_CoursId",
-                        column: x => x.CoursId,
-                        principalTable: "Cours",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "AnnonceDTO",
                 columns: table => new
                 {
@@ -56,11 +35,26 @@ namespace ServiceEcole.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_AnnonceDTO", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Classes",
+                columns: table => new
+                {
+                    Id = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    CoursId = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    ProfesseurId = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    Groupe = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Classes", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_AnnonceDTO_Classes_ClasseId",
-                        column: x => x.ClasseId,
-                        principalTable: "Classes",
-                        principalColumn: "Id");
+                        name: "FK_Classes_Cours_CoursId",
+                        column: x => x.CoursId,
+                        principalTable: "Cours",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -78,6 +72,24 @@ namespace ServiceEcole.Migrations
                     table.PrimaryKey("PK_RemiseDTO", x => x.Id);
                     table.ForeignKey(
                         name: "FK_RemiseDTO_Classes_ClasseId",
+                        column: x => x.ClasseId,
+                        principalTable: "Classes",
+                        principalColumn: "Id");
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Users",
+                columns: table => new
+                {
+                    Id = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    AuthServerId = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    ClasseId = table.Column<string>(type: "nvarchar(450)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Users", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Users_Classes_ClasseId",
                         column: x => x.ClasseId,
                         principalTable: "Classes",
                         principalColumn: "Id");
@@ -121,6 +133,11 @@ namespace ServiceEcole.Migrations
                 column: "CoursId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Classes_ProfesseurId",
+                table: "Classes",
+                column: "ProfesseurId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_FichierDTO_ClasseId",
                 table: "FichierDTO",
                 column: "ClasseId");
@@ -134,11 +151,41 @@ namespace ServiceEcole.Migrations
                 name: "IX_RemiseDTO_ClasseId",
                 table: "RemiseDTO",
                 column: "ClasseId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Users_AuthServerId",
+                table: "Users",
+                column: "AuthServerId",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Users_ClasseId",
+                table: "Users",
+                column: "ClasseId");
+
+            migrationBuilder.AddForeignKey(
+                name: "FK_AnnonceDTO_Classes_ClasseId",
+                table: "AnnonceDTO",
+                column: "ClasseId",
+                principalTable: "Classes",
+                principalColumn: "Id");
+
+            migrationBuilder.AddForeignKey(
+                name: "FK_Classes_Users_ProfesseurId",
+                table: "Classes",
+                column: "ProfesseurId",
+                principalTable: "Users",
+                principalColumn: "Id",
+                onDelete: ReferentialAction.Cascade);
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.DropForeignKey(
+                name: "FK_Users_Classes_ClasseId",
+                table: "Users");
+
             migrationBuilder.DropTable(
                 name: "AnnonceDTO");
 
@@ -153,6 +200,9 @@ namespace ServiceEcole.Migrations
 
             migrationBuilder.DropTable(
                 name: "Cours");
+
+            migrationBuilder.DropTable(
+                name: "Users");
         }
     }
 }
