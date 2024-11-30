@@ -68,6 +68,23 @@ namespace ServiceEcole.Migrations
                     b.ToTable("Cours");
                 });
 
+            modelBuilder.Entity("ServiceEcole.Models.User", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("AuthServerId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AuthServerId")
+                        .IsUnique();
+
+                    b.ToTable("Users");
+                });
+
             modelBuilder.Entity("SharedClasses.AnnonceDTO", b =>
                 {
                     b.Property<string>("Id")
