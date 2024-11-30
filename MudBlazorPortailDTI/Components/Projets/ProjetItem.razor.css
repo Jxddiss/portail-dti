@@ -1,0 +1,86 @@
+﻿.projet{
+    display:flex;
+    flex-direction:column;
+    width: 23rem;
+    height:16rem;
+    border-radius:6px;
+    padding:0.5rem;
+    background-color:rgb(0,0,0,0.1);
+    transition:0.25s ease-in-out;
+    color: var(--mud-palette-text-primary);
+}
+.projet:hover {
+    cursor: pointer;
+    background-color: rgb(0,0,0,0.2)
+}
+.projet img{
+    height:7rem;
+    width:7rem;
+    object-fit:cover;
+    border-radius:6px;
+}
+.projetHeader{
+    display:flex;
+    gap:0.25rem;
+}
+.projetHeader h5{
+    font-size:22px;
+    margin:0;
+}
+
+.projetInfo p{
+    font-size:17px;
+    opacity:0.8;
+}
+.projetClassInfo{
+    display:flex;
+    flex-direction:column;
+
+}
+.projetClassInfo p{
+    font-size:11px;
+    margin:0;
+    margin-left:0.25rem;
+    font-weight:500;
+}
+.cours{
+    width:7rem;
+    border-radius:15px;
+    text-align:center;
+    background-color:rgb(0,0,0,0.45);
+    color:rgb(255,255,255,0.7);
+    margin: 0;
+    margin-bottom:0.25rem !important;
+    margin-left:0 !important
+}
+.projetFooter{
+    display:flex;
+    justify-content:space-between;
+    justify-self:end;
+    margin-top:auto; 
+}
+.projetFooter p{
+    margin:0;
+    font-size:12px;
+    opacity:0.8;
+}
+.iconHolder{
+    display:flex;
+    gap:0.25rem;
+    align-self:end;
+}
+.icon{
+    display:flex;
+    align-content:center;
+    align-items:center;
+    gap:0.25rem
+}
+.icon svg{
+    height:1rem;
+    width:1rem;
+    fill:var(--mud-palette-text-primary);
+}
+.icon p{
+    font-size:18px;
+    margin:0;
+}

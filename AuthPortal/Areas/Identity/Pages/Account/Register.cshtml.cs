@@ -2,23 +2,17 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 #nullable disable
 
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
 using System.Text;
 using System.Text.Encodings.Web;
-using System.Threading;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
-using Microsoft.Extensions.Logging;
 using AuthPortal.Data;
+using Humanizer;
 
 namespace AuthPortal.Areas.Identity.Pages.Account
 {
@@ -120,11 +114,12 @@ namespace AuthPortal.Areas.Identity.Pages.Account
             if (ModelState.IsValid)
             {
                 var user = CreateUser();
-                user.Prénom = Input.Prénom;
-                user.Nom = Input.Nom;
+                user.Prénom = Input.Prénom.Pascalize();
+                user.Nom = Input.Nom.Pascalize();
                 user.Avatar = $"https://robohash.org/{Input.Prénom}";
+                var userName = $"{Input.Prénom.Substring(0, 1).ToLower()}{RemoveSpecialChars(Input.Nom).ToLower()}";
 
-                await _userStore.SetUserNameAsync(user, Input.Email, CancellationToken.None);
+                await _userStore.SetUserNameAsync(user, userName, CancellationToken.None);
                 await _emailStore.SetEmailAsync(user, Input.Email, CancellationToken.None);
                 var result = await _userManager.CreateAsync(user, Input.Password);
 
@@ -162,6 +157,11 @@ namespace AuthPortal.Areas.Identity.Pages.Account
 
             // If we got this far, something failed, redisplay form
             return Page();
+        }
+
+        private string RemoveSpecialChars(string input)
+        {
+            return new string(input.Where(c => Char.IsLetterOrDigit(c)).ToArray());
         }
 
         private ApplicationUser CreateUser()

@@ -1,103 +1,138 @@
 ﻿@using Blazicons
+@using SharedClasses
+@using System.Security.Claims
 @inject IStringLocalizer<Resource> localizer
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject NavigationManager NavigationManager
 
-<div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid nav-menu">
-        <MudImage Src="/images/LogoRosemont.png" Alt="Logo de Rosemont" Class="logoRosemont" Width="23" Height="28" />
-        <MudIconButton 
-            Icon="@Lucide.Ellipsis.Markup" 
-            Color="Color.Inherit" 
-            Size="Size.Medium" 
-            Class="iconMoreOption"
-            Edge="Edge.End"
-            popovertarget="menu-personalisation" />
-        <div popover id="menu-personalisation">
-            <LanguageSwitch />
-            <ThemeSwitch />
+<div class="sidebar-container">
+    <div class="top-row ps-3 navbar navbar-dark">
+        <div class="container-fluid nav-menu">
+            <MudImage Src="/images/LogoRosemont.png" Alt="Logo de Rosemont" Class="logoRosemont" Width="23" Height="28" />
+            <MudIconButton Icon="@Lucide.Ellipsis.Markup"
+                           Color="Color.Inherit"
+                           Size="Size.Medium"
+                           Class="iconMoreOption"
+                           Edge="Edge.End"
+                           popovertarget="menu-personalisation" />
+            <div popover id="menu-personalisation">
+                <LanguageSwitch />
+                <ThemeSwitch />
+            </div>
         </div>
     </div>
-</div>
-<div class="bottom-border" style="margin-top:-20px;"></div>
+    <hr />
+    <label class="navbar-toggler" for="navbar-toggler"></label>
+    <input type="checkbox" title="Navigation menu" id="navbar-toggler" hidden/>
 
-<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
-
-<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
-    <MudPaper Elevation="0" Class="d-flex justify-center" Width="100%" style="background-color:inherit;margin-top:10px;">
-        <MudAvatar object-center Style="  height:110px; width:110px;  ">
-            <MudImage Src="images/avatar_profil.png" />
-
-        </MudAvatar>
-    </MudPaper>
-    <MudText Align="Align.Center" Typo="Typo.h5" Style="font-weight: bold;">Teddy Cabrel</MudText>
-    <MudText Align="Align.Center" Style="font-size:12px;font-weight: bold; color:grey">2050927@crosemont.qc.ca</MudText>
-
-    <div class="bottom-border"></div>
-
-    <MudText Typo="Typo.h6" Style="color:grey;margin-left:39px;margin-top:25px;margin-bottom:-10px;"><b>Menu</b></MudText>
-    <nav class="flex-column">
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <MudPaper Height="44px" Width="44px" Elevation="0" Class="mr-4 d-flex flex-wrap justify-center align-content-center" Style=" border-radius:15px;background-color:lightgray; ">
-                    <MudIcon object-contain Style="  height:25px; width:25px;" Icon="@Icons.Material.Outlined.Dashboard"></MudIcon>
-                </MudPaper><MudText Style="font-weight: bold;">@localizer["Home"]</MudText>
+    <div class="nav-portail" >
+        <MudText Typo="Typo.h5" Class="px-3 mb-5" Style="font-weight:500;" >Menu</MudText>
+        <nav class="d-flex flex-column flex-grow-1 gap-2 overflow-auto">
+            <NavLink class="nav-link mud-ripple" href="" Match="NavLinkMatch.All">
+                <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.Dashboard"></MudIcon>
+                <MudText Style="font-weight: bold;">@localizer["Home"]</MudText>
             </NavLink>
-        </div>
+            <NavLink class="nav-link mud-ripple" href="cours" Match="NavLinkMatch.All">
+                <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.School"></MudIcon>
+                <MudText Style="font-weight: bold;">@localizer["Class"]</MudText>
+            </NavLink>
+            <NavLink class="nav-link mud-ripple" href="tutoriels" Match="NavLinkMatch.All">
+                <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.Class"></MudIcon>
+                <MudText Style="font-weight: bold;">@localizer["Tutorial"]</MudText>
+            </NavLink>
+            <NavLink class="nav-link mud-ripple" target="`_blank" href="http://localhost:3000" Match="NavLinkMatch.All">
+                <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.PermContactCalendar"></MudIcon>
+                <MudText Style="font-weight: bold;">@localizer["Tutoring"]</MudText>
+            </NavLink>
+            <NavLink class="nav-link mud-ripple" href="projets" Match="NavLinkMatch.All">
+                <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.PeopleAlt"></MudIcon>
+                <MudText Style="font-weight: bold;">@localizer["Project"]</MudText>
+            </NavLink>
+            <NavLink class="nav-link mud-ripple" href="conversations" Match="NavLinkMatch.All">
+                <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.Chat"></MudIcon>
+                <MudText Style="font-weight: bold;">@localizer["Conversation"]</MudText>
+            </NavLink>
+            <NavLink class="nav-link mud-ripple" href="parametre">
+                <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.Settings"></MudIcon>
+                <MudText Style="font-weight: bold;">@localizer["Settings"]</MudText>
+            </NavLink>
+        </nav>
+        <MudMenu 
+            AriaLabel="Open user menu" 
+            Class="d-flex justify-content-around ps-2 p-2 align-items-center gap-2 mud-ripple"
+            AnchorOrigin="Origin.TopRight">
+            <ActivatorContent>
+                <MudAvatar object-center
+                           Rounded
+                           Variant="Variant.Outlined">
 
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="cours" Match="NavLinkMatch.All">
-                <MudPaper Height="44px" Width="44px" Elevation="0" Class="mr-4 d-flex flex-wrap justify-center align-content-center" Style=" border-radius:15px;background-color:lightgray ">
-                    <MudIcon object-contain Style="  height:25px; width:25px;" Icon="@Icons.Material.Outlined.School"></MudIcon>
-                </MudPaper><MudText Style="font-weight: bold;">@localizer["Class"]</MudText>
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="tutoriels" Match="NavLinkMatch.All">
-                <MudPaper Height="44px" Width="44px" Elevation="0" Class="mr-4 d-flex flex-wrap justify-center align-content-center" Style=" border-radius:15px;background-color:lightgray; ">
-                    <MudIcon object-contain Style="  height:25px; width:25px;" Icon="@Icons.Material.Outlined.Class"></MudIcon>
-                </MudPaper> <MudText Style="font-weight: bold;">@localizer["Tutorial"]</MudText>
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" target="`_blank" href="https://crosemont.moodle.decclic.qc.ca/" Match="NavLinkMatch.All">
-                <MudPaper Height="44px" Width="44px" Elevation="0" Class="mr-4 d-flex flex-wrap justify-center align-content-center" Style=" border-radius:15px;background-color:lightgray;">
-                    <MudIcon object-contain Style="  height:25px; width:25px;" Icon="@Icons.Material.Outlined.PermContactCalendar"></MudIcon>
-                </MudPaper> <MudText Style="font-weight: bold;">@localizer["Tutoring"]</MudText>
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="projets" Match="NavLinkMatch.All">
-                <MudPaper Height="44px" Width="44px" Elevation="0" Class="mr-4 d-flex flex-wrap justify-center align-content-center" Style=" border-radius:15px;background-color:lightgray;">
-                    <MudIcon object-contain Style="  height:25px; width:25px;" Icon="@Icons.Material.Outlined.PeopleAlt"></MudIcon>
-                </MudPaper> <MudText Style="font-weight: bold;">@localizer["Project"]</MudText>
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="conversations" Match="NavLinkMatch.All">
-                <MudPaper Height="44px" Width="44px" Elevation="0" Class="mr-4 d-flex flex-wrap justify-center align-content-center" Style=" border-radius:15px;background-color:lightgray; ">
-                    <MudIcon object-contain Style="  height:25px; width:25px;" Icon="@Icons.Material.Outlined.Chat"></MudIcon>
-                </MudPaper> <MudText Style="font-weight: bold;">@localizer["Conversation"]</MudText>
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="parametre">
-                <MudPaper Height="44px" Width="44px" Elevation="0" Class="mr-4 d-flex flex-wrap justify-center align-content-center" Style=" border-radius:15px;background-color:lightgray; ">
-                    <MudIcon object-contain Style="  height:25px; width:25px;" Icon="@Icons.Material.Outlined.Settings"></MudIcon>
-                </MudPaper><MudText Style="font-weight: bold;">@localizer["Settings"]</MudText>
-            </NavLink>
-        </div>
-    </nav>
-    <div class="bottom-border"></div>
-
-    <MudPaper Elevation="0" Style="width:100%;padding-top:50px; background-color:inherit" Class="d-flex justify-center"><MudButton Variant="Variant.Filled" Style="box-shadow: none;text-transform:none; border-radius:15px ;background-color:#423f71; color:white; padding:13px 70px 13px 70px;">@localizer["Help"]</MudButton></MudPaper>
-    <MudPaper Elevation="0" Style="width:100%;padding:10px 0 20px 0; background-color:inherit" Class="d-flex justify-center"><MudButton Variant="Variant.Filled" Style="box-shadow: none;text-transform:none; background-color:inherit;border-radius:15px ;border:lightgrey solid ;color:gray; padding:13px 70px 13px 70px;">@localizer["Logout"]</MudButton></MudPaper>
+                    <MudImage Src="@_userDTO.Avatar" />
+                </MudAvatar>
+                <div class="flex-grow-1">
+                    <MudText Typo="Typo.h6" Style="font-weight: 500;">
+                        @_userDTO.Prénom @_userDTO.Nom
+                    </MudText>
+                    <MudText>@_userDTO.Email</MudText>
+                </div>
+                <MudIcon Icon="@Lucide.ChevronsUpDown.Markup" />
+            </ActivatorContent>
+            <ChildContent>
+                <MudMenuItem Icon="@Lucide.User.Markup">
+                    Profile
+                </MudMenuItem>
+                <MudMenuItem Icon="@Lucide.LogOut.Markup" OnClick="onLogout">
+                    @localizer["Logout"]
+                </MudMenuItem>
+                <MudMenuItem Icon="@Lucide.BadgeHelp.Markup">
+                    @localizer["Help"]
+                </MudMenuItem>
+            </ChildContent>
+        </MudMenu>
+    </div>
 </div>
 
 @code {
     private bool isPopoverOpen;
+    private UserDTO _userDTO = new UserDTO()
+    {
+        Id = "1",
+        UserName = "@1875595",
+        Email = "1875595@crosemont.qc.ca",
+        Avatar = "https://robohash.org/teddy",
+        Prénom = "Teddy",
+        Nom = "Cabrel"
+    };
+    private ClaimsPrincipal _user;
+    private bool _isAuthentified = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        _user = authState.User;
+        _isAuthentified = _user.Identity?.IsAuthenticated ?? false;
+
+        if(_isAuthentified)
+        {
+            var claims = _user.Claims;
+            _userDTO.Id = claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
+            _userDTO.UserName = claims.FirstOrDefault(c => c.Type == ClaimTypes.Name)?.Value;
+            _userDTO.Email = claims.FirstOrDefault(c => c.Type == ClaimTypes.Email)?.Value;
+            _userDTO.Avatar = claims.FirstOrDefault(c => c.Type == "picture")?.Value;
+            _userDTO.Prénom = claims.FirstOrDefault(c => c.Type == "given_name")?.Value;
+            _userDTO.Nom = claims.FirstOrDefault(c => c.Type == "family_name")?.Value;
+        }
+    }
 
     private void TogglePopover()
     {
         isPopoverOpen = !isPopoverOpen;
+    }
+
+    private void onLogout()
+    {
+        if(_isAuthentified)
+        {
+            NavigationManager.NavigateTo("/authentication/logout", forceLoad : true);
+        }
     }
 }

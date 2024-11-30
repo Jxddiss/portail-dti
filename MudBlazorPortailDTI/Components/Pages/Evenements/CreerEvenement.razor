@@ -1,24 +1,81 @@
-﻿@page "/creerEvenement"
+﻿@page "/evenements/creer"
+@using System.Security.Claims
+@using Microsoft.IdentityModel.Tokens
+@using MudBlazorPortailDTI.Models
+@inject EvenementService evenementService
+@inject IWebHostEnvironment env
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject DTIUserService DTIUserService
+@inject NavigationManager Navigation
+
 <ContentPage Titre="">
-    <form class="creerForm">
+    <form class="creerForm" @onsubmit="CreateEvenement" enctype="multipart/form-data">
         <label>Titre</label>
-        <input type="text" placeholder="Titre de l'événement"/>
+        <input type="text" placeholder="Titre de l'événement" @bind="_evenement.Titre" />
         <label class="custum-file-upload" for="file">
             <div class="icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M246.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-128 128c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 109.3 192 320c0 17.7 14.3 32 32 32s32-14.3 32-32l0-210.7 73.4 73.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-128-128zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64c0 53 43 96 96 96l256 0c53 0 96-43 96-96l0-64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64c0 17.7-14.3 32-32 32L96 448c-17.7 0-32-14.3-32-32l0-64z" /></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                    <path d="M246.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-128 128c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 109.3 192 320c0 17.7 14.3 32 32 32s32-14.3 32-32l0-210.7 73.4 73.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-128-128zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64c0 53 43 96 96 96l256 0c53 0 96-43 96-96l0-64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64c0 17.7-14.3 32-32 32L96 448c-17.7 0-32-14.3-32-32l0-64z"/>
+                </svg>
             </div>
             <div class="text">
                 <span>Téléverser une image</span>
             </div>
-            <input type="file" id="file">
+            <InputFile type="file" OnChange="HandleFileSelected" accept="image/*" />
         </label>
         <label>Étiquettes</label>
-        <input type="text" placeholder="Type d'événement" />
+        <input type="text" placeholder="Type d'événement" @bind="_tags" />
         <label>Description</label>
-        <textarea placeholder="Description de l'événement"></textarea>
+        <textarea placeholder="Description de l'événement" @bind="_evenement.Description"></textarea>
+        <button type="submit" class="btn btn-primary">Créer l'événement</button>
     </form>
 </ContentPage>
 
 @code {
-    private string _searchText = "";
+
+    private Evenement _evenement = new Evenement();
+    private string _tags;
+    
+    protected override async Task OnInitializedAsync()
+    {
+        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        var user = authState.User;
+        var isAuthentified = user.Identity?.IsAuthenticated ?? false;
+
+        if (isAuthentified)
+        {
+            var claims = user.Claims;
+            var userId = claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
+            var currentUser = await DTIUserService.GetUserByAuthIdAsync(userId);
+            _evenement = new Evenement { Auteur = currentUser };
+        }
+    }
+
+    private IBrowserFile? _selectedFile;
+
+    private void HandleFileSelected(InputFileChangeEventArgs e)
+    {
+        _selectedFile = e.File;
+    }
+
+    private async Task CreateEvenement()
+    {
+        if (_selectedFile != null)
+        {
+            var fileName = _selectedFile.Name;
+            var filePath = Path.Combine(env.WebRootPath, "uploads", fileName);
+            
+            Directory.CreateDirectory(Path.Combine(env.WebRootPath, "uploads"));
+        
+            await using var fileStream = new FileStream(filePath, FileMode.Create);
+            await _selectedFile.OpenReadStream().CopyToAsync(fileStream);
+            _evenement.UrlImage = $"/uploads/{fileName}";
+        }
+        if (!_tags.IsNullOrEmpty())
+        {
+            _evenement.Tags = _tags.Split(',').ToList();
+        }
+        await evenementService.CreateEvenementAsync(_evenement);
+        Navigation.NavigateTo("/evenements");
+    }
 }

@@ -1,0 +1,40 @@
+﻿@page "/projets/{Id:int}/fichiers/{MembreId:int}"
+@using MudBlazorPortailDTI.Components.Projets
+@inject IDialogService DialogService
+
+<ContentPage Titre="">
+    <div class="projetContent">
+        <ProjetNavItem/>
+    </div>
+    <div class="fichierHolder">
+        @{
+            for (var i = 0; i < 7; i++)
+            {
+                <FichierMembreItem/>
+            }
+        }
+        <div class="createFichier" id="createFichier" @onclick="OpenDialogAsync">
+            <button id="openFichier" class="bi bi-box-arrow-in-down"></button>
+        </div>
+    </div>
+</ContentPage>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+    [Parameter]
+    public int MembreId { get; set; }
+
+    private List<BreadcrumbItem> _itemsTableau = new List<BreadcrumbItem>
+    {
+        new BreadcrumbItem("Acceuil", href: "/"),
+        new BreadcrumbItem("Mes projets", href: null, disabled: true)
+    };
+    
+    private Task OpenDialogAsync()
+    {
+        var options = new DialogOptions { CloseOnEscapeKey = true };
+
+        return DialogService.ShowAsync<DialogFichier>("Simple Dialog", options);
+    }
+}

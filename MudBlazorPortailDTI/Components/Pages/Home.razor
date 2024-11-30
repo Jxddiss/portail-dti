@@ -1,12 +1,65 @@
 ﻿@page "/"
-
+@using MudBlazorPortailDTI.Components.Shared.Home
 @rendermode InteractiveServer
 
 <PageTitle>Home</PageTitle>
+<ContentPage Titre="Bienvenue Teddy">
+    <MudPaper Elevation="0"  Height="95vh">
+        
 
-<MudDatePicker ShowToolbar="false" PickerVariant="PickerVariant.Static" />
+        <MudPaper Elevation="0" Width="100%" Height="3%" Class="d-flex " Style="color:grey;font-size:2vh">
+            <MudText Style="font-size:2vh" Elevation="0" Class="pl-5">@DateTime.Now.ToString("dd MMMM yyyy")</MudText>
+            <MudText Style="font-size:2vh" Elevation="0" Class="ml-auto pr-10">Semaine 8</MudText>
+        </MudPaper>
+        <MudPaper Elevation="0" Width="100%" Height="7%" Class="d-flex flex-column p-2 pl-5">
+            <MudText Class=" mt-auto" Style="font-size:2.1vh; font-weight:500;">Évènement à venir</MudText>
+        </MudPaper>
+
+        <MudPaper Elevation="0" Width="100%" Height="22%" Class="d-flex flex-row p-2 pl-5 " Style="overflow-x: auto; white-space: nowrap;max-width: calc(4 * 15vw + 3 * 0.5rem); ">
+    @for (var i = 0; i < 4; i++) 
+    {
+       <HomeItem/>
+    }
+</MudPaper>
 
 
+
+        <MudPaper Elevation="0" Width="100%" Height="5%" Class="d-flex  p-2 pl-5 mt-3">
+            <MudText  Class=" mb-auto"  Style="font-size:2.1vh; font-weight:500;">Vos remises</MudText>
+            <MudText Class="ml-auto pr-10" Style="color:grey;">Voir tout</MudText>
+        </MudPaper>
+ 
+        <MudPaper Elevation="0" Width="100%" Height="33%" Style="overflow-y:auto;">
+            <MudTable Elevation="0" Items="@Elements.Take(3)" Hover="true" Class="small-table">
+
+                <HeaderContent>
+
+                    <MudTh>Remise</MudTh>
+                    <MudTh>Cours</MudTh>
+                    <MudTh>Date de remise</MudTh>
+                    <MudTh>Note</MudTh>
+                    <MudTh>Status</MudTh>
+                </HeaderContent>
+                <RowTemplate Context="element">
+                    <MudTd Style="font-size: 0.875rem;">@element.Remise</MudTd>
+                    <MudTd Style="font-size: 0.875rem;">@element.Cours</MudTd>
+                    <MudTd Style="font-size: 0.875rem;">@element.DateDeRemise</MudTd>
+                    <MudTd Style="font-size: 0.875rem;">@element.Note</MudTd>
+                    <MudTd Style="font-size: 0.875rem;">@element.Status</MudTd>
+                </RowTemplate>
+            </MudTable>
+        </MudPaper>
+
+            <Carousel Titre="À ne pas rater !" />
+       
+
+
+    </MudPaper>
+   
+   
+</ContentPage>
+
+@* <MudDatePicker ShowToolbar="false" Elevation="4" PickerVariant="PickerVariant.Static" /> *@
 
 @code {
     private List<BreadcrumbItem> _itemsTableau = new List<BreadcrumbItem>
@@ -39,4 +92,23 @@
             }
         };
     private bool _isDarkMode;
+}
+@code {
+    private List<Element> Elements = new List<Element>
+     {
+        new Element { Remise = "Lab 2: Appel d'offre", Cours = "Évaluation de composants", DateDeRemise = "28 octobre 2024", Note = "89/100", Status = "Remis" },
+        new Element { Remise = "Devoir 8: Terrain", Cours = "Jeux vidéo", DateDeRemise = "22 octobre 2024", Note = "89/100", Status = "Retard" },
+        new Element { Remise = "Travail pratique 1 : OOP", Cours = "Programmation 2", DateDeRemise = "12 octobre 2024", Note = "89/100", Status = "Remis" },
+        new Element { Remise = "Devoir 5: Wordle", Cours = "Application native 1", DateDeRemise = "28 septembre 2024", Note = "89/100", Status = "En cours" },
+        new Element { Remise = "Remise sprint 2", Cours = "Service d'échange de donnée", DateDeRemise = "17 septembre 2024", Note = "89/100", Status = "Remis" }
+    };
+
+    private class Element
+    {
+        public string Remise { get; set; }
+        public string Cours { get; set; }
+        public string DateDeRemise { get; set; }
+        public string Note { get; set; }
+        public string Status { get; set; }
+    }
 }

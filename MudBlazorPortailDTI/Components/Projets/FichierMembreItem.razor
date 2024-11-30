@@ -1,0 +1,60 @@
+﻿@inject IDialogService DialogService
+
+<div class="fichier">
+
+    <button @onclick="DeleteFileAsync" class="deleteFichierBtn bi bi-x"></button>
+
+    <div class="fichierImg">
+        <!--<img src="" alt="">-->
+        <a th:href="">
+            <i th:case="'doc'"
+               class="bi bi-file-earmark-word icon-fichier"
+               style="color: blue"
+            >
+            </i>
+            <!--
+            <i th:case="'docx'"
+               class="bi bi-file-earmark-word icon-fichier"
+               style="color: blue"
+            >
+            </i>
+            <i th:case="'video'"
+               class="bi bi-file-earmark-play icon-fichier"
+            >
+            </i>
+            <i th:case="'zip'"
+               class="bi bi-file-earmark-zip icon-fichier"
+               style="color: #b08f5c"
+            >
+            </i>
+            <i th:case="*"
+               class="bi bi-file-earmark-break icon-fichier"
+            >
+            </i>
+          
+        </a>
+        <a href="" target="_blank">
+            <i
+                class="bi bi-file-earmark-pdf icon-fichier"
+                style="color: red"
+            >
+            </i>
+              -->
+        </a>
+        <span></span>
+    </div>
+    <div class="fichierInfo">
+        <img src="https://wallpaperaccess.com/full/3455568.jpg" alt="userPFP">
+        <div class="descFichier">
+            <p>Ali Benkarrouch</p>
+            <p><b>@@aliBaba</b></p>
+        </div>
+    </div>
+</div>
+
+@code{
+    private Task DeleteFileAsync()
+    {
+        return DialogService.ShowMessageBox("Voulez-vous vraiment supprimer ce fichier ?", "Suppression de fichier", yesText: "Supprimer", cancelText: "Annuler");
+    }
+}

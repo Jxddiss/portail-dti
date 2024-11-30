@@ -1,0 +1,79 @@
+﻿@page "/projets/{id:int}/taches/create"
+@using System.ComponentModel.DataAnnotations
+@using MudBlazorPortailDTI.Components.Projets
+<ContentPage Titre="">
+    <div class="projetContent">
+
+        <ProjetNavItem/>
+
+    </div>
+    <EditForm Model="@model" OnValidSubmit="@OnValidSubmit">
+        <DataAnnotationsValidator/>
+        <MudGrid>
+            <MudItem xs="12" sm="7">
+                <MudCard>
+                    <MudCardContent>
+                        <MudTextField Label="Titre"
+                                      @bind-Value="model.Titre" For="@(() => model.Titre)"/>
+                        <MudTextField Label="Description" Class="mt-3"
+                                      @bind-Value="model.Description" For="@(() => model.Description)"/>
+                        <MudTextField Label="Date de fin" HelperText="Choisissez une date de fin" Class="mt-3"
+                                      @bind-Value="model.DateFin" For="@(() => model.DateFin)" InputType="InputType.Date"/>
+                    </MudCardContent>
+                    <MudCardActions>
+                        <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary" Class="ml-auto">Créer</MudButton>
+                    </MudCardActions>
+                </MudCard>
+            </MudItem>
+            <MudItem xs="12" sm="5">
+                <MudPaper Class="pa-4 mud-height-full">
+                    <MudText Typo="Typo.subtitle2">Validation</MudText>
+                    @if (success)
+                    {
+                    <MudText Color="Color.Success">Votre tâche a été créer avec succèes</MudText>
+                    }
+                    else
+                    {
+                    <MudText Color="@Color.Error">
+                        <ValidationSummary />
+                    </MudText>
+                    }
+                </MudPaper>
+            </MudItem>
+            <MudItem xs="12">
+                <MudText Typo="Typo.body2" Align="Align.Center">
+                    Remplissez ce formulaire pour créer une nouvelle tâche
+                </MudText>
+            </MudItem>
+        </MudGrid>
+    </EditForm>
+</ContentPage>
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private List<BreadcrumbItem> _itemsTableau = new List<BreadcrumbItem>
+    {
+    new BreadcrumbItem("Acceuil", href: "/"),
+    new BreadcrumbItem("Mes projets", href: null, disabled: true)
+
+    };
+
+    TacheForm model = new TacheForm();
+    bool success;
+
+    public class TacheForm
+    {
+        [Required] public string Titre { get; set; }
+
+        [Required] public string Description { get; set; }
+
+        [Required] public string DateFin { get; set; }
+    }
+
+    private void OnValidSubmit(EditContext context)
+    {
+        success = true;
+        StateHasChanged();
+    }
+
+}

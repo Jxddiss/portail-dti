@@ -1,3 +1,11 @@
+.sidebar-container{
+    height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    width:100%;
+}
+
 .navbar-toggler {
     appearance: none;
     cursor: pointer;
@@ -10,9 +18,6 @@
     top: 0.5rem;
     right: 1rem;
 }
-
-    .navbar-toggler:checked {
-    }
 
 .top-row {
     height: 3.5rem;
@@ -46,43 +51,47 @@
     padding-bottom: 0.5rem;
 }
 
-    .nav-item:first-of-type {
-        padding-top: 1rem;
-    }
-
-    .nav-item:last-of-type {
-        padding-bottom: 1rem;
-    }
-
-    .nav-item ::deep .nav-link {
-        color: rgb(145,145,145);
-        background: none;
-        border: none;
-        border-radius: 4px;
-        height: 3.3rem;
-        display: flex;
-        padding-left: 30px;
-        align-items: center;
-        line-height: 3rem;
-        width: 100%;
-    }
-
-    .nav-item ::deep a.active {
-        color: black;
-    }
-
-
-    .nav-item ::deep .nav-link:hover {
-        background-color: rgba(255,255,255,0.1);
-        color: black;
-    }
-
-.nav-scrollable {
-    display: none;
+.nav-item:first-of-type {
+    padding-top: 1rem;
 }
 
-.navbar-toggler:checked ~ .nav-scrollable {
-    display: block;
+.nav-item:last-of-type {
+    padding-bottom: 1rem;
+}
+
+::deep .nav-link {
+    color: var(--mud-palette-text-secondary);
+    display: flex;
+    align-items: center;
+    line-height: 3rem;
+    width: 100%;
+    gap: 1em;
+}
+
+::deep .nav-link.active {
+    color: var(--mud-palette-text-primary);
+}
+
+
+::deep .nav-link:hover {
+    background-color: rgba(255,255,255,0.1);
+    color: var(--mud-palette-text-primary);
+}
+
+.nav-portail {
+    display: none;
+    flex-direction: column;
+    padding-left: 1em;
+    overflow: hidden;
+    flex:1;
+}
+
+#navbar-toggler:checked ~ .nav-portail {
+    display: flex;
+}
+
+.sidebar-container:has(#navbar-toggler:checked){
+    height: 95dvh;
 }
 
 ::deep .iconMoreOption {
@@ -90,6 +99,9 @@
 }
 
 @media (min-width: 641px) {
+    .sidebar-container {
+        height: 100vh;
+    }
 
     ::deep .iconMoreOption {
         display: block;
@@ -97,11 +109,11 @@
 
     .navbar-toggler {
         display: none;
+        pointer-events:none;
     }
 
-    .nav-scrollable {
-        display: block;
-        height: calc(100vh - 3.5rem);
+    .nav-portail {
+        display: flex;
         overflow-y: auto;
     }
 }
@@ -122,4 +134,8 @@
     border: none;
     background: var(--mud-palette-surface);
     color: var(--mud-palette-text-primary);
+}
+
+::deep .mud-popover-cascading-value{
+    position:absolute;
 }

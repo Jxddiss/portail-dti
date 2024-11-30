@@ -1,0 +1,71 @@
+﻿@page "/projets/{id:int}/setting"
+@using MudBlazorPortailDTI.Components.Projets
+<ContentPage Titre="">
+    <div class="projetContent">
+
+        <ProjetNavItem/>
+
+    </div>
+
+    <MudCard>
+        <MudCardContent>
+            <MudForm Spacing="2">
+                <MudFileUpload T="IBrowserFile" Accept=".png, .jpg" FilesChanged="UploadFiles" MaximumFileCount="1">
+                    <ActivatorContent>
+                        <MudButton Variant="Variant.Filled"
+                                   Color="Color.Primary"
+                                   StartIcon="@Icons.Material.Filled.CloudUpload">
+                            Ajouter une image
+                        </MudButton>
+                    </ActivatorContent>
+                </MudFileUpload>
+                @if (!string.IsNullOrEmpty(imageUrl))
+                {
+                <MudImage Src="@imageUrl" Alt="Uploaded Image" Style="height: 200px; width: 200px" />
+                }
+                <MudTextField Label="Titre" @bind-Value="model.Titre" For="@(() => model.Titre)" />
+                <MudTextField For="@(() => model.Description)" Label="Description" />
+                <MudButton Variant="Variant.Filled" Color="Color.Secondary" OnClick="UpdateTask">Mettre à jour</MudButton>
+            </MudForm>
+        </MudCardContent>
+    </MudCard>
+</ContentPage>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private List<BreadcrumbItem> _itemsTableau = new List<BreadcrumbItem>
+    {
+    new BreadcrumbItem("Acceuil",href:"/"),
+    new BreadcrumbItem("Mes projets",href:null,disabled:true)
+    };
+
+    SettinClass model = new();
+    IList<IBrowserFile> files = new List<IBrowserFile>();
+    private string imageUrl;
+
+    public class SettinClass
+    {
+        [Label("Date LabelAttribute")]
+        public string image { get; set; }
+        [Label("Date LabelAttribute")]
+        public string Titre { get; set; }
+        [Label("Boolean LabelAttribute")]
+        public string Description { get; set; }
+        [Label("String LabelAttribute")]
+        public string String { get; set; }
+    }
+
+    private async Task UploadFiles(IBrowserFile file)
+    {
+        files.Add(file);
+        var buffer = new byte[file.Size];
+        await file.OpenReadStream().ReadAsync(buffer);
+        imageUrl = $"data:{file.ContentType};base64,{Convert.ToBase64String(buffer)}";
+    }
+
+    private void UpdateTask()
+    {
+    }
+}

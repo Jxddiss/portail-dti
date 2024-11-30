@@ -1,0 +1,50 @@
+﻿@page "/projets"
+@using MudBlazorPortailDTI.Components.Projets
+@inject IDialogService DialogService
+
+<ContentPage Titre="Mes projets">
+    <div class="projetsContent">
+        <div class="projetHeader">
+            <div>
+                <h4>Session</h4>
+                <MudStack Style="width: 14rem;">
+                    <MudSelect @bind-Value="_margin">
+                        <MudSelectItem Value="Margin.None">Automne 2024</MudSelectItem>
+                        <MudSelectItem Value="Margin.None">Été 2024</MudSelectItem>
+                        <MudSelectItem Value="Margin.None">Hiver 2024</MudSelectItem>
+                    </MudSelect>
+                </MudStack>
+            </div>
+            <MudButton Style="height: 3rem" Variant="Variant.Filled" Color="Color.Primary" @onclick="OpenDialogAsync">Créer un projet</MudButton>
+        </div>
+        <CustomSearchInput @bind-SearchText="_searchText" BorderRadius="10000px"/>
+        <hr/>
+        <div class="list-projets">
+            @for (var i = 0; i < 8; i++)
+            {
+                <ProjetItem/>
+            }
+        </div>
+    </div>
+</ContentPage>
+
+@code {
+    private string _searchText = "";
+
+    private List<BreadcrumbItem> _itemsTableau = new List<BreadcrumbItem>
+    {
+        new BreadcrumbItem("Acceuil",href:"/"),
+        new BreadcrumbItem("Mes projets",href:null,disabled:true)
+
+    };
+    
+    Margin _margin;
+
+    
+    private Task OpenDialogAsync()
+    {
+        var options = new DialogOptions { CloseOnEscapeKey = true };
+
+        return DialogService.ShowAsync<Dialog>("Simple Dialog", options);
+    }
+}
