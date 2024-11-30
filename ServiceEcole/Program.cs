@@ -19,6 +19,7 @@ using (var scope = app.Services.CreateScope())
 {
 	var services = scope.ServiceProvider;
 	SeedData.Initialize(services);
+	SeedData.SeedUsers(services);
 }
 
 // Configure the HTTP request pipeline.

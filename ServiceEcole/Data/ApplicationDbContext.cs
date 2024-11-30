@@ -10,13 +10,20 @@ namespace ServiceEcole.Data
 
         public DbSet<Cours> Cours { get; set; }
         public DbSet<Classe> Classes { get; set; }
+        public DbSet<User> Users { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
+
             modelBuilder.Entity<Cours>()
                 .HasMany(c => c.Classes)
                 .WithOne(cl => cl.Cours)
                 .HasForeignKey(cl => cl.CoursId);
+
+            modelBuilder.Entity<User>()
+                .HasIndex(u => u.AuthServerId)
+                .IsUnique();
         }
     }
 }
