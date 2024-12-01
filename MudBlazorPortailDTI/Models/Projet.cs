@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
+using SharedClasses;
 
 namespace MudBlazorPortailDTI.Models
 {
@@ -8,14 +9,17 @@ namespace MudBlazorPortailDTI.Models
     {
         public string Id = Guid.NewGuid().ToString();
         [Required]
-        public DTIUser? Admin { get; set; }
+        public string AdminId { get; set; }
         [Required]
         public string? Title { get; set; }
         [Required]
         public string? Description { get; set; }
         [Required]
-        public string? Cours { get; set; }
+        public string ClasseId { get; set; }
         [Required]
         public string? UrlImage { get; set; }
+        public DateTime? StartDate { get; set; }
+        public List<string> MembresId { get; set; } = new List<string>();
+        public List<Tache> Taches { get; set; } = new List<Tache>();
     }
 }

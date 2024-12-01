@@ -19,5 +19,20 @@ namespace MudBlazorPortailDTI.Services
         {
             return await _httpClient.GetFromJsonAsync<List<ClasseDTO>>("https://localhost:7295/api/Classes");
         }
+        
+        public async Task<ClasseDTO> GetClasseByIdAsync(string id)
+        {
+            try
+            {
+                var response = await _httpClient.GetAsync($"https://localhost:7295/api/Classes/{id}");
+                response.EnsureSuccessStatusCode();
+                return await response.Content.ReadFromJsonAsync<ClasseDTO>();
+            }
+            catch (HttpRequestException ex) when (ex.StatusCode == System.Net.HttpStatusCode.NotFound)
+            {                
+                Console.WriteLine(id);
+                return null;
+            }
+        }
     }
 }

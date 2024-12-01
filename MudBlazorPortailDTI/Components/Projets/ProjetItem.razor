@@ -1,38 +1,56 @@
-﻿<a class="projet" href="/projets/2">
+﻿@using MudBlazorPortailDTI.Models
+@using SharedClasses
+@inject UserService UserService
+@inject ClasseService ClasseService
+
+<a class="projet" href="/projets/@Projet.Id">
     <div class="projetHeader">
-        <img src="https://wallpapers.com/images/hd/water-droplet-pictures-x4iddp91y7fqsalq.jpg" alt="Alternate Text" />
+        <img src="@Projet.UrlImage" alt="Project Image" />
         <div class="projetInfo">
-            <h5>Application Photoshop</h5>
-            <p>Une application native semblable à photoshop pour la retouche d’image</p>
+            <h5>@Projet.Title</h5>
+            <p>@Projet.Description</p>
         </div>
     </div>
     <div class="projetClassInfo">
-        <p class="cours">Application Native 1</p>
-        <p>420-RO-10</p>
-        <p>gr. 00002</p>
-        <p>Dini Ahamada</p>
+        <p class="cours">@Classe?.Cours?.Title</p>
+        <p>@Classe?.Cours?.CourseCode</p>
+        <p>gr. @Classe?.Groupe</p>
+        <p>@Admin?.Prénom @Admin?.Nom</p>
     </div>
     <div class="projetFooter">
         <div class="dateHolder">
-            <p>Commencé le 10 octobre 2024</p>
-             <p>Se termine le 15 octobre 2024</p>
+            <p></p>
+            <p>Commencé le @Projet.StartDate</p>
         </div>
         <div class="iconHolder">
             <div class="icon">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M152.1 38.2c9.9 8.9 10.7 24 1.8 33.9l-72 80c-4.4 4.9-10.6 7.8-17.2 7.9s-12.9-2.4-17.6-7L7 113C-2.3 103.6-2.3 88.4 7 79s24.6-9.4 33.9 0l22.1 22.1 55.1-61.2c8.9-9.9 24-10.7 33.9-1.8zm0 160c9.9 8.9 10.7 24 1.8 33.9l-72 80c-4.4 4.9-10.6 7.8-17.2 7.9s-12.9-2.4-17.6-7L7 273c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l22.1 22.1 55.1-61.2c8.9-9.9 24-10.7 33.9-1.8zM224 96c0-17.7 14.3-32 32-32l224 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-224 0c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32l224 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-224 0c-17.7 0-32-14.3-32-32zM160 416c0-17.7 14.3-32 32-32l288 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-288 0c-17.7 0-32-14.3-32-32zM48 368a48 48 0 1 1 0 96 48 48 0 1 1 0-96z" /></svg>
-                <p>4</p>
+                <p>@Projet.Taches.Count</p>
             </div>
             <div class="icon">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-people" viewBox="0 0 16 16">
                     <path d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1zm-7.978-1L7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002-.014.002zM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4m3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0M6.936 9.28a6 6 0 0 0-1.23-.247A7 7 0 0 0 5 9c-4 0-5 3-5 4q0 1 1 1h4.216A2.24 2.24 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816M4.92 10A5.5 5.5 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275ZM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0m3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4" />
                 </svg>
-                <p>4</p>
+                <p>@Projet.MembresId.Count</p>
             </div>
         </div>
     </div>
 </a>
 
-
 @code {
+    [Parameter]
+    public Projet Projet { get; set; }
 
+    private UserDTO Admin { get; set; }
+    private ClasseDTO Classe { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        Admin = await UserService.GetUserInfo(Projet.AdminId);
+        Classe = await ClasseService.GetClasseByIdAsync(Projet.ClasseId);
+        if (Classe == null)
+        {
+            Console.WriteLine($"Classe not found for Id: {Projet.ClasseId}");
+        }
+    }
 }
