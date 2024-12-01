@@ -5,62 +5,57 @@
     ViewData["Title"] = "Connectez-vous";
 }
 
-<div>
-    <section class="auth-form">
-        <form id="account" method="post">
-            <h2>@ViewData["Title"]</h2>
-            <hr />
-            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.EmailOrUsername" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
-                <label asp-for="Input.EmailOrUsername" class="form-label">Email or Username</label>
-                <span asp-validation-for="Input.EmailOrUsername" class="text-danger"></span>
-            </div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="password" />
-                <label asp-for="Input.Password" class="form-label">Password</label>
-                <span asp-validation-for="Input.Password" class="text-danger"></span>
-            </div>
+<div class="authCard">
+    <h3 id="modeTitle">CONNEXION</h3>
+    <form class="authForm" id="account" method="post">
+
+        <label asp-for="Input.EmailOrUsername" >Nom d'utilisateur</label>
+        <input asp-for="Input.EmailOrUsername" 
+        autocomplete="username" aria-required="true"
+        placeholder="name@example.com"
+         />
+        <span asp-validation-for="Input.EmailOrUsername" class="text-danger"></span>
+        <label asp-for="Input.Password" >Mot de passe</label>
+        <input asp-for="Input.Password" autocomplete="current-password" aria-required="true" placeholder="password" />
+        <span asp-validation-for="Input.Password" class="text-danger"></span>
+        <div class="optionContent">
             <div class="checkbox mb-3">
                 <label asp-for="Input.RememberMe" class="form-label">
                     <input class="form-check-input" asp-for="Input.RememberMe" />
                     @Html.DisplayNameFor(m => m.Input.RememberMe)
                 </label>
             </div>
-            <div>
-                <button id="login-submit" type="submit" class="w-100 btn btn-lg btn-primary">Log in</button>
+
+            <button id="login-submit" type="submit">
+                Connexion
+            </button>
+
+            <div class="promptHolder">
+                <a id="signUpPrompt" asp-page="./ForgotPassword">Pas de compte?</a>
+                <a id="changeMode" asp-page="./Register">Créer un compte</a>
             </div>
-            <div>
-                <p>
-                    <a id="forgot-password" asp-page="./ForgotPassword">Forgot your password?</a>
-                </p>
-                <p>
-                    <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Register as a new user</a>
-                </p>
-                <p>
-                    <a id="resend-confirmation" asp-page="./ResendEmailConfirmation">Resend email confirmation</a>
-                </p>
-            </div>
-        </form>
-        @{
-            if (!((Model.ExternalLogins?.Count ?? 0) == 0))
-            {
-                <hr />
-                <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal">
-                    <div>
-                        <p>
-                            @foreach (var provider in Model.ExternalLogins!)
-                            {
-                                <button type="submit" class="btn btn-primary" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">@provider.DisplayName</button>
-                            }
-                        </p>
-                    </div>
-                </form>
-            }
-        }
-    </section>
+
+        </div>
+    </form>
+
 </div>
+<div class="stripHolder">
+    <span class="strip"></span>
+    <span class="strip"></span>
+    <span class="strip"></span>
+    <span class="strip"></span>
+    <span class="strip"></span>
+    <span class="strip"></span>
+    <span class="strip"></span>
+    <span class="strip"></span>
+    <span class="strip"></span>
+    <span class="strip"></span>
+    <span class="strip"></span>
+</div>
+
+<script src="~/js/login.js"></script>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
 }
+

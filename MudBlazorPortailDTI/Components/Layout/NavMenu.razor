@@ -77,7 +77,7 @@
                 <MudIcon Icon="@Lucide.ChevronsUpDown.Markup" />
             </ActivatorContent>
             <ChildContent>
-                <MudMenuItem Icon="@Lucide.User.Markup">
+                <MudMenuItem Icon="@Lucide.User.Markup" OnClick="onProfile">
                     Profile
                 </MudMenuItem>
                 <MudMenuItem Icon="@Lucide.LogOut.Markup" OnClick="onLogout">
@@ -133,6 +133,14 @@
         if(_isAuthentified)
         {
             NavigationManager.NavigateTo("/authentication/logout", forceLoad : true);
+        }
+    }
+
+    private void onProfile()
+    {
+        if(_isAuthentified)
+        {
+            NavigationManager.NavigateTo("https://localhost:7000");
         }
     }
 }

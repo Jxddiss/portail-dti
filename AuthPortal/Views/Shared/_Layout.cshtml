@@ -7,18 +7,10 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/OpenIddict.demoSSO.AuthServer.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/AuthPortal.styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm border-bottom box-shadow">
-            <div class="container-fluid">
-                <div class="navbar-brand" > AuthServer </div>
-            </div>
-            <div>
-                @await Html.PartialAsync("_LoginPartial")
-            </div>
-        </nav>
-    </header>
     <main role="main" class="auth-container">
         @RenderBody()
     </main>
@@ -27,9 +19,4 @@
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
-<footer class="border-top footer text-muted">
-    <div class="container">
-        &copy; 2024 - AuthServer
-    </div>
-</footer>
 </html>
