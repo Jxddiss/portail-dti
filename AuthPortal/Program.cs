@@ -5,7 +5,7 @@ using Quartz;
 using static OpenIddict.Abstractions.OpenIddictConstants;
 using AuthPortal;
 using Microsoft.IdentityModel.Tokens;
-using Microsoft.AspNetCore.Authentication.Cookies;
+using AuthPortal.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,6 +15,23 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 {
 	options.UseSqlServer(builder.Configuration.GetConnectionString("LocalSqlServerConnection"));
 	options.UseOpenIddict();
+});
+
+builder.Services.AddSingleton<MinioService>(serviceProvider =>
+{
+    var serviceUrl = Environment.GetEnvironmentVariable("MINIO_URL");
+    var accessKey = Environment.GetEnvironmentVariable("MINIO_ACCESS_KEY");
+    var secretKey = Environment.GetEnvironmentVariable("MINIO_SECRET_KEY");
+
+    var config = new Amazon.S3.AmazonS3Config
+    {
+        ServiceURL = serviceUrl,
+        ForcePathStyle = true
+    };
+
+    var credentials = new Amazon.Runtime.BasicAWSCredentials(accessKey, secretKey);
+
+    return new MinioService(new Amazon.S3.AmazonS3Client(credentials, config));
 });
 
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>()

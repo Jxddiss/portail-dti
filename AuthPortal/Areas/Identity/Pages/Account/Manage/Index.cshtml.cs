@@ -7,9 +7,11 @@ using System.ComponentModel.DataAnnotations;
 using System.Text.Encodings.Web;
 using System.Threading.Tasks;
 using AuthPortal.Data;
+using AuthPortal.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Quartz.Util;
 
 namespace AuthPortal.Areas.Identity.Pages.Account.Manage
 {
@@ -17,13 +19,16 @@ namespace AuthPortal.Areas.Identity.Pages.Account.Manage
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
+        private readonly MinioService _minioService;
 
         public IndexModel(
             UserManager<ApplicationUser> userManager,
-            SignInManager<ApplicationUser> signInManager)
+            SignInManager<ApplicationUser> signInManager,
+            MinioService minioService)
         {
             _userManager = userManager;
             _signInManager = signInManager;
+            _minioService = minioService;
         }
 
         /// <summary>
@@ -31,6 +36,7 @@ namespace AuthPortal.Areas.Identity.Pages.Account.Manage
         ///     directly from your code. This API may change or be removed in future releases.
         /// </summary>
         public string Username { get; set; }
+        public string Avatar { get; set; }
 
         /// <summary>
         ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
@@ -65,6 +71,9 @@ namespace AuthPortal.Areas.Identity.Pages.Account.Manage
             [Phone]
             [Display(Name = "Phone number")]
             public string PhoneNumber { get; set; }
+
+            [Display(Name = "Avatar")]
+            public IFormFile Avatar { get; set; } // For file uploads
         }
 
         private async Task LoadAsync(ApplicationUser user)
@@ -73,6 +82,7 @@ namespace AuthPortal.Areas.Identity.Pages.Account.Manage
             var phoneNumber = await _userManager.GetPhoneNumberAsync(user);
 
             Username = userName;
+            Avatar = user.Avatar;
 
             Input = new InputModel
             {
@@ -106,6 +116,22 @@ namespace AuthPortal.Areas.Identity.Pages.Account.Manage
             {
                 await LoadAsync(user);
                 return Page();
+            }
+
+            if (Input.Avatar != null && Input.Avatar.Length > 0)
+            {
+                string fileName = Path.GetFileName(Input.Avatar.FileName);
+                using (var memoryStream = new MemoryStream())
+                {
+                    await Input.Avatar.CopyToAsync(memoryStream);
+                    memoryStream.Position = 0; // Reset stream position
+
+                    string avatarUrl = await _minioService.UploadFileAsync("authportal", $"{user.Id}-avatar", memoryStream, fileName);
+                    if (!avatarUrl.IsNullOrWhiteSpace()) {
+                        user.Avatar = avatarUrl;
+                        await _userManager.UpdateAsync(user);
+                    }
+                }
             }
 
             var phoneNumber = await _userManager.GetPhoneNumberAsync(user);
