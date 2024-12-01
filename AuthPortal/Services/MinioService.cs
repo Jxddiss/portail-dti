@@ -32,7 +32,7 @@ namespace AuthPortal.Services
 
                 // Check if the upload was successful
                 Console.WriteLine($"Upload Response: {response.HttpStatusCode}");
-                var fileUrl = $"{_s3Client.Config.ServiceURL}{bucketName}/{key}";
+                var fileUrl = $"{_s3Client.Config.ServiceURL}{bucketName}/{key}?{DateTime.UtcNow.Ticks}";
 
                 return fileUrl;
             }
