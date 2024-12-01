@@ -7,13 +7,23 @@
 
 <ContentPage Titre="">
     <div class="projetContent">
-        <ProjetNavItem Projet="projet" Classe="classe" Admin="admin" />
+        @if (projet != null && classe != null && admin != null)
+        {
+            <ProjetNavItem Projet="projet" Classe="classe" Admin="admin" />
+        }
+        else
+        {
+            <p>Loading...</p>
+        }
     </div>
     <div class="fileContent">
         <div class="fileHolder">
-            @for (var i = 0; i < 8; i++)
+            @if (projet?.MembresId != null)
             {
-               <FichierItem Projet="projet"/>
+                @foreach (var membreId in projet.MembresId)
+                {
+                    <FichierItem MembreId="@membreId" Projet="projet" />
+                }
             }
         </div>
     </div>
@@ -29,17 +39,18 @@
 
     protected override async Task OnInitializedAsync()
     {
-        projet = await ProjetService.GetProjetByIdAsync(Id);
-        if (projet != null)
+        try
         {
-            classe = await ClasseService.GetClasseByIdAsync(projet.ClasseId);
-            admin = await UserService.GetUserInfo(projet.AdminId);
+            projet = await ProjetService.GetProjetByIdAsync(Id);
+            if (projet != null)
+            {
+                classe = await ClasseService.GetClasseByIdAsync(projet.ClasseId);
+                admin = await UserService.GetUserInfo(projet.AdminId);
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error initializing component: {ex.Message}");
         }
     }
-    private List<BreadcrumbItem> _itemsTableau = new List<BreadcrumbItem>
-    {
-        new BreadcrumbItem("Acceuil",href:"/"),
-        new BreadcrumbItem("Mes projets",href:null,disabled:true)
-
-    };
 }

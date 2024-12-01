@@ -8,18 +8,27 @@
 
 <ContentPage Titre="">
     <div class="projetContent">
-        <ProjetNavItem Projet="projet" Classe="classe" Admin="admin" />
+        @if (projet != null && classe != null && admin != null)
+        {
+            <ProjetNavItem Projet="projet" Classe="classe" Admin="admin" />
+        }
+        else
+        {
+            <p>Loading...</p>
+        }
     </div>
     <div class="fichierHolder">
-        @{
-            for (var i = 0; i < 7; i++)
+        @if (projet?.MembresId != null)
+        {
+            @foreach (var membreId in projet.MembresId)
             {
-                <FichierMembreItem/>
+                <FichierMembreItem MembreId="@membreId" />
             }
+            <div class="createFichier" id="createFichier" @onclick="OpenDialogAsync">
+                <button id="openFichier" class="bi bi-box-arrow-in-down"></button>
+            </div>
+
         }
-        <div class="createFichier" id="createFichier" @onclick="OpenDialogAsync">
-            <button id="openFichier" class="bi bi-box-arrow-in-down"></button>
-        </div>
     </div>
 </ContentPage>
 
@@ -33,13 +42,21 @@
 
     protected override async Task OnInitializedAsync()
     {
-        projet = await ProjetService.GetProjetByIdAsync(Id);
-        if (projet != null)
+        try
         {
-            classe = await ClasseService.GetClasseByIdAsync(projet.ClasseId);
-            admin = await UserService.GetUserInfo(projet.AdminId);
+            projet = await ProjetService.GetProjetByIdAsync(Id);
+            if (projet != null)
+            {
+                classe = await ClasseService.GetClasseByIdAsync(projet.ClasseId);
+                admin = await UserService.GetUserInfo(projet.AdminId);
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error initializing component: {ex.Message}");
         }
     }
+
     [Parameter]
     public string MembreId { get; set; }
 
@@ -48,7 +65,7 @@
         new BreadcrumbItem("Acceuil", href: "/"),
         new BreadcrumbItem("Mes projets", href: null, disabled: true)
     };
-    
+
     private Task OpenDialogAsync()
     {
         var options = new DialogOptions { CloseOnEscapeKey = true };

@@ -1,20 +1,33 @@
 ﻿@using MudBlazorPortailDTI.Models
+@using SharedClasses
+@inject UserService UserService
+
 @code {
-    [Parameter]
-    public Projet Projet { get; set; }
+[Parameter]
+public Projet Projet { get; set; }
+
+[Parameter]
+public string MembreId { get; set; }
+
+private UserDTO user;
+
+protected override async Task OnInitializedAsync()
+{
+user = await UserService.GetUserInfo(MembreId);
+}
 }
 
-@if (Projet != null)
+@if (Projet != null && user != null)
 {
-    <a href="/projets/@Projet.Id/fichiers/2" class="folder">
-        <MudIcon Icon="@Icons.Material.Filled.Folder" Style="color: rgba(92, 145, 225, 0.5);" />
-        <div class="folderImgHolder">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrOyBnBOEuBb2ic_lkKR3ra7dXuBql-Oevwg&s" alt="userIcon">
-            <p>Ali Benkarrouch</p>
-        </div>
-    </a>
+<a href="/projets/@Projet.Id/fichiers/@MembreId" class="folder">
+    <MudIcon Icon="@Icons.Material.Filled.Folder" Style="color: rgba(92, 145, 225, 0.5);" />
+    <div class="folderImgHolder">
+        <img src="@user.Avatar" alt="userIcon">
+        <p>@user.Prénom @user.Nom</p>
+    </div>
+</a>
 }
 else
 {
-    <p>Loading...</p>
+<p>Loading...</p>
 }
