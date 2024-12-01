@@ -21,5 +21,6 @@ namespace MudBlazorPortailDTI.Models
         public DateTime? StartDate { get; set; }
         public List<string> MembresId { get; set; } = new List<string>();
         public List<Tache> Taches { get; set; } = new List<Tache>();
+        public List<Fichier> Fichiers { get; set; } = new List<Fichier>();
     }
 }

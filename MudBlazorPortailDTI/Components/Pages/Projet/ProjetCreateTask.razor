@@ -1,10 +1,12 @@
 ﻿@page "/projets/{id}/taches/create"
 @using System.ComponentModel.DataAnnotations
 @using MudBlazorPortailDTI.Components.Projets
+@using MudBlazorPortailDTI.Models
 @using SharedClasses
 @inject ProjetService ProjetService
 @inject ClasseService ClasseService
 @inject UserService UserService
+@inject TacheService TacheService
 
 <ContentPage Titre="">
     <div class="projetContent">
@@ -24,6 +26,13 @@
                                       @bind-Value="model.Description" For="@(() => model.Description)"/>
                         <MudTextField Label="Date de fin" HelperText="Choisissez une date de fin" Class="mt-3"
                                       @bind-Value="model.DateFin" For="@(() => model.DateFin)" InputType="InputType.Date"/>
+                        <MudStack>
+                            <MudSelect @bind-Value="model.Status" Label="Status de tâche" For="@(() => model.Status)">
+                                <MudSelectItem Value="TacheStatus.EnCours">En cours</MudSelectItem>
+                                <MudSelectItem Value="TacheStatus.Termine">Terminé</MudSelectItem>
+                                <MudSelectItem Value="TacheStatus.EnRetard">En retard</MudSelectItem>
+                            </MudSelect>
+                        </MudStack>
                     </MudCardContent>
                     <MudCardActions>
                         <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary" Class="ml-auto">Créer</MudButton>
@@ -35,7 +44,7 @@
                     <MudText Typo="Typo.subtitle2">Validation</MudText>
                     @if (success)
                     {
-                    <MudText Color="Color.Success">Votre tâche a été créer avec succèes</MudText>
+                    <MudText Color="Color.Success">Votre tâche a été créée avec succès</MudText>
                     }
                     else
                     {
@@ -45,6 +54,7 @@
                     }
                 </MudPaper>
             </MudItem>
+
             <MudItem xs="12">
                 <MudText Typo="Typo.body2" Align="Align.Center">
                     Remplissez ce formulaire pour créer une nouvelle tâche
@@ -73,14 +83,21 @@
 
     private List<BreadcrumbItem> _itemsTableau = new List<BreadcrumbItem>
     {
-    new BreadcrumbItem("Acceuil", href: "/"),
-    new BreadcrumbItem("Mes projets", href: null, disabled: true)
-
+        new BreadcrumbItem("Acceuil", href: "/"),
+        new BreadcrumbItem("Mes projets", href: null, disabled: true)
     };
-
+    
     TacheForm model = new TacheForm();
     bool success;
-
+    
+    public enum TacheStatus
+    {
+        EnCours,
+        Termine,
+        EnRetard
+    }
+    private TacheStatus status { get; set; }
+    
     public class TacheForm
     {
         [Required] public string Titre { get; set; }
@@ -88,12 +105,24 @@
         [Required] public string Description { get; set; }
 
         [Required] public string DateFin { get; set; }
+        
+        [Required] public TacheStatus Status { get; set; }
     }
 
-    private void OnValidSubmit(EditContext context)
+    private async void OnValidSubmit(EditContext context)
     {
+        var newTache = new Tache()
+        {
+            ProjetId = projet.Id,
+            Titre = model.Titre,
+            Description = model.Description,
+            DateFin = DateTime.Parse(model.DateFin),
+            AuteurId = admin.Id,
+            Etat = model.Status.ToString()
+        };
+
+        await TacheService.CreateTacheAsync(newTache);
         success = true;
         StateHasChanged();
     }
-
 }

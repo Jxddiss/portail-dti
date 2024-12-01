@@ -71,6 +71,7 @@
                 MembresId = new List<string>() { _userId },
                 Taches = new List<Tache>(),
                 StartDate = DateTime.Now,
+                Fichiers = new List<Fichier>()
             };
             await ProjetService.CreateProjetAsync(projet);
             ProjetsList = await ProjetService.GetProjetsAsync();

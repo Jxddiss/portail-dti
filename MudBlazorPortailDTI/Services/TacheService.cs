@@ -21,12 +21,15 @@ namespace MudBlazorPortailDTI.Services
         
         public async Task<List<Tache>> GetTachesByProjetAsync(Projet projet)
         {
-            return await _context.Taches.Include(t => t.Auteur).Where(t => t.ProjetId == projet.Id).ToListAsync();
+            return await _context.Taches
+                .Where(tache => tache.ProjetId == projet.Id)
+                .ToListAsync();
         }
         
         public async Task<Tache> GetTacheByIdAsync(string id)
         {
-            return (await _context.Taches.Include(t => t.Auteur).FirstOrDefaultAsync(t => t.Id == id))!;
+            return await _context.Taches
+                .FirstOrDefaultAsync(tache => tache.Id == id);
         }
         
         public async Task<Tache> CreateTacheAsync(Tache tache)

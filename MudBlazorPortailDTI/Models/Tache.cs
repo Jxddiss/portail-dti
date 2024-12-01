@@ -16,7 +16,7 @@ namespace MudBlazorPortailDTI.Models
         [Required]
         public DateTime? DateFin { get; set; }
         [Required]
-        public DTIUser? Auteur { get; set; }
+        public string? AuteurId { get; set; }
         
         public String Etat { get; set; } = "En cours";
     }

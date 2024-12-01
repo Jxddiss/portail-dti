@@ -1,9 +1,11 @@
 ﻿@page "/projets/{id}"
 @using MudBlazorPortailDTI.Components.Projets
+@using MudBlazorPortailDTI.Models
 @using SharedClasses
 @inject ProjetService ProjetService
 @inject ClasseService ClasseService
 @inject UserService UserService
+@inject TacheService TacheService
 
 <ContentPage Titre="">
     <div class="projetContent">
@@ -12,10 +14,14 @@
             <div class="taskContainer">
                 <div class="taskHeader">
                     <p>À faire</p>
-                    <p>0</p>
+                    <p>@todoTasks.Count</p>
                 </div>
                 <hr />
                 <div class="taskScroller">
+                    @foreach (var task in todoTasks)
+                    {
+                        <TaskItem Tache="task" OnTaskDeleted="OnTaskDeleted" />
+                    }
                     <div class="addTask">
                         <a href="/projets/@projet?.Id/taches/create">Ajouter tâche</a>
                     </div>
@@ -23,14 +29,14 @@
             </div>
             <div class="taskContainer">
                 <div class="taskHeader">
-                    <p>En cours</p>
-                    <p>3</p>
+                    <p>En retard</p>
+                    <p>@inProgressTasks.Count</p>
                 </div>
                 <hr />
                 <div class="taskScroller">
-                    @for (var i = 0; i < 3; i++)
+                    @foreach (var task in inProgressTasks)
                     {
-                        <TaskItem />
+                        <TaskItem Tache="task" OnTaskDeleted="OnTaskDeleted" />
                     }
                     <div class="addTask">
                         <a href="/projets/@projet?.Id/taches/create">Ajouter tâche</a>
@@ -40,13 +46,13 @@
             <div class="taskContainer">
                 <div class="taskHeader">
                     <p>Terminé</p>
-                    <p>1</p>
+                    <p>@completedTasks.Count</p>
                 </div>
                 <hr/>
                 <div class="taskScroller">
-                    @for (var i = 0; i < 1; i++)
+                    @foreach (var task in completedTasks)
                     {
-                        <TaskItem />
+                        <TaskItem Tache="task" OnTaskDeleted="OnTaskDeleted" />
                     }
                     <div class="addTask">
                         <a href="/projets/@projet?.Id/taches/create">Ajouter tâche</a>
@@ -64,6 +70,9 @@
     private Models.Projet projet;
     private ClasseDTO classe;
     private UserDTO admin;
+    private List<Tache> todoTasks = new List<Tache>();
+    private List<Tache> inProgressTasks = new List<Tache>();
+    private List<Tache> completedTasks = new List<Tache>();
 
     protected override async Task OnInitializedAsync()
     {
@@ -72,6 +81,19 @@
         {
             classe = await ClasseService.GetClasseByIdAsync(projet.ClasseId);
             admin = await UserService.GetUserInfo(projet.AdminId);
+            var taches = await TacheService.GetTachesByProjetAsync(projet);
+            todoTasks = taches.Where(t => t.Etat == "EnCours").ToList();
+            inProgressTasks = taches.Where(t => t.Etat == "EnRetard").ToList();
+            completedTasks = taches.Where(t => t.Etat == "Termine").ToList();
         }
+    }
+
+    private async Task OnTaskDeleted()
+    {
+        var taches = await TacheService.GetTachesByProjetAsync(projet);
+        todoTasks = taches.Where(t => t.Etat == "EnCours").ToList();
+        inProgressTasks = taches.Where(t => t.Etat == "EnRetard").ToList();
+        completedTasks = taches.Where(t => t.Etat == "Termine").ToList();
+        StateHasChanged();
     }
 }

@@ -16,9 +16,21 @@
 .taskType {
     width: 8rem;
     text-align: center;
-    color: rgb(43, 143, 56, 0.8);
-    border: 2px solid rgb(43, 143, 56, 0.20);
+
     border-radius: 15px;
+}
+
+.EnCours{
+    color: rgba(225, 186, 32, 0.8);
+    border: 2px solid rgb(225, 186, 32, 0.20);
+}
+.EnRetard{
+    color : rgb(255, 105, 105, 0.8);
+    border: 2px solid rgb(255, 105, 105, 0.20);
+}
+.Termine{
+    color : rgba(65, 177, 45, 0.8);
+    border: 2px solid rgb(65, 177, 45, 0.20);
 }
 .task p {
     margin: 0;
