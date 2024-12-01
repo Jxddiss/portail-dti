@@ -1,10 +1,14 @@
-﻿@page "/projets/{Id:int}/fichiers/{MembreId:int}"
+﻿@page "/projets/{id}/fichiers/{MembreId}"
 @using MudBlazorPortailDTI.Components.Projets
+@using SharedClasses
 @inject IDialogService DialogService
+@inject ProjetService ProjetService
+@inject ClasseService ClasseService
+@inject UserService UserService
 
 <ContentPage Titre="">
     <div class="projetContent">
-        <ProjetNavItem/>
+        <ProjetNavItem Projet="projet" Classe="classe" Admin="admin" />
     </div>
     <div class="fichierHolder">
         @{
@@ -21,9 +25,23 @@
 
 @code {
     [Parameter]
-    public int Id { get; set; }
+    public string Id { get; set; }
+
+    private Models.Projet projet;
+    private ClasseDTO classe;
+    private UserDTO admin;
+
+    protected override async Task OnInitializedAsync()
+    {
+        projet = await ProjetService.GetProjetByIdAsync(Id);
+        if (projet != null)
+        {
+            classe = await ClasseService.GetClasseByIdAsync(projet.ClasseId);
+            admin = await UserService.GetUserInfo(projet.AdminId);
+        }
+    }
     [Parameter]
-    public int MembreId { get; set; }
+    public string MembreId { get; set; }
 
     private List<BreadcrumbItem> _itemsTableau = new List<BreadcrumbItem>
     {

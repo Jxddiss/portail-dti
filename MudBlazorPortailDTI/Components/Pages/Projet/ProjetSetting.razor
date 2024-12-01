@@ -1,9 +1,14 @@
-﻿@page "/projets/{id:int}/setting"
+﻿@page "/projets/{id}/setting"
 @using MudBlazorPortailDTI.Components.Projets
+@using SharedClasses
+@inject ProjetService ProjetService
+@inject ClasseService ClasseService
+@inject UserService UserService
+
 <ContentPage Titre="">
     <div class="projetContent">
 
-        <ProjetNavItem/>
+        <ProjetNavItem Projet="projet" Classe="classe" Admin="admin" />
 
     </div>
 
@@ -33,7 +38,21 @@
 
 @code {
     [Parameter]
-    public int Id { get; set; }
+    public string Id { get; set; }
+
+    private Models.Projet projet;
+    private ClasseDTO classe;
+    private UserDTO admin;
+
+    protected override async Task OnInitializedAsync()
+    {
+        projet = await ProjetService.GetProjetByIdAsync(Id);
+        if (projet != null)
+        {
+            classe = await ClasseService.GetClasseByIdAsync(projet.ClasseId);
+            admin = await UserService.GetUserInfo(projet.AdminId);
+        }
+    }
 
     private List<BreadcrumbItem> _itemsTableau = new List<BreadcrumbItem>
     {

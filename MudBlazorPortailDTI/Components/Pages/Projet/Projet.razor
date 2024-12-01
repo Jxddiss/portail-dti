@@ -1,12 +1,14 @@
-﻿@page "/projets/{id:int}"
+﻿@page "/projets/{id}"
 @using MudBlazorPortailDTI.Components.Projets
+@using SharedClasses
+@inject ProjetService ProjetService
+@inject ClasseService ClasseService
+@inject UserService UserService
+
 <ContentPage Titre="">
     <div class="projetContent">
-        
-        <ProjetNavItem/>
-
+        <ProjetNavItem Projet="projet" Classe="classe" Admin="admin" />
         <div class="taskHolder">
-
             <div class="taskContainer">
                 <div class="taskHeader">
                     <p>À faire</p>
@@ -15,11 +17,10 @@
                 <hr />
                 <div class="taskScroller">
                     <div class="addTask">
-                        <a href="/projets/2/taches/create">Ajouter tâche</a>
+                        <a href="/projets/@projet?.Id/taches/create">Ajouter tâche</a>
                     </div>
                 </div>
             </div>
-
             <div class="taskContainer">
                 <div class="taskHeader">
                     <p>En cours</p>
@@ -32,11 +33,10 @@
                         <TaskItem />
                     }
                     <div class="addTask">
-                        <a href="/projets/2/taches/create">Ajouter tâche</a>
+                        <a href="/projets/@projet?.Id/taches/create">Ajouter tâche</a>
                     </div>
                 </div>
             </div>
-
             <div class="taskContainer">
                 <div class="taskHeader">
                     <p>Terminé</p>
@@ -49,23 +49,29 @@
                         <TaskItem />
                     }
                     <div class="addTask">
-                        <a href="/projets/2/taches/create">Ajouter tâche</a>
+                        <a href="/projets/@projet?.Id/taches/create">Ajouter tâche</a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-
 </ContentPage>
 
 @code {
     [Parameter]
-    public int Id { get; set; }
+    public string Id { get; set; }
 
-    private List<BreadcrumbItem> _itemsTableau = new List<BreadcrumbItem>
+    private Models.Projet projet;
+    private ClasseDTO classe;
+    private UserDTO admin;
+
+    protected override async Task OnInitializedAsync()
     {
-        new BreadcrumbItem("Acceuil",href:"/"),
-        new BreadcrumbItem("Mes projets",href:null,disabled:true)
-
-    };
+        projet = await ProjetService.GetProjetByIdAsync(Id);
+        if (projet != null)
+        {
+            classe = await ClasseService.GetClasseByIdAsync(projet.ClasseId);
+            admin = await UserService.GetUserInfo(projet.AdminId);
+        }
+    }
 }

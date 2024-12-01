@@ -1,19 +1,29 @@
-﻿@page "/projets/{id:int}/taches"
+﻿@page "/projets/{id}/taches"
 @using MudBlazorPortailDTI.Components.Projets
+@using SharedClasses
+@inject ProjetService ProjetService
+@inject ClasseService ClasseService
+@inject UserService UserService
+
 <ContentPage Titre="">
     <div class="projetContent">
-        
-        <ProjetNavItem/>
-
+        @if (projet != null && classe != null && admin != null)
+        {
+            <ProjetNavItem Projet="projet" Classe="classe" Admin="admin" />
+        }
+        else
+        {
+            <p>Loading...</p>
+        }
     </div>
     <div class="tacheContent">
         <CustomSearchInput/>
         <div class="tacheHolder">
             @for (var i = 0; i < 7; i++)
             {
-               <Task2Item/>
+                <Task2Item/>
             }
-            <a href="/projets/2/taches/create" class="createTask" id="createTask">
+            <a href="/projets/@projet?.Id/taches/create" class="createTask" id="createTask">
                 <button id="openFichier" class="bi bi-plus-square"></button>
             </a>
         </div>
@@ -22,12 +32,26 @@
 
 @code {
     [Parameter]
-    public int Id { get; set; }
+    public string Id { get; set; }
+
+    private Models.Projet projet;
+    private ClasseDTO classe;
+    private UserDTO admin;
+
+    protected override async Task OnInitializedAsync()
+    {
+        projet = await ProjetService.GetProjetByIdAsync(Id);
+        if (projet != null)
+        {
+            classe = await ClasseService.GetClasseByIdAsync(projet.ClasseId);
+            admin = await UserService.GetUserInfo(projet.AdminId);
+        }
+    }
+    
     private string _searchText = "";
     private List<BreadcrumbItem> _itemsTableau = new List<BreadcrumbItem>
     {
         new BreadcrumbItem("Acceuil",href:"/"),
         new BreadcrumbItem("Mes projets",href:null,disabled:true)
-
     };
 }
