@@ -22,11 +22,16 @@
     width: 13rem;
     text-align: center;
     display: flex;
+    justify-content: center;
     flex-direction: column;
 }
 
 .icon-fichier{
     font-size: 8rem;
+}
+.fichierImg a{
+    height: 100%;
+    width: 100%;
 }
 
 .fichierImg img{

@@ -7,6 +7,9 @@ namespace MudBlazorPortailDTI.Models
 	public class Fichier
 	{
 		public string Id = Guid.NewGuid().ToString();
+		public string? ProjetId { get; set; }
+		[Required]
+		public string UserId { get; set; }
 		[Required]
 		public required string Url {  get; set; }
 	}

@@ -49,6 +49,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="wwwroot\fichiers\projets\" />
     <Folder Include="wwwroot\uploads\projets\" />
   </ItemGroup>
 </Project>

@@ -1,14 +1,18 @@
 ﻿@page "/projets/{id}/fichiers/{MembreId}"
 @using MudBlazorPortailDTI.Components.Projets
+@using MudBlazorPortailDTI.Models
 @using SharedClasses
 @inject IDialogService DialogService
 @inject ProjetService ProjetService
 @inject ClasseService ClasseService
 @inject UserService UserService
+@inject FichierService FichierService
+@inject IWebHostEnvironment WebHostEnvironment
+@inject IHttpContextAccessor HttpContextAccessor
 
 <ContentPage Titre="">
     <div class="projetContent">
-        @if (projet != null && classe != null && admin != null)
+        @if (projet != null && classe != null && membreUser != null && admin != null)
         {
             <ProjetNavItem Projet="projet" Classe="classe" Admin="admin" />
         }
@@ -18,16 +22,18 @@
         }
     </div>
     <div class="fichierHolder">
-        @if (projet?.MembresId != null)
+        @if (fichiers != null)
         {
-            @foreach (var membreId in projet.MembresId)
+            @foreach (var fichier in fichiers)
             {
-                <FichierMembreItem MembreId="@membreId" />
+                <FichierMembreItem Fichier="fichier" MembreId="@MembreId" OnDelete="DeleteFichierAsync" ShowDeleteButton="@(isCurrentUser || isAdmin)" />
             }
-            <div class="createFichier" id="createFichier" @onclick="OpenDialogAsync">
-                <button id="openFichier" class="bi bi-box-arrow-in-down"></button>
-            </div>
-
+            @if (true)
+            {
+                <div class="createFichier" id="createFichier" @onclick="OpenDialogAsync">
+                    <button id="openFichier" class="bi bi-box-arrow-in-down"></button>
+                </div>
+            }
         }
     </div>
 </ContentPage>
@@ -35,10 +41,16 @@
 @code {
     [Parameter]
     public string Id { get; set; }
+    [Parameter]
+    public string MembreId { get; set; }
 
     private Models.Projet projet;
     private ClasseDTO classe;
+    private UserDTO membreUser;
     private UserDTO admin;
+    private List<Fichier> fichiers;
+    private bool isCurrentUser;
+    private bool isAdmin;
 
     protected override async Task OnInitializedAsync()
     {
@@ -48,7 +60,13 @@
             if (projet != null)
             {
                 classe = await ClasseService.GetClasseByIdAsync(projet.ClasseId);
+                membreUser = await UserService.GetUserInfo(MembreId);
                 admin = await UserService.GetUserInfo(projet.AdminId);
+                fichiers = await FichierService.GetFichiersByUserAndProjetAsync(MembreId, projet.Id);
+
+                var currentUser = HttpContextAccessor.HttpContext.User.Identity.Name;
+                isCurrentUser = currentUser == membreUser.Id;
+                isAdmin = currentUser == admin.Id;
             }
         }
         catch (Exception ex)
@@ -57,19 +75,48 @@
         }
     }
 
-    [Parameter]
-    public string MembreId { get; set; }
-
-    private List<BreadcrumbItem> _itemsTableau = new List<BreadcrumbItem>
-    {
-        new BreadcrumbItem("Acceuil", href: "/"),
-        new BreadcrumbItem("Mes projets", href: null, disabled: true)
-    };
-
-    private Task OpenDialogAsync()
+    private async Task OpenDialogAsync()
     {
         var options = new DialogOptions { CloseOnEscapeKey = true };
+        var dialog = DialogService.Show<DialogFichier>("Ajouter un fichier", options);
+        var result = await dialog.Result;
 
-        return DialogService.ShowAsync<DialogFichier>("Simple Dialog", options);
+        if (!result.Canceled)
+        {
+            var files = (IList<IBrowserFile>)((dynamic)result.Data).files;
+            var file = files[0];
+            var filePath = Path.Combine(WebHostEnvironment.WebRootPath, "fichiers", "projets", projet.Id, MembreId, file.Name);
+
+            Directory.CreateDirectory(Path.GetDirectoryName(filePath));
+            using (var stream = new FileStream(filePath, FileMode.Create))
+            {
+                await file.OpenReadStream().CopyToAsync(stream);
+            }
+
+            var newFichier = new Fichier
+            {
+                ProjetId = projet.Id,
+                UserId = membreUser.Id,
+                Url = $"/fichiers/projets/{projet.Id}/{MembreId}/{file.Name}"
+            };
+
+            await FichierService.CreateFichierAsync(newFichier);
+            fichiers.Add(newFichier);
+        }
+    }
+
+    private async Task DeleteFichierAsync(Fichier fichier)
+    {
+        var confirmed = await DialogService.ShowMessageBox("Confirmation", "Voulez-vous vraiment supprimer ce fichier ?", yesText: "Supprimer", cancelText: "Annuler");
+        if (confirmed == true)
+        {
+            var filePath = Path.Combine(WebHostEnvironment.WebRootPath, fichier.Url.TrimStart('/'));
+            if (File.Exists(filePath))
+            {
+                File.Delete(filePath);
+            }
+            await FichierService.DeleteFichierAsync(fichier.Id);
+            fichiers.Remove(fichier);
+        }
     }
 }
