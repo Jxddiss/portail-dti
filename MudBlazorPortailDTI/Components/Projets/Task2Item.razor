@@ -1,32 +1,60 @@
-﻿@inject IDialogService DialogService
+﻿@using MudBlazorPortailDTI.Models
+@using SharedClasses
+@inject UserService UserService
+@inject IDialogService DialogService
+@inject TacheService TacheService
 
 <div class="tacheCard mud-ripple" style="transform: translate(0px); translate: none; rotate: none; scale: none; filter: blur(0px); opacity: 1;">
     <a class="tacheCardHeader">
         <div class="d-flex align-item-center justify-content-between">
-            <h4>Ajout de spring security</h4>
-            <p>2024-06-03 <i class="bi bi-clock"></i></p>
+            <h4>@Tache.Titre</h4>
+            <p>@Tache.DateFin?.ToString("yyyy-MM-dd") <i class="bi bi-clock"></i></p>
         </div>
 
-        <p>Test d'une tache</p>
+        <p>@Tache.Description</p>
 
-        <p class="etat" id="terminee">Terminé</p>
-        <hr>
+        <p class="etat" id="@Tache.Etat.ToLower()">
+            @(Tache.Etat.ToLower() == "encours" ? "En Cours" : Tache.Etat.ToLower() == "termine" ? "Terminé" : Tache.Etat.ToLower() == "enretard" ? "En Retard" : Tache.Etat)
+        </p>
+
     </a>
+    <hr style="margin-top: auto">
     <div class="d-flex tacheInfoUser">
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrOyBnBOEuBb2ic_lkKR3ra7dXuBql-Oevwg&s" alt="">
+        <img src="@user?.Avatar" alt="User Avatar">
         <div class="d-flex flex-column tacheInfoUserCredentials">
-            <p>Rainville Jacques Nicholson</p>
-            <b>Ali</b>
+            <p>@user?.Nom @user?.Prénom</p>
         </div>
         <div class="tacheOptionsRight">
-            <a @onclick="DeleteFileAsync" class="tacheCardFooterRightBtn"><i class="bi bi-trash"></i></a>
+            <a @onclick="ShowDeleteDialog" class="tacheCardFooterRightBtn"><i class="bi bi-trash"></i></a>
         </div>
     </div>
 </div>
 
-@code{
-    private Task DeleteFileAsync()
+@code {
+    [Parameter]
+    public Tache Tache { get; set; }
+
+    [Parameter]
+    public EventCallback OnTaskDeleted { get; set; }
+
+    private UserDTO user;
+
+    protected override async Task OnInitializedAsync()
     {
-        return DialogService.ShowMessageBox("Voulez-vous vraiment supprimer cette tâche ?", "Suppression de tâche", yesText: "Supprimer", cancelText: "Annuler");
+        user = await UserService.GetUserInfo(Tache.AuteurId);
+    }
+
+    private async Task ShowDeleteDialog()
+    {
+        var parameters = new DialogParameters { ["ContentText"] = "Voulez-vous vraiment supprimer cette tâche ?" };
+        var options = new DialogOptions { CloseButton = true, MaxWidth = MaxWidth.Small, FullWidth = true };
+        var dialog = DialogService.Show<DialogSupprimerTache>("Suppression de tâche", parameters, options);
+        var result = await dialog.Result;
+
+        if (!result.Canceled)
+        {
+            await TacheService.DeleteTacheAsync(Tache.Id);
+            await OnTaskDeleted.InvokeAsync();
+        }
     }
 }

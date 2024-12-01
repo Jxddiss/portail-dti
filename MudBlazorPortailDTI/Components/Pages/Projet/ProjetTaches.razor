@@ -1,19 +1,34 @@
-﻿@page "/projets/{id:int}/taches"
+﻿@page "/projets/{id}/taches"
 @using MudBlazorPortailDTI.Components.Projets
+@using MudBlazorPortailDTI.Models
+@using SharedClasses
+@inject ProjetService ProjetService
+@inject ClasseService ClasseService
+@inject UserService UserService
+@inject TacheService TacheService
+
 <ContentPage Titre="">
     <div class="projetContent">
-        
-        <ProjetNavItem/>
-
+        @if (projet != null && classe != null && admin != null)
+        {
+            <ProjetNavItem Projet="projet" Classe="classe" Admin="admin" />
+        }
+        else
+        {
+            <p>Loading...</p>
+        }
     </div>
     <div class="tacheContent">
         <CustomSearchInput/>
         <div class="tacheHolder">
-            @for (var i = 0; i < 7; i++)
+            @if (taches != null)
             {
-               <Task2Item/>
+                @foreach (var tache in taches)
+                {
+                    <Task2Item Tache="tache" OnTaskDeleted="OnTaskDeleted" />
+                }
             }
-            <a href="/projets/2/taches/create" class="createTask" id="createTask">
+            <a href="/projets/@projet?.Id/taches/create" class="createTask" id="createTask">
                 <button id="openFichier" class="bi bi-plus-square"></button>
             </a>
         </div>
@@ -21,13 +36,29 @@
 </ContentPage>
 
 @code {
+    
     [Parameter]
-    public int Id { get; set; }
-    private string _searchText = "";
-    private List<BreadcrumbItem> _itemsTableau = new List<BreadcrumbItem>
-    {
-        new BreadcrumbItem("Acceuil",href:"/"),
-        new BreadcrumbItem("Mes projets",href:null,disabled:true)
+    public string Id { get; set; }
 
-    };
+    private Models.Projet projet;
+    private ClasseDTO classe;
+    private UserDTO admin;
+    private List<Tache> taches;
+
+    protected override async Task OnInitializedAsync()
+    {
+        projet = await ProjetService.GetProjetByIdAsync(Id);
+        if (projet != null)
+        {
+            classe = await ClasseService.GetClasseByIdAsync(projet.ClasseId);
+            admin = await UserService.GetUserInfo(projet.AdminId);
+            taches = await TacheService.GetTachesByProjetAsync(projet);
+        }
+    }
+
+    private async Task OnTaskDeleted()
+    {
+        taches = await TacheService.GetTachesByProjetAsync(projet);
+        StateHasChanged();
+    }
 }

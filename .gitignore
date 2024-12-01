@@ -4,6 +4,7 @@ project.lock.json
 .DS_Store
 *.pyc
 nupkg/
+MudBlazorPortailDTI/wwwroot/fichiers
 
 # Visual Studio Code
 .vscode/**/*

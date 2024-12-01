@@ -1,10 +1,20 @@
-﻿@page "/projets/{id:int}/setting"
+﻿@page "/projets/{id}/setting"
 @using MudBlazorPortailDTI.Components.Projets
+@using SharedClasses
+@inject ProjetService ProjetService
+@inject ClasseService ClasseService
+@inject UserService UserService
+
 <ContentPage Titre="">
     <div class="projetContent">
-
-        <ProjetNavItem/>
-
+        @if (projet != null && classe != null && admin != null)
+        {
+            <ProjetNavItem Projet="projet" Classe="classe" Admin="admin" />
+        }
+        else
+        {
+            <p>Loading...</p>
+        }
     </div>
 
     <MudCard>
@@ -21,11 +31,11 @@
                 </MudFileUpload>
                 @if (!string.IsNullOrEmpty(imageUrl))
                 {
-                <MudImage Src="@imageUrl" Alt="Uploaded Image" Style="height: 200px; width: 200px" />
+                    <MudImage Src="@imageUrl" Alt="Uploaded Image" Style="height: 200px; width: 200px" />
                 }
                 <MudTextField Label="Titre" @bind-Value="model.Titre" For="@(() => model.Titre)" />
-                <MudTextField For="@(() => model.Description)" Label="Description" />
-                <MudButton Variant="Variant.Filled" Color="Color.Secondary" OnClick="UpdateTask">Mettre à jour</MudButton>
+                <MudTextField Label="Description" @bind-Value="model.Description" For="@(() => model.Description)" />
+                <MudButton Variant="Variant.Filled" Color="Color.Secondary" OnClick="UpdateProject">Mettre à jour</MudButton>
             </MudForm>
         </MudCardContent>
     </MudCard>
@@ -33,28 +43,39 @@
 
 @code {
     [Parameter]
-    public int Id { get; set; }
+    public string Id { get; set; }
+
+    private Models.Projet projet;
+    private ClasseDTO classe;
+    private UserDTO admin;
+
+    protected override async Task OnInitializedAsync()
+    {
+        projet = await ProjetService.GetProjetByIdAsync(Id);
+        if (projet != null)
+        {
+            classe = await ClasseService.GetClasseByIdAsync(projet.ClasseId);
+            admin = await UserService.GetUserInfo(projet.AdminId);
+            model.Titre = projet.Title;
+            model.Description = projet.Description;
+            imageUrl = projet.UrlImage;
+        }
+    }
 
     private List<BreadcrumbItem> _itemsTableau = new List<BreadcrumbItem>
     {
-    new BreadcrumbItem("Acceuil",href:"/"),
-    new BreadcrumbItem("Mes projets",href:null,disabled:true)
+        new BreadcrumbItem("Acceuil", href: "/"),
+        new BreadcrumbItem("Mes projets", href: null, disabled: true)
     };
 
-    SettinClass model = new();
-    IList<IBrowserFile> files = new List<IBrowserFile>();
+    private SettinClass model = new();
+    private IList<IBrowserFile> files = new List<IBrowserFile>();
     private string imageUrl;
 
     public class SettinClass
     {
-        [Label("Date LabelAttribute")]
-        public string image { get; set; }
-        [Label("Date LabelAttribute")]
         public string Titre { get; set; }
-        [Label("Boolean LabelAttribute")]
         public string Description { get; set; }
-        [Label("String LabelAttribute")]
-        public string String { get; set; }
     }
 
     private async Task UploadFiles(IBrowserFile file)
@@ -65,7 +86,17 @@
         imageUrl = $"data:{file.ContentType};base64,{Convert.ToBase64String(buffer)}";
     }
 
-    private void UpdateTask()
+    private async Task UpdateProject()
     {
+        if (projet != null)
+        {
+            projet.Title = model.Titre;
+            projet.Description = model.Description;
+            if (!string.IsNullOrEmpty(imageUrl))
+            {
+                projet.UrlImage = imageUrl;
+            }
+            await ProjetService.UpdateProjetAsync(projet);
+        }
     }
 }

@@ -15,13 +15,12 @@ namespace MudBlazorPortailDTI.Services
         
         public async Task<List<Projet>> GetProjetsAsync()
         {
-            return await _context.Projets
-                .ToListAsync();
+            return await _context.Projets.ToListAsync();
         }
         
         public async Task<Projet> GetProjetByIdAsync(string id)
         {
-            return (await _context.Projets.Include(p => p.Admin).FirstOrDefaultAsync(p => p.Id == id))!;
+            return (await _context.Projets.FirstOrDefaultAsync(p => p.Id == id))!;
         }
         
         public async Task<Projet> CreateProjetAsync(Projet projet)
@@ -47,13 +46,12 @@ namespace MudBlazorPortailDTI.Services
         
         public async Task<Projet> GetProjetByTitleAsync(string title)
         {
-            return (await _context.Projets.Include(p => p.Admin).FirstOrDefaultAsync(p => p.Title == title))!;
+            return (await _context.Projets.FirstOrDefaultAsync(p => p.Title == title))!;
         }
         
-        public async Task<List<Projet>> GetProjetsByAdminAsync(DTIUser admin)
+        public async Task<List<Projet>> GetProjetsByAdminAsync(string adminId)
         {
-            return await _context.Projets.Include(p => p.Admin).Where(p => p.Admin.Id == admin.Id).ToListAsync();
+            return await _context.Projets.Where(p => p.AdminId == adminId).ToListAsync();
         }
     }
 }
-

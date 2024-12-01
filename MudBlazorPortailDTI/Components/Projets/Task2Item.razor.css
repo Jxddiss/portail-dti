@@ -3,7 +3,7 @@
     padding: 2%;
     display: flex;
     flex-direction: column;
-    height: fit-content;
+    height: 16.5rem !important;
     width: 17rem;
     border: 2px solid rgba(74, 78, 93, 0.1);
     border-radius: 7px;
@@ -72,17 +72,17 @@
     margin: 0;
 }
 
-#encours {
+#enretard {
     border-color: rgb(255, 105, 105);
     color: rgb(255, 105, 105);
 }
 
-#terminee {
+#termine {
     border-color: green;
     color: green;
 }
 
-#noncommencee {
-    border-color: gray;
-    color: gray;
+#encours {
+    border-color: #ffba41;
+    color: #ffba41;
 }

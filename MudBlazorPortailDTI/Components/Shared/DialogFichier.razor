@@ -1,5 +1,6 @@
-﻿<MudDialog Style="height: 22.rem; width: 17rem">
+﻿<MudDialog Style="height: 22.6rem; width: 17rem">
     <TitleContent>
+        <MudText>Ajouter un fichier</MudText>
     </TitleContent>
     <DialogContent>
         <MudForm Style="display: flex; height: 100%; width: 100%; justify-content: center;align-content: center;align-items: center">
@@ -24,11 +25,11 @@
 @code {
     [CascadingParameter]
     private MudDialogInstance MudDialog { get; set; }
-    
+
     private void Submit() => MudDialog.Close(DialogResult.Ok(new { files }));
 
     private void Cancel() => MudDialog.Cancel();
-    
+
     IList<IBrowserFile> files = new List<IBrowserFile>();
     private string imageUrl="https://pnghq.com/wp-content/uploads/favorite-folder-icon-png-photo.png";
     private async Task UploadFiles(IBrowserFile file)

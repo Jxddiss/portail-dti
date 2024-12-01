@@ -1,60 +1,72 @@
 ﻿@inject IDialogService DialogService
+@using MudBlazorPortailDTI.Models
+@using SharedClasses
+@inject UserService UserService
+
+@code {
+    [Parameter]
+    public string MembreId { get; set; }
+    [Parameter]
+    public Fichier Fichier { get; set; }
+    [Parameter]
+    public EventCallback<Fichier> OnDelete { get; set; }
+    [Parameter]
+    public bool ShowDeleteButton { get; set; }
+
+    private UserDTO user;
+
+    protected override async Task OnInitializedAsync()
+    {
+        user = await UserService.GetUserInfo(MembreId);
+    }
+
+    private async Task DeleteFileAsync()
+    {
+        var confirmed = await DialogService.ShowMessageBox("Confirmation", "Voulez-vous vraiment supprimer ce fichier ?", yesText: "Supprimer", cancelText: "Annuler");
+        if ((bool)confirmed!)
+        {
+            await OnDelete.InvokeAsync(Fichier);
+        }
+    }
+
+    private RenderFragment GetFileIcon()
+    {
+        var extension = Path.GetExtension(Fichier.Url).ToLower();
+        return extension switch
+        {
+            ".doc" or ".docx" => builder => builder.AddMarkupContent(0, "<i class='bi bi-file-earmark-word icon-fichier' style='color: blue; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; font-size: 5rem;'></i>"),
+            ".pdf" => builder => builder.AddMarkupContent(0, "<i class='bi bi-filetype-pdf' style='color: #dc3545; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; font-size: 5rem;'></i>"),
+            ".zip" => builder => builder.AddMarkupContent(0, "<i class='bi bi-file-zip' style='color: #ffca2c; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; font-size: 5rem;'></i>"),
+            ".txt" => builder => builder.AddMarkupContent(0, "<i class='bi bi-filetype-txt' style='color: dimgray; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; font-size: 5rem;'></i>"),
+            ".png" or ".jpeg" or ".jpg" or ".gif" => builder => builder.AddMarkupContent(0, $"<img src='{Fichier.Url}' alt='file image' style='width: 100%; height: 100%; object-fit: cover;' />"),
+            _ => builder => builder.AddMarkupContent(0, "<i class='bi bi-file-earmark' style='width: 100%; height: 100%; font-size: 5rem;'></i>")
+        };
+    }
+}
 
 <div class="fichier">
-
-    <button @onclick="DeleteFileAsync" class="deleteFichierBtn bi bi-x"></button>
-
+    @if (true)
+    {
+        <button @onclick="DeleteFileAsync" class="deleteFichierBtn bi bi-x"></button>
+    }
     <div class="fichierImg">
-        <!--<img src="" alt="">-->
-        <a th:href="">
-            <i th:case="'doc'"
-               class="bi bi-file-earmark-word icon-fichier"
-               style="color: blue"
-            >
-            </i>
-            <!--
-            <i th:case="'docx'"
-               class="bi bi-file-earmark-word icon-fichier"
-               style="color: blue"
-            >
-            </i>
-            <i th:case="'video'"
-               class="bi bi-file-earmark-play icon-fichier"
-            >
-            </i>
-            <i th:case="'zip'"
-               class="bi bi-file-earmark-zip icon-fichier"
-               style="color: #b08f5c"
-            >
-            </i>
-            <i th:case="*"
-               class="bi bi-file-earmark-break icon-fichier"
-            >
-            </i>
-          
-        </a>
-        <a href="" target="_blank">
-            <i
-                class="bi bi-file-earmark-pdf icon-fichier"
-                style="color: red"
-            >
-            </i>
-              -->
+        <a href="@Fichier.Url">
+            @GetFileIcon()
         </a>
         <span></span>
     </div>
     <div class="fichierInfo">
-        <img src="https://wallpaperaccess.com/full/3455568.jpg" alt="userPFP">
-        <div class="descFichier">
-            <p>Ali Benkarrouch</p>
-            <p><b>@@aliBaba</b></p>
-        </div>
+        @if (user != null)
+        {
+            <img src="@user.Avatar" alt="userPFP">
+            <div class="descFichier">
+                <p>@user.Prénom @user.Nom</p>
+                <p><b>@user.Prénom</b></p>
+            </div>
+        }
+        else
+        {
+            <p>Loading...</p>
+        }
     </div>
 </div>
-
-@code{
-    private Task DeleteFileAsync()
-    {
-        return DialogService.ShowMessageBox("Voulez-vous vraiment supprimer ce fichier ?", "Suppression de fichier", yesText: "Supprimer", cancelText: "Annuler");
-    }
-}

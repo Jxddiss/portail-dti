@@ -1,22 +1,69 @@
-﻿@inject IDialogService DialogService
+﻿@using SharedClasses
+@inject IDialogService DialogService
+@inject UserService UserService
 
 <div class="userCard">
     <a class="userImgHolder">
-        <img src="https://wallpapers.com/images/hd/water-droplet-pictures-x4iddp91y7fqsalq.jpg" alt="test">
+        @if (user != null)
+        {
+            <img src="@user.Avatar" alt="User Avatar">
+        }
+        else
+        {
+            <img src="default-avatar.png" alt="Default Avatar">
+        }
     </a>
     <div class="userCardInfo">
-        <p>Ali Benkarrouch <span style="color: #5c91e1" >
-            <MudIcon Icon="@Icons.Material.Filled.Star"/>
-        </span></p>
-        <b>@@AliBaba</b>
-        <p>Étudiant</p>
+        @if (user != null)
+        {
+            <p>@user.Nom @user.Prénom
+                @if (MembreId == AdminId)
+                {
+                    <span style="color: #5c91e1">
+                        <MudIcon Icon="@Icons.Material.Filled.Star" />
+                    </span>
+                }
+            </p>
+            <b>@user.Prénom @user.Nom</b>
+            <p>@user.Email</p>
+        }
+        else
+        {
+            <p>User not found</p>
+        }
     </div>
-    <div @onclick="DeleteFileAsync" class="optionBtn">
-        <a>EXPULSER</a>
-    </div>
+    @if (IsAdminConnected && MembreId != AdminId)
+    {
+        <div @onclick="DeleteFileAsync" class="optionBtn">
+            <a>EXPULSER</a>
+        </div>
+    }
 </div>
 
-@code{
+@code {
+    [Parameter]
+    public string MembreId { get; set; }
+
+    [Parameter]
+    public string AdminId { get; set; }
+
+    [Parameter]
+    public bool IsAdminConnected { get; set; }
+
+    private UserDTO user;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            user = await UserService.GetUserInfo(MembreId);
+        }
+        catch (HttpRequestException ex)
+        {
+            Console.WriteLine($"Error fetching user info: {ex.Message}");
+        }
+    }
+
     private Task DeleteFileAsync()
     {
         return DialogService.ShowMessageBox("Voulez-vous vraiment expulser ce membre du projet?", "Expulsion de membre", yesText: "Expulser", cancelText: "Annuler");

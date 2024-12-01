@@ -47,5 +47,32 @@ namespace ServiceEcole.Controllers
             }
             return Ok(classesDTO);
         }
+        
+        [HttpGet("{id}")]
+        public async Task<ActionResult<ClasseDTO>> GetClasseByIdAsync(string id)
+        {
+            var classe = await _context.Classes.Include(c => c.Cours).Include(p=>p.Professeur).FirstOrDefaultAsync(c => c.Id == id);
+            if (classe == null)
+            {
+                return NotFound();
+            }
+            var classeDTO = new ClasseDTO
+            {
+                Id = classe.Id,
+                Cours = classe.Cours != null ? new CoursDTO
+                {
+                    Id = classe.Cours.Id,
+                    Title = classe.Cours.Title,
+                    CourseCode = classe.Cours.CourseCode
+                } : null,
+                ProfesseurAuthId = classe.Professeur?.AuthServerId,
+                Groupe = classe.Groupe,
+                StudentsAuthId = classe.Students?.Select(s => s.AuthServerId).ToList() ?? new List<string>(),
+                Annonces = classe.Annonces ?? new List<AnnonceDTO>(),
+                Remises = classe.Remises ?? new List<RemiseDTO>(),
+                Documents = classe.Documents ?? new List<FichierDTO>()
+            };
+            return Ok(classeDTO);
+        }
     }
 }

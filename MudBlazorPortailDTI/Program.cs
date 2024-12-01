@@ -46,6 +46,7 @@ builder.Services.AddScoped<TacheService>();
 builder.Services.AddScoped<ConversationService>();
 builder.Services.AddScoped<CoursService>();
 builder.Services.AddScoped<ClasseService>();
+builder.Services.AddScoped<FichierService>();
 
 builder.Services.AddAuthentication(options =>
 {

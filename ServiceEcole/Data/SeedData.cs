@@ -12,11 +12,14 @@ namespace ServiceEcole.Data
             {
                 if (context.Cours.Any())
                 {
+                    return;
+                    /*
                     foreach (var cours in context.Cours)
                     {
                         context.Cours.Remove(cours);
                     }
                     context.SaveChanges();
+                    */
                 }
 
                 var cours1 = new Cours

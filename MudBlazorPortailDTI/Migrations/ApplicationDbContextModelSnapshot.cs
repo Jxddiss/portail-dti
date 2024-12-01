@@ -98,6 +98,9 @@ namespace MudBlazorPortailDTI.Migrations
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<string>("ProjetId")
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<string>("TutorielId")
                         .HasColumnType("nvarchar(450)");
 
@@ -105,7 +108,13 @@ namespace MudBlazorPortailDTI.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("ProjetId");
 
                     b.HasIndex("TutorielId");
 
@@ -146,15 +155,22 @@ namespace MudBlazorPortailDTI.Migrations
 
                     b.Property<string>("AdminId")
                         .IsRequired()
-                        .HasColumnType("nvarchar(450)");
+                        .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Cours")
+                    b.Property<string>("ClasseId")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("MembresId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("StartDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("Title")
                         .IsRequired()
@@ -166,8 +182,6 @@ namespace MudBlazorPortailDTI.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("AdminId");
-
                     b.ToTable("Projets");
                 });
 
@@ -178,7 +192,7 @@ namespace MudBlazorPortailDTI.Migrations
 
                     b.Property<string>("AuteurId")
                         .IsRequired()
-                        .HasColumnType("nvarchar(450)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("DateFin")
                         .IsRequired()
@@ -194,7 +208,7 @@ namespace MudBlazorPortailDTI.Migrations
 
                     b.Property<string>("ProjetId")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Titre")
                         .IsRequired()
@@ -202,7 +216,7 @@ namespace MudBlazorPortailDTI.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("AuteurId");
+                    b.HasIndex("ProjetId");
 
                     b.ToTable("Taches");
                 });
@@ -272,6 +286,10 @@ namespace MudBlazorPortailDTI.Migrations
 
             modelBuilder.Entity("MudBlazorPortailDTI.Models.Fichier", b =>
                 {
+                    b.HasOne("MudBlazorPortailDTI.Models.Projet", null)
+                        .WithMany("Fichiers")
+                        .HasForeignKey("ProjetId");
+
                     b.HasOne("MudBlazorPortailDTI.Models.Tutoriel", null)
                         .WithMany("Ressources")
                         .HasForeignKey("TutorielId");
@@ -286,26 +304,13 @@ namespace MudBlazorPortailDTI.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("MudBlazorPortailDTI.Models.Projet", b =>
-                {
-                    b.HasOne("MudBlazorPortailDTI.Models.DTIUser", "Admin")
-                        .WithMany()
-                        .HasForeignKey("AdminId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Admin");
-                });
-
             modelBuilder.Entity("MudBlazorPortailDTI.Models.Tache", b =>
                 {
-                    b.HasOne("MudBlazorPortailDTI.Models.DTIUser", "Auteur")
-                        .WithMany()
-                        .HasForeignKey("AuteurId")
+                    b.HasOne("MudBlazorPortailDTI.Models.Projet", null)
+                        .WithMany("Taches")
+                        .HasForeignKey("ProjetId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("Auteur");
                 });
 
             modelBuilder.Entity("MudBlazorPortailDTI.Models.Tutoriel", b =>
@@ -322,6 +327,13 @@ namespace MudBlazorPortailDTI.Migrations
             modelBuilder.Entity("MudBlazorPortailDTI.Models.Conversation", b =>
                 {
                     b.Navigation("Messages");
+                });
+
+            modelBuilder.Entity("MudBlazorPortailDTI.Models.Projet", b =>
+                {
+                    b.Navigation("Fichiers");
+
+                    b.Navigation("Taches");
                 });
 
             modelBuilder.Entity("MudBlazorPortailDTI.Models.Tutoriel", b =>

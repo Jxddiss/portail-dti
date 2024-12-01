@@ -1,9 +1,14 @@
-﻿<MudDialog Style="height: 32rem; width: 24rem">
+﻿@using SharedClasses
+@inject ClasseService ClasseService
+@inject UserService UserService
+@inject IWebHostEnvironment WebHostEnvironment
+
+<MudDialog Style="height: 32rem; width: 24rem">
     <TitleContent>
         Creation d'un projet
     </TitleContent>
     <DialogContent>
-        <MudForm>
+        <MudForm @ref="form">
             <MudImage Src="@imageUrl" Alt="Uploaded Image" Style="border:3px dotted rgb(0,0,0,0.15); object-fit: cover; height: 130px; width: 130px; border-radius: 5px; margin-bottom: 0.5rem" />
             <MudFileUpload T="IBrowserFile" Accept=".png, .jpg" FilesChanged="UploadFiles" MaximumFileCount="1">
                 <ActivatorContent>
@@ -14,13 +19,14 @@
                     </MudButton>
                 </ActivatorContent>
             </MudFileUpload>
-            <MudSelect Style="margin-top: 1rem" Label="Cours" @bind-Value="selectedCourse">
-                <MudSelectItem Value="1">Cours 1</MudSelectItem>
-                <MudSelectItem Value="2">Cours 2</MudSelectItem>
-                <MudSelectItem Value="3">Cours 3</MudSelectItem>
+            <MudSelect T="string" Style="margin-top: 1rem" Label="Cours" @bind-Value="selectedCourseId" Required="true" RequiredError="Cours est requis">
+                @foreach (var classe in ClasseList)
+                {
+                    <MudSelectItem T="string" Value="@(classe.Id)">@classe.Cours.Title</MudSelectItem>
+                }
             </MudSelect>
-            <MudTextField Style="margin-top: 1.5rem" Label="Titre" @bind-Value="projectTitle"/>
-            <MudTextField Style="margin-top: 1rem" Label="Description" @bind-Value="projectDescription" TextArea="true"/>
+            <MudTextField Style="margin-top: 1.5rem" Label="Titre" @bind-Value="projectTitle" Required="true" RequiredError="Titre est requis"/>
+            <MudTextField Style="margin-top: 1rem" Label="Description" @bind-Value="projectDescription" TextArea="true" Required="true" RequiredError="Description est requise"/>
         </MudForm>
     </DialogContent>
     <DialogActions>
@@ -33,21 +39,46 @@
     [CascadingParameter]
     private MudDialogInstance MudDialog { get; set; }
 
-    private int selectedCourse;
+    private MudForm form;
+    private string selectedCourseId;
     private string projectTitle;
     private string projectDescription;
+    private List<IBrowserFile> files = new List<IBrowserFile>();
+    private string imageUrl = "https://cdn-icons-png.flaticon.com/512/4503/4503859.png";
 
-    private void Submit() => MudDialog.Close(DialogResult.Ok(new { selectedCourse, projectTitle, projectDescription }));
+    private List<ClasseDTO> ClasseList = new List<ClasseDTO>();
+    protected override async Task OnInitializedAsync()
+    {
+        ClasseList = await ClasseService.GetAllClassesAsync();
+        foreach (var classe in ClasseList)
+        {
+            classe.Professeur = await UserService.GetUserInfo(classe.ProfesseurAuthId);
+        }
+    }
+
+    private void UploadFiles(IBrowserFile file)
+    {
+        files.Clear();
+        files.Add(file);
+    }
+
+    private async Task Submit()
+    {
+        await form.Validate();
+        if (form.IsValid && files.Count > 0)
+        {
+            var file = files[0];
+            var uploadsFolder = Path.Combine(WebHostEnvironment.WebRootPath, "uploads", "projets");
+            Directory.CreateDirectory(uploadsFolder);
+            var filePath = Path.Combine(uploadsFolder, file.Name);
+            using (var stream = new FileStream(filePath, FileMode.Create))
+            {
+                await file.OpenReadStream().CopyToAsync(stream);
+            }
+            imageUrl = $"/uploads/projets/{file.Name}";
+            MudDialog.Close(DialogResult.Ok(new { selectedCourseId, projectTitle, projectDescription, imageUrl }));
+        }
+    }
 
     private void Cancel() => MudDialog.Cancel();
-    
-    IList<IBrowserFile> files = new List<IBrowserFile>();
-    private string imageUrl="https://cdn-icons-png.flaticon.com/512/4503/4503859.png";
-    private async Task UploadFiles(IBrowserFile file)
-    {
-        files.Add(file);
-        var buffer = new byte[file.Size];
-        await file.OpenReadStream().ReadAsync(buffer);
-        imageUrl = $"data:{file.ContentType};base64,{Convert.ToBase64String(buffer)}";
-    }
 }

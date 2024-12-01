@@ -1,15 +1,29 @@
-﻿@page "/projets/{id:int}/fichiers"
+﻿@page "/projets/{id}/fichiers"
 @using MudBlazorPortailDTI.Components.Projets
+@using SharedClasses
+@inject ProjetService ProjetService
+@inject ClasseService ClasseService
+@inject UserService UserService
 
 <ContentPage Titre="">
     <div class="projetContent">
-        <ProjetNavItem/>
+        @if (projet != null && classe != null && admin != null)
+        {
+            <ProjetNavItem Projet="projet" Classe="classe" Admin="admin" />
+        }
+        else
+        {
+            <p>Loading...</p>
+        }
     </div>
     <div class="fileContent">
         <div class="fileHolder">
-            @for (var i = 0; i < 8; i++)
+            @if (projet?.MembresId != null)
             {
-               <FichierItem/>
+                @foreach (var membreId in projet.MembresId)
+                {
+                    <FichierItem MembreId="@membreId" Projet="projet" />
+                }
             }
         </div>
     </div>
@@ -17,11 +31,26 @@
 
 @code {
     [Parameter]
-    public int Id { get; set; }
-    private List<BreadcrumbItem> _itemsTableau = new List<BreadcrumbItem>
-    {
-        new BreadcrumbItem("Acceuil",href:"/"),
-        new BreadcrumbItem("Mes projets",href:null,disabled:true)
+    public string Id { get; set; }
 
-    };
+    private Models.Projet projet;
+    private ClasseDTO classe;
+    private UserDTO admin;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            projet = await ProjetService.GetProjetByIdAsync(Id);
+            if (projet != null)
+            {
+                classe = await ClasseService.GetClasseByIdAsync(projet.ClasseId);
+                admin = await UserService.GetUserInfo(projet.AdminId);
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error initializing component: {ex.Message}");
+        }
+    }
 }
