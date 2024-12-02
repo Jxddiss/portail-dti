@@ -92,12 +92,17 @@ namespace AuthPortal.Areas.Identity.Pages.Account.Manage
             };
         }
 
-        public async Task<IActionResult> OnGetAsync()
+        public async Task<IActionResult> OnGetAsync(string returnUrl = null)
         {
             var user = await _userManager.GetUserAsync(User);
             if (user == null)
             {
                 return NotFound($"Unable to load user with ID '{_userManager.GetUserId(User)}'.");
+            }
+
+            if (!string.IsNullOrEmpty(returnUrl))
+            {
+                HttpContext.Session.SetString("ReturnUrl", returnUrl);
             }
 
             await LoadAsync(user);
