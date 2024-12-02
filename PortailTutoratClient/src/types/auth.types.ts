@@ -1,7 +1,7 @@
 export type TUser = {
+  id?: string;
   email: string;
-  firstname: string;
-  lastname: string;
+  prénom: string;
+  nom: string;
   avatar: string;
-  fullname: string;
 };

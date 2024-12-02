@@ -82,12 +82,12 @@ const AppointmentsWidget: FC<Props> = ({
           {appointments.map((a, i) => (
             <Link key={i} to={`${absoluteRoutes.appointments}${a.id}`}>
               <HorizontalCard
-                avatar={a.user.avatar}
-                nameLabel={a.user.fullname}
+                avatar={a.tutor.avatar}
+                nameLabel={`${a.tutor.prénom} ${a.tutor.nom}`}
                 nameSubLabel={t('appointmentsWidget.date', {
-                  date: a.datetime,
+                  date: new Date(a.datetime),
                 })}
-                courseLabel={a.course}
+                courseLabel={a.subject}
                 courseSubLabel={format(a.datetime, "HH'h'mm")}
                 icon={ChevronRight}
               />

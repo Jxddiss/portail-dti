@@ -15,7 +15,10 @@ export type TBaseRepository<T> = {
   delete(id: any): Promise<TApiResponse<T>>;
 };
 
-export type TUserRepository = TBaseRepository<TUser>;
+export type TUserRepository = TBaseRepository<TUser> & {
+  getByRole: (role: string) => Promise<TApiResponse<TUser[]>>;
+};
+
 export type TAppointmentRepository = TBaseRepository<TAppointment> & {
   getFromDates(
     startDate: Date,

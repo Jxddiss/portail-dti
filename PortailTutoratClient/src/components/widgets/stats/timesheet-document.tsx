@@ -148,7 +148,7 @@ const AppointmentsTableRow = (appointment: TAppointment, { ...props }) => {
         <Text>{formatDuration(appointment.duration)}</Text>
       </View>
       <View style={tw(styles.column)}>
-        <Text>{appointment.user.fullname}</Text>
+        <Text>{appointment.tutor.fullname}</Text>
       </View>
       <View style={tw(styles.column)}>
         <Text>{appointment.course}</Text>

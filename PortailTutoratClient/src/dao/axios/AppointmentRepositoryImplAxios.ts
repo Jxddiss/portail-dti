@@ -24,7 +24,7 @@ class AppointmentRepositoryImplAxios
   ): Promise<TApiResponse<TAppointment[]>> {
     const instance = this.createInstance();
     const result = await instance
-      .get(`${CURRENT_API_URL}/${this.collection}/`, {
+      .get(`${CURRENT_API_URL}/${this.collection}`, {
         params: {
           startDate: startDate.toISOString(),
           endDate: endDate.toISOString(),

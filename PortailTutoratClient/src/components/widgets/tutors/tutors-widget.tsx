@@ -8,6 +8,8 @@ import { Button } from '@/components/ui/button';
 import { Search } from 'lucide-react';
 import { TutorsCard } from './tutors-card';
 import { FakeTutors } from '@/dao/mock/data/fake-users';
+import { useQuery } from 'react-query';
+import { useData } from '@/providers/data-provider';
 
 type Props = ComponentProps<typeof Widget>;
 
@@ -43,6 +45,8 @@ const fakeTutorsData = [
 ];
 
 const TutorsWidget: FC<Props> = ({ className, ...props }) => {
+  const { userService } = useData();
+
   const { t } = useTranslation();
 
   return (

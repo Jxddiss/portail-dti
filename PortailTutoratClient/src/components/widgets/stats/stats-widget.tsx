@@ -1,4 +1,4 @@
-import { ComponentProps, FC, useEffect, useState } from 'react';
+import { ComponentProps, FC, useState } from 'react';
 import { Widget } from '../widget';
 import { useTranslation } from 'react-i18next';
 import { Typography } from '../../typography/typography';
@@ -25,7 +25,6 @@ import {
 import { TUser } from '@/types/auth.types';
 import { Badge } from '@/components/ui/badge';
 import { TimesheetGenerator } from './timesheet-generator';
-import { useData } from '@/providers/data-provider';
 import { useGetAppointmentsFromDates } from '@/hooks/use-appointments-data';
 
 const getChartDataForDate = (
@@ -37,9 +36,10 @@ const getChartDataForDate = (
   const uniqueStudents = new Set<TUser>();
 
   appointments.forEach((a) => {
-    if (a.datetime.getDay() == date.getDay()) {
+    console.log(a);
+    if (new Date(a.datetime).getDay() == date.getDay()) {
       minutes += a.duration;
-      uniqueStudents.add(a.user);
+      uniqueStudents.add(a.tutor);
     }
   });
 
@@ -73,7 +73,7 @@ const getTotalStudents = (appointments: TAppointment[]) => {
   const uniqueStudents = new Set();
 
   appointments.forEach((appointment) => {
-    uniqueStudents.add(appointment.user);
+    uniqueStudents.add(appointment.tutor);
   });
 
   return uniqueStudents.size;

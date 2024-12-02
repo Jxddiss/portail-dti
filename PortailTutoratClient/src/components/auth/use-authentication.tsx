@@ -4,20 +4,19 @@ import { TUser } from '../../types/auth.types';
 
 const fakeUser: TUser = {
   email: '1365587@crosemont.qc.ca',
-  firstname: 'Test',
-  lastname: 'User',
+  prénom: 'Test',
+  nom: 'User',
   avatar: 'https://robohash.org/testuser-123456789',
-  fullname: `Test User`,
 };
 
 const convertToUser = (user: User | null | undefined): TUser | undefined => {
   return user
     ? {
+        id: user.profile.sub,
         email: user.profile.email ?? '',
-        firstname: user.profile.given_name ?? '',
-        lastname: user.profile.family_name ?? '',
+        prénom: user.profile.given_name ?? '',
+        nom: user.profile.family_name ?? '',
         avatar: user.profile.picture ?? '',
-        fullname: `${user.profile.given_name} ${user.profile.family_name}`,
       }
     : undefined;
 };
@@ -25,7 +24,7 @@ const convertToUser = (user: User | null | undefined): TUser | undefined => {
 const useAuthentication = () => {
   const auth = useAuth();
 
-  const ignoreAuth = true;
+  const ignoreAuth = false;
 
   auth.isAuthenticated = auth.isAuthenticated || ignoreAuth;
   const authUser = convertToUser(auth.user);

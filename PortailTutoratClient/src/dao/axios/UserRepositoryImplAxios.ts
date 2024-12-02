@@ -1,7 +1,8 @@
 import { TUser } from '@/types/auth.types';
 import { BaseRepositoryImplAxios } from './BaseRepositoryImplAxios';
-import { ApiCollection } from '@/dao/constants/api.const';
-import { TUserRepository } from '../Repository';
+import { ApiCollection, CURRENT_API_URL } from '@/dao/constants/api.const';
+import { TApiResponse, TUserRepository } from '../Repository';
+import { convertToApiResponse } from './AxiosClient';
 
 class UserRepositoryImplAxios
   extends BaseRepositoryImplAxios<TUser>
@@ -15,6 +16,14 @@ class UserRepositoryImplAxios
 
   getMany() {
     return super.getMany();
+  }
+
+  async getByRole(role: string): Promise<TApiResponse<TUser[]>> {
+    const instance = this.createInstance();
+    const result = await instance
+      .get(`${CURRENT_API_URL}/${this.collection}/${role}`)
+      .then(convertToApiResponse);
+    return result as TApiResponse<TUser[]>;
   }
 
   create(user: TUser) {

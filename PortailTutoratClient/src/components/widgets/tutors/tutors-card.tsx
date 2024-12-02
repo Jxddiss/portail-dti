@@ -25,11 +25,13 @@ const TutorsCard: FC<Props> = ({ user, subject, stars, ...props }) => {
       >
         <Avatar className='h-16 w-16'>
           <AvatarImage src={user.avatar} />
-          <AvatarFallback>{user.firstname}</AvatarFallback>
+          <AvatarFallback>
+            {user.prénom} {user.nom}
+          </AvatarFallback>
         </Avatar>
         <div className='flex flex-col gap-0.5'>
           <Typography variant='bodyBold' className='line-clamp-1 leading-none'>
-            {user.fullname}
+            {user.prénom} {user.nom}
           </Typography>
           <Typography className=' line-clamp-1 leading-none'>
             {t('tutorsWidget.tutorInfo', { course: subject.course })}

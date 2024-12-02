@@ -22,12 +22,15 @@ import {
   SelectContent,
   SelectTrigger,
 } from '../ui/select';
+import { useData } from '@/providers/data-provider';
+import { TAppointment } from '@/types/appointments.types';
+import { useAuthentication } from '../auth/use-authentication';
+import { toDate } from 'date-fns';
 
 export const schema = z.object({
   subject: z.string().min(2, {
     message: 'Un erreur est survenue',
   }),
-  course: z.string({ required_error: 'Veuillez choisir le cours concerné' }),
   tutor: z.string({ required_error: 'Veuillez choisir le tuteur' }),
   datetime: z.date().min(new Date(), {
     message: 'Vous ne pouvez avoir une date dans le passé',
@@ -41,6 +44,9 @@ export const schema = z.object({
 type Props = TForm & {};
 
 const AppointmentForm: FC<Props> = ({ onSubmitSuccess }) => {
+  const { user } = useAuthentication();
+  const { appointmentService } = useData();
+
   const form = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
     defaultValues: {
@@ -50,6 +56,16 @@ const AppointmentForm: FC<Props> = ({ onSubmitSuccess }) => {
   });
 
   const onSubmit = (values: z.infer<typeof schema>) => {
+    const appointment: TAppointment = {
+      tutor: { ...user!, id: 'fb0d7a24-5e4d-4e79-843c-2c939b7f9bfc' },
+      tutored: user!,
+      subject: values.subject,
+      datetime: new Date(values.datetime.toISOString()),
+      duration: values.duration,
+      accepted: false,
+      files: [],
+    };
+    appointmentService.createAppointment(appointment);
     console.log(values);
   };
 
@@ -77,28 +93,6 @@ const AppointmentForm: FC<Props> = ({ onSubmitSuccess }) => {
               </FormControl>
               <FormDescription>Le sujet de la rencontre</FormDescription>
               <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name='course'
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Cours</FormLabel>
-              <Select onValueChange={field.onChange} defaultValue={field.value}>
-                <FormControl>
-                  <SelectTrigger>
-                    <SelectValue placeholder='Choisir le cours concerné' />
-                  </SelectTrigger>
-                </FormControl>
-                <FormMessage />
-                <SelectContent>
-                  <SelectItem value='idCours1'>Cours 1</SelectItem>
-                  <SelectItem value='idCours2'>Cours 2</SelectItem>
-                  <SelectItem value='idCours3'>Cours 3</SelectItem>
-                </SelectContent>
-              </Select>
             </FormItem>
           )}
         />

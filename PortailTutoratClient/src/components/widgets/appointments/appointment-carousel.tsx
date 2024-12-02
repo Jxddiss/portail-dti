@@ -1,6 +1,5 @@
-import { ComponentProps, FC, useEffect, useState } from 'react';
+import { ComponentProps, FC } from 'react';
 import { DatePicker } from '../../date-picker/date-picker';
-import { useData } from '@/providers/data-provider';
 import { endOfDay, startOfDay } from 'date-fns';
 import {
   Carousel,
@@ -10,7 +9,6 @@ import {
   CarouselPrevious,
 } from '../../ui/carousel';
 import { AppointmentCard } from './appointment-card';
-import { TAppointment } from '@/types/appointments.types';
 import { Widget } from '../widget';
 import { cn } from '@/lib/utils';
 import { useGetAppointmentsFromDates } from '@/hooks/use-appointments-data';

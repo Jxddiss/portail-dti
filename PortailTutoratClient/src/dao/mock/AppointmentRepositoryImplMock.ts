@@ -44,17 +44,8 @@ export class AppointmentRepositoryImplMock implements TAppointmentRepository {
   }
 
   async create(appointment: TAppointment): Promise<TApiResponse<TAppointment>> {
-    const newAppointment: TAppointment = {
-      user: FakeTutors.user1,
-      course: 'Fake course',
-      subject: 'Fake subject',
-      datetime: new Date(),
-      duration: 30,
-      files: [],
-    };
-
     const response: TApiResponse<TAppointment> = {
-      data: newAppointment,
+      data: appointment,
       success: true,
       errors: null,
     };
@@ -67,17 +58,8 @@ export class AppointmentRepositoryImplMock implements TAppointmentRepository {
     id: string,
     appointment: TAppointment
   ): Promise<TApiResponse<TAppointment>> {
-    const updatedAppointment: TAppointment = {
-      user: FakeTutors.user2,
-      course: 'Updated fake course',
-      subject: 'Fake subject',
-      datetime: new Date(),
-      duration: 60,
-      files: [],
-    };
-
     const response: TApiResponse<TAppointment> = {
-      data: updatedAppointment,
+      data: appointment,
       success: true,
       errors: null,
     };
@@ -88,8 +70,9 @@ export class AppointmentRepositoryImplMock implements TAppointmentRepository {
 
   async delete(id: any): Promise<TApiResponse<TAppointment>> {
     const deletedAppointment: TAppointment = {
-      user: FakeTutors.user2,
-      course: 'Deleted fake course',
+      tutor: FakeTutors.user2,
+      tutored: FakeTutors.user1,
+      accepted: false,
       subject: 'Fake subject',
       datetime: new Date(),
       duration: 60,

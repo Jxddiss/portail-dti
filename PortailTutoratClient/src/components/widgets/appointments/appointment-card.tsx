@@ -12,11 +12,10 @@ import { useLocale } from '@/hooks/use-locale';
 type Props = TAppointment;
 
 const AppointmentCard: FC<Props> = ({
-  user,
+  tutor,
   datetime,
-  course,
   subject,
-  files,
+  files = [],
   ...props
 }) => {
   const locale = useLocale();
@@ -27,16 +26,16 @@ const AppointmentCard: FC<Props> = ({
       {...props}
     >
       <Avatar className='w-20 h-20 flex '>
-        <AvatarImage src={user.avatar} />
+        <AvatarImage src={tutor.avatar} />
       </Avatar>
       <div className='w-full flex flex-col items-center'>
         <div className='flex gap-2 items-center'>
           <Typography size='large' className='max-w-44 text-right'>
-            {user.fullname}
+            {tutor.prénom} {tutor.nom}
           </Typography>
           <Separator orientation='vertical' className='h-5' />
           <Typography variant='muted' className='max-w-44 text-left'>
-            {user.email}
+            {tutor.email}
           </Typography>
         </div>
         <div className='flex gap-2 items-center'>
@@ -73,7 +72,7 @@ const AppointmentCard: FC<Props> = ({
           <Typography className='text-primary-foreground'>Cours</Typography>
         </div>
         <div className='bg-secondary flex-grow h-full py-2 px-2'>
-          <Typography>{course}</Typography>
+          <Typography>{subject}</Typography>
         </div>
       </div>
       <div className='flex w-full rounded-sm overflow-hidden'>
@@ -83,7 +82,9 @@ const AppointmentCard: FC<Props> = ({
           </Typography>
         </div>
         <div className='bg-secondary flex-grow h-full py-2 px-2'>
-          <Typography>{user.fullname}</Typography>
+          <Typography>
+            {tutor.prénom} {tutor.nom}
+          </Typography>
         </div>
       </div>
       <Tabs defaultValue='files' className='w-full bg-secondary rounded-sm p-2'>

@@ -4,6 +4,7 @@ using Microsoft.OpenApi.Models;
 using OpenIddict.Validation.AspNetCore;
 using PortailTutoratAPI;
 using PortailTutoratAPI.Data;
+using PortailTutoratAPI.Services;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -78,6 +79,16 @@ builder.Services.AddSwaggerGen(c =>
 });
 
 builder.Services.AddHostedService<Worker>();
+
+builder.Services.AddScoped<UsersService>();
+builder.Services.AddScoped<AppointmentsService>();
+
+builder.Services.AddHttpClient<UsersService>(client =>
+{
+    client.BaseAddress = new Uri("https://localhost:7000/");
+});
+
+builder.Services.AddMemoryCache();
 
 var app = builder.Build();
 
