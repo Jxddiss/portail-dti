@@ -21,6 +21,7 @@ namespace PortailTutoratAPI.Services
             var appointment = await _context.Appointments.Where(a => a.Id == id)
                 .Include(a => a.Tutor)
                 .Include(a => a.Tutored)
+                .Include(a => a.Files)
                 .FirstOrDefaultAsync();
 
             if (appointment == null) return null;
@@ -31,11 +32,13 @@ namespace PortailTutoratAPI.Services
                 {
                     Id = appointment.Id,
                     Subject = appointment.Subject,
+                    Description = appointment.Description,
                     Datetime = appointment.Datetime,
                     Duration = appointment.Duration,
-                    Accepted = appointment.Accepted,
+                    Status = appointment.Status,
                     Tutor = tutor,
-                    Tutored = tutored
+                    Tutored = tutored,
+                    Files = appointment.Files
                 };
 
             return appointmentPopulated;
@@ -46,6 +49,7 @@ namespace PortailTutoratAPI.Services
             var appointments =  await _context.Appointments.Where(a => a.Datetime >= startDate && a.Datetime <= endDate)
                 .Include(a => a.Tutor)
                 .Include(a => a.Tutored)
+                .Include(a => a.Files)
                 .OrderBy(a => a.Datetime)
                 .ToListAsync();
 
@@ -59,11 +63,13 @@ namespace PortailTutoratAPI.Services
                 {
                     Id = appointment.Id,
                     Subject = appointment.Subject,
+                    Description = appointment.Description,
                     Datetime = appointment.Datetime,
                     Duration = appointment.Duration,
-                    Accepted = appointment.Accepted,
+                    Status = appointment.Status,
                     Tutor = tutor,
-                    Tutored = tutored
+                    Tutored = tutored,
+                    Files = appointment.Files
                 };
                 appointmentsPopulated.Add(appointmentPopulated);
             }

@@ -7,45 +7,13 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Search } from 'lucide-react';
 import { TutorsCard } from './tutors-card';
-import { FakeTutors } from '@/dao/mock/data/fake-users';
-import { useQuery } from 'react-query';
-import { useData } from '@/providers/data-provider';
+import { useGetUsersByRole } from '@/dao/hooks/use-users';
+import { Role } from '@/enums/roles';
 
 type Props = ComponentProps<typeof Widget>;
 
-const fakeTutorsData = [
-  {
-    user: FakeTutors.user1,
-    subject: {
-      course: 'Programmation web et mobile',
-    },
-    stars: 4,
-  },
-  {
-    user: FakeTutors.user2,
-    subject: {
-      course: 'Programmation web et mobile',
-    },
-    stars: 5,
-  },
-  {
-    user: FakeTutors.user3,
-    subject: {
-      course: 'Portfolio (5 semaines minimum)',
-    },
-    stars: 2,
-  },
-  {
-    user: FakeTutors.user4,
-    subject: {
-      course: 'Jeux vidéo et simulations',
-    },
-    stars: 2,
-  },
-];
-
 const TutorsWidget: FC<Props> = ({ className, ...props }) => {
-  const { userService } = useData();
+  const { data } = useGetUsersByRole(Role.Tutor);
 
   const { t } = useTranslation();
 
@@ -63,9 +31,14 @@ const TutorsWidget: FC<Props> = ({ className, ...props }) => {
       </div>
 
       <List className='h-72'>
-        {fakeTutorsData.map((t, i) => (
-          <TutorsCard key={i} {...t} />
-        ))}
+        {data?.map((t, i) => {
+          const tutor = {
+            user: t,
+            subject: { course: 'Informatique' },
+            stars: 5,
+          };
+          return <TutorsCard key={i} {...tutor} />;
+        })}
       </List>
     </Widget>
   );

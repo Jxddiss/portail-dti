@@ -15,6 +15,7 @@ const AppointmentCard: FC<Props> = ({
   tutor,
   datetime,
   subject,
+  description,
   files = [],
   ...props
 }) => {
@@ -60,32 +61,11 @@ const AppointmentCard: FC<Props> = ({
         <Typography variant='title' size='xsmall'>
           Description de la rencontre
         </Typography>
-        <Typography>
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed labore
-          illo cumque magni dicta beatae officia, veritatis sit dignissimos
-          ipsam quod repudiandae delectus minima ducimus ullam modi. Laudantium,
-          doloremque nostrum.
-        </Typography>
-      </div>
-      <div className='flex w-full rounded-sm overflow-hidden'>
-        <div className='bg-primary py-2 w-24 text-center'>
-          <Typography className='text-primary-foreground'>Cours</Typography>
-        </div>
-        <div className='bg-secondary flex-grow h-full py-2 px-2'>
-          <Typography>{subject}</Typography>
-        </div>
-      </div>
-      <div className='flex w-full rounded-sm overflow-hidden'>
-        <div className='bg-primary py-2 min-w-24 text-center flex justify-center items-center'>
-          <Typography className='text-primary-foreground '>
-            Enseignant
-          </Typography>
-        </div>
-        <div className='bg-secondary flex-grow h-full py-2 px-2'>
-          <Typography>
-            {tutor.prénom} {tutor.nom}
-          </Typography>
-        </div>
+        {description ? (
+          <Typography>{description}</Typography>
+        ) : (
+          <Typography variant='muted'>Aucune description</Typography>
+        )}
       </div>
       <Tabs defaultValue='files' className='w-full bg-secondary rounded-sm p-2'>
         <TabsList className='grid w-72 grid-cols-2 mb-2 p-0'>

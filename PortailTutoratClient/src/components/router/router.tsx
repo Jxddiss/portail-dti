@@ -24,9 +24,9 @@ const Router: FC<Props> = () => {
         path={`${routes.appointmentsCreation.url}`}
         element={<AppointmentCreationPage />}
       />
-      <Route path={routes.hours.url} element={<HoursPage />} />
       <Route path={routes.tutor.url}>
         <Route path='' element={<TutorCenterPage />} />
+        <Route path={routes.hours.url} element={<HoursPage />} />
         <Route path={routes.requests.url} element={<TutorRequestsPage />} />
       </Route>
       <Route path={routes.help.url} element={<HelpPage />} />

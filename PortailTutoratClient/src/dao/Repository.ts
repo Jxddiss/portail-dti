@@ -2,7 +2,7 @@ import { TAppointment } from '@/types/appointments.types';
 import { TUser } from '@/types/auth.types';
 
 export type TApiResponse<T> = {
-  data?: T;
+  data: T;
   success?: boolean;
   errors: any;
 };

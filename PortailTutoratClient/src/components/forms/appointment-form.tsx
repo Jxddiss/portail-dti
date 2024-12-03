@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { FC, useEffect } from 'react';
+import { FC } from 'react';
 import { TForm } from './form.types';
 import {
   Form,
@@ -22,15 +22,29 @@ import {
   SelectContent,
   SelectTrigger,
 } from '../ui/select';
-import { useData } from '@/providers/data-provider';
 import { TAppointment } from '@/types/appointments.types';
 import { useAuthentication } from '../auth/use-authentication';
-import { toDate } from 'date-fns';
+import { useGetUsersByRole } from '@/dao/hooks/use-users';
+import { AppointmentStatus } from '@/enums/appointments';
+import { Role } from '@/enums/roles';
+import { useCreateAppointment } from '@/dao/hooks/use-appointments';
+import { useToast } from '@/hooks/use-toast';
+import { useNavigate } from 'react-router-dom';
+import { absoluteRoutes } from '../router/routes.data';
+import { Textarea } from '../ui/textarea';
+import { Typography } from '../typography/typography';
 
 export const schema = z.object({
-  subject: z.string().min(2, {
-    message: 'Un erreur est survenue',
-  }),
+  subject: z
+    .string({ required_error: 'Ce champ est requis' })
+    .min(2, {
+      message: 'Minimum de 2 caractères',
+    })
+    .max(50, { message: 'Maximum de 50 caractères' }),
+  description: z
+    .string()
+    .max(500, { message: 'La limite de caractères est de 500' })
+    .optional(),
   tutor: z.string({ required_error: 'Veuillez choisir le tuteur' }),
   datetime: z.date().min(new Date(), {
     message: 'Vous ne pouvez avoir une date dans le passé',
@@ -43,45 +57,57 @@ export const schema = z.object({
 
 type Props = TForm & {};
 
-const AppointmentForm: FC<Props> = ({ onSubmitSuccess }) => {
+const AppointmentForm: FC<Props> = () => {
   const { user } = useAuthentication();
-  const { appointmentService } = useData();
+
+  const { data: tutors } = useGetUsersByRole(Role.Tutor);
+  const createAppointment = useCreateAppointment();
+  const { toast } = useToast();
+  const navigate = useNavigate();
 
   const form = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
     defaultValues: {
-      subject: '',
       datetime: new Date(),
     },
   });
 
-  const onSubmit = (values: z.infer<typeof schema>) => {
+  const onSubmit = async (values: z.infer<typeof schema>) => {
+    const tutor = tutors.find((t) => t.id == values.tutor);
+
+    if (!tutor) return 'Problème de sélection du tuteur';
+
     const appointment: TAppointment = {
-      tutor: { ...user!, id: 'fb0d7a24-5e4d-4e79-843c-2c939b7f9bfc' },
+      tutor: tutor,
       tutored: user!,
       subject: values.subject,
+      description: values.description,
       datetime: new Date(values.datetime.toISOString()),
       duration: values.duration,
-      accepted: false,
+      status: AppointmentStatus.Pending,
       files: [],
     };
-    appointmentService.createAppointment(appointment);
-    console.log(values);
-  };
+    const createdAppointment = await createAppointment.mutateAsync(appointment);
 
-  useEffect(() => {
-    if (form.formState.isSubmitSuccessful) {
-      form.reset(undefined, { keepErrors: false, keepTouched: false });
-      onSubmitSuccess?.();
+    if (createdAppointment) {
+      toast({
+        title: 'La rencontre a été créé avec succès',
+        description:
+          'Votre rencontre a bien été enregistrer, en attente de confirmation du tuteur',
+      });
+      navigate(`${absoluteRoutes.appointments}${createdAppointment.id}`);
     }
-  }, [form.formState]);
+  };
 
   return (
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className=' space-y-8 max-w-xl p-2 md:p-0'
+        className='space-y-8 p-2 md:p-0 w-full max-w-lg'
       >
+        <Typography variant='display' className=' text-center'>
+          Ajouter un rendez-vous
+        </Typography>
         <FormField
           control={form.control}
           name='subject'
@@ -89,9 +115,34 @@ const AppointmentForm: FC<Props> = ({ onSubmitSuccess }) => {
             <FormItem>
               <FormLabel>Sujet</FormLabel>
               <FormControl>
-                <Input {...field} />
+                <Input
+                  {...field}
+                  maxLength={100}
+                  placeholder="Besoin d'aide en..."
+                />
               </FormControl>
               <FormDescription>Le sujet de la rencontre</FormDescription>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name='description'
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel className='flex items-center gap-1'>
+                Description{' '}
+                <Typography variant='muted' size='xsmall'>
+                  (optionel)
+                </Typography>
+              </FormLabel>
+              <FormControl>
+                <Textarea {...field} maxLength={500} />
+              </FormControl>
+              <FormDescription>
+                Une bref description du but de la rencontre
+              </FormDescription>
               <FormMessage />
             </FormItem>
           )}
@@ -110,9 +161,11 @@ const AppointmentForm: FC<Props> = ({ onSubmitSuccess }) => {
                 </FormControl>
                 <FormMessage />
                 <SelectContent>
-                  <SelectItem value='idTuteur1'>Tuteur 1</SelectItem>
-                  <SelectItem value='idTuteur2'>Tuteur 2</SelectItem>
-                  <SelectItem value='idTuteur3'>Tuteur 3</SelectItem>
+                  {tutors.map((t) => (
+                    <SelectItem value={t.id ?? ''}>
+                      {t.prénom} {t.nom}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </FormItem>
@@ -151,7 +204,7 @@ const AppointmentForm: FC<Props> = ({ onSubmitSuccess }) => {
             </FormItem>
           )}
         />
-        <Button type='submit'>Submit</Button>
+        <Button type='submit'>Soumettre</Button>
       </form>
     </Form>
   );

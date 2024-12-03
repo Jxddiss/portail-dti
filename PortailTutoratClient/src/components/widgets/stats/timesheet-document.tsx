@@ -32,7 +32,7 @@ const PageHeader = () => {
   );
 };
 
-const TutorInformations = ({ firstname, lastname, email }: TUser) => {
+const TutorInformations = ({ prénom, nom, email }: TUser) => {
   const { t } = useTranslation();
 
   const employeeNumber = email.split('@')[0];
@@ -48,11 +48,11 @@ const TutorInformations = ({ firstname, lastname, email }: TUser) => {
     <View style={tw(styles.container)}>
       <View style={tw(styles.column)}>
         <Text style={tw(styles.label)}>{t('timesheet.tutor.lastname')}</Text>
-        <Text style={tw(styles.value)}>{lastname}</Text>
+        <Text style={tw(styles.value)}>{nom}</Text>
       </View>
       <View style={tw(styles.column)}>
         <Text style={tw(styles.label)}>{t('timesheet.tutor.firstname')}</Text>
-        <Text style={tw(styles.value)}>{firstname}</Text>
+        <Text style={tw(styles.value)}>{prénom}</Text>
       </View>
       <View style={tw(styles.column)}>
         <Text style={tw(styles.label)}>
@@ -148,16 +148,18 @@ const AppointmentsTableRow = (appointment: TAppointment, { ...props }) => {
         <Text>{formatDuration(appointment.duration)}</Text>
       </View>
       <View style={tw(styles.column)}>
-        <Text>{appointment.tutor.fullname}</Text>
+        <Text>
+          {appointment.tutor.prénom} {appointment.tutor.nom}
+        </Text>
       </View>
       <View style={tw(styles.column)}>
-        <Text>{appointment.course}</Text>
+        <Text>{appointment.subject}</Text>
       </View>
       <View style={tw(styles.column)}>
         <Text>{'-'}</Text>
       </View>
       <View style={tw(styles.column)}>
-        <Text>{appointment.course}</Text>
+        <Text>{appointment.subject}</Text>
       </View>
     </View>
   );
@@ -206,7 +208,7 @@ const TimesheetDocument: FC<Props> = ({
             </View>
             <View style={tw('mt-4 text-xs')}>
               <Text>
-                {t('timesheet.tutorSignature')}: {user.fullname}
+                {t('timesheet.tutorSignature')}: {user.prénom} {user.nom}
               </Text>
               <Text>{t('timesheet.teacherSignature')}:</Text>
               <Text>{t('timesheet.managerSignature')}:</Text>

@@ -1,13 +1,15 @@
 import { TUser } from '@/types/auth.types';
 import { TFile } from './files.types';
+import { AppointmentStatus } from '@/enums/appointments';
 
 export type TAppointment = {
   id?: string;
-  tutor: TUser;
-  tutored: TUser;
   subject: string;
+  description?: string;
   datetime: Date;
   duration: number;
-  accepted: boolean;
+  status: AppointmentStatus;
+  tutor: TUser;
+  tutored: TUser;
   files: TFile[];
 };

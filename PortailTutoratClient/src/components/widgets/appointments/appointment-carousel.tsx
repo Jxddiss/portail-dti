@@ -11,7 +11,7 @@ import {
 import { AppointmentCard } from './appointment-card';
 import { Widget } from '../widget';
 import { cn } from '@/lib/utils';
-import { useGetAppointmentsFromDates } from '@/hooks/use-appointments-data';
+import { useGetAppointmentsByDates } from '@/dao/hooks/use-appointments';
 
 type PropsCarousel = ComponentProps<typeof Widget> &
   ComponentProps<typeof DatePicker> & {
@@ -26,10 +26,10 @@ const AppointmentCarousel: FC<PropsCarousel> = ({
   className,
   ...props
 }) => {
-  const { appointments } = useGetAppointmentsFromDates({
-    start: startOfDay(date),
-    end: endOfDay(date),
-  });
+  const { data: appointments } = useGetAppointmentsByDates(
+    startOfDay(date),
+    endOfDay(date)
+  );
 
   const defaultIndex =
     appointments.findIndex((a) => a.id === defaultSelected) ?? 0;

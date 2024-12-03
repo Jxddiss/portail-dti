@@ -33,7 +33,7 @@ const TutorsCard: FC<Props> = ({ user, subject, stars, ...props }) => {
           <Typography variant='bodyBold' className='line-clamp-1 leading-none'>
             {user.prénom} {user.nom}
           </Typography>
-          <Typography className=' line-clamp-1 leading-none'>
+          <Typography className=' line-clamp-1 leading-tight'>
             {t('tutorsWidget.tutorInfo', { course: subject.course })}
           </Typography>
           <div className='flex h-4'>

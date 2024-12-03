@@ -10,10 +10,12 @@ namespace PortailTutoratAPI.Models
     {
         public string? Id { get; set; }
         public string Subject { get; set; }
+        public string? Description { get; set; }
         public DateTimeOffset Datetime { get; set; }
         public int Duration { get; set; }
-        public bool Accepted { get; set; }
+        public AppointmentStatus Status { get; set; }
         public UserDTO Tutor { get; set; }
         public UserDTO Tutored { get; set; }
+        public List<FileDTO> Files { get; set; } = new List<FileDTO>();
     }
 }

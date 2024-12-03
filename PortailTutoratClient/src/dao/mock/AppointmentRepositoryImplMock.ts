@@ -3,10 +3,13 @@ import { TApiResponse, TAppointmentRepository } from '../Repository';
 import { FakeTutors } from './data/fake-users';
 import { getBetweenDates, mockAppointments } from './data/fake-appointments';
 import { mockDelay } from './utils/mock-utils';
+import { AppointmentStatus } from '@/enums/appointments';
 
 export class AppointmentRepositoryImplMock implements TAppointmentRepository {
   async get(id: string): Promise<TApiResponse<TAppointment>> {
     const appointment = mockAppointments.find((a) => a.id == id);
+
+    if (!appointment) throw Error('Aucun appointment trouvé');
 
     const response: TApiResponse<TAppointment> = {
       data: appointment,
@@ -72,7 +75,7 @@ export class AppointmentRepositoryImplMock implements TAppointmentRepository {
     const deletedAppointment: TAppointment = {
       tutor: FakeTutors.user2,
       tutored: FakeTutors.user1,
-      accepted: false,
+      status: AppointmentStatus.Pending,
       subject: 'Fake subject',
       datetime: new Date(),
       duration: 60,

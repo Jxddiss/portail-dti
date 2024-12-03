@@ -117,8 +117,8 @@ namespace AuthPortal.Controllers
         }
 
         [Authorize(AuthenticationSchemes = OpenIddictValidationAspNetCoreDefaults.AuthenticationScheme)]
-        [HttpGet("~/api/userinfo/role/{role}"), Produces("application/json")]
-        public async Task<ActionResult<List<UserDTO>>> GetUsersByRole(string roleName)
+        [HttpGet("~/api/userinfo/role/{roleName}"), Produces("application/json")]
+        public async Task<ActionResult<List<UserDTO>>> GetUsersByRole([FromRoute] string roleName)
         {
             var users = await _userManager.GetUsersInRoleAsync(roleName);
             var userDTOs = users.Select(user => new UserDTO

@@ -19,10 +19,6 @@ export const sidebarData: TNavData = {
           title: 'my_appointments',
           url: absoluteRoutes.appointments,
         },
-        {
-          title: 'my_hours',
-          url: absoluteRoutes.hours,
-        },
       ],
     },
     {
@@ -33,6 +29,10 @@ export const sidebarData: TNavData = {
         {
           title: 'explore_requests',
           url: absoluteRoutes.requests,
+        },
+        {
+          title: 'my_hours',
+          url: absoluteRoutes.hours,
         },
       ],
     },

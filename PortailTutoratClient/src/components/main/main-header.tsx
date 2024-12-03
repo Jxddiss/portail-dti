@@ -12,7 +12,7 @@ const MainHeader: FC<Props> = ({ className }) => {
   return (
     <header
       className={cn(
-        'flex h-16 shrink-0 items-center gap-2 sticky top-0 left-0 w-full z-50 backdrop-blur-sm border-b',
+        'flex h-16 shrink-0 items-center gap-2 sticky top-0 left-0 w-full z-50 backdrop-blur-sm border-b rounded-t-xl',
         className
       )}
     >

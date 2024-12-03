@@ -27,8 +27,8 @@ export const absoluteRoutes: Record<keyof typeof routes, string> = {
   home: `${routes.home.url}`,
   appointments: `${routes.home.url}${routes.appointments.url}`,
   appointmentsCreation: `${routes.home.url}${routes.appointmentsCreation.url}`,
-  hours: `${routes.home.url}${routes.hours.url}`,
   tutor: `/${routes.tutor.url}`,
+  hours: `${routes.tutor.url}${routes.hours.url}`,
   requests: `/${routes.tutor.url}${routes.requests.url}`,
   help: `/${routes.help.url}`,
 };

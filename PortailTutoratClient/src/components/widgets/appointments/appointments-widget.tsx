@@ -1,4 +1,4 @@
-import { ComponentProps, FC, useEffect, useState } from 'react';
+import { ComponentProps, FC, useState } from 'react';
 import { Calendar } from '../../ui/calendar';
 import { Widget } from '../widget';
 import { Typography } from '../../typography/typography';
@@ -11,8 +11,7 @@ import { endOfDay, format, startOfDay } from 'date-fns';
 import { HorizontalCard } from '@/components/cards/horizontal-card';
 import { Link } from 'react-router-dom';
 import { absoluteRoutes } from '@/components/router/routes.data';
-import { AppointmentForm } from '@/components/forms/appointment-form';
-import { useGetAppointmentsFromDates } from '@/hooks/use-appointments-data';
+import { useGetAppointmentsByDates } from '@/dao/hooks/use-appointments';
 
 type Props = ComponentProps<typeof Widget> & {
   showVertical?: boolean;
@@ -28,10 +27,10 @@ const AppointmentsWidget: FC<Props> = ({
   ...props
 }) => {
   const [date, setDate] = useState<Date>(defaultDate ?? new Date());
-  const { appointments } = useGetAppointmentsFromDates({
-    start: startOfDay(date),
-    end: endOfDay(date),
-  });
+  const { data: appointments } = useGetAppointmentsByDates(
+    startOfDay(date),
+    endOfDay(date)
+  );
   const { t } = useTranslation();
 
   const handleSelectedDate = (date: Date | undefined) => {
@@ -50,7 +49,7 @@ const AppointmentsWidget: FC<Props> = ({
       <div className='flex justify-between flex-wrap gap-2'>
         <Typography tag='h3' variant='title'>
           {t('appointmentsWidget.title', {
-            count: appointments.length,
+            count: appointments?.length,
           })}
         </Typography>
         <Link to={absoluteRoutes.appointmentsCreation}>
@@ -79,7 +78,7 @@ const AppointmentsWidget: FC<Props> = ({
             !showVertical && '@2xl:h-0 @2xl:min-h-full'
           )}
         >
-          {appointments.map((a, i) => (
+          {appointments?.map((a, i) => (
             <Link key={i} to={`${absoluteRoutes.appointments}${a.id}`}>
               <HorizontalCard
                 avatar={a.tutor.avatar}

@@ -25,7 +25,7 @@ import {
 import { TUser } from '@/types/auth.types';
 import { Badge } from '@/components/ui/badge';
 import { TimesheetGenerator } from './timesheet-generator';
-import { useGetAppointmentsFromDates } from '@/hooks/use-appointments-data';
+import { useGetAppointmentsByDates } from '@/dao/hooks/use-appointments';
 
 const getChartDataForDate = (
   date: Date,
@@ -36,7 +36,6 @@ const getChartDataForDate = (
   const uniqueStudents = new Set<TUser>();
 
   appointments.forEach((a) => {
-    console.log(a);
     if (new Date(a.datetime).getDay() == date.getDay()) {
       minutes += a.duration;
       uniqueStudents.add(a.tutor);
@@ -97,10 +96,7 @@ const StatsWidget: FC<Props> = ({
   const weekStart = startOfWeek(date, { weekStartsOn: 1 });
   const weekEnd = endOfWeek(date, { weekStartsOn: 1 });
 
-  const { appointments } = useGetAppointmentsFromDates({
-    start: weekStart,
-    end: weekEnd,
-  });
+  const { data: appointments } = useGetAppointmentsByDates(weekStart, weekEnd);
 
   const chartData = getChartData(weekStart, appointments, t);
   const totalStudentsHelped = getTotalStudents(appointments);

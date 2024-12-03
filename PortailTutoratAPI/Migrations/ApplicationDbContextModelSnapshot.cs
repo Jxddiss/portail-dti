@@ -28,13 +28,16 @@ namespace PortailTutoratAPI.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<bool>("Accepted")
-                        .HasColumnType("bit");
+                    b.Property<DateTimeOffset>("Datetime")
+                        .HasColumnType("datetimeoffset");
 
-                    b.Property<DateTime>("Datetime")
-                        .HasColumnType("datetime2");
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("Duration")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
                         .HasColumnType("int");
 
                     b.Property<string>("Subject")
@@ -56,6 +59,33 @@ namespace PortailTutoratAPI.Migrations
                     b.ToTable("Appointments");
                 });
 
+            modelBuilder.Entity("PortailTutoratAPI.Models.FileDTO", b =>
+                {
+                    b.Property<string>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("AppointmentId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTimeOffset>("Date")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Src")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AppointmentId");
+
+                    b.ToTable("Files");
+                });
+
             modelBuilder.Entity("PortailTutoratAPI.Models.User", b =>
                 {
                     b.Property<string>("Id")
@@ -73,15 +103,29 @@ namespace PortailTutoratAPI.Migrations
                 {
                     b.HasOne("PortailTutoratAPI.Models.User", "Tutor")
                         .WithMany()
-                        .HasForeignKey("TutorId");
+                        .HasForeignKey("TutorId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("PortailTutoratAPI.Models.User", "Tutored")
                         .WithMany()
-                        .HasForeignKey("TutoredId");
+                        .HasForeignKey("TutoredId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Tutor");
 
                     b.Navigation("Tutored");
+                });
+
+            modelBuilder.Entity("PortailTutoratAPI.Models.FileDTO", b =>
+                {
+                    b.HasOne("PortailTutoratAPI.Models.Appointment", null)
+                        .WithMany("Files")
+                        .HasForeignKey("AppointmentId");
+                });
+
+            modelBuilder.Entity("PortailTutoratAPI.Models.Appointment", b =>
+                {
+                    b.Navigation("Files");
                 });
 #pragma warning restore 612, 618
         }

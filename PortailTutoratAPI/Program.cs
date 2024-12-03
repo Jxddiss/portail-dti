@@ -26,6 +26,11 @@ builder.Services.AddCors(options =>
         .AllowCredentials()
         .AllowAnyHeader()
         .AllowAnyMethod();
+
+        policy.WithOrigins("https://localhost:7000")
+        .AllowCredentials()
+        .AllowAnyHeader()
+        .AllowAnyMethod();
     });
 });
 
@@ -101,7 +106,6 @@ app.UseSwaggerUI(c =>
 
 
 app.UseHttpsRedirection();
-
 app.UseCors("AllowClient");
 
 app.UseAuthentication();

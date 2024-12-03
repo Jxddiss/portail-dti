@@ -21,9 +21,9 @@ class UserRepositoryImplAxios
   async getByRole(role: string): Promise<TApiResponse<TUser[]>> {
     const instance = this.createInstance();
     const result = await instance
-      .get(`${CURRENT_API_URL}/${this.collection}/${role}`)
+      .get<TUser[]>(`${CURRENT_API_URL}/${this.collection}/role/${role}`)
       .then(convertToApiResponse);
-    return result as TApiResponse<TUser[]>;
+    return result;
   }
 
   create(user: TUser) {
