@@ -1,8 +1,10 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
+using OpenIddict.Abstractions;
 using PortailTutoratAPI.Models;
 using PortailTutoratAPI.Services;
+using System.Security.Claims;
 
 namespace PortailTutoratAPI.Controllers
 {
@@ -28,9 +30,9 @@ namespace PortailTutoratAPI.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetAllBetweenDates([FromQuery] DateTime startDate, [FromQuery] DateTime endDate)
+        public async Task<IActionResult> GetMany([FromQuery] AppointmentFilterParams filterParams)
         {
-            return Ok(ApiResponseHelper.Success(await _service.GetAppointmentsBetweenDates(startDate, endDate), 200));
+            return Ok(ApiResponseHelper.Success(await _service.GetAppointments(filterParams), 200));
         }
 
         [HttpPost]

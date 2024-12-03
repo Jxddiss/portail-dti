@@ -13,3 +13,10 @@ export type TAppointment = {
   tutored: TUser;
   files: TFile[];
 };
+
+export type TAppointmentFilterParams = {
+  startDate?: Date;
+  endDate?: Date;
+  status?: AppointmentStatus;
+  asTutor?: boolean;
+};

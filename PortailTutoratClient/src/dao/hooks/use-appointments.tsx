@@ -1,5 +1,8 @@
 import { useData } from '@/providers/data-provider';
-import { TAppointment } from '@/types/appointments.types';
+import {
+  TAppointment,
+  TAppointmentFilterParams,
+} from '@/types/appointments.types';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 const queryKeys = {
@@ -17,25 +20,15 @@ export const useGetAppointmentById = (id: string) => {
   });
 };
 
-export const useGetAppointments = () => {
+export const useGetAppointments = (
+  filterParams: TAppointmentFilterParams = {}
+) => {
   const { appointmentService } = useData();
 
   return useQuery({
-    queryKey: [queryKeys.appointments],
-    queryFn: () => appointmentService.getAppointments().then((res) => res.data),
-    initialData: [],
-  });
-};
-
-export const useGetAppointmentsByDates = (startDate: Date, endDate: Date) => {
-  const { appointmentService } = useData();
-
-  return useQuery({
-    queryKey: [queryKeys.appointments, startDate, endDate],
+    queryKey: [queryKeys.appointments, filterParams],
     queryFn: () =>
-      appointmentService
-        .getAppointmentsFromDates(startDate, endDate)
-        .then((res) => res.data),
+      appointmentService.getAppointments(filterParams).then((res) => res.data),
     initialData: [],
   });
 };

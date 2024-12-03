@@ -21,7 +21,7 @@ export class AppointmentRepositoryImplMock implements TAppointmentRepository {
     return new Promise((resolve) => resolve(response));
   }
 
-  async getMany(): Promise<TApiResponse<TAppointment[]>> {
+  async getMany(params?: any): Promise<TApiResponse<TAppointment[]>> {
     const response: TApiResponse<TAppointment[]> = {
       data: mockAppointments,
       success: true,

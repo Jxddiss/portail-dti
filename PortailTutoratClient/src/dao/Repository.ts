@@ -9,7 +9,7 @@ export type TApiResponse<T> = {
 
 export type TBaseRepository<T> = {
   get(id: any): Promise<TApiResponse<T>>;
-  getMany(): Promise<TApiResponse<T[]>>;
+  getMany(params?: any): Promise<TApiResponse<T[]>>;
   create(item: T): Promise<TApiResponse<T>>;
   update(id: any, item: T): Promise<TApiResponse<T>>;
   delete(id: any): Promise<TApiResponse<T>>;
@@ -19,9 +19,4 @@ export type TUserRepository = TBaseRepository<TUser> & {
   getByRole: (role: string) => Promise<TApiResponse<TUser[]>>;
 };
 
-export type TAppointmentRepository = TBaseRepository<TAppointment> & {
-  getFromDates(
-    startDate: Date,
-    endDate: Date
-  ): Promise<TApiResponse<TAppointment[]>>;
-};
+export type TAppointmentRepository = TBaseRepository<TAppointment>;

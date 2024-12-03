@@ -11,7 +11,7 @@ import { endOfDay, format, startOfDay } from 'date-fns';
 import { HorizontalCard } from '@/components/cards/horizontal-card';
 import { Link } from 'react-router-dom';
 import { absoluteRoutes } from '@/components/router/routes.data';
-import { useGetAppointmentsByDates } from '@/dao/hooks/use-appointments';
+import { useGetAppointments } from '@/dao/hooks/use-appointments';
 
 type Props = ComponentProps<typeof Widget> & {
   showVertical?: boolean;
@@ -27,10 +27,10 @@ const AppointmentsWidget: FC<Props> = ({
   ...props
 }) => {
   const [date, setDate] = useState<Date>(defaultDate ?? new Date());
-  const { data: appointments } = useGetAppointmentsByDates(
-    startOfDay(date),
-    endOfDay(date)
-  );
+  const { data: appointments } = useGetAppointments({
+    startDate: startOfDay(date),
+    endDate: endOfDay(date),
+  });
   const { t } = useTranslation();
 
   const handleSelectedDate = (date: Date | undefined) => {

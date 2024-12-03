@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using OpenIddict.Abstractions;
 using PortailTutoratAPI.Controllers;
 using PortailTutoratAPI.Data;
 using PortailTutoratAPI.Models;
@@ -10,10 +11,13 @@ namespace PortailTutoratAPI.Services
     public class AppointmentsService
     {
         private readonly ApplicationDbContext _context;
+        private readonly ICurrentUserService _currentUserService;
         private UsersService _usersService;
-        public AppointmentsService(ApplicationDbContext context, UsersService usersService) {
+        public AppointmentsService(ApplicationDbContext context, UsersService usersService, ICurrentUserService currentUserService)
+        {
             _context = context;
             _usersService = usersService;
+            _currentUserService = currentUserService;
         }
 
         public async Task<AppointmentDTO?> GetById(string id)
@@ -44,14 +48,34 @@ namespace PortailTutoratAPI.Services
             return appointmentPopulated;
         }
 
-        public async Task<List<AppointmentDTO>> GetAppointmentsBetweenDates(DateTime startDate, DateTime endDate)
+        public async Task<List<AppointmentDTO>> GetAppointments(AppointmentFilterParams filterParams)
         {
-            var appointments =  await _context.Appointments.Where(a => a.Datetime >= startDate && a.Datetime <= endDate)
+            var query = _context.Appointments.AsQueryable();
+
+            if (filterParams.StartDate.HasValue)
+            {
+                query = query.Where(a => a.Datetime >= filterParams.StartDate);
+            }
+
+            if (filterParams.EndDate.HasValue)
+            {
+                query = query.Where(a => a.Datetime <= filterParams.EndDate);
+            }
+
+            if (filterParams.Status.HasValue)
+            {
+                query = query.Where(a => a.Status == filterParams.Status);
+            }
+
+            query = query.Where(a => filterParams.AsTutor ? a.Tutor.Id == _currentUserService.UserId : a.Tutored.Id == _currentUserService.UserId);
+
+            query = query
                 .Include(a => a.Tutor)
                 .Include(a => a.Tutored)
                 .Include(a => a.Files)
-                .OrderBy(a => a.Datetime)
-                .ToListAsync();
+                .OrderBy(a => a.Datetime);
+
+            var appointments = await query.ToListAsync();
 
             var appointmentsPopulated = new List<AppointmentDTO>();
 

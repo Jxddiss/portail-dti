@@ -49,7 +49,7 @@ export const schema = z.object({
   datetime: z.date().min(new Date(), {
     message: 'Vous ne pouvez avoir une date dans le passé',
   }),
-  duration: z.coerce
+  duration: z
     .number({ invalid_type_error: 'Doit être un nombre valide' })
     .gt(0, 'Doit être supérieur à 0')
     .lte(120, 'Ne peut pas dépasser 120 minutes (2 heures)'),
@@ -68,7 +68,9 @@ const AppointmentForm: FC<Props> = () => {
   const form = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
     defaultValues: {
+      subject: '',
       datetime: new Date(),
+      duration: 0,
     },
   });
 
@@ -162,7 +164,7 @@ const AppointmentForm: FC<Props> = () => {
                 <FormMessage />
                 <SelectContent>
                   {tutors.map((t) => (
-                    <SelectItem value={t.id ?? ''}>
+                    <SelectItem key={t.id} value={t.id ?? ''}>
                       {t.prénom} {t.nom}
                     </SelectItem>
                   ))}
