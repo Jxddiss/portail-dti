@@ -27,6 +27,10 @@ class AppointmentService {
     return this.repository.update(id, appointment);
   }
 
+  public patchAppointment(id: string, params: any) {
+    return this.repository.patch(id, params);
+  }
+
   public deleteAppointment(appointment: TAppointment) {
     return this.repository.delete(appointment);
   }

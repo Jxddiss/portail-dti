@@ -2,6 +2,7 @@ import { useData } from '@/providers/data-provider';
 import {
   TAppointment,
   TAppointmentFilterParams,
+  TAppointmentPatchParams,
 } from '@/types/appointments.types';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
@@ -40,6 +41,24 @@ export const useCreateAppointment = () => {
   return useMutation({
     mutationFn: (appointment: TAppointment) =>
       appointmentService.createAppointment(appointment).then((res) => res.data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [queryKeys.appointments] });
+    },
+  });
+};
+
+export const usePatchAppointment = () => {
+  const queryClient = useQueryClient();
+  const { appointmentService } = useData();
+
+  return useMutation({
+    mutationFn: (params: {
+      id: string;
+      patchParams: TAppointmentPatchParams;
+    }) =>
+      appointmentService
+        .patchAppointment(params.id, params.patchParams)
+        .then((res) => res.data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [queryKeys.appointments] });
     },
