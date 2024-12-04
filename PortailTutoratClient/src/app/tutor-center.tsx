@@ -22,7 +22,7 @@ const TutorCenterPage = () => {
         {t('home.welcome', { name: user?.prénom })}
       </Typography>
       <GridLayout>
-        <AppointmentsWidget widthSize='xlarge' />
+        <AppointmentsWidget widthSize='xlarge' asTutor />
         <RequestsWidget widthSize='medium' />
         <StatsWidget widthSize='medium' />
         <ResourcesWidget widthSize='xlarge' />

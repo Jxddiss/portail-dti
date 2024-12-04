@@ -16,14 +16,18 @@ const Router: FC<Props> = () => {
     <Routes>
       <Route path='/oauth/callback' element={<HomePage />} />
       <Route path={routes.home.url} element={<HomePage />} />
-      <Route
-        path={`${routes.appointments.url}:id?`}
-        element={<AppointmentsPage />}
-      />
-      <Route
-        path={`${routes.appointmentsCreation.url}`}
-        element={<AppointmentCreationPage />}
-      />
+      <Route path={routes.mySpace.url}>
+        <Route path='' element={<HomePage />} />
+        <Route
+          path={`${routes.appointments.url}:id?`}
+          element={<AppointmentsPage />}
+        />
+        <Route
+          path={`${routes.appointmentsCreation.url}`}
+          element={<AppointmentCreationPage />}
+        />
+      </Route>
+
       <Route path={routes.tutor.url}>
         <Route path='' element={<TutorCenterPage />} />
         <Route path={routes.hours.url} element={<HoursPage />} />

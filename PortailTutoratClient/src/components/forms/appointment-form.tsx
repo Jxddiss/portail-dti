@@ -49,7 +49,7 @@ export const schema = z.object({
   datetime: z.date().min(new Date(), {
     message: 'Vous ne pouvez avoir une date dans le passé',
   }),
-  duration: z
+  duration: z.coerce
     .number({ invalid_type_error: 'Doit être un nombre valide' })
     .gt(0, 'Doit être supérieur à 0')
     .lte(120, 'Ne peut pas dépasser 120 minutes (2 heures)'),

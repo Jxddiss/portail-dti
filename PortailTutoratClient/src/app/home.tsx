@@ -19,7 +19,7 @@ const HomePage = () => {
         size='xlarge'
         className='p-4 md:p-0 md:pb-4'
       >
-        {t('home.welcome', { name: user?.firstname })}
+        {t('home.welcome', { name: user?.prénom })}
       </Typography>
       <GridLayout>
         <AppointmentsWidget widthSize='xlarge' />

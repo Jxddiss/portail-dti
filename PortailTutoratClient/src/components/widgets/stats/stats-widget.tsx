@@ -26,6 +26,7 @@ import { TUser } from '@/types/auth.types';
 import { Badge } from '@/components/ui/badge';
 import { TimesheetGenerator } from './timesheet-generator';
 import { useGetAppointments } from '@/dao/hooks/use-appointments';
+import { AppointmentStatus } from '@/enums/appointments';
 
 const getChartDataForDate = (
   date: Date,
@@ -99,6 +100,8 @@ const StatsWidget: FC<Props> = ({
   const { data: appointments } = useGetAppointments({
     startDate: weekStart,
     endDate: weekEnd,
+    asTutor: true,
+    status: AppointmentStatus.Accepted,
   });
 
   const chartData = getChartData(weekStart, appointments, t);

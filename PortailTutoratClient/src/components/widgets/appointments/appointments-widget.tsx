@@ -16,6 +16,7 @@ import { useGetAppointments } from '@/dao/hooks/use-appointments';
 type Props = ComponentProps<typeof Widget> & {
   showVertical?: boolean;
   defaultDate?: Date;
+  asTutor?: boolean;
   onDateChanged?: (date: Date) => void;
 };
 
@@ -23,6 +24,7 @@ const AppointmentsWidget: FC<Props> = ({
   className,
   showVertical = false,
   defaultDate,
+  asTutor = false,
   onDateChanged,
   ...props
 }) => {
@@ -30,6 +32,7 @@ const AppointmentsWidget: FC<Props> = ({
   const { data: appointments } = useGetAppointments({
     startDate: startOfDay(date),
     endDate: endOfDay(date),
+    asTutor,
   });
   const { t } = useTranslation();
 
@@ -52,12 +55,14 @@ const AppointmentsWidget: FC<Props> = ({
             count: appointments?.length,
           })}
         </Typography>
-        <Link to={absoluteRoutes.appointmentsCreation}>
-          <Button className='@sm:w-fit w-full'>
-            <Plus />
-            {t('appointmentsWidget.button')}
-          </Button>
-        </Link>
+        {!asTutor && (
+          <Link to={absoluteRoutes.appointmentsCreation}>
+            <Button className='@sm:w-fit w-full'>
+              <Plus />
+              {t('appointmentsWidget.button')}
+            </Button>
+          </Link>
+        )}
       </div>
 
       <div
@@ -78,20 +83,24 @@ const AppointmentsWidget: FC<Props> = ({
             !showVertical && '@2xl:h-0 @2xl:min-h-full'
           )}
         >
-          {appointments?.map((a, i) => (
-            <Link key={i} to={`${absoluteRoutes.appointments}${a.id}`}>
-              <HorizontalCard
-                avatar={a.tutor.avatar}
-                nameLabel={`${a.tutor.prénom} ${a.tutor.nom}`}
-                nameSubLabel={t('appointmentsWidget.date', {
-                  date: new Date(a.datetime),
-                })}
-                courseLabel={a.subject}
-                courseSubLabel={format(a.datetime, "HH'h'mm")}
-                icon={ChevronRight}
-              />
-            </Link>
-          ))}
+          {appointments?.map((a, i) => {
+            const withUser = asTutor ? a.tutored : a.tutor;
+
+            return (
+              <Link key={i} to={`${absoluteRoutes.appointments}${a.id}`}>
+                <HorizontalCard
+                  avatar={withUser.avatar}
+                  nameLabel={`${withUser.prénom} ${withUser.nom}`}
+                  nameSubLabel={t('appointmentsWidget.date', {
+                    date: new Date(a.datetime),
+                  })}
+                  courseLabel={a.subject}
+                  courseSubLabel={format(a.datetime, "HH'h'mm")}
+                  icon={ChevronRight}
+                />
+              </Link>
+            );
+          })}
         </List>
       </div>
     </Widget>

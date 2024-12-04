@@ -1,7 +1,7 @@
 import { TimesheetDocument } from '@/components/widgets/stats/timesheet-document';
 import { Button } from '@/components/ui/button';
 import { pdf } from '@react-pdf/renderer';
-import { CheckCircle, Timer } from 'lucide-react';
+import { Timer } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { TAppointment } from '../../../types/appointments.types';
 import { FC, useState } from 'react';
