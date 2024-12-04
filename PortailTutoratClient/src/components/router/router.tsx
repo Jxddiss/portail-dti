@@ -8,6 +8,9 @@ import TutorCenterPage from '@/app/tutor-center';
 import TutorRequestsPage from '@/app/tutor-requests';
 import HelpPage from '@/app/help';
 import AppointmentCreationPage from '@/app/appointment-creation';
+import AppointmentDetailsPage from '@/app/appointment-details';
+import TutorAppointmentsPage from '@/app/tutor-appointments';
+import TutorAppointmentDetailsPage from '@/app/tutor-appointment-details';
 
 type Props = {};
 
@@ -18,20 +21,30 @@ const Router: FC<Props> = () => {
       <Route path={routes.home.url} element={<HomePage />} />
       <Route path={routes.mySpace.url}>
         <Route path='' element={<HomePage />} />
-        <Route
-          path={`${routes.appointments.url}:id?`}
-          element={<AppointmentsPage />}
-        />
-        <Route
-          path={`${routes.appointmentsCreation.url}`}
-          element={<AppointmentCreationPage />}
-        />
+        <Route path={`${routes.appointments.url}`}>
+          <Route path='' element={<AppointmentsPage />} />
+          <Route
+            path={`${routes.appointmentDetails.url}:id`}
+            element={<AppointmentDetailsPage />}
+          />
+          <Route
+            path={`${routes.appointmentsCreation.url}`}
+            element={<AppointmentCreationPage />}
+          />
+        </Route>
       </Route>
 
       <Route path={routes.tutor.url}>
         <Route path='' element={<TutorCenterPage />} />
         <Route path={routes.hours.url} element={<HoursPage />} />
         <Route path={routes.requests.url} element={<TutorRequestsPage />} />
+        <Route path={routes.appointments.url}>
+          <Route path='' element={<TutorAppointmentsPage />} />
+          <Route
+            path={`${routes.appointmentDetails.url}:id`}
+            element={<TutorAppointmentDetailsPage />}
+          />
+        </Route>
       </Route>
       <Route path={routes.help.url} element={<HelpPage />} />
     </Routes>

@@ -12,11 +12,13 @@ import { HorizontalCard } from '@/components/cards/horizontal-card';
 import { Link } from 'react-router-dom';
 import { absoluteRoutes } from '@/components/router/routes.data';
 import { useGetAppointments } from '@/dao/hooks/use-appointments';
+import { AppointmentStatus } from '@/enums/appointments';
 
 type Props = ComponentProps<typeof Widget> & {
   showVertical?: boolean;
   defaultDate?: Date;
   asTutor?: boolean;
+  detailsUrl: string;
   onDateChanged?: (date: Date) => void;
 };
 
@@ -25,6 +27,7 @@ const AppointmentsWidget: FC<Props> = ({
   showVertical = false,
   defaultDate,
   asTutor = false,
+  detailsUrl,
   onDateChanged,
   ...props
 }) => {
@@ -33,6 +36,7 @@ const AppointmentsWidget: FC<Props> = ({
     startDate: startOfDay(date),
     endDate: endOfDay(date),
     asTutor,
+    status: AppointmentStatus.Accepted,
   });
   const { t } = useTranslation();
 
@@ -87,7 +91,7 @@ const AppointmentsWidget: FC<Props> = ({
             const withUser = asTutor ? a.tutored : a.tutor;
 
             return (
-              <Link key={i} to={`${absoluteRoutes.appointments}${a.id}`}>
+              <Link key={i} to={`${detailsUrl}${a.id}`}>
                 <HorizontalCard
                   avatar={withUser.avatar}
                   nameLabel={`${withUser.prénom} ${withUser.nom}`}

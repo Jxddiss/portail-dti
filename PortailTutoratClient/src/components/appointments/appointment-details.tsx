@@ -6,12 +6,12 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
 import { format } from 'date-fns';
 import { FC } from 'react';
-import { FilesViewer } from '../../files/files-viewer';
 import { useLocale } from '@/hooks/use-locale';
+import { FilesViewer } from '../files/files-viewer';
 
 type Props = TAppointment;
 
-const AppointmentCard: FC<Props> = ({
+const AppointmentDetails: FC<Props> = ({
   tutor,
   datetime,
   subject,
@@ -87,4 +87,4 @@ const AppointmentCard: FC<Props> = ({
   );
 };
 
-export { AppointmentCard };
+export { AppointmentDetails };

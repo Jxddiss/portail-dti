@@ -1,4 +1,4 @@
-import { AppointmentCarousel } from '@/components/widgets/appointments/appointment-carousel';
+import { AppointmentCarousel } from '@/components/appointments/appointment-carousel';
 import { useGetAppointmentById } from '@/dao/hooks/use-appointments';
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';

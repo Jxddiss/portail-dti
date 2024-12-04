@@ -1,5 +1,5 @@
 import { ComponentProps, FC } from 'react';
-import { DatePicker } from '../../date-picker/date-picker';
+import { DatePicker } from '../date-picker/date-picker';
 import { endOfDay, startOfDay } from 'date-fns';
 import {
   Carousel,
@@ -7,11 +7,11 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from '../../ui/carousel';
-import { AppointmentCard } from './appointment-card';
-import { Widget } from '../widget';
+} from '../ui/carousel';
+import { Widget } from '../widgets/widget';
 import { cn } from '@/lib/utils';
 import { useGetAppointments } from '@/dao/hooks/use-appointments';
+import { AppointmentDetails } from './appointment-details';
 
 type PropsCarousel = ComponentProps<typeof Widget> &
   ComponentProps<typeof DatePicker> & {
@@ -48,7 +48,7 @@ const AppointmentCarousel: FC<PropsCarousel> = ({
           <CarouselContent>
             {appointments.map((a, i) => (
               <CarouselItem key={i}>
-                <AppointmentCard {...a} />
+                <AppointmentDetails {...a} />
               </CarouselItem>
             ))}
           </CarouselContent>
