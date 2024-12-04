@@ -1,4 +1,7 @@
-import { TAppointment } from '@/types/appointments.types';
+import {
+  TAppointment,
+  TAppointmentPatchParams,
+} from '@/types/appointments.types';
 import { TApiResponse, TAppointmentRepository } from '../Repository';
 import { FakeTutors } from './data/fake-users';
 import { getBetweenDates, mockAppointments } from './data/fake-appointments';
@@ -32,20 +35,6 @@ export class AppointmentRepositoryImplMock implements TAppointmentRepository {
     return new Promise((resolve) => resolve(response));
   }
 
-  async getFromDates(
-    startDate: Date,
-    endDate: Date
-  ): Promise<TApiResponse<TAppointment[]>> {
-    const response: TApiResponse<TAppointment[]> = {
-      data: getBetweenDates(startDate, endDate),
-      success: true,
-      errors: null,
-    };
-
-    await mockDelay();
-    return new Promise((resolve) => resolve(response));
-  }
-
   async create(appointment: TAppointment): Promise<TApiResponse<TAppointment>> {
     const response: TApiResponse<TAppointment> = {
       data: appointment,
@@ -63,6 +52,31 @@ export class AppointmentRepositoryImplMock implements TAppointmentRepository {
   ): Promise<TApiResponse<TAppointment>> {
     const response: TApiResponse<TAppointment> = {
       data: appointment,
+      success: true,
+      errors: null,
+    };
+
+    await mockDelay();
+    return new Promise((resolve) => resolve(response));
+  }
+
+  async patch(
+    id: string,
+    params: TAppointmentPatchParams
+  ): Promise<TApiResponse<TAppointment>> {
+    const appointment: TAppointment = {
+      id: id,
+      tutor: FakeTutors.user2,
+      tutored: FakeTutors.user1,
+      status: AppointmentStatus.Pending,
+      subject: 'Fake subject',
+      datetime: new Date(),
+      duration: 60,
+      files: [],
+    };
+
+    const response: TApiResponse<TAppointment> = {
+      data: { ...appointment, ...params },
       success: true,
       errors: null,
     };

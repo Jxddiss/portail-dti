@@ -40,5 +40,11 @@ namespace PortailTutoratAPI.Controllers
         {
             return Ok(ApiResponseHelper.Success(await _service.Create(appointment), 204));
         }
+
+        [HttpPatch("{id}")]
+        public async Task<IActionResult> Update([FromRoute] string id, [FromBody] AppointmentPatchParams patchParams)
+        {
+            return Ok(ApiResponseHelper.Success(await _service.UpdateAppointment(id, patchParams), 200));
+        }
     }
 }

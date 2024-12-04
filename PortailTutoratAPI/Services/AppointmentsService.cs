@@ -20,6 +20,39 @@ namespace PortailTutoratAPI.Services
             _currentUserService = currentUserService;
         }
 
+        private async Task<AppointmentDTO> ConvertToDTO(Appointment appointment)
+        {
+            var tutor = await _usersService.GetUserInfo(appointment.Tutor.Id);
+            var tutored = await _usersService.GetUserInfo(appointment.Tutored.Id);
+            var appointmentDTO = new AppointmentDTO
+            {
+                Id = appointment.Id,
+                Subject = appointment.Subject,
+                Description = appointment.Description,
+                Datetime = appointment.Datetime,
+                Duration = appointment.Duration,
+                Status = appointment.Status,
+                Tutor = tutor,
+                Tutored = tutored,
+                Files = appointment.Files
+            };
+
+            return appointmentDTO;
+        }
+
+        private async Task<List<AppointmentDTO>> ConvertManyToDTO(List<Appointment> appointments)
+        {
+            var appointmentsDTO = new List<AppointmentDTO>();
+
+            foreach (var appointment in appointments)
+            {
+                var appointmentDTO = await ConvertToDTO(appointment);
+                appointmentsDTO.Add(appointmentDTO);
+            }
+
+            return appointmentsDTO;
+        }
+
         public async Task<AppointmentDTO?> GetById(string id)
         {
             var appointment = await _context.Appointments.Where(a => a.Id == id)
@@ -30,22 +63,8 @@ namespace PortailTutoratAPI.Services
 
             if (appointment == null) return null;
 
-                var tutor = await _usersService.GetUserInfo(appointment.Tutor.Id);
-                var tutored = await _usersService.GetUserInfo(appointment.Tutored.Id);
-                var appointmentPopulated = new AppointmentDTO
-                {
-                    Id = appointment.Id,
-                    Subject = appointment.Subject,
-                    Description = appointment.Description,
-                    Datetime = appointment.Datetime,
-                    Duration = appointment.Duration,
-                    Status = appointment.Status,
-                    Tutor = tutor,
-                    Tutored = tutored,
-                    Files = appointment.Files
-                };
-
-            return appointmentPopulated;
+            var appointmentDTO = await ConvertToDTO(appointment);
+            return appointmentDTO;
         }
 
         public async Task<List<AppointmentDTO>> GetAppointments(AppointmentFilterParams filterParams)
@@ -77,28 +96,8 @@ namespace PortailTutoratAPI.Services
 
             var appointments = await query.ToListAsync();
 
-            var appointmentsPopulated = new List<AppointmentDTO>();
-
-            foreach (var appointment in appointments)
-            {
-                var tutor = await _usersService.GetUserInfo(appointment.Tutor.Id);
-                var tutored = await _usersService.GetUserInfo(appointment.Tutored.Id);
-                var appointmentPopulated = new AppointmentDTO
-                {
-                    Id = appointment.Id,
-                    Subject = appointment.Subject,
-                    Description = appointment.Description,
-                    Datetime = appointment.Datetime,
-                    Duration = appointment.Duration,
-                    Status = appointment.Status,
-                    Tutor = tutor,
-                    Tutored = tutored,
-                    Files = appointment.Files
-                };
-                appointmentsPopulated.Add(appointmentPopulated);
-            }
-
-            return appointmentsPopulated;
+            var appointmentsDTO = await ConvertManyToDTO(appointments);
+            return appointmentsDTO;
         }
 
         public async Task<Appointment> Create(Appointment appointment)
@@ -108,6 +107,47 @@ namespace PortailTutoratAPI.Services
             var result = await _context.Appointments.AddAsync(appointment);
             await _context.SaveChangesAsync();
             return result.Entity;
+        }
+
+        public async Task<AppointmentDTO> UpdateAppointment(string id, AppointmentPatchParams patchParams)
+        {
+            var appointment = await _context.Appointments.Include(a => a.Tutor)
+                .Include(a => a.Tutored)
+                .Include(a => a.Files).FirstOrDefaultAsync(a => a.Id == id);
+
+            if (appointment == null)
+            {
+                return null;
+            }
+
+            if (!string.IsNullOrEmpty(patchParams.Subject))
+            {
+                appointment.Subject = patchParams.Subject;
+            }
+
+            if (!string.IsNullOrEmpty(patchParams.Description)) { 
+                appointment.Description = patchParams.Description;
+            }
+
+            if (patchParams.Datetime.HasValue)
+            {
+                appointment.Datetime = patchParams.Datetime.Value;
+            }
+
+            if (patchParams.Status.HasValue)
+            {
+                appointment.Status = patchParams.Status.Value;
+            }
+
+            if (patchParams.Duration.HasValue)
+            {
+                appointment.Duration = patchParams.Duration.Value;
+            }
+
+            await _context.SaveChangesAsync();
+
+            var appointmentDTO = await ConvertToDTO(appointment);
+            return appointmentDTO;
         }
     }
 }

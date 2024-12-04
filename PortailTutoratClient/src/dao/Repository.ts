@@ -12,6 +12,7 @@ export type TBaseRepository<T> = {
   getMany(params?: any): Promise<TApiResponse<T[]>>;
   create(item: T): Promise<TApiResponse<T>>;
   update(id: any, item: T): Promise<TApiResponse<T>>;
+  patch(id: any, params?: any): Promise<TApiResponse<T>>;
   delete(id: any): Promise<TApiResponse<T>>;
 };
 

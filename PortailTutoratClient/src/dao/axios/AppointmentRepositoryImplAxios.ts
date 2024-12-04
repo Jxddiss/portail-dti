@@ -25,6 +25,10 @@ class AppointmentRepositoryImplAxios
     return super.update(id, appointment);
   }
 
+  patch(id: string, params: any) {
+    return super.patch(id, params);
+  }
+
   delete(id: any) {
     return super.delete(id);
   }

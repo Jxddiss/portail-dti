@@ -40,6 +40,14 @@ export abstract class BaseRepositoryImplAxios<T>
     return result as TApiResponse<T>;
   }
 
+  public async patch(id: string, params: any): Promise<TApiResponse<T>> {
+    const instance = this.createInstance();
+    const result = await instance
+      .patch(`${CURRENT_API_URL}/${this.collection}/${id}`, params)
+      .then(convertToApiResponse);
+    return result as TApiResponse<T>;
+  }
+
   public async delete(id: any): Promise<TApiResponse<T>> {
     const instance = this.createInstance();
     const result = await instance

@@ -20,3 +20,11 @@ export type TAppointmentFilterParams = {
   status?: AppointmentStatus;
   asTutor?: boolean;
 };
+
+export type TAppointmentPatchParams = {
+  subject?: string;
+  description?: string;
+  datetime?: Date;
+  duration?: number;
+  status?: AppointmentStatus;
+};

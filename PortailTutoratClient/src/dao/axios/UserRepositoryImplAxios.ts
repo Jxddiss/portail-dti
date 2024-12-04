@@ -34,6 +34,10 @@ class UserRepositoryImplAxios
     return super.update(id, user);
   }
 
+  patch(id: string, params: any) {
+    return super.patch(id, params);
+  }
+
   delete(id: any) {
     return super.delete(id);
   }

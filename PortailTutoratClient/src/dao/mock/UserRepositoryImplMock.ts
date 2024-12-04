@@ -76,6 +76,24 @@ export class UserRepositoryImplMock implements TUserRepository {
     return new Promise((resolve) => resolve(response));
   }
 
+  async patch(id: string, params: any): Promise<TApiResponse<TUser>> {
+    const updatedUser: TUser = {
+      email: 'updatedUser@email.com',
+      prénom: 'Updated',
+      nom: 'User',
+      avatar: 'https://robohash.org/UpdatedUser',
+    };
+
+    const response: TApiResponse<TUser> = {
+      data: updatedUser,
+      success: true,
+      errors: null,
+    };
+
+    await mockDelay();
+    return new Promise((resolve) => resolve(response));
+  }
+
   async delete(id: any): Promise<TApiResponse<TUser>> {
     const deletedUser: TUser = {
       email: 'deletedUser@email.com',
