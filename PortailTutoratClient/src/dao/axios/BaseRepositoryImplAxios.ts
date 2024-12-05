@@ -16,10 +16,10 @@ export abstract class BaseRepositoryImplAxios<T>
     return result as TApiResponse<T>;
   }
 
-  public async getMany(): Promise<TApiResponse<T[]>> {
+  public async getMany(params?: any): Promise<TApiResponse<T[]>> {
     const instance = this.createInstance();
     const result = await instance
-      .get(`${CURRENT_API_URL}/${this.collection}/`)
+      .get(`${CURRENT_API_URL}/${this.collection}/`, { params: params })
       .then(convertToApiResponse);
     return result as TApiResponse<T[]>;
   }
@@ -36,6 +36,14 @@ export abstract class BaseRepositoryImplAxios<T>
     const instance = this.createInstance();
     const result = await instance
       .put(`${CURRENT_API_URL}/${this.collection}/${id}`, item)
+      .then(convertToApiResponse);
+    return result as TApiResponse<T>;
+  }
+
+  public async patch(id: string, params: any): Promise<TApiResponse<T>> {
+    const instance = this.createInstance();
+    const result = await instance
+      .patch(`${CURRENT_API_URL}/${this.collection}/${id}`, params)
       .then(convertToApiResponse);
     return result as TApiResponse<T>;
   }

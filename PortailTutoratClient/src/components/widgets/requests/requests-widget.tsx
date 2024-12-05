@@ -5,90 +5,69 @@ import { Typography } from '../../typography/typography';
 import { List } from '../../list/list';
 import { cn } from '@/lib/utils';
 import { HorizontalCard } from '@/components/cards/horizontal-card';
-import { FakeTutors } from '@/dao/mock/data/fake-users';
-
-const fakeRequestsData = [
-  {
-    user: FakeTutors.user1,
-    subject: {
-      course: 'Programmation 1',
-      teacher: 'Jean Bousquet',
-    },
-    datetime: new Date(2024, 9, 28, 18, 0, 0),
-  },
-  {
-    user: FakeTutors.user3,
-    subject: {
-      course: 'Méthode de conception 1 etc...',
-      teacher: 'Othmane Karramat',
-    },
-    datetime: new Date(2024, 9, 28, 18, 0, 0),
-  },
-  {
-    user: FakeTutors.user2,
-    subject: {
-      course: 'Jeux vidéos et simulations',
-      teacher: 'Dini Ahamada',
-    },
-    datetime: new Date(2024, 9, 28, 18, 0, 0),
-  },
-  {
-    user: FakeTutors.user1,
-    subject: {
-      course: 'Programmation 1',
-      teacher: 'Dini Ahamada',
-    },
-    datetime: new Date(2024, 9, 28, 18, 0, 0),
-  },
-  {
-    user: FakeTutors.user4,
-    subject: {
-      course: 'Programmation 1',
-      teacher: 'Keven Chaussé',
-    },
-    datetime: new Date(2024, 9, 28, 18, 0, 0),
-  },
-  {
-    user: FakeTutors.user3,
-    subject: {
-      course: 'Programmation 1',
-      teacher: 'Dini Ahamada',
-    },
-    datetime: new Date(2024, 9, 28, 18, 0, 0),
-  },
-  {
-    user: FakeTutors.user4,
-    subject: {
-      course: 'Programmation 1',
-      teacher: 'Jean Bousquet',
-    },
-    datetime: new Date(2024, 9, 28, 18, 0, 0),
-  },
-];
+import {
+  useGetAppointments,
+  usePatchAppointment,
+} from '@/dao/hooks/use-appointments';
+import { AppointmentStatus } from '@/enums/appointments';
+import { Button } from '@/components/ui/button';
+import { CheckCircle2, X } from 'lucide-react';
+import { TAppointment } from '@/types/appointments.types';
 
 type Props = ComponentProps<typeof Widget>;
 
 const RequestsWidget: FC<Props> = ({ className, ...props }) => {
+  const { data: appointments } = useGetAppointments({
+    status: AppointmentStatus.Pending,
+    asTutor: true,
+  });
+
+  const patchAppointment = usePatchAppointment();
+
   const { t } = useTranslation();
+
+  const onAccept = (appointment: TAppointment) => {
+    patchAppointment.mutate({
+      id: appointment.id!,
+      patchParams: { status: AppointmentStatus.Accepted },
+    });
+  };
+
+  const onRefuse = (appointment: TAppointment) => {
+    patchAppointment.mutate({
+      id: appointment.id!,
+      patchParams: { status: AppointmentStatus.Refused },
+    });
+  };
 
   return (
     <Widget className={cn('flex flex-col gap-4', className)} {...props}>
       <div className='flex items-center gap-8'>
         <Typography tag='h3' variant='title'>
-          {t('requestsWidget.title', { count: fakeRequestsData.length })}
+          {t('requestsWidget.title', { count: appointments.length })}
         </Typography>
       </div>
 
       <List className='h-52'>
-        {fakeRequestsData.map((r, i) => (
-          <HorizontalCard
-            key={i}
-            avatar={r.user.avatar}
-            nameLabel={r.user.fullname}
-            nameSubLabel={r.user.email}
-            courseLabel={r.subject.course}
-            courseSubLabel={r.subject.teacher}
-          />
+        {appointments.map((a, i) => (
+          <div>
+            <HorizontalCard
+              key={i}
+              avatar={a.tutored.avatar}
+              nameLabel={`${a.tutored.prénom} ${a.tutored.nom}`}
+              nameSubLabel={a.tutored.email}
+              courseLabel={a.subject}
+              courseSubLabel={t('appointmentsWidget.date', {
+                date: new Date(a.datetime),
+              })}
+            />
+            <Button size={'smIcon'} onClick={() => onAccept(a)}>
+              <CheckCircle2 />
+            </Button>
+            <Button size={'smIcon'} onClick={() => onRefuse(a)}>
+              <X />
+            </Button>
+          </div>
         ))}
       </List>
     </Widget>

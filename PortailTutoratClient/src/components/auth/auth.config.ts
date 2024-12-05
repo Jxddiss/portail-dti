@@ -18,7 +18,7 @@ export const oidcConfig: AuthProviderProps = {
   redirect_uri: 'http://localhost:3000/',
   post_logout_redirect_uri: 'http://localhost:3000/',
   loadUserInfo: true,
-  scope: 'openid email offline_access profile apitutorat',
+  scope: 'openid email offline_access profile apitutorat roles',
   userStore: webStorage,
   onSigninCallback: () => {
     window.history.replaceState({}, document.title, window.location.pathname);

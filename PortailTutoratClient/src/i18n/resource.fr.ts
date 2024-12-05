@@ -3,6 +3,8 @@ export default {
     menu: 'Menu',
     my_space: 'Mon espace',
     my_appointments: 'Mes rendez-vous',
+    appointment_details: 'Détails du rendez-vous',
+    appointment_create: 'Créer un rendez-vous',
     my_hours: 'Mes heures',
     tutor_center: 'Espace Tutorat',
     explore_requests: 'Explorer les demandes',
@@ -92,5 +94,30 @@ export default {
     managerSignature: 'Signature du gestionnaire',
     formattedDay: '{{date, day}}',
     formattedDate: '{{date, short}}',
+  },
+  appointment: {
+    tutor: 'Tuteur',
+    tutored: 'Étudiant tutoré',
+    details: 'Plus de détails',
+    cancel: 'Annuler le rendez-vous',
+    statusAccepted: 'Accepté',
+    statusRefused: 'Annulé',
+    statusPending: 'En attente',
+    delete: {
+      confirmDescription:
+        'Cette action ne peut pas être renversé. Le rendez-vous sera annulé indéfiniment, voulez-vous tout de même continuer?',
+    },
+  },
+  appointments: {
+    dateSelectLabel: 'À partir du',
+    statusLabel: 'Status des rendez-vous',
+    noContent: 'Aucun rendez-vous pour le moment',
+  },
+  confirmDialog: {
+    title: 'Êtes vous certain?',
+    description:
+      'Cette action ne peut pas être renversé. Voulez-vous tout de même continuer?',
+    confirmBtn: 'Continuer',
+    cancelBtn: 'Annuler',
   },
 };

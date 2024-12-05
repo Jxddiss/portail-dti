@@ -3,6 +3,8 @@ export default {
     menu: 'Menu',
     my_space: 'My space',
     my_appointments: 'My appointments',
+    appointment_details: 'Appointment details',
+    appointment_create: 'Create an appointment',
     my_hours: 'My hours',
     tutor_center: 'Tutor Center',
     explore_requests: 'Explore requests',
@@ -92,5 +94,29 @@ export default {
     managerSignature: 'Manager signature',
     formattedDay: '{{date, day}}',
     formattedDate: '{{date, short}}',
+  },
+  appointment: {
+    tutor: 'Tutor',
+    tutored: 'Tutored student',
+    details: 'More infos',
+    cancel: 'Cancel appointment',
+    statusAccepted: 'Accepted',
+    statusRefused: 'Cancelled',
+    statusPending: 'Pending',
+    delete: {
+      confirmDescription:
+        'This action cannot be undone. The appointment will be cancelled indefinitely, do you still want to continue?',
+    },
+  },
+  appointments: {
+    dateSelectLabel: 'Starting from',
+    statusLabel: 'Appointments status',
+    noContent: 'No appointments currently available',
+  },
+  confirmDialog: {
+    title: 'Are you sure?',
+    description: 'This action cannot be undone. Do you still want to continue?',
+    confirmBtn: 'Continue',
+    cancelBtn: 'Cancel',
   },
 };

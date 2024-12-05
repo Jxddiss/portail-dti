@@ -4,8 +4,7 @@ import { DayPicker } from 'react-day-picker';
 
 import { cn } from '@/lib/utils';
 import { buttonVariants } from '@/components/ui/button';
-import { useTranslation } from 'react-i18next';
-import { frCA, enUS } from 'date-fns/locale';
+import { useLocale } from '@/hooks/use-locale';
 
 export type CalendarProps = React.ComponentProps<typeof DayPicker>;
 
@@ -15,9 +14,7 @@ function Calendar({
   showOutsideDays = true,
   ...props
 }: CalendarProps) {
-  const { i18n } = useTranslation();
-
-  const locale = i18n.language == 'fr' ? frCA : enUS;
+  const locale = useLocale();
 
   return (
     <DayPicker

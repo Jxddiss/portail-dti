@@ -4,11 +4,13 @@ using Microsoft.OpenApi.Models;
 using OpenIddict.Validation.AspNetCore;
 using PortailTutoratAPI;
 using PortailTutoratAPI.Data;
+using PortailTutoratAPI.Services;
 
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
 {
@@ -22,6 +24,11 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AllowClient", policy =>
     {
         policy.WithOrigins("http://localhost:3000")
+        .AllowCredentials()
+        .AllowAnyHeader()
+        .AllowAnyMethod();
+
+        policy.WithOrigins("https://localhost:7000")
         .AllowCredentials()
         .AllowAnyHeader()
         .AllowAnyMethod();
@@ -79,6 +86,16 @@ builder.Services.AddSwaggerGen(c =>
 
 builder.Services.AddHostedService<Worker>();
 
+builder.Services.AddScoped<UsersService>();
+builder.Services.AddScoped<AppointmentsService>();
+
+builder.Services.AddHttpClient<UsersService>(client =>
+{
+    client.BaseAddress = new Uri("https://localhost:7000/");
+});
+
+builder.Services.AddMemoryCache();
+
 var app = builder.Build();
 
 app.UseSwagger();
@@ -90,7 +107,6 @@ app.UseSwaggerUI(c =>
 
 
 app.UseHttpsRedirection();
-
 app.UseCors("AllowClient");
 
 app.UseAuthentication();

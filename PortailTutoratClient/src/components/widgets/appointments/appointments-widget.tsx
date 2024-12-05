@@ -1,4 +1,4 @@
-import { ComponentProps, FC, useEffect, useState } from 'react';
+import { ComponentProps, FC, useState } from 'react';
 import { Calendar } from '../../ui/calendar';
 import { Widget } from '../widget';
 import { Typography } from '../../typography/typography';
@@ -7,37 +7,47 @@ import { Button } from '../../ui/button';
 import { ChevronRight, Plus } from 'lucide-react';
 import { List } from '../../list/list';
 import { cn } from '@/lib/utils';
-import { format } from 'date-fns';
+import { endOfDay, format, startOfDay } from 'date-fns';
 import { HorizontalCard } from '@/components/cards/horizontal-card';
-import { useData } from '@/providers/data-provider';
-import { TAppointment } from '@/types/appointments.types';
+import { Link } from 'react-router-dom';
+import { absoluteRoutes } from '@/components/router/routes.data';
+import { useGetAppointments } from '@/dao/hooks/use-appointments';
+import { AppointmentStatus } from '@/enums/appointments';
+import { AppointmentNoContent } from '@/components/appointments/appointment-no-content';
+import { NavigateButton } from '@/components/button/navigate-button';
 
 type Props = ComponentProps<typeof Widget> & {
   showVertical?: boolean;
+  defaultDate?: Date;
+  asTutor?: boolean;
+  detailsUrl: string;
+  onDateChanged?: (date: Date) => void;
 };
 
 const AppointmentsWidget: FC<Props> = ({
   className,
   showVertical = false,
+  defaultDate,
+  asTutor = false,
+  detailsUrl,
+  onDateChanged,
   ...props
 }) => {
-  const [appointments, setAppointments] = useState<TAppointment[]>([]);
-
-  const { appointmentService } = useData();
+  const [date, setDate] = useState<Date>(defaultDate ?? new Date());
+  const { data: appointments } = useGetAppointments({
+    startDate: startOfDay(date),
+    endDate: endOfDay(date),
+    asTutor,
+    status: AppointmentStatus.Accepted,
+  });
   const { t } = useTranslation();
 
-  const getAppointments = async () => {
-    const { data } = await appointmentService.getAppointmentsFromDates(
-      new Date(),
-      new Date()
-    );
+  const handleSelectedDate = (date: Date | undefined) => {
+    if (!date) return;
 
-    if (data) setAppointments(data);
+    setDate(date);
+    onDateChanged?.(date);
   };
-
-  useEffect(() => {
-    getAppointments();
-  }, []);
 
   return (
     <Widget
@@ -48,36 +58,63 @@ const AppointmentsWidget: FC<Props> = ({
       <div className='flex justify-between flex-wrap gap-2'>
         <Typography tag='h3' variant='title'>
           {t('appointmentsWidget.title', {
-            count: appointments.length,
+            count: appointments?.length,
           })}
         </Typography>
-        <Button className='@sm:w-fit w-full'>
-          <Plus />
-          {t('appointmentsWidget.button')}
-        </Button>
+        {!asTutor && (
+          <NavigateButton
+            to={absoluteRoutes.appointmentsCreation}
+            className='@sm:w-fit w-full'
+          >
+            <Plus />
+            {t('appointmentsWidget.button')}
+          </NavigateButton>
+        )}
       </div>
 
       <div
         className={cn(
-          'flex-col flex gap-4 @2xl:gap-8 items-center justify-center h-full @2xl:flex-row'
+          'flex-col flex gap-4  items-center justify-center h-full',
+          !showVertical && '@2xl:gap-8 @2xl:flex-row'
         )}
       >
-        <Calendar className='@2xl:h-80' />
-        <List
-          className={cn('min-h-0 h-full max-h-64 @2xl:h-0 @2xl:min-h-full')}
-        >
-          {appointments.map((a, i) => (
-            <HorizontalCard
-              key={i}
-              avatar={a.user.avatar}
-              nameLabel={a.user.fullname}
-              nameSubLabel={t('appointmentsWidget.date', { date: a.datetime })}
-              courseLabel={a.course}
-              courseSubLabel={format(a.datetime, "HH'h'mm")}
-              icon={ChevronRight}
-            />
-          ))}
-        </List>
+        <Calendar
+          className={cn(!showVertical && '@2xl:max-h-[19.5rem]')}
+          mode='single'
+          selected={date}
+          onSelect={handleSelectedDate}
+        />
+        {appointments.length > 0 ? (
+          <List
+            className={cn(
+              'min-h-0 h-full max-h-64 ',
+              !showVertical && '@2xl:h-0 @2xl:min-h-full'
+            )}
+          >
+            {appointments?.map((a, i) => {
+              const withUser = asTutor ? a.tutored : a.tutor;
+
+              return (
+                <Link key={i} to={`${detailsUrl}/${a.id}`}>
+                  <HorizontalCard
+                    avatar={withUser.avatar}
+                    nameLabel={`${withUser.prénom} ${withUser.nom}`}
+                    nameSubLabel={t('appointmentsWidget.date', {
+                      date: new Date(a.datetime),
+                    })}
+                    courseLabel={a.subject}
+                    courseSubLabel={format(a.datetime, "HH'h'mm")}
+                    icon={ChevronRight}
+                  />
+                </Link>
+              );
+            })}
+          </List>
+        ) : (
+          <AppointmentNoContent
+            className={cn(!showVertical && '@2xl:h-0 @2xl:min-h-full')}
+          />
+        )}
       </div>
     </Widget>
   );

@@ -1,9 +1,10 @@
 import { TUser } from '@/types/auth.types';
 import { TApiResponse, TUserRepository } from '../Repository';
 import { FakeTutors } from './data/fake-users';
+import { mockDelay } from './utils/mock-utils';
 
 export class UserRepositoryImplMock implements TUserRepository {
-  public async get(id: string): Promise<TApiResponse<TUser>> {
+  async get(id: string): Promise<TApiResponse<TUser>> {
     const response: TApiResponse<TUser> = {
       data: FakeTutors.user1,
       success: true,
@@ -11,7 +12,8 @@ export class UserRepositoryImplMock implements TUserRepository {
     };
     return new Promise((resolve) => resolve(response));
   }
-  public async getMany(): Promise<TApiResponse<TUser[]>> {
+
+  async getMany(): Promise<TApiResponse<TUser[]>> {
     const response: TApiResponse<TUser[]> = {
       data: [
         FakeTutors.user1,
@@ -22,15 +24,28 @@ export class UserRepositoryImplMock implements TUserRepository {
       success: true,
       errors: null,
     };
+
+    await mockDelay();
     return new Promise((resolve) => resolve(response));
   }
-  public async create(user: TUser): Promise<TApiResponse<TUser>> {
+
+  async getByRole(role: string): Promise<TApiResponse<TUser[]>> {
+    const response: TApiResponse<TUser[]> = {
+      data: [FakeTutors.user1, FakeTutors.user2],
+      success: true,
+      errors: null,
+    };
+
+    await mockDelay();
+    return new Promise((resolve) => resolve(response));
+  }
+
+  async create(user: TUser): Promise<TApiResponse<TUser>> {
     const newUser: TUser = {
       email: 'newUser@email.com',
-      firstname: 'New',
-      lastname: 'User',
+      prénom: 'New',
+      nom: 'User',
       avatar: 'https://robohash.org/NewUser',
-      fullname: 'New User',
     };
 
     const response: TApiResponse<TUser> = {
@@ -38,15 +53,17 @@ export class UserRepositoryImplMock implements TUserRepository {
       success: true,
       errors: null,
     };
+
+    await mockDelay();
     return new Promise((resolve) => resolve(response));
   }
-  public async update(id: string, user: TUser): Promise<TApiResponse<TUser>> {
+
+  async update(id: string, user: TUser): Promise<TApiResponse<TUser>> {
     const updatedUser: TUser = {
       email: 'updatedUser@email.com',
-      firstname: 'Updated',
-      lastname: 'User',
+      prénom: 'Updated',
+      nom: 'User',
       avatar: 'https://robohash.org/UpdatedUser',
-      fullname: 'Updated User',
     };
 
     const response: TApiResponse<TUser> = {
@@ -54,15 +71,35 @@ export class UserRepositoryImplMock implements TUserRepository {
       success: true,
       errors: null,
     };
+
+    await mockDelay();
     return new Promise((resolve) => resolve(response));
   }
-  public async delete(id: any): Promise<TApiResponse<TUser>> {
+
+  async patch(id: string, params: any): Promise<TApiResponse<TUser>> {
+    const updatedUser: TUser = {
+      email: 'updatedUser@email.com',
+      prénom: 'Updated',
+      nom: 'User',
+      avatar: 'https://robohash.org/UpdatedUser',
+    };
+
+    const response: TApiResponse<TUser> = {
+      data: updatedUser,
+      success: true,
+      errors: null,
+    };
+
+    await mockDelay();
+    return new Promise((resolve) => resolve(response));
+  }
+
+  async delete(id: any): Promise<TApiResponse<TUser>> {
     const deletedUser: TUser = {
       email: 'deletedUser@email.com',
-      firstname: 'Deleted',
-      lastname: 'User',
+      prénom: 'Deleted',
+      nom: 'User',
       avatar: 'https://robohash.org/DeletedUser',
-      fullname: 'Deleted User',
     };
 
     const response: TApiResponse<TUser> = {
@@ -70,6 +107,8 @@ export class UserRepositoryImplMock implements TUserRepository {
       success: true,
       errors: null,
     };
+
+    await mockDelay();
     return new Promise((resolve) => resolve(response));
   }
 }

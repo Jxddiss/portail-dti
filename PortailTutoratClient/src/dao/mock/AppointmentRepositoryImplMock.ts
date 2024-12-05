@@ -1,87 +1,99 @@
-import { TAppointment } from '@/types/appointments.types';
+import {
+  TAppointment,
+  TAppointmentPatchParams,
+} from '@/types/appointments.types';
 import { TApiResponse, TAppointmentRepository } from '../Repository';
 import { FakeTutors } from './data/fake-users';
-import { generateFakeAppointments } from './data/fake-appointments';
+import { getBetweenDates, mockAppointments } from './data/fake-appointments';
+import { mockDelay } from './utils/mock-utils';
+import { AppointmentStatus } from '@/enums/appointments';
 
 export class AppointmentRepositoryImplMock implements TAppointmentRepository {
-  get(id: string): Promise<TApiResponse<TAppointment>> {
-    const appointment: TAppointment = {
-      user: FakeTutors.user1,
-      course: 'Fake course',
-      datetime: new Date(),
-      duration: 30,
-    };
+  async get(id: string): Promise<TApiResponse<TAppointment>> {
+    const appointment = mockAppointments.find((a) => a.id == id);
+
+    if (!appointment) throw Error('Aucun appointment trouvé');
 
     const response: TApiResponse<TAppointment> = {
       data: appointment,
       success: true,
       errors: null,
     };
+
+    await mockDelay();
     return new Promise((resolve) => resolve(response));
   }
 
-  getMany(): Promise<TApiResponse<TAppointment[]>> {
+  async getMany(params?: any): Promise<TApiResponse<TAppointment[]>> {
     const response: TApiResponse<TAppointment[]> = {
-      data: generateFakeAppointments(new Date(), new Date()),
+      data: mockAppointments,
       success: true,
       errors: null,
     };
+
+    await mockDelay();
     return new Promise((resolve) => resolve(response));
   }
 
-  getFromDates(
-    startDate: Date,
-    endDate: Date
-  ): Promise<TApiResponse<TAppointment[]>> {
-    const response: TApiResponse<TAppointment[]> = {
-      data: generateFakeAppointments(startDate, endDate),
-      success: true,
-      errors: null,
-    };
-    return new Promise((resolve) => resolve(response));
-  }
-
-  create(appointment: TAppointment): Promise<TApiResponse<TAppointment>> {
-    const newAppointment: TAppointment = {
-      user: FakeTutors.user1,
-      course: 'Fake course',
-      datetime: new Date(),
-      duration: 30,
-    };
-
+  async create(appointment: TAppointment): Promise<TApiResponse<TAppointment>> {
     const response: TApiResponse<TAppointment> = {
-      data: newAppointment,
+      data: appointment,
       success: true,
       errors: null,
     };
+
+    await mockDelay();
     return new Promise((resolve) => resolve(response));
   }
 
-  update(
+  async update(
     id: string,
     appointment: TAppointment
   ): Promise<TApiResponse<TAppointment>> {
-    const updatedAppointment: TAppointment = {
-      user: FakeTutors.user2,
-      course: 'Updated fake course',
-      datetime: new Date(),
-      duration: 60,
-    };
-
     const response: TApiResponse<TAppointment> = {
-      data: updatedAppointment,
+      data: appointment,
       success: true,
       errors: null,
     };
+
+    await mockDelay();
     return new Promise((resolve) => resolve(response));
   }
 
-  delete(id: any): Promise<TApiResponse<TAppointment>> {
-    const deletedAppointment: TAppointment = {
-      user: FakeTutors.user2,
-      course: 'Deleted fake course',
+  async patch(
+    id: string,
+    params: TAppointmentPatchParams
+  ): Promise<TApiResponse<TAppointment>> {
+    const appointment: TAppointment = {
+      id: id,
+      tutor: FakeTutors.user2,
+      tutored: FakeTutors.user1,
+      status: AppointmentStatus.Pending,
+      subject: 'Fake subject',
       datetime: new Date(),
       duration: 60,
+      files: [],
+    };
+
+    const response: TApiResponse<TAppointment> = {
+      data: { ...appointment, ...params },
+      success: true,
+      errors: null,
+    };
+
+    await mockDelay();
+    return new Promise((resolve) => resolve(response));
+  }
+
+  async delete(id: any): Promise<TApiResponse<TAppointment>> {
+    const deletedAppointment: TAppointment = {
+      tutor: FakeTutors.user2,
+      tutored: FakeTutors.user1,
+      status: AppointmentStatus.Pending,
+      subject: 'Fake subject',
+      datetime: new Date(),
+      duration: 60,
+      files: [],
     };
 
     const response: TApiResponse<TAppointment> = {
@@ -89,6 +101,8 @@ export class AppointmentRepositoryImplMock implements TAppointmentRepository {
       success: true,
       errors: null,
     };
+
+    await mockDelay();
     return new Promise((resolve) => resolve(response));
   }
 }

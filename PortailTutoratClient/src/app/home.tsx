@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { TutorialWidget } from '@/components/widgets/tutorial/tutorial-widget';
 import { ResourcesWidget } from '@/components/widgets/resources/resources-widget';
 import { useAuthentication } from '@/components/auth/use-authentication';
+import { absoluteRoutes } from '@/components/router/routes.data';
 
 const HomePage = () => {
   const { t } = useTranslation();
@@ -19,10 +20,13 @@ const HomePage = () => {
         size='xlarge'
         className='p-4 md:p-0 md:pb-4'
       >
-        {t('home.welcome', { name: user?.firstname })}
+        {t('home.welcome', { name: user?.prénom })}
       </Typography>
       <GridLayout>
-        <AppointmentsWidget widthSize='xlarge' />
+        <AppointmentsWidget
+          widthSize='xlarge'
+          detailsUrl={absoluteRoutes.appointments}
+        />
         <TutorsWidget widthSize='medium' />
         <TutorialWidget widthSize='medium' />
         <ResourcesWidget widthSize='xlarge' />

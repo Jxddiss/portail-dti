@@ -9,19 +9,28 @@ import { ThemeProvider } from './providers/theme-provider.tsx';
 import { AuthManager } from './components/auth/auth-manager.tsx';
 import { oidcConfig } from './components/auth/auth.config.ts';
 import { DataProvider } from './providers/data-provider.tsx';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryParamProvider } from 'use-query-params';
+import { ReactRouter6Adapter } from 'use-query-params/adapters/react-router-6';
+
+const queryClient = new QueryClient();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ThemeProvider>
-      <AuthProvider {...oidcConfig}>
-        <AuthManager>
-          <DataProvider>
-            <BrowserRouter>
-              <App />
-            </BrowserRouter>
-          </DataProvider>
-        </AuthManager>
-      </AuthProvider>
-    </ThemeProvider>
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider>
+        <AuthProvider {...oidcConfig}>
+          <AuthManager>
+            <DataProvider>
+              <BrowserRouter>
+                <QueryParamProvider adapter={ReactRouter6Adapter}>
+                  <App />
+                </QueryParamProvider>
+              </BrowserRouter>
+            </DataProvider>
+          </AuthManager>
+        </AuthProvider>
+      </ThemeProvider>
+    </QueryClientProvider>
   </StrictMode>
 );

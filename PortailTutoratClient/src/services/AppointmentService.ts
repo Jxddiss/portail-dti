@@ -1,5 +1,8 @@
 import { TAppointmentRepository } from '@/dao/Repository';
-import { TAppointment } from '@/types/appointments.types';
+import {
+  TAppointment,
+  TAppointmentFilterParams,
+} from '@/types/appointments.types';
 
 class AppointmentService {
   private repository: TAppointmentRepository;
@@ -12,12 +15,8 @@ class AppointmentService {
     return this.repository.get(id);
   }
 
-  public getAppointments() {
-    return this.repository.getMany();
-  }
-
-  public getAppointmentsFromDates(startDate: Date, endDate: Date) {
-    return this.repository.getFromDates(startDate, endDate);
+  public getAppointments(filterParams: TAppointmentFilterParams) {
+    return this.repository.getMany(filterParams);
   }
 
   public createAppointment(appointment: TAppointment) {
@@ -26,6 +25,10 @@ class AppointmentService {
 
   public updateAppointment(id: string, appointment: TAppointment) {
     return this.repository.update(id, appointment);
+  }
+
+  public patchAppointment(id: string, params: any) {
+    return this.repository.patch(id, params);
   }
 
   public deleteAppointment(appointment: TAppointment) {

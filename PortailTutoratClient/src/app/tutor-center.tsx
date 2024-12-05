@@ -6,6 +6,7 @@ import { AppointmentsWidget } from '@/components/widgets/appointments/appointmen
 import { RequestsWidget } from '@/components/widgets/requests/requests-widget';
 import { ResourcesWidget } from '@/components/widgets/resources/resources-widget';
 import { StatsWidget } from '@/components/widgets/stats/stats-widget';
+import { absoluteRoutes } from '@/components/router/routes.data';
 
 const TutorCenterPage = () => {
   const { t } = useTranslation();
@@ -19,10 +20,14 @@ const TutorCenterPage = () => {
         size='xlarge'
         className='p-4 md:p-0 md:pb-4'
       >
-        {t('home.welcome', { name: user?.firstname })}
+        {t('home.welcome', { name: user?.prénom })}
       </Typography>
       <GridLayout>
-        <AppointmentsWidget widthSize='xlarge' />
+        <AppointmentsWidget
+          widthSize='xlarge'
+          asTutor
+          detailsUrl={absoluteRoutes.tutorAppointments}
+        />
         <RequestsWidget widthSize='medium' />
         <StatsWidget widthSize='medium' />
         <ResourcesWidget widthSize='xlarge' />

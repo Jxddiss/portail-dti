@@ -1,38 +1,50 @@
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
-using OpenIddict.Validation.AspNetCore;
+using OpenIddict.Abstractions;
+using PortailTutoratAPI.Models;
+using PortailTutoratAPI.Services;
+using System.Security.Claims;
 
 namespace PortailTutoratAPI.Controllers
 {
-	[Authorize]
-	[ApiController]
+    [Authorize]
+    [ApiController]
     [Route("[controller]")]
     public class AppointmentsController : ControllerBase
     {
-        private static readonly string[] Summaries = new[]
-        {
-            "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-        };
+        private readonly ILogger<AppointmentsController> _logger;
 
-        private readonly ILogger<WeatherForecastController> _logger;
+        private AppointmentsService _service;
 
-        public AppointmentsController(ILogger<WeatherForecastController> logger)
+        public AppointmentsController(ILogger<AppointmentsController> logger, AppointmentsService service)
         {
             _logger = logger;
+            _service = service;
         }
 
-        [HttpGet(Name = "appointments")]
-        public IEnumerable<WeatherForecast> Get()
+        [HttpGet("{id}")]
+        public async Task<IActionResult> Get([FromRoute] string id)
         {
+            return Ok(ApiResponseHelper.Success(await _service.GetById(id), 200));
+        }
 
+        [HttpGet]
+        public async Task<IActionResult> GetMany([FromQuery] AppointmentFilterParams filterParams)
+        {
+            return Ok(ApiResponseHelper.Success(await _service.GetAppointments(filterParams), 200));
+        }
 
-            return Enumerable.Range(1, 5).Select(index => new WeatherForecast
-            {
-                Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-                TemperatureC = Random.Shared.Next(-20, 55),
-                Summary = Summaries[Random.Shared.Next(Summaries.Length)]
-            })
-            .ToArray();
+        [HttpPost]
+        public async Task<ActionResult<Appointment>> Create([FromBody] Appointment appointment)
+        {
+            return Ok(ApiResponseHelper.Success(await _service.Create(appointment), 204));
+        }
+
+        [HttpPatch("{id}")]
+        public async Task<IActionResult> Update([FromRoute] string id, [FromBody] AppointmentPatchParams patchParams)
+        {
+            return Ok(ApiResponseHelper.Success(await _service.UpdateAppointment(id, patchParams), 200));
         }
     }
 }

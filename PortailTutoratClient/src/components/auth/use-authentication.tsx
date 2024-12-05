@@ -1,23 +1,25 @@
 import { User } from 'oidc-client-ts';
 import { useAuth } from 'react-oidc-context';
 import { TUser } from '../../types/auth.types';
+import { Role } from '@/enums/roles';
 
 const fakeUser: TUser = {
   email: '1365587@crosemont.qc.ca',
-  firstname: 'Test',
-  lastname: 'User',
+  prénom: 'Test',
+  nom: 'User',
   avatar: 'https://robohash.org/testuser-123456789',
-  fullname: `Test User`,
+  role: [Role.Tutor],
 };
 
 const convertToUser = (user: User | null | undefined): TUser | undefined => {
   return user
     ? {
+        id: user.profile.sub,
         email: user.profile.email ?? '',
-        firstname: user.profile.given_name ?? '',
-        lastname: user.profile.family_name ?? '',
+        prénom: user.profile.given_name ?? '',
+        nom: user.profile.family_name ?? '',
         avatar: user.profile.picture ?? '',
-        fullname: `${user.profile.given_name} ${user.profile.family_name}`,
+        role: (user.profile.role as Role[]) ?? [],
       }
     : undefined;
 };
