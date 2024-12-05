@@ -95,4 +95,17 @@ export default {
     formattedDay: '{{date, day}}',
     formattedDate: '{{date, short}}',
   },
+  appointment: {
+    tutor: 'Tutor',
+    tutored: 'Tutored student',
+    details: 'More infos',
+    cancel: 'Cancel appointment',
+    statusAccepted: 'Accepted',
+    statusRefused: 'Cancelled',
+    statusPending: 'Pending',
+  },
+  appointments: {
+    dateSelectLabel: 'Starting from',
+    statusLabel: 'Appointments status',
+  },
 };

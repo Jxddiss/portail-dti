@@ -26,7 +26,7 @@ const TutorCenterPage = () => {
         <AppointmentsWidget
           widthSize='xlarge'
           asTutor
-          detailsUrl={absoluteRoutes.tutorAppointmentDetails}
+          detailsUrl={absoluteRoutes.tutorAppointments}
         />
         <RequestsWidget widthSize='medium' />
         <StatsWidget widthSize='medium' />

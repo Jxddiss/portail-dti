@@ -91,7 +91,7 @@ const AppointmentsWidget: FC<Props> = ({
             const withUser = asTutor ? a.tutored : a.tutor;
 
             return (
-              <Link key={i} to={`${detailsUrl}${a.id}`}>
+              <Link key={i} to={`${detailsUrl}/${a.id}`}>
                 <HorizontalCard
                   avatar={withUser.avatar}
                   nameLabel={`${withUser.prénom} ${withUser.nom}`}

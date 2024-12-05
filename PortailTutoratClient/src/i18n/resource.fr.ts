@@ -95,4 +95,17 @@ export default {
     formattedDay: '{{date, day}}',
     formattedDate: '{{date, short}}',
   },
+  appointment: {
+    tutor: 'Tuteur',
+    tutored: 'Étudiant tutoré',
+    details: 'Plus de détails',
+    cancel: 'Annuler le rendez-vous',
+    statusAccepted: 'Accepté',
+    statusRefused: 'Annulé',
+    statusPending: 'En attente',
+  },
+  appointments: {
+    dateSelectLabel: 'À partir du',
+    statusLabel: 'Status des rendez-vous',
+  },
 };

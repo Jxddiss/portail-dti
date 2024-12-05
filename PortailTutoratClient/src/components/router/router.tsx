@@ -23,10 +23,7 @@ const Router: FC<Props> = () => {
         <Route path='' element={<HomePage />} />
         <Route path={`${routes.appointments.url}`}>
           <Route path='' element={<AppointmentsPage />} />
-          <Route
-            path={`${routes.appointmentDetails.url}:id`}
-            element={<AppointmentDetailsPage />}
-          />
+          <Route path={`:id`} element={<AppointmentDetailsPage />} />
           <Route
             path={`${routes.appointmentsCreation.url}`}
             element={<AppointmentCreationPage />}
@@ -40,10 +37,7 @@ const Router: FC<Props> = () => {
         <Route path={routes.requests.url} element={<TutorRequestsPage />} />
         <Route path={routes.appointments.url}>
           <Route path='' element={<TutorAppointmentsPage />} />
-          <Route
-            path={`${routes.appointmentDetails.url}:id`}
-            element={<TutorAppointmentDetailsPage />}
-          />
+          <Route path={`:id`} element={<TutorAppointmentDetailsPage />} />
         </Route>
       </Route>
       <Route path={routes.help.url} element={<HelpPage />} />

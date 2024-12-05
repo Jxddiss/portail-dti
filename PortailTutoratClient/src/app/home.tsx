@@ -25,7 +25,7 @@ const HomePage = () => {
       <GridLayout>
         <AppointmentsWidget
           widthSize='xlarge'
-          detailsUrl={absoluteRoutes.appointmentDetails}
+          detailsUrl={absoluteRoutes.appointments}
         />
         <TutorsWidget widthSize='medium' />
         <TutorialWidget widthSize='medium' />

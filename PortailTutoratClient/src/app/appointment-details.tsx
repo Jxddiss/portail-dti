@@ -3,7 +3,7 @@ import { useGetAppointmentById } from '@/dao/hooks/use-appointments';
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 
-const AppointmentsDetailsPage = () => {
+const AppointmentDetailsPage = () => {
   const [date, setDate] = useState<Date>(new Date());
   const { id } = useParams();
 
@@ -26,4 +26,4 @@ const AppointmentsDetailsPage = () => {
   );
 };
 
-export default AppointmentsDetailsPage;
+export default AppointmentDetailsPage;
