@@ -1,7 +1,7 @@
 ﻿using Amazon.S3.Model;
 using Amazon.S3;
 
-namespace AuthPortal.Services
+namespace SharedClasses.SharedServices
 {
     public class MinioService
     {

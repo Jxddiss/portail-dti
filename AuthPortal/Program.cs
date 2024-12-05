@@ -5,7 +5,7 @@ using Quartz;
 using static OpenIddict.Abstractions.OpenIddictConstants;
 using AuthPortal;
 using Microsoft.IdentityModel.Tokens;
-using AuthPortal.Services;
+using SharedClasses.SharedServices;
 
 var builder = WebApplication.CreateBuilder(args);
 

@@ -7,11 +7,11 @@ using System.ComponentModel.DataAnnotations;
 using System.Text.Encodings.Web;
 using System.Threading.Tasks;
 using AuthPortal.Data;
-using AuthPortal.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Quartz.Util;
+using SharedClasses.SharedServices;
 
 namespace AuthPortal.Areas.Identity.Pages.Account.Manage
 {
