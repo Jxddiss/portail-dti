@@ -103,9 +103,20 @@ export default {
     statusAccepted: 'Accepted',
     statusRefused: 'Cancelled',
     statusPending: 'Pending',
+    delete: {
+      confirmDescription:
+        'This action cannot be undone. The appointment will be cancelled indefinitely, do you still want to continue?',
+    },
   },
   appointments: {
     dateSelectLabel: 'Starting from',
     statusLabel: 'Appointments status',
+    noContent: 'No appointments currently available',
+  },
+  confirmDialog: {
+    title: 'Are you sure?',
+    description: 'This action cannot be undone. Do you still want to continue?',
+    confirmBtn: 'Continue',
+    cancelBtn: 'Cancel',
   },
 };

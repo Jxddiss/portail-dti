@@ -10,6 +10,8 @@ import { AuthManager } from './components/auth/auth-manager.tsx';
 import { oidcConfig } from './components/auth/auth.config.ts';
 import { DataProvider } from './providers/data-provider.tsx';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryParamProvider } from 'use-query-params';
+import { ReactRouter6Adapter } from 'use-query-params/adapters/react-router-6';
 
 const queryClient = new QueryClient();
 
@@ -21,7 +23,9 @@ createRoot(document.getElementById('root')!).render(
           <AuthManager>
             <DataProvider>
               <BrowserRouter>
-                <App />
+                <QueryParamProvider adapter={ReactRouter6Adapter}>
+                  <App />
+                </QueryParamProvider>
               </BrowserRouter>
             </DataProvider>
           </AuthManager>

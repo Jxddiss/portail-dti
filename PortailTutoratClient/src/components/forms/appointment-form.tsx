@@ -108,7 +108,7 @@ const AppointmentForm: FC<Props> = () => {
         className='space-y-8 p-2 md:p-0 w-full max-w-lg'
       >
         <Typography variant='display' className=' text-center'>
-          Ajouter un rendez-vous
+          Demander un rendez-vous
         </Typography>
         <FormField
           control={form.control}

@@ -12,6 +12,18 @@ import { Info } from 'lucide-react';
 import { AppointmentStatus } from '@/enums/appointments';
 import { NavigateButton } from '../button/navigate-button';
 import { absoluteRoutes } from '../router/routes.data';
+import { usePatchAppointment } from '@/dao/hooks/use-appointments';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTrigger,
+  AlertDialogCancel,
+} from '../ui/alert-dialog';
+import { ConfirmDialog } from '../dialog/confirm-dialog';
 
 type Props = TAppointment & {
   className?: string;
@@ -34,6 +46,22 @@ const AppointmentPreview: FC<Props> = ({
   const { t } = useTranslation();
   const user = asTutor ? tutored : tutor;
 
+  const patchAppointment = usePatchAppointment();
+
+  const canCancelAppointment = () => {
+    return (
+      status != AppointmentStatus.Refused &&
+      new Date(datetime).getTime() > new Date().getTime()
+    );
+  };
+
+  const handleCancelAppointment = () => {
+    patchAppointment.mutate({
+      id: id!,
+      patchParams: { status: AppointmentStatus.Refused },
+    });
+  };
+
   return (
     <div
       className={cn(
@@ -44,7 +72,7 @@ const AppointmentPreview: FC<Props> = ({
     >
       <div className='flex justify-between items-center'>
         <div>
-          <Typography size='large'>
+          <Typography size='large' className='font-semibold'>
             {format(datetime, 'h:mm - ', { locale: locale })}
             {format(addMinutes(datetime, duration), 'h:mm a', {
               locale: locale,
@@ -79,8 +107,11 @@ const AppointmentPreview: FC<Props> = ({
           <Info />
           {t('appointment.details')}
         </NavigateButton>
-        {status != AppointmentStatus.Refused && (
-          <Button variant={'destructive'}>{t('appointment.cancel')}</Button>
+        {canCancelAppointment() && (
+          <ConfirmDialog
+            onConfirm={handleCancelAppointment}
+            description={t('appointment.delete.confirmDescription')}
+          />
         )}
       </div>
     </div>

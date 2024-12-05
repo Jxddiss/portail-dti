@@ -13,6 +13,8 @@ import { Link } from 'react-router-dom';
 import { absoluteRoutes } from '@/components/router/routes.data';
 import { useGetAppointments } from '@/dao/hooks/use-appointments';
 import { AppointmentStatus } from '@/enums/appointments';
+import { AppointmentNoContent } from '@/components/appointments/appointment-no-content';
+import { NavigateButton } from '@/components/button/navigate-button';
 
 type Props = ComponentProps<typeof Widget> & {
   showVertical?: boolean;
@@ -60,12 +62,13 @@ const AppointmentsWidget: FC<Props> = ({
           })}
         </Typography>
         {!asTutor && (
-          <Link to={absoluteRoutes.appointmentsCreation}>
-            <Button className='@sm:w-fit w-full'>
-              <Plus />
-              {t('appointmentsWidget.button')}
-            </Button>
-          </Link>
+          <NavigateButton
+            to={absoluteRoutes.appointmentsCreation}
+            className='@sm:w-fit w-full'
+          >
+            <Plus />
+            {t('appointmentsWidget.button')}
+          </NavigateButton>
         )}
       </div>
 
@@ -81,31 +84,37 @@ const AppointmentsWidget: FC<Props> = ({
           selected={date}
           onSelect={handleSelectedDate}
         />
-        <List
-          className={cn(
-            'min-h-0 h-full max-h-64 ',
-            !showVertical && '@2xl:h-0 @2xl:min-h-full'
-          )}
-        >
-          {appointments?.map((a, i) => {
-            const withUser = asTutor ? a.tutored : a.tutor;
+        {appointments.length > 0 ? (
+          <List
+            className={cn(
+              'min-h-0 h-full max-h-64 ',
+              !showVertical && '@2xl:h-0 @2xl:min-h-full'
+            )}
+          >
+            {appointments?.map((a, i) => {
+              const withUser = asTutor ? a.tutored : a.tutor;
 
-            return (
-              <Link key={i} to={`${detailsUrl}/${a.id}`}>
-                <HorizontalCard
-                  avatar={withUser.avatar}
-                  nameLabel={`${withUser.prénom} ${withUser.nom}`}
-                  nameSubLabel={t('appointmentsWidget.date', {
-                    date: new Date(a.datetime),
-                  })}
-                  courseLabel={a.subject}
-                  courseSubLabel={format(a.datetime, "HH'h'mm")}
-                  icon={ChevronRight}
-                />
-              </Link>
-            );
-          })}
-        </List>
+              return (
+                <Link key={i} to={`${detailsUrl}/${a.id}`}>
+                  <HorizontalCard
+                    avatar={withUser.avatar}
+                    nameLabel={`${withUser.prénom} ${withUser.nom}`}
+                    nameSubLabel={t('appointmentsWidget.date', {
+                      date: new Date(a.datetime),
+                    })}
+                    courseLabel={a.subject}
+                    courseSubLabel={format(a.datetime, "HH'h'mm")}
+                    icon={ChevronRight}
+                  />
+                </Link>
+              );
+            })}
+          </List>
+        ) : (
+          <AppointmentNoContent
+            className={cn(!showVertical && '@2xl:h-0 @2xl:min-h-full')}
+          />
+        )}
       </div>
     </Widget>
   );

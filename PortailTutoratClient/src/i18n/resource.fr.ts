@@ -103,9 +103,21 @@ export default {
     statusAccepted: 'Accepté',
     statusRefused: 'Annulé',
     statusPending: 'En attente',
+    delete: {
+      confirmDescription:
+        'Cette action ne peut pas être renversé. Le rendez-vous sera annulé indéfiniment, voulez-vous tout de même continuer?',
+    },
   },
   appointments: {
     dateSelectLabel: 'À partir du',
     statusLabel: 'Status des rendez-vous',
+    noContent: 'Aucun rendez-vous pour le moment',
+  },
+  confirmDialog: {
+    title: 'Êtes vous certain?',
+    description:
+      'Cette action ne peut pas être renversé. Voulez-vous tout de même continuer?',
+    confirmBtn: 'Continuer',
+    cancelBtn: 'Annuler',
   },
 };

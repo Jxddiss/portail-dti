@@ -1,29 +1,15 @@
-import { AppointmentCarousel } from '@/components/appointments/appointment-carousel';
+import { AppointmentDetails } from '@/components/appointments/appointment-details';
 import { useGetAppointmentById } from '@/dao/hooks/use-appointments';
-import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 
 const TutorAppointmentsPage = () => {
-  const [date, setDate] = useState<Date>(new Date());
   const { id } = useParams();
 
-  const { data: appointment, isPending } = useGetAppointmentById(id ?? '-1');
+  const { data: appointment } = useGetAppointmentById(id ?? '-1');
 
-  useEffect(() => {
-    if (appointment) setDate(appointment?.datetime);
-  }, [appointment]);
+  if (!appointment) return '';
 
-  if (isPending) return '';
-
-  return (
-    <AppointmentCarousel
-      onDateChanged={setDate}
-      date={date}
-      defaultSelected={id}
-      variant='rounded'
-      className='md:border border-chart-1/10 max-w-3xl'
-    />
-  );
+  return <AppointmentDetails {...appointment} />;
 };
 
 export default TutorAppointmentsPage;
