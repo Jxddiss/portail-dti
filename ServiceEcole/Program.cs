@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using ServiceEcole;
 using ServiceEcole.Data;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -15,15 +16,10 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>{
     options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
 });
 
+builder.Services.AddHostedService<Worker>();
+
 
 var app = builder.Build();
-
-using (var scope = app.Services.CreateScope())
-{
-	var services = scope.ServiceProvider;
-    SeedData.SeedUsers(services);
-	SeedData.Initialize(services);
-}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
