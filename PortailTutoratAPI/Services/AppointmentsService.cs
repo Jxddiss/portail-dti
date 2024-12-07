@@ -109,7 +109,7 @@ namespace PortailTutoratAPI.Services
             return result.Entity;
         }
 
-        public async Task<AppointmentDTO> UpdateAppointment(string id, AppointmentPatchParams patchParams)
+        public async Task<AppointmentDTO> PatchAppointment(string id, AppointmentPatchParams patchParams)
         {
             var appointment = await _context.Appointments.Include(a => a.Tutor)
                 .Include(a => a.Tutored)

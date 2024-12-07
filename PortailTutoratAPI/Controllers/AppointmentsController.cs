@@ -38,13 +38,13 @@ namespace PortailTutoratAPI.Controllers
         [HttpPost]
         public async Task<ActionResult<Appointment>> Create([FromBody] Appointment appointment)
         {
-            return Ok(ApiResponseHelper.Success(await _service.Create(appointment), 204));
+            return Ok(ApiResponseHelper.Success(await _service.Create(appointment), 201));
         }
 
         [HttpPatch("{id}")]
-        public async Task<IActionResult> Update([FromRoute] string id, [FromBody] AppointmentPatchParams patchParams)
+        public async Task<IActionResult> Patch([FromRoute] string id, [FromBody] AppointmentPatchParams patchParams)
         {
-            return Ok(ApiResponseHelper.Success(await _service.UpdateAppointment(id, patchParams), 200));
+            return Ok(ApiResponseHelper.Success(await _service.PatchAppointment(id, patchParams), 200));
         }
     }
 }
