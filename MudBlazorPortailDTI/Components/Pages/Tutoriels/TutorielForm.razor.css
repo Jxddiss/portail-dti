@@ -7,3 +7,7 @@
     flex-direction: row;
     gap: 1em;
 }
+
+::deep #EditorContainer {
+    min-height: 300px;
+}
