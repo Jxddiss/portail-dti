@@ -15,6 +15,7 @@ import { useGetAppointments } from '@/dao/hooks/use-appointments';
 import { AppointmentStatus } from '@/enums/appointments';
 import { AppointmentNoContent } from '@/components/appointments/appointment-no-content';
 import { NavigateButton } from '@/components/button/navigate-button';
+import { AppointmentHorizontalCard } from '../../appointments/appointment-horizontal-card';
 
 type Props = ComponentProps<typeof Widget> & {
   showVertical?: boolean;
@@ -52,7 +53,7 @@ const AppointmentsWidget: FC<Props> = ({
   return (
     <Widget
       variant='box'
-      className={cn('flex flex-col gap-4 @container', className)}
+      className={cn('flex flex-col gap-4 bg-background @container', className)}
       {...props}
     >
       <div className='flex justify-between flex-wrap gap-2'>
@@ -87,28 +88,15 @@ const AppointmentsWidget: FC<Props> = ({
         {appointments.length > 0 ? (
           <List
             className={cn(
-              'min-h-0 h-full max-h-64 ',
+              'min-h-0 h-full max-h-64 w-full',
               !showVertical && '@2xl:h-0 @2xl:min-h-full'
             )}
           >
-            {appointments?.map((a, i) => {
-              const withUser = asTutor ? a.tutored : a.tutor;
-
-              return (
-                <Link key={i} to={`${detailsUrl}/${a.id}`}>
-                  <HorizontalCard
-                    avatar={withUser.avatar}
-                    nameLabel={`${withUser.prénom} ${withUser.nom}`}
-                    nameSubLabel={t('appointmentsWidget.date', {
-                      date: new Date(a.datetime),
-                    })}
-                    courseLabel={a.subject}
-                    courseSubLabel={format(a.datetime, "HH'h'mm")}
-                    icon={ChevronRight}
-                  />
-                </Link>
-              );
-            })}
+            {appointments?.map((a, i) => (
+              <Link key={i} to={`${detailsUrl}/${a.id}`}>
+                <AppointmentHorizontalCard {...a} />
+              </Link>
+            ))}
           </List>
         ) : (
           <AppointmentNoContent

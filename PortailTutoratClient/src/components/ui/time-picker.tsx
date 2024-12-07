@@ -2,6 +2,7 @@ import * as React from 'react';
 import { Clock } from 'lucide-react';
 import { Label } from '@/components/ui/label';
 import { TimePickerInput } from './time-picker-input';
+import { useTranslation } from 'react-i18next';
 
 interface TimePickerDemoProps {
   date: Date | undefined;
@@ -13,11 +14,13 @@ export function TimePicker({ date, setDate }: TimePickerDemoProps) {
   const hourRef = React.useRef<HTMLInputElement>(null);
   const secondRef = React.useRef<HTMLInputElement>(null);
 
+  const { t } = useTranslation();
+
   return (
     <div className='flex items-end gap-2'>
       <div className='grid gap-1 text-center'>
         <Label htmlFor='hours' className='text-xs'>
-          Hours
+          {t('datetimePicker.hours')}
         </Label>
         <TimePickerInput
           picker='hours'
@@ -29,7 +32,7 @@ export function TimePicker({ date, setDate }: TimePickerDemoProps) {
       </div>
       <div className='grid gap-1 text-center'>
         <Label htmlFor='minutes' className='text-xs'>
-          Minutes
+          {t('datetimePicker.minutes')}
         </Label>
         <TimePickerInput
           picker='minutes'

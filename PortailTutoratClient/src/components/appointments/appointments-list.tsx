@@ -11,9 +11,7 @@ const AppointmentsList: FC<Props> = ({ ...props }) => {
     ...props,
   });
 
-  if (isFetching) return '';
-
-  if (appointments.length == 0) {
+  if (isFetching || appointments.length == 0) {
     return <AppointmentNoContent />;
   }
 

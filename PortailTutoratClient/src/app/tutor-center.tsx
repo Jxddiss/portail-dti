@@ -13,14 +13,14 @@ const TutorCenterPage = () => {
   const { user } = useAuthentication();
 
   return (
-    <>
+    <div className='flex flex-col h-full'>
       <Typography
         tag='h2'
         variant='title'
         size='xlarge'
         className='p-4 md:p-0 md:pb-4'
       >
-        {t('home.welcome', { name: user?.prénom })}
+        {t('sidebar.tutor_center', { name: user?.prénom })}
       </Typography>
       <GridLayout>
         <AppointmentsWidget
@@ -32,7 +32,7 @@ const TutorCenterPage = () => {
         <StatsWidget widthSize='medium' />
         <ResourcesWidget widthSize='xlarge' />
       </GridLayout>
-    </>
+    </div>
   );
 };
 

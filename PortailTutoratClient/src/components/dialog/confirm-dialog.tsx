@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, PropsWithChildren } from 'react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -13,7 +13,7 @@ import {
 import { Button } from '../ui/button';
 import { useTranslation } from 'react-i18next';
 
-type Props = {
+type Props = PropsWithChildren & {
   onConfirm?: () => void;
   onCancel?: () => void;
   title?: string;
@@ -25,13 +25,18 @@ const ConfirmDialog: FC<Props> = ({
   onCancel,
   title,
   description,
+  children,
 }) => {
   const { t } = useTranslation();
 
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-        <Button variant={'destructive'}>{t('appointment.cancel')}</Button>
+        {children ?? (
+          <Button variant={'destructive'}>
+            {t('confirmDialog.cancelBtn')}
+          </Button>
+        )}
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>

@@ -59,8 +59,11 @@ export const usePatchAppointment = () => {
       appointmentService
         .patchAppointment(params.id, params.patchParams)
         .then((res) => res.data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: [queryKeys.appointments] });
+    onSuccess: (id) => {
+      queryClient.invalidateQueries({
+        queryKey: [queryKeys.appointments],
+      });
+      queryClient.invalidateQueries({ queryKey: [queryKeys.appointment] });
     },
   });
 };
