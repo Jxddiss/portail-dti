@@ -11,6 +11,8 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover';
 import { TimePicker } from './time-picker';
+import { useLocale } from '@/hooks/use-locale';
+import { useTranslation } from 'react-i18next';
 
 type Props = {
   date: Date;
@@ -39,6 +41,9 @@ export const DateTimePicker: React.FC<Props> = ({
     setDate(newDateFull);
   };
 
+  const locale = useLocale();
+  const { t } = useTranslation();
+
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -51,7 +56,11 @@ export const DateTimePicker: React.FC<Props> = ({
           )}
         >
           <CalendarIcon className='mr-2 h-4 w-4' />
-          {date ? format(date, 'PPP HH:mm') : <span>Pick a date</span>}
+          {date ? (
+            format(date, 'PPP h:mm a', { locale: locale })
+          ) : (
+            <span>{t('datetimePicker.label')}</span>
+          )}
         </Button>
       </PopoverTrigger>
       <PopoverContent className='w-auto'>

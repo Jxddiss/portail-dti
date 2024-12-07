@@ -13,6 +13,8 @@ import { AppointmentStatus } from '@/enums/appointments';
 import { Button } from '@/components/ui/button';
 import { CheckCircle2, X } from 'lucide-react';
 import { TAppointment } from '@/types/appointments.types';
+import { AppointmentHorizontalCard } from '@/components/appointments/appointment-horizontal-card';
+import { ConfirmDialog } from '@/components/dialog/confirm-dialog';
 
 type Props = ComponentProps<typeof Widget>;
 
@@ -50,24 +52,18 @@ const RequestsWidget: FC<Props> = ({ className, ...props }) => {
 
       <List className='h-52'>
         {appointments.map((a, i) => (
-          <div>
-            <HorizontalCard
-              key={i}
-              avatar={a.tutored.avatar}
-              nameLabel={`${a.tutored.prénom} ${a.tutored.nom}`}
-              nameSubLabel={a.tutored.email}
-              courseLabel={a.subject}
-              courseSubLabel={t('appointmentsWidget.date', {
-                date: new Date(a.datetime),
-              })}
-            />
-            <Button size={'smIcon'} onClick={() => onAccept(a)}>
+          <AppointmentHorizontalCard key={i} {...a}>
+            <Button size='sm' onClick={() => onAccept(a)}>
               <CheckCircle2 />
+              {t('button.accept')}
             </Button>
-            <Button size={'smIcon'} onClick={() => onRefuse(a)}>
-              <X />
-            </Button>
-          </div>
+            <ConfirmDialog onConfirm={() => onRefuse(a)}>
+              <Button size='sm' variant={'destructive'}>
+                <X />
+                {t('button.refuse')}
+              </Button>
+            </ConfirmDialog>
+          </AppointmentHorizontalCard>
         ))}
       </List>
     </Widget>

@@ -22,13 +22,14 @@ import { TNavItem } from './app-sidebar.types';
 import { ThemeToggle } from '../theme-toggle/theme-toggle';
 import { LanguageToggle } from '../i18n-toggle/language-toggle';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useAuthentication } from '../auth/use-authentication';
 import { Role } from '@/enums/roles';
 
 export function NavMain({ items }: { items: TNavItem[] }) {
   const { t } = useTranslation();
   const { user } = useAuthentication();
+  const location = useLocation();
 
   return (
     <SidebarGroup>
@@ -49,21 +50,29 @@ export function NavMain({ items }: { items: TNavItem[] }) {
               className='group/collapsible'
             >
               <SidebarMenuItem>
-                <CollapsibleTrigger asChild>
-                  <Link to={item.url}>
-                    <SidebarMenuButton tooltip={t(`sidebar.${item.title}`)}>
+                <CollapsibleTrigger className='flex w-full items-center gap-2'>
+                  <Link to={item.url} className='w-full'>
+                    <SidebarMenuButton
+                      isActive={location.pathname == item.url}
+                      tooltip={t(`sidebar.${item.title}`)}
+                    >
                       {item.icon && <item.icon />}
-
                       <span>{t(`sidebar.${item.title}`)}</span>
-                      <ChevronRight className='ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90' />
                     </SidebarMenuButton>
                   </Link>
+                  <ChevronRight
+                    size={18}
+                    className='ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90'
+                  />
                 </CollapsibleTrigger>
                 <CollapsibleContent>
                   <SidebarMenuSub>
                     {item.items?.map((subItem) => (
                       <SidebarMenuSubItem key={subItem.title}>
-                        <SidebarMenuSubButton asChild>
+                        <SidebarMenuSubButton
+                          isActive={location.pathname == subItem.url}
+                          asChild
+                        >
                           <Link to={subItem.url}>
                             <span>{t(`sidebar.${subItem.title}`)}</span>
                           </Link>
