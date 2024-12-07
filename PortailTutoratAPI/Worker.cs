@@ -13,6 +13,9 @@ namespace PortailTutoratAPI
 
         public async Task StartAsync(CancellationToken cancellationToken)
         {
+            await using var scope = _serviceProvider.CreateAsyncScope();
+            var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            await context.Database.EnsureCreatedAsync();
             await SeedDTIUsers();
         }
 
