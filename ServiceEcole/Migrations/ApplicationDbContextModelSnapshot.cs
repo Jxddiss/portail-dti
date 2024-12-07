@@ -37,11 +37,7 @@ namespace ServiceEcole.Migrations
 
                     b.Property<string>("ProfesseurId")
                         .IsRequired()
-                        .HasColumnType("longtext");
-
-                    b.Property<string>("StudentIds")
-                        .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasColumnType("varchar(255)");
 
                     b.HasKey("Id");
 
@@ -80,7 +76,7 @@ namespace ServiceEcole.Migrations
                         .HasColumnType("varchar(255)");
 
                     b.Property<string>("ClasseId")
-                        .HasColumnType("nvarchar(450)");
+                        .HasColumnType("varchar(255)");
 
                     b.HasKey("Id");
 
