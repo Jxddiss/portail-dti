@@ -56,6 +56,11 @@ export const themeConfig = {
         border: 'hsl(var(--sidebar-border))',
         ring: 'hsl(var(--sidebar-ring))',
       },
+      message: {
+        DEFAULT: 'hsl(var(--chat-primary))',
+        primary: 'hsl(var(--chat-primary))',
+        secondary: 'hsl(var(--chat-secondary))',
+      },
     },
   },
 };

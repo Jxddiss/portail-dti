@@ -28,3 +28,17 @@ export type TAppointmentPatchParams = {
   duration?: number;
   status?: AppointmentStatus;
 };
+
+export type TMessage = {
+  id: string;
+  content: string;
+  sender: TUser;
+  datetime: Date;
+  type: 'text';
+};
+
+export type TAppointmentConversation = {
+  id: string;
+  appointmentId: string;
+  messages: TMessage[];
+};

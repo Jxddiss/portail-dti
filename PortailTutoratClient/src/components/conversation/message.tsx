@@ -1,0 +1,42 @@
+import { FC } from 'react';
+import { Avatar, AvatarImage } from '../ui/avatar';
+import { useAuthentication } from '../auth/use-authentication';
+import { TMessage } from '@/types/appointments.types';
+
+type Props = {
+  message: TMessage;
+};
+
+const ChatMessage: FC<Props> = ({ message }) => {
+  const { user } = useAuthentication();
+  const isMe = message.sender.id === user?.id;
+  let className = 'flex gap-4 w-fit p-4 rounded-lg';
+  let messageClassName = 'flex flex-col gap-2';
+
+  if (isMe) {
+    className += ' flex-row-reverse self-end justify-end bg-message-secondary';
+    messageClassName += ' items-end';
+  } else {
+    className += ' flex-row bg-message-primary';
+  }
+
+  return (
+    <div className={className}>
+      <Avatar className="h-12 w-12">
+        <AvatarImage
+          className="h-full aspect-square"
+          src={message.sender.avatar}
+          alt={message.sender.prénom}
+        />
+      </Avatar>
+      <div className="flex flex-col gap-2">
+        <h1 className="font-bold">
+          {message.sender.prénom} {message.sender.nom}
+        </h1>
+        <p className={messageClassName}>{message.content}</p>
+      </div>
+    </div>
+  );
+};
+
+export default ChatMessage;
