@@ -36,7 +36,8 @@ builder.Services.AddSignalR(options =>
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
 {
-    options.UseSqlServer(builder.Configuration.GetConnectionString("LocalSqlServerConnection"));
+    var connectionString = Environment.GetEnvironmentVariable("DTI_DB_URI");
+    options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
 });
 
 builder.Services.AddScoped<DTIUserService>();

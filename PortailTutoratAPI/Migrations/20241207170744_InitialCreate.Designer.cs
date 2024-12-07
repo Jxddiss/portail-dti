@@ -12,8 +12,8 @@ using PortailTutoratAPI.Data;
 namespace PortailTutoratAPI.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20241203191116_ChangementModelAppointments")]
-    partial class ChangementModelAppointments
+    [Migration("20241207170744_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -21,21 +21,21 @@ namespace PortailTutoratAPI.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasAnnotation("ProductVersion", "8.0.10")
-                .HasAnnotation("Relational:MaxIdentifierLength", 128);
+                .HasAnnotation("Relational:MaxIdentifierLength", 64);
 
-            SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+            MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
 
             modelBuilder.Entity("PortailTutoratAPI.Models.Appointment", b =>
                 {
                     b.Property<string>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("nvarchar(450)");
+                        .HasColumnType("varchar(255)");
 
                     b.Property<DateTimeOffset>("Datetime")
-                        .HasColumnType("datetimeoffset");
+                        .HasColumnType("datetime(6)");
 
                     b.Property<string>("Description")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("longtext");
 
                     b.Property<int>("Duration")
                         .HasColumnType("int");
@@ -45,13 +45,13 @@ namespace PortailTutoratAPI.Migrations
 
                     b.Property<string>("Subject")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("longtext");
 
                     b.Property<string>("TutorId")
-                        .HasColumnType("nvarchar(450)");
+                        .HasColumnType("varchar(255)");
 
                     b.Property<string>("TutoredId")
-                        .HasColumnType("nvarchar(450)");
+                        .HasColumnType("varchar(255)");
 
                     b.HasKey("Id");
 
@@ -62,10 +62,37 @@ namespace PortailTutoratAPI.Migrations
                     b.ToTable("Appointments");
                 });
 
+            modelBuilder.Entity("PortailTutoratAPI.Models.FileDTO", b =>
+                {
+                    b.Property<string>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("AppointmentId")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateTimeOffset>("Date")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Src")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AppointmentId");
+
+                    b.ToTable("Files");
+                });
+
             modelBuilder.Entity("PortailTutoratAPI.Models.User", b =>
                 {
                     b.Property<string>("Id")
-                        .HasColumnType("nvarchar(450)");
+                        .HasColumnType("varchar(255)");
 
                     b.HasKey("Id");
 
@@ -73,36 +100,6 @@ namespace PortailTutoratAPI.Migrations
                         .IsUnique();
 
                     b.ToTable("Users");
-                });
-
-            modelBuilder.Entity("SharedClasses.FichierDTO", b =>
-                {
-                    b.Property<string>("Id")
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<string>("AppointmentId")
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<DateTime>("DateSubmitted")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("FileName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("FilePath")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("StudentId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("AppointmentId");
-
-                    b.ToTable("FichierDTO");
                 });
 
             modelBuilder.Entity("PortailTutoratAPI.Models.Appointment", b =>
@@ -122,7 +119,7 @@ namespace PortailTutoratAPI.Migrations
                     b.Navigation("Tutored");
                 });
 
-            modelBuilder.Entity("SharedClasses.FichierDTO", b =>
+            modelBuilder.Entity("PortailTutoratAPI.Models.FileDTO", b =>
                 {
                     b.HasOne("PortailTutoratAPI.Models.Appointment", null)
                         .WithMany("Files")
