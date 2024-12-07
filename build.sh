@@ -24,7 +24,7 @@ for i in "${!PROJECTS[@]}"; do
 
     echo "Starting $PROJECT"
     (
-        MINIO_ACCESS_KEY=$MINIO_ACCESS_KEY MINIO_SECRET_KEY=$MINIO_SECRET_KEY MINIO_URL=$MINIO_URL dotnet watch --project "./$PROJECT/$PROJECT.csproj" --launch-profile 'https'
+        MINIO_ACCESS_KEY=$MINIO_ACCESS_KEY MINIO_SECRET_KEY=$MINIO_SECRET_KEY MINIO_URL=$MINIO_URL dotnet watch --project "./$PROJECT/$PROJECT.csproj" --launch-profile 'https' --quiet
     ) &
 done
 
