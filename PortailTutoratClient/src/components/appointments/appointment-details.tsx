@@ -18,6 +18,7 @@ import {
 import { ConfirmDialog } from '../dialog/confirm-dialog';
 import { usePatchAppointment } from '@/dao/hooks/use-appointments';
 import { useTranslation } from 'react-i18next';
+import { File } from '../files/file';
 
 type Props = TAppointment;
 
@@ -154,9 +155,10 @@ const AppointmentDetails: FC<Props> = ({
             <TabsTrigger value='notes'>{t('appointment.notes')}</TabsTrigger>
           </TabsList>
           <Separator />
-          <div className='bg-accent'>
-            <TabsContent value='files'>
+          <div>
+            <TabsContent value='files' className='bg-accent p-2 rounded-lg'>
               <FilesViewer files={files} />
+              <File filename={'Test'} date={new Date()} />
             </TabsContent>
             <TabsContent value='notes'></TabsContent>
           </div>
