@@ -1,20 +1,38 @@
-﻿@page "/Cours/MembresCour"
-
+﻿@page "/Cours/{id}/membres"
 @using MudBlazorPortailDTI.Components.Cour
 @using MudBlazorPortailDTI.Components.Shared.Cours
-<div>
-<ContentPage Titre="Programmation">
-    <HeaderCour/>
-    <CustomSearchInput @bind-SearchText="_searchText" BorderRadius="10000px"/>
-    <ProfilEnseignantItem/>
+@using SharedClasses
+@inject ClasseService ClasseService
 
-    @for (var i = 0; i < 4; i++)
-    {
-        <ProfilEtudiantItem />
-    }
-</ContentPage>
+<div>
+    <ContentPage Titre="@ClasseDetails?.Cours?.Title">
+        @if (ClasseDetails != null)
+        {
+            <HeaderCour Classe="ClasseDetails" />
+            <CustomSearchInput @bind-SearchText="_searchText" BorderRadius="10000px"/>
+            <ProfilEnseignantItem/>
+            @for (var i = 0; i < 4; i++)
+            {
+                <ProfilEtudiantItem />
+            }
+        }
+        else
+        {
+            <p>Loading...</p>
+        }
+    </ContentPage>
 </div>
 
 @code {
+    [Parameter]
+    public string Id { get; set; }
+    
     private string _searchText = "";
+    
+    private ClasseDTO ClasseDetails { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        ClasseDetails = await ClasseService.GetClasseByIdAsync(Id);
+    }
 }

@@ -4,23 +4,35 @@
     public ClasseDTO Classe { get; set; }
 }
 
-<div>
-    <MudText Typo="Typo.h6" Style="color: gray;">@Classe?.Cours?.CourseCode</MudText>
-    <MudText Typo="Typo.h6" Style="color: gray;">@Classe?.Session</MudText>
-    <MudPaper Elevation="0" Class="d-flex flex-wrap align-items-center mt-5">
-        <MudButton Style="width:150px;height:30px;box-shadow:none;" Class="pt-0 pb-0 rounded-9 btnRessourceHeader" Variant="Variant.Filled">
-            <MudIcon Class="mr-1" Icon="@Icons.Material.Outlined.Source" Title="Ressource" />Ressources
-        </MudButton>
 
-        <MudBadge Dot="true" Color="Color.Error" Style="font-size: 1.5rem;" Class="mx-6 my-4">
-            <MudButton Style="width:150px;height:30px;box-shadow:none;" Class="pt-0 pb-0 btnNoteHeader" Variant="Variant.Filled">
-                <MudIcon Class="ml-1" Icon="@Icons.Material.Outlined.Notes" Title="note" />Notes
-            </MudButton>
-        </MudBadge>
-
-        <MudButton Style="width:150px;height:30px;box-shadow:none;" Class="pt-0 pb-0 btnMembreHeader" Variant="Variant.Filled">
-            <MudIcon Class="ml-1" Icon="@Icons.Material.Outlined.People" Title="member" />Membre
-        </MudButton>
-    </MudPaper>
-    <MudDivider DividerType="DividerType.FullWidth" Style="border-color:black" />
-</div>
+@if (Classe != null)
+{
+    <div>
+        <MudText Typo="Typo.h6" Style="color: gray;">@Classe?.Cours?.CourseCode</MudText>
+        <MudText Typo="Typo.h6" Style="color: gray;">@Classe?.Session</MudText>
+        <MudPaper Elevation="0" Class="d-flex flex-wrap align-items-center mt-5">
+            <a href="/Cours/@Classe.Id">
+                <MudButton Style="width:150px;height:30px;box-shadow:none;" Class="pt-0 pb-0 rounded-9 btnRessourceHeader" Variant="Variant.Filled">
+                    <MudIcon Class="mr-1" Icon="@Icons.Material.Outlined.Source" Title="Ressource"/>Ressources
+                </MudButton>
+            </a>
+            <a href="/Cours/@Classe.Id/notes">
+                <MudBadge Dot="true" Color="Color.Error" Style="font-size: 1.5rem;" Class="mx-6 my-4">
+                    <MudButton Style="width:150px;height:30px;box-shadow:none;" Class="pt-0 pb-0 btnNoteHeader" Variant="Variant.Filled">
+                        <MudIcon Class="ml-1" Icon="@Icons.Material.Outlined.Notes" Title="note"/>Notes
+                    </MudButton>
+                </MudBadge>
+            </a>
+            <a href="/Cours/@Classe.Id/membres">
+                <MudButton Style="width:150px;height:30px;box-shadow:none;" Class="pt-0 pb-0 btnMembreHeader" Variant="Variant.Filled">
+                    <MudIcon Class="ml-1" Icon="@Icons.Material.Outlined.People" Title="member"/>Membre
+                </MudButton>
+            </a>
+        </MudPaper>
+        <MudDivider DividerType="DividerType.FullWidth" Style="border-color:black" />
+    </div>
+}
+else
+{
+    <p>Loading...</p>
+}
