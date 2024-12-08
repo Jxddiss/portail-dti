@@ -1,0 +1,25 @@
+﻿
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th, td {
+  
+    padding: 10px;
+    text-align: left;
+}
+tr{
+    padding-top:30px;
+}
+
+th {
+    padding-top: 20px;
+    border-bottom: solid  0.5px;
+    text-transform: uppercase;
+}
+
+.highlight {
+    font-weight: bold;
+}
