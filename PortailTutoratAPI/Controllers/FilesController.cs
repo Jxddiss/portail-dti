@@ -29,10 +29,10 @@ namespace PortailTutoratAPI.Controllers
             return Ok(ApiResponseHelper.Success(await _service.GetFilesFromAppointmentId(id), 200));
         }
 
-        [HttpPost]
-        public async Task<ActionResult<Appointment>> CreateMany([FromBody] List<TutoratFile> files)
+        [HttpPost("{appointmentId}")]
+        public async Task<ActionResult<Appointment>> CreateManyForAppointment([FromRoute] string appointmentId, [FromForm] List<IFormFile> files)
         {
-            return Ok(ApiResponseHelper.Success(await _service.CreateMany(files), 201));
+            return Ok(ApiResponseHelper.Success(await _service.CreateManyForAppointment(appointmentId, files), 201));
         }
 
         [HttpDelete("{id}")]

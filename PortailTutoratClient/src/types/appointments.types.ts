@@ -1,5 +1,4 @@
 import { TUser } from '@/types/auth.types';
-import { TFile } from './files.types';
 import { AppointmentStatus } from '@/enums/appointments';
 
 export type TAppointment = {
@@ -11,7 +10,6 @@ export type TAppointment = {
   status: AppointmentStatus;
   tutor: TUser;
   tutored: TUser;
-  files: TFile[];
 };
 
 export type TAppointmentFilterParams = {

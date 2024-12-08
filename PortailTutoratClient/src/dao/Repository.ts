@@ -1,5 +1,6 @@
 import { TAppointment } from '@/types/appointments.types';
 import { TUser } from '@/types/auth.types';
+import { TFile } from '@/types/files.types';
 
 export type TApiResponse<T> = {
   data: T;
@@ -21,3 +22,10 @@ export type TUserRepository = TBaseRepository<TUser> & {
 };
 
 export type TAppointmentRepository = TBaseRepository<TAppointment>;
+export type TFileRepository = TBaseRepository<TFile> & {
+  getManyForAppointment(appointmentId: string): Promise<TApiResponse<TFile[]>>;
+  createManyForAppointment(
+    appointmentId: string,
+    formData: FormData
+  ): Promise<TApiResponse<TFile[]>>;
+};

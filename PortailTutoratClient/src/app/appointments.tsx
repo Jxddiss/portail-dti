@@ -7,6 +7,7 @@ import { Typography } from '@/components/typography/typography';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { AppointmentStatus } from '@/enums/appointments';
 import { cn } from '@/lib/utils';
+import { startOfDay } from 'date-fns';
 import { Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { DateParam, StringParam, useQueryParam } from 'use-query-params';
@@ -37,13 +38,15 @@ const AppointmentsPage = () => {
     },
   };
 
-  const currentDate = date ? new Date(date) : new Date();
+  const currentDate = date
+    ? startOfDay(new Date(date))
+    : startOfDay(new Date());
   const currentStatus =
     status && AppointmentStatusLabels[status] ? status : 'accepted';
 
   const handleDateChange = (date: Date | undefined) => {
     if (!date) return;
-    setDate(date);
+    setDate(startOfDay(date));
   };
 
   const handleStatusChange = (value: keyof typeof AppointmentStatusLabels) => {
@@ -52,25 +55,25 @@ const AppointmentsPage = () => {
   };
 
   return (
-    <div className='space-y-4'>
-      <div className='flex flex-wrap items-end gap-4 justify-between'>
-        <div className='flex flex-wrap items-end gap-4'>
-          <div className='space-y-1'>
-            <Typography variant='muted' size='small'>
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-end gap-4 justify-between">
+        <div className="flex flex-wrap items-end gap-4">
+          <div className="space-y-1">
+            <Typography variant="muted" size="small">
               {t('appointments.dateSelectLabel')}
             </Typography>
             <DatePicker date={currentDate} onDateChanged={handleDateChange} />
           </div>
 
-          <div className='space-y-1'>
-            <Typography variant='muted' size='small'>
+          <div className="space-y-1">
+            <Typography variant="muted" size="small">
               {t('appointments.statusLabel')}
             </Typography>
             <ToggleGroup
-              type='single'
+              type="single"
               onValueChange={handleStatusChange}
               value={currentStatus}
-              className='w-fit border rounded-lg gap-0 overflow-hidden'
+              className="w-fit border rounded-lg gap-0 overflow-hidden"
             >
               {Object.keys(AppointmentStatusLabels).map((s) => {
                 const statusLabel = AppointmentStatusLabels[s];
@@ -90,7 +93,7 @@ const AppointmentsPage = () => {
         <div>
           <NavigateButton
             to={absoluteRoutes.appointmentsCreation}
-            className='@sm:w-fit w-full'
+            className="@sm:w-fit w-full"
           >
             <Plus />
             {t('appointmentsWidget.button')}
