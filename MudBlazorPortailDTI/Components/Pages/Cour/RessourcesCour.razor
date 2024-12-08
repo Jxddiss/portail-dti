@@ -1,32 +1,45 @@
 ﻿@page "/Cours/{id}"
 @using MudBlazorPortailDTI.Components.Shared.Cours
 @using MudBlazorPortailDTI.Components.Cour
+@using SharedClasses
+@inject ClasseService ClasseService
 
-<ContentPage Titre="Programmation">
-   <div>
-        <HeaderCour />
+<ContentPage Titre="@ClasseDetails?.Cours?.Title">
+    @if (ClasseDetails != null)
+    {
+        <div>
+            <HeaderCour Classe="ClasseDetails" />
+            <MudText Typo="Typo.h5" Class="m-3 mt-10" Style="">Travaux</MudText>
+            <MudPaper Elevation="0" Class="d-flex flex-wrap ml-2 ">
+                @for (var i = 0; i < 4; i++)
+                {
+                    <TravauxItem/>
+                }
+            </MudPaper>
 
-        <MudText Typo="Typo.h5" Class="m-3 mt-10" Style="">Travaux</MudText>
-        <MudPaper Elevation="0" Class="d-flex flex-wrap ml-2 ">
-            @for (var i = 0; i < 4; i++)
-            {
-                <TravauxItem/>
-            }
-        </MudPaper>
-
-        <MudText Typo="Typo.h5" Class="m-3 mt-10" Style="">Notes de cours</MudText>
-        <MudPaper Elevation="0" Class="d-flex flex-wrap ml-2 ">
-            @for (var i = 0; i < 6; i++)
-            {
-               <NotedDeCourItem/>
-            }
-
-        </MudPaper>
-   </div>
+            <MudText Typo="Typo.h5" Class="m-3 mt-10" Style="">Notes de cours</MudText>
+            <MudPaper Elevation="0" Class="d-flex flex-wrap ml-2 ">
+                @for (var i = 0; i < 6; i++)
+                {
+                    <NotedDeCourItem/>
+                }
+            </MudPaper>
+        </div>
+    }
+    else
+    {
+        <p>Loading...</p>
+    }
 </ContentPage>
-
 
 @code {
     [Parameter]
     public string Id { get; set; }
+
+    private ClasseDTO ClasseDetails { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        ClasseDetails = await ClasseService.GetClasseByIdAsync(Id);
+    }
 }
