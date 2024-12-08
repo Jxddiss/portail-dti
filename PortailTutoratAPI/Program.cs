@@ -110,6 +110,7 @@ builder.Services.AddHostedService<Worker>();
 
 builder.Services.AddScoped<UsersService>();
 builder.Services.AddScoped<AppointmentsService>();
+builder.Services.AddScoped<FilesService>();
 
 builder.Services.AddHttpClient<UsersService>(client =>
 {

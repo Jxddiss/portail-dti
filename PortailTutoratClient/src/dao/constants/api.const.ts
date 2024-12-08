@@ -3,6 +3,7 @@ export const CURRENT_API_URL = 'https://localhost:7241';
 export enum ApiCollection {
   Users = 'users',
   Appointments = 'appointments',
+  Files = 'files',
 }
 
 export enum ApiResponseStatus {

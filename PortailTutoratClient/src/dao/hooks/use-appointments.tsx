@@ -9,6 +9,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 const queryKeys = {
   appointment: 'appointment',
   appointments: 'appointments',
+  files: 'files',
 };
 
 export const useGetAppointmentById = (id: string) => {
@@ -64,6 +65,32 @@ export const usePatchAppointment = () => {
         queryKey: [queryKeys.appointments],
       });
       queryClient.invalidateQueries({ queryKey: [queryKeys.appointment] });
+    },
+  });
+};
+
+export const useGetAppointmentFiles = (appointmentId: string) => {
+  const { fileService } = useData();
+
+  return useQuery({
+    queryKey: [queryKeys.files, appointmentId],
+    queryFn: () => fileService.getFiles(appointmentId).then((res) => res.data),
+  });
+};
+
+export const useCreateAppointmentFiles = () => {
+  const queryClient = useQueryClient();
+  const { fileService } = useData();
+
+  return useMutation({
+    mutationFn: (params: { appointmentId: string; formData: FormData }) =>
+      fileService
+        .createManyFilesForAppointment(params.appointmentId, params.formData)
+        .then((res) => res.data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: [queryKeys.files],
+      });
     },
   });
 };

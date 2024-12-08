@@ -4,7 +4,7 @@ import {
 } from '@/types/appointments.types';
 import { TApiResponse, TAppointmentRepository } from '../Repository';
 import { FakeTutors } from './data/fake-users';
-import { getBetweenDates, mockAppointments } from './data/fake-appointments';
+import { mockAppointments } from './data/fake-appointments';
 import { mockDelay } from './utils/mock-utils';
 import { AppointmentStatus } from '@/enums/appointments';
 
@@ -72,7 +72,6 @@ export class AppointmentRepositoryImplMock implements TAppointmentRepository {
       subject: 'Fake subject',
       datetime: new Date(),
       duration: 60,
-      files: [],
     };
 
     const response: TApiResponse<TAppointment> = {
@@ -93,7 +92,6 @@ export class AppointmentRepositoryImplMock implements TAppointmentRepository {
       subject: 'Fake subject',
       datetime: new Date(),
       duration: 60,
-      files: [],
     };
 
     const response: TApiResponse<TAppointment> = {
