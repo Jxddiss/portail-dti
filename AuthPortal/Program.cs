@@ -101,7 +101,7 @@ builder.Services.AddCors(options =>
         policy.WithOrigins("https://localhost:7002")
             .AllowAnyHeader();
 
-        policy.WithOrigins("http://localhost:3000")
+        policy.WithOrigins("https://localhost:3000")
             .AllowAnyHeader();
 
         policy.WithOrigins("https://localhost:7241")
