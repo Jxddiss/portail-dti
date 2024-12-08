@@ -1,5 +1,6 @@
 import { AppointmentDetails } from '@/components/appointments/appointment-details';
 import { useGetAppointmentById } from '@/dao/hooks/use-appointments';
+import { SocketProvider } from '@/providers/socket-provider';
 import { useParams } from 'react-router-dom';
 
 const AppointmentDetailsPage = () => {
@@ -9,7 +10,11 @@ const AppointmentDetailsPage = () => {
 
   if (!appointment) return '';
 
-  return <AppointmentDetails {...appointment} />;
+  return (
+    <SocketProvider>
+      <AppointmentDetails {...appointment} />
+    </SocketProvider>
+  );
 };
 
 export default AppointmentDetailsPage;

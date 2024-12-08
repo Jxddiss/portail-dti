@@ -10,7 +10,7 @@ namespace PortailTutoratAPI.Models
         public string Id {  get; set; }
 
         [Required]
-        [ForeignKey("Appointements")]
+        [ForeignKey("Appointement")]
         public string? AppointementId { get; set; }
 
         public IEnumerable<Message> Messages { get; set; } = Enumerable.Empty<Message>();

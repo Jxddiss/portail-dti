@@ -11,11 +11,13 @@ namespace PortailTutoratAPI.Models
         public string Id { get; set; }
         public string? Content { get; set; }
         [Required]
-        public User? sender {  get; set; }
+        public User Sender {  get; set; }
         [Required]
         public DateTimeOffset Datetime { get; set; }
         [Required]
         public string? Type { get; set; }
+        [ForeignKey("Conversation")]
+        public string ConversationId { get; set; }
 
     }
 }

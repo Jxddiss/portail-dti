@@ -8,7 +8,7 @@ namespace PortailTutoratAPI.Models
     {
         public string Id { get; set; }
         public string? Content { get; set; }
-        public UserDTO? sender { get; set; }
+        public UserDTO? Sender { get; set; }
         public DateTimeOffset Datetime { get; set; }
         public string? Type { get; set; }
     }

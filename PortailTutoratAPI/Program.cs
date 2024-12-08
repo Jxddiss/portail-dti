@@ -4,6 +4,7 @@ using Microsoft.OpenApi.Models;
 using OpenIddict.Validation.AspNetCore;
 using PortailTutoratAPI;
 using PortailTutoratAPI.Data;
+using PortailTutoratAPI.Hubs;
 using PortailTutoratAPI.Services;
 using SharedClasses.SharedServices;
 
@@ -35,6 +36,8 @@ builder.Services.AddSingleton(serviceProvider =>
 
     return new MinioService(new Amazon.S3.AmazonS3Client(credentials, config));
 });
+
+builder.Services.AddSignalR();
 
 builder.Services.AddControllers();
 
@@ -132,5 +135,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+app.MapHub<ChatHub>("/chatHub");
 
 app.Run();
