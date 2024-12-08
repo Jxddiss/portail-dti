@@ -4,7 +4,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useGetAppointmentById } from '@/dao/hooks/use-appointments';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
-import AppointementConversation from './appointement-conversation';
+import AppointementConversation from '../components/conversation/appointement-conversation';
 
 const TutorAppointmentDetailsPage = () => {
   const { id } = useParams();

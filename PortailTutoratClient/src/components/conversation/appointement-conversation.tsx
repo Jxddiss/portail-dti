@@ -6,6 +6,7 @@ import { useAppointmentUser } from '@/hooks/use-appointments';
 import { useSocket } from '@/providers/socket-provider';
 import { TAppointment } from '@/types/appointments.types';
 import { FC, useEffect, useRef } from 'react';
+import VideoChat from './video-chat';
 
 type Props = TAppointment;
 
@@ -26,13 +27,16 @@ const AppointementConversation: FC<Props> = ({ id, ...props }) => {
   const { user } = useAppointmentUser({ ...props });
 
   return (
-    <div className="min-h-full h-0 flex-col flex gap-2">
-      <ConversationProfileHeader user={user} />
-      <List className="m-0 p-0">
-        <MessageList messages={messages} />
-        <div ref={bottomRef} />
-      </List>
-      <MessageInput />
+    <div>
+      <VideoChat />
+      <div className="min-h-full h-0 flex-col flex gap-2">
+        <ConversationProfileHeader user={user} />
+        <List className="m-0 p-0">
+          <MessageList messages={messages} />
+          <div ref={bottomRef} />
+        </List>
+        <MessageInput />
+      </div>
     </div>
   );
 };

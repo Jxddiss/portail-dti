@@ -11,7 +11,7 @@ import AppointmentCreationPage from '@/app/appointment-creation';
 import AppointmentDetailsPage from '@/app/appointment-details';
 import TutorAppointmentsPage from '@/app/tutor-appointments';
 import TutorAppointmentDetailsPage from '@/app/tutor-appointment-details';
-import AppointementConversation from '@/app/appointement-conversation';
+import AppointementConversation from '@/components/conversation/appointement-conversation';
 
 type Props = {};
 
