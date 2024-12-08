@@ -2,6 +2,7 @@ import { useAuthentication } from '@/components/auth/use-authentication';
 import { TAppointment } from '@/types/appointments.types';
 import { addMinutes, format } from 'date-fns';
 import { useLocale } from './use-locale';
+import { AppointmentStatus } from '@/enums/appointments';
 
 const useAppointmentUser = ({
   tutor,
@@ -27,6 +28,16 @@ const useAppointmentDatetimeFormatting = (datetime: Date, duration: number) => {
   const timeRange = startTime + ' - ' + endTime;
 
   return { startTime, endTime, timeRange, date };
+};
+
+const useAppointmentActionBar = (appointment: TAppointment) => {
+  const { asTutor } = useAppointmentUser(appointment);
+
+  const canCancelAppointment = () => {
+    if (appointment.status != AppointmentStatus.Refused) {
+      return true;
+    }
+  };
 };
 
 export { useAppointmentUser, useAppointmentDatetimeFormatting };

@@ -18,6 +18,10 @@ const File: FC<Props> = ({ name, date, src, ...props }) => {
       {...props}
     >
       <div className="h-20 w-full bg-primary/20 flex items-center justify-center relative">
+        <img
+          src={src}
+          className="absolute left-0 right-0 bottom-0 top-0 object-cover h-20 w-full"
+        />
         <span>
           <FolderArchive className="h-12 w-12 text-foreground/50" />
         </span>
@@ -27,7 +31,7 @@ const File: FC<Props> = ({ name, date, src, ...props }) => {
           size={'smIcon'}
           className="absolute top-1 right-1 text-foreground/50"
         >
-          <Link to={src} download={true}>
+          <Link to={src} download={true} target="_blank">
             <Download className="h-4 w-4 " />
           </Link>
         </Button>
