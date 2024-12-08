@@ -15,8 +15,6 @@ namespace ServiceEcole.Models
         public string Groupe { get; set; }
         public string? Session { get; set; }
         public List<User> Students { get; set; } = new List<User>();
-        public List<AnnonceDTO> Annonces { get; set; } = new List<AnnonceDTO>();
-        public List<RemiseDTO> Remises { get; set; } = new List<RemiseDTO>();
-        public List<FichierDTO> Documents { get; set; } = new List<FichierDTO>();
+        public List<string> RemiseIds { get; set; } = new List<string>();
     }
 }

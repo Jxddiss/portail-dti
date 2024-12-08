@@ -40,9 +40,7 @@ namespace ServiceEcole.Controllers
                     Groupe = classe.Groupe,
                     Session = classe.Session,
                     StudentsAuthId = classe.Students?.Select(s => s.AuthServerId).ToList() ?? new List<string>(),
-                    Annonces = classe.Annonces ?? new List<AnnonceDTO>(),
-                    Remises = classe.Remises ?? new List<RemiseDTO>(),
-                    Documents = classe.Documents ?? new List<FichierDTO>()
+                    Remises = classe.RemiseIds ?? new List<string>(),
                 };
                 classesDTO.Add(classeDTO);
             }
@@ -70,9 +68,7 @@ namespace ServiceEcole.Controllers
                 Groupe = classe.Groupe,
                 Session = classe.Session,
                 StudentsAuthId = classe.Students?.Select(s => s.AuthServerId).ToList() ?? new List<string>(),
-                Annonces = classe.Annonces ?? new List<AnnonceDTO>(),
-                Remises = classe.Remises ?? new List<RemiseDTO>(),
-                Documents = classe.Documents ?? new List<FichierDTO>()
+                Remises = classe.RemiseIds ?? new List<string>(),
             };
             return Ok(classeDTO);
         }

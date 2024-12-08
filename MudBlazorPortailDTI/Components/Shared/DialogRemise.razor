@@ -1,0 +1,119 @@
+﻿@using System.Security.Claims
+@using MudBlazorPortailDTI.Models
+@using SharedClasses
+@inject ClasseService ClasseService
+@inject RemiseService RemiseService
+@inject IWebHostEnvironment WebHostEnvironment
+@inject AuthenticationStateProvider AuthenticationStateProvider
+
+<MudDialog Style="height: 36rem; width: 24rem">
+    <TitleContent>
+        Ajouter une remise
+    </TitleContent>
+    <DialogContent>
+        <MudForm @ref="form">
+            <MudTextField Style="margin-top: 1.5rem" Label="Titre" @bind-Value="remiseTitle" Required="true" RequiredError="Titre est requis"/>
+            <MudTextField Style="margin-top: 1rem" Label="Description" @bind-Value="remiseDescription" TextArea="true" Required="true" RequiredError="Description est requise"/>
+            <MudDatePicker Label="Date de début" @bind-Value="dateDebut" Required="true" RequiredError="Date de début est requise"/>
+            <MudDatePicker Label="Date de fin" @bind-Value="dateFin" Required="true" RequiredError="Date de fin est requise"/>
+            <MudSelect T="string" Style="margin-top: 1rem" Label="Type de remise" @bind-Value="typeDeRemise" Required="true" RequiredError="Type de remise est requis">
+                <MudSelectItem T="string" Value="Travaux">Travaux</MudSelectItem>
+                <MudSelectItem T="string" Value="Laboratoires">Laboratoires</MudSelectItem>
+                <MudSelectItem T="string" Value="Exercices">Exercices</MudSelectItem>
+                <MudSelectItem T="string" Value="Projets">Projets</MudSelectItem>
+                <MudSelectItem T="string" Value="Évaluations">Évaluations</MudSelectItem>
+            </MudSelect>
+            <MudFileUpload T="IBrowserFile" Accept=".png, .jpg, .pdf" FilesChanged="UploadFiles" MaximumFileCount="5">
+                <ActivatorContent>
+                    <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.CloudUpload">
+                        Ajouter des fichiers
+                    </MudButton>
+                </ActivatorContent>
+            </MudFileUpload>
+        </MudForm>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Annuler</MudButton>
+        <MudButton Color="Color.Primary" OnClick="Submit">Confirmer</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter]
+    private MudDialogInstance MudDialog { get; set; }
+
+    [Parameter]
+    public string ClasseId { get; set; }
+
+    private MudForm form;
+    private string remiseTitle;
+    private string remiseDescription;
+    private DateTime? dateDebut;
+    private DateTime? dateFin;
+    private string typeDeRemise;
+    private List<IBrowserFile> files = new List<IBrowserFile>();
+    private ClaimsPrincipal _user;
+    private string _userId;
+    private string Travaux = "Travaux";
+    private string Laboratoires = "Laboratoires";
+    private string Exercices = "Exercices";
+    private string Projets = "Projets";
+    private string Évaluations = "Évaluations";
+
+    protected override async Task OnInitializedAsync()
+    {
+        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        _user = authState.User;
+        if (_user.Identity?.IsAuthenticated ?? false)
+        {
+            _userId = _user.Claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
+        }
+    }
+
+    private void UploadFiles(IBrowserFile file)
+    {
+        files.Add(file);
+    }
+
+    private async Task Submit()
+    {
+        await form.Validate();
+        if (form.IsValid)
+        {
+            var newId = Guid.NewGuid().ToString();
+            var remise = new Remise
+            {
+                Id = newId,
+                ClasseId = ClasseId,
+                Titre = remiseTitle,
+                Description = remiseDescription,
+                DateDebut = dateDebut ?? DateTime.Now,
+                DateFin = dateFin ?? DateTime.Now,
+                TypeRemise = typeDeRemise,
+                Fichiers = files.Select(file => new Fichier
+                {
+                    Id = Guid.NewGuid().ToString(),
+                    RemiseId = newId,
+                    UserId = _userId,
+                    Url = $"/uploads/remises/{file.Name}"
+                }).ToList()
+            };
+
+            foreach (var file in files)
+            {
+                var uploadsFolder = Path.Combine(WebHostEnvironment.WebRootPath, "uploads", "remises");
+                Directory.CreateDirectory(uploadsFolder);
+                var filePath = Path.Combine(uploadsFolder, file.Name);
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    await file.OpenReadStream().CopyToAsync(stream);
+                }
+            }
+
+            await RemiseService.CreateRemiseAsync(remise);
+            MudDialog.Close(DialogResult.Ok(remise));
+        }
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+}

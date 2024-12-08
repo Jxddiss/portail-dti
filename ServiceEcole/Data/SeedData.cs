@@ -36,7 +36,8 @@ namespace ServiceEcole.Data
                             Id = Guid.NewGuid().ToString(),
                             Professeur = context.Users.FirstOrDefault(u => u.AuthServerId == "da3f5d7c-1f4c-498a-8f24-cbc29b7e7ec8"),
                             Groupe = "1",
-                            Session = "Hiver 2024"
+                            Session = "Hiver 2024",
+                            RemiseIds = new List<string>()
                         }
                     }
                 };
@@ -53,7 +54,8 @@ namespace ServiceEcole.Data
                             Id = Guid.NewGuid().ToString(),
                             Professeur = context.Users.FirstOrDefault(u => u.AuthServerId == "ec73b8a4-fbaf-474d-8c67-2b7e8bfa6ac7"),
                             Groupe = "2",
-                            Session = "Automne 2024"
+                            Session = "Automne 2024",
+                            RemiseIds = new List<string>()
                         }
                     }
                 };
@@ -70,7 +72,8 @@ namespace ServiceEcole.Data
                             Id = Guid.NewGuid().ToString(),
                             Professeur = context.Users.FirstOrDefault(u => u.AuthServerId == "af9c47db-267c-4efb-b7fc-5ebfb6a6eac5"),
                             Groupe = "3",
-                            Session = "Hiver 2025"
+                            Session = "Hiver 2025",
+                            RemiseIds = new List<string>()
                         }
                     }
                 };

@@ -1,29 +1,34 @@
 ﻿@page "/Cours/{id}"
 @using MudBlazorPortailDTI.Components.Shared.Cours
 @using MudBlazorPortailDTI.Components.Cour
+@using MudBlazorPortailDTI.Models
 @using SharedClasses
 @inject ClasseService ClasseService
+@inject RemiseService RemiseService
+@inject IDialogService DialogService
 
 <ContentPage Titre="@ClasseDetails?.Cours?.Title">
     @if (ClasseDetails != null)
     {
         <div>
             <HeaderCour Classe="ClasseDetails" />
-            <MudText Typo="Typo.h5" Class="m-3 mt-10" Style="">Travaux</MudText>
-            <MudPaper Elevation="0" Class="d-flex flex-wrap ml-2 ">
-                @for (var i = 0; i < 4; i++)
-                {
-                    <TravauxItem/>
-                }
-            </MudPaper>
+            <MudButton Style="margin-top: 1rem" Variant="Variant.Filled" Color="Color.Primary" @onclick="OpenDialog">
+                Ajouter une remise
+            </MudButton>
 
-            <MudText Typo="Typo.h5" Class="m-3 mt-10" Style="">Notes de cours</MudText>
-            <MudPaper Elevation="0" Class="d-flex flex-wrap ml-2 ">
-                @for (var i = 0; i < 6; i++)
+            @if (groupedRemises != null)
+            {
+                @foreach (var group in groupedRemises)
                 {
-                    <NotedDeCourItem/>
+                    <MudText Typo="Typo.h5" Class="m-3 mt-10">@group.Key</MudText>
+                    <MudPaper Elevation="0" Class="d-flex flex-wrap ml-2">
+                        @foreach (var remise in group.Value)
+                        {
+                            <RemiseItem Remise="remise" />
+                        }
+                    </MudPaper>
                 }
-            </MudPaper>
+            }
         </div>
     }
     else
@@ -37,9 +42,48 @@
     public string Id { get; set; }
 
     private ClasseDTO ClasseDetails { get; set; }
+    private Dictionary<string, List<Remise>> groupedRemises;
 
     protected override async Task OnInitializedAsync()
     {
         ClasseDetails = await ClasseService.GetClasseByIdAsync(Id);
+        if (ClasseDetails != null)
+        {
+            var remises = await RemiseService.GetRemisesByClasseIdAsync(Id);
+            groupedRemises = new Dictionary<string, List<Remise>>();
+
+            foreach (var remise in remises)
+            {
+                if (!groupedRemises.ContainsKey(remise.TypeRemise))
+                {
+                    groupedRemises[remise.TypeRemise] = new List<Remise>();
+                }
+                groupedRemises[remise.TypeRemise].Add(remise);
+            }
+        }
+    }
+
+    private async Task OpenDialog()
+    {
+        var parameters = new DialogParameters { ["ClasseId"] = Id };
+        var options = new DialogOptions { CloseOnEscapeKey = true };
+        var dialog = DialogService.Show<DialogRemise>("Ajouter une remise", parameters, options);
+        var result = await dialog.Result;
+
+        if (!result.Canceled)
+        {
+            // Handle the result if necessary, e.g., refresh the list of remises
+            var remises = await RemiseService.GetRemisesByClasseIdAsync(Id);
+            groupedRemises = new Dictionary<string, List<Remise>>();
+
+            foreach (var remise in remises)
+            {
+                if (!groupedRemises.ContainsKey(remise.TypeRemise))
+                {
+                    groupedRemises[remise.TypeRemise] = new List<Remise>();
+                }
+                groupedRemises[remise.TypeRemise].Add(remise);
+            }
+        }
     }
 }
