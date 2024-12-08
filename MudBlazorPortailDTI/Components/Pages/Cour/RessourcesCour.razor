@@ -1,4 +1,4 @@
-﻿@page "/Cours/RessourcesCour"
+﻿@page "/Cours/{id}"
 @using MudBlazorPortailDTI.Components.Shared.Cours
 @using MudBlazorPortailDTI.Components.Cour
 
@@ -27,5 +27,6 @@
 
 
 @code {
-
+    [Parameter]
+    public string Id { get; set; }
 }
