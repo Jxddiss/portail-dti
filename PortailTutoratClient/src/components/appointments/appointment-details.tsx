@@ -15,7 +15,6 @@ import {
 } from '@/hooks/use-appointments';
 import { ConfirmDialog } from '../dialog/confirm-dialog';
 import {
-  useGetAppointmentById,
   useGetAppointmentFiles,
   usePatchAppointment,
 } from '@/dao/hooks/use-appointments';
@@ -83,7 +82,6 @@ const AppointmentDetails: FC<Props> = ({
 
   return (
     <div className="rounded-sm space-y-4 @container" {...props}>
-      <div></div>
       <div className="bg-accent rounded-lg p-8 space-y-8">
         <div className="flex justify-center @lg:justify-between gap-8 items-center flex-wrap">
           <div className="flex gap-8 items-center flex-wrap justify-center">
