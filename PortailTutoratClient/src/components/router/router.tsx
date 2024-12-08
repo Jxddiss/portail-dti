@@ -26,10 +26,6 @@ const Router: FC<Props> = () => {
           <Route path="" element={<AppointmentsPage />} />
           <Route path={`:id`} element={<AppointmentDetailsPage />} />
           <Route
-            path={`:id/conversation`}
-            element={<AppointementConversation />}
-          />
-          <Route
             path={`${routes.appointmentsCreation.url}`}
             element={<AppointmentCreationPage />}
           />
