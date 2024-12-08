@@ -23,6 +23,11 @@ namespace MudBlazorPortailDTI.Services
             return (await _context.Projets.FirstOrDefaultAsync(p => p.Id == id))!;
         }
         
+        public Task<Projet?> GetProjetById(string id)
+        {
+            return _context.Projets.FirstOrDefaultAsync(p => p.Id == id);
+        }
+        
         public async Task<Projet> CreateProjetAsync(Projet projet)
         {
             _context.Projets.Add(projet); 

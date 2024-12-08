@@ -15,13 +15,22 @@ namespace MudBlazorPortailDTI.Services
             _context = context;
         }
 
-        public async Task<List<Conversation>> GetConversationsAsync()
+        public async Task<List<Conversation>> GetConversationsByUserIdAsync(string userId)
         {
-            return await _context.Conversations
+
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.AuthServerId == userId);
+            var oneOnOneConversations = await _context.Conversations
                 .Include(c => c.Utilisateur1)
                 .Include(c => c.Utilisateur2)
                 .Include(c => c.Messages)
+                .Where(c => (c.Utilisateur1.Id == user.Id || c.Utilisateur2.Id == user.Id) && c.ProjetId == null)
                 .ToListAsync();
+            var projectConversations = await _context.Conversations
+                .Include(c => c.Messages)
+                .Where(c => c.ProjetId != null && _context.Projets.Any(p => p.MembresId.Contains(userId)))
+                .ToListAsync();
+
+            return oneOnOneConversations.Concat(projectConversations).ToList();
         }
 
         public async Task<Conversation> GetConversationByIdAsync(string id)
@@ -32,9 +41,19 @@ namespace MudBlazorPortailDTI.Services
                 .Include(c => c.Messages)
                 .FirstOrDefaultAsync(c => c.Id == id);
         }
+        
+        
 
         public async Task<Conversation> CreateConversationAsync(Conversation conversation)
         {
+            if (conversation.IsGroupConversation)
+            {
+                var project = await _context.Projets.FirstOrDefaultAsync(p => p.Id == conversation.ProjetId);
+                if (project != null)
+                {
+                    conversation.Membres = project.MembresId;
+                }
+            }
             _context.Conversations.Add(conversation);
             await _context.SaveChangesAsync();
             return conversation;

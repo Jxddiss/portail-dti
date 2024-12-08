@@ -27,12 +27,16 @@ namespace MudBlazorPortailDTI.Migrations
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<string>("Membres")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ProjetId")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Utilisateur1Id")
-                        .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Utilisateur2Id")
-                        .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
@@ -259,14 +263,12 @@ namespace MudBlazorPortailDTI.Migrations
                     b.HasOne("MudBlazorPortailDTI.Models.DTIUser", "Utilisateur1")
                         .WithMany()
                         .HasForeignKey("Utilisateur1Id")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("MudBlazorPortailDTI.Models.DTIUser", "Utilisateur2")
                         .WithMany()
                         .HasForeignKey("Utilisateur2Id")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Utilisateur1");
 
