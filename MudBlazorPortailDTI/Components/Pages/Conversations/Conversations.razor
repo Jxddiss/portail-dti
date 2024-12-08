@@ -8,23 +8,72 @@
 @inject UserService UserService
 @inject ConversationService ConversationService
 @inject AuthenticationStateProvider AuthenticationStateProvider
+@inject ProjetService ProjetService
+@inject DTIUserService DTIUserService
 
 <div class="main-page">
+
     <div class="liste-contact">
-        @foreach (var user in _users)
-        {
-            <div class="contact active mud-ripple" @onclick="() => OnUserClick(user)">
-                <div class="contact-image">
-                    <MudAvatar Style="height:55px; width:55px; font-size:2rem;">
-                        <MudImage Src="@user.Avatar" Alt="contact-image"/>
-                    </MudAvatar>
-                </div>
-                <div class="contact-info">
-                    <div class="contact-name">@user.Prénom @user.Nom</div>
-                    <div class="contact-message">Message</div>
-                    <span class="last-message-time">4m</span>
-                </div>
+        <div class="search-input" style="position: relative; width: 100%; margin-bottom: 0.65rem">
+            <input class="searchUserInput" style="width: 100%; border-radius: 6px; border-color: rgb(0,0,0,0.25); height: 2rem; padding-inline: 1rem" @bind="_searchText" @bind:event="oninput" type="text" placeholder="Search users..." />
+            <div class="search-results" style="position: absolute; background-color:rgb(255,255,255,0.8);backdrop-filter: blur(5px) ;  z-index: 1; width: 100%">
+                @if (!string.IsNullOrEmpty(_searchText))
+                {
+                    var filteredUsers = _users.Where(u => u.Nom.Contains(_searchText, StringComparison.OrdinalIgnoreCase) || u.Prénom.Contains(_searchText, StringComparison.OrdinalIgnoreCase)).ToList();
+                    @foreach (var user in filteredUsers)
+                    {
+                    <div class="search-result-item" style="width: 100%; height: 4rem; display: flex; border-bottom: rgb(0,0,0,0.9); padding-left: 1rem; gap: 2rem; align-items: center; align-content: center" @onclick="() => CreateConversation(user)">
+                        <MudAvatar Style="height:40px; width:40px; font-size:1.5rem;">
+                            <MudImage Src="@user.Avatar" Alt="user-avatar" />
+                        </MudAvatar>
+                        <p>@user.Prénom @user.Nom</p>
+                    </div>
+                    }
+                }
             </div>
+        </div>
+        @foreach (var conversation in _conversations)
+        {
+            if (conversation.IsGroupConversation)
+            {
+                var project = _projects.FirstOrDefault(p => p.Id == conversation.ProjetId);
+                if (project != null)
+                {
+                    <div class="contact active mud-ripple" @onclick="() => OnConversationClick(conversation)">
+                        <div class="contact-image">
+                            <MudAvatar Style="height:55px; width:55px; font-size:2rem;">
+                                <MudImage Src="@project.UrlImage" Alt="project-image"/>
+                            </MudAvatar>
+                        </div>
+                        <div class="contact-info">
+                            <div class="contact-name">@project.Title</div>
+                            <div class="contact-message">@conversation.Messages.LastOrDefault()?.Content</div>
+                            <span class="last-message-time">4m</span>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                
+                var otherUserId = conversation.Utilisateur1?.Id == _userDTO.Id ? conversation.Utilisateur2?.Id : conversation.Utilisateur1?.Id;
+                var otherUser = _users.FirstOrDefault(u => u.Id == otherUserId);
+                
+
+                    <div class="contact active mud-ripple" @onclick="() => OnConversationClick(conversation)">
+                        <div class="contact-image">
+                            <MudAvatar Style="height:55px; width:55px; font-size:2rem;">
+                                <MudImage Src="@otherUser?.Avatar" Alt="user-avatar"/>
+                            </MudAvatar>
+                        </div>
+                        <div class="contact-info">
+                            <div class="contact-name">@otherUser?.Prénom @otherUser?.Nom</div>
+                            <div class="contact-message">@conversation.Messages.LastOrDefault()?.Content</div>
+                            <span class="last-message-time">4m</span>
+                        </div>
+                    </div>
+                
+            }
         }
     </div>
     @if (_selectedConversation != null)
@@ -33,11 +82,33 @@
             <div class="current-contact">
                 <div class="current-contact-image">
                     <MudAvatar Style="height:70px; width:70px; font-size:2rem;">
-                        <MudImage Src="@_selectedUser.Avatar" Alt="contact-image" />
+                        @if (_selectedConversation.IsGroupConversation)
+                        {
+                            var project = _projects.FirstOrDefault(p => p.Id == _selectedConversation.ProjetId);
+                            if (project != null)
+                            {
+                                <MudImage Src="@project.UrlImage" Alt="project-image" />
+                            }
+                        }
+                        else
+                        {
+                            <MudImage Src="@_selectedUser?.Avatar" Alt="contact-image" />
+                        }
                     </MudAvatar>
                 </div>
                 <div class="current-contact-info">
-                    <h3 class="current-contact-name">@_selectedUser.Prénom @_selectedUser.Nom</h3>
+                    @if (_selectedConversation.IsGroupConversation)
+                    {
+                        var project = _projects.FirstOrDefault(p => p.Id == _selectedConversation.ProjetId);
+                        if (project != null)
+                        {
+                            <h3 class="current-contact-name">@project.Title</h3>
+                        }
+                    }
+                    else
+                    {
+                        <h3 class="current-contact-name">@_selectedUser.Prénom @_selectedUser?.Nom</h3>
+                    }
                     <div class="current-contact-status">En ligne</div>
                 </div>
             </div>
@@ -47,7 +118,7 @@
                     <div class="chat-item @(message.UserId == _userDTO.Id ? "left" : "")">
                         <div class="chat-item-image">
                             <MudAvatar Style="height:40px; width:40px; font-size:1.5rem;">
-                                <MudImage Src="@(message.UserId == _userDTO.Id ? _userDTO.Avatar : _selectedUser.Avatar)" Alt="contact-image" />
+                                <MudImage Src="@_users.FirstOrDefault(u => u.Id == message.UserId)?.Avatar" Alt="user-avatar" />
                             </MudAvatar>
                         </div>
                         <div class="chat-item-content">
@@ -69,8 +140,10 @@
 @code {
     private HubConnection _hubConnection;
     private List<Message> _messages = new();
-    private List<UserDTO> _users = new();
+    private List<Conversation> _conversations = new();
+    private List<Projet> _projects = new();
     private string _messageInput;
+    private string _searchText;
     private Conversation? _selectedConversation;
     private UserDTO _selectedUser;
 
@@ -104,19 +177,82 @@
             _userDTO.Nom = claims.FirstOrDefault(c => c.Type == "family_name")?.Value;
         }
         await LoadUsers();
+        await LoadConversations();
+        await LoadProjects();
     }
+
+    private async Task LoadConversations()
+    {
+        _conversations = await ConversationService.GetConversationsByUserIdAsync(_userDTO.Id);
+        Console.WriteLine("****DING DING INDG CONVERSATIONS: "+_conversations.Count);
+        Console.WriteLine("-----------------"+_userDTO.Id+ "-----------------");
+        StateHasChanged();
+    }
+
+    private async Task LoadProjects()
+    {
+        _projects = await ProjetService.GetProjetsAsync();
+        StateHasChanged();
+    }
+
+    private List<UserDTO> _users = new();
 
     private async Task LoadUsers()
     {
         var allUsers = await UserService.GetAllUsers();
-        _users = allUsers.Where(user => user.Id != _userDTO.Id).ToList();
+        var conversations = await ConversationService.GetConversationsByUserIdAsync(_userDTO.Id);
+
+        var userIdsInConversations = conversations
+            .SelectMany(c => new[] { c.Utilisateur1?.AuthServerId, c.Utilisateur2?.AuthServerId })
+            .Where(id => id != null && id != _userDTO.Id)
+            .Distinct()
+            .ToList();
+
+        _users = allUsers
+            .Where(user => user.AuthServerId != _userDTO.Id && !userIdsInConversations.Contains(user.AuthServerId))
+            .ToList();
+
         StateHasChanged();
     }
 
-    private async Task OnUserClick(UserDTO user)
+    private async Task OnConversationClick(Conversation conversation)
     {
-        _selectedConversation = await ConversationService.GetOrCreateConversationAsync(_userDTO.Id, user.Id);
-        _selectedUser = user;
+        _selectedConversation = conversation;
+        //clear search text
+        _searchText = string.Empty;
+        if (conversation.IsGroupConversation)
+        {
+            var project = _projects.FirstOrDefault(p => p.Id == conversation.ProjetId);
+            if (project != null)
+            {
+                _selectedUser = new UserDTO
+                {
+                    Id = project.Id,
+                    UserName = project.Title,
+                    Email = string.Empty,
+                    Avatar = project.UrlImage,
+                    Prénom = string.Empty,
+                    Nom = string.Empty
+                };
+            }
+        }
+        else
+        {
+            var otherUserId = conversation.Utilisateur1?.AuthServerId == _userDTO.Id ? conversation.Utilisateur2?.AuthServerId : conversation.Utilisateur1?.AuthServerId;
+            var otherUser = _users.FirstOrDefault(u => u.Id == otherUserId);
+            if (otherUser != null)
+            {
+                _selectedUser = new UserDTO
+                {
+                    Id = otherUser.Id,
+                    UserName = otherUser.UserName,
+                    Email = otherUser.Email,
+                    Avatar = otherUser.Avatar,
+                    Prénom = otherUser.Prénom,
+                    Nom = otherUser.Nom
+                };
+            }
+        }
         await ConnectToWebSocket();
         await LoadMessages(_selectedConversation.Id);
     }
@@ -170,11 +306,35 @@
         }
     }
 
+    private async Task CreateConversation(UserDTO user)
+    {
+        var conversation = await ConversationService.GetOrCreateConversationAsync(_userDTO.Id, user.Id);
+        Console.WriteLine("-----------------"+_userDTO.Id+ "-----------------");
+        _conversations.Add(conversation);
+        _selectedConversation = conversation;
+        _selectedUser = user;
+        await ConnectToWebSocket();
+        await LoadMessages(conversation.Id);
+        StateHasChanged();
+    }
+
     public async ValueTask DisposeAsync()
     {
         if (_hubConnection is not null)
         {
             await _hubConnection.DisposeAsync();
         }
+    }
+    
+    public async Task<UserDTO> LoadUser(string userId)
+    {
+        var user = await UserService.GetUserInfo(userId);
+        StateHasChanged();
+        if (user != null)
+        {
+            return user;
+        }
+        return null;
+      
     }
 }
