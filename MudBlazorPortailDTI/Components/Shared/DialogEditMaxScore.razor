@@ -1,0 +1,40 @@
+﻿@using MudBlazorPortailDTI.Models
+@inject NoteService NoteService
+
+<MudDialog Style="height: 20rem; width: 24rem">
+    <TitleContent>
+        Modifier la pondération
+    </TitleContent>
+    <DialogContent>
+        <MudForm @ref="form">
+            <MudTextField Label="Pondération" @bind-Value="MaxScore" Required="true" RequiredError="Pondération est requise" />
+        </MudForm>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Annuler</MudButton>
+        <MudButton Color="Color.Primary" OnClick="Submit">Enregistrer</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] MudDialogInstance MudDialog { get; set; }
+    [Parameter] public string Title { get; set; }
+    [Parameter] public string ClasseId { get; set; }
+    [Parameter] public EventCallback OnMaxScoreUpdated { get; set; }
+
+    private MudForm form;
+    private double MaxScore;
+
+    private async Task Submit()
+    {
+        await form.Validate();
+        if (form.IsValid)
+        {
+            await NoteService.UpdateMaxScoreByTitleAndClasseIdAsync(Title, ClasseId, MaxScore);
+            await OnMaxScoreUpdated.InvokeAsync();
+            MudDialog.Close();
+        }
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+}

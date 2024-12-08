@@ -14,6 +14,7 @@ namespace MudBlazorPortailDTI.Data
         public DbSet<Conversation> Conversations { get; set; }
         public DbSet<Message> Messages { get; set; }
         public DbSet<Remise> Remises { get; set; }
+        public DbSet<Note> Notes { get; set; }
 
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
             : base(options)

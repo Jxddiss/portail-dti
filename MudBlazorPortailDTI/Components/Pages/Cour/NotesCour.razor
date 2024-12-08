@@ -1,82 +1,51 @@
 ﻿@page "/Cours/{id}/notes"
 @using MudBlazorPortailDTI.Components.Shared.Cours
 @using MudBlazorPortailDTI.Components.Cour
+@using MudBlazorPortailDTI.Models
 @using SharedClasses
+@inject NoteService NoteService
 @inject ClasseService ClasseService
+@inject UserService UserService
+@inject NavigationManager NavigationManager
+@inject IDialogService DialogService
 
 <ContentPage Titre="@ClasseDetails?.Cours?.Title">
     <div>
-        @if (ClasseDetails != null)
+        @if (ClasseDetails != null && Notes != null)
         {
             <HeaderCour Classe="ClasseDetails"/>
-            <table>
-                <thead>
+            <MudButton Style="margin-top: 1rem" Variant="Variant.Filled" Color="Color.Primary" @onclick="OpenAddNoteDialog">
+                Ajouter une note
+            </MudButton>
+            @foreach (var noteTypeGroup in GroupedNotesByType)
+            {
+                <h3>@noteTypeGroup.Key</h3>
+                <table>
+                    <thead>
                     <tr>
-                        <th>Laboratoires</th>
-                        <th>Note</th>
+                        <th>Travail</th>
+                        <th>Pondération</th>
                         <th>Moyenne</th>
-                        <th>Poids</th>
+                        <th>Actions</th>
                     </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Lab 1: ChezBio</td>
-                        <td><span class="highlight">32/32</span><br/> (100%)</td>
-                        <td>24/32 <br />(75%)</td>
-                        <td>10%<br /> (10/10)</td>
-                    </tr>
-                    <tr>
-                        <td>Lab 2: Blog</td>
-                        <td><span class="highlight">12/12</span> <br />(100%)</td>
-                        <td>8.5/12<br /> (71%)<br /></td>
-                        <td>10%<br /> (10/10)</td>
-                    </tr>
-                </tbody>
-                <thead>
-                    <tr>
-                        <th>Projets</th>
-                        <th></th>
-                        <th></th>
-                        <th></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Travail Pratique 1: Jeu OOP</td>
-                        <td><span class="highlight">90/100</span> (90%)</td>
-                        <td>24/32 <br />(75%)</td>
-                        <td>20%<br /> (18/20)</td>
-                    </tr>
-                    <tr>
-                        <td>Travail Pratique 2: Application Note</td>
-                        <td><span class="highlight">97/100</span> (97%)</td>
-                        <td>24/32 <br />(75%)</td>
-                        <td>20% <br />(19.4/20)</td>
-                    </tr>
-                </tbody>
-                <thead>
-                    <tr>
-                        <th>Évaluations</th>
-                        <th></th>
-                        <th></th>
-                        <th></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Examen mi-session</td>
-                        <td><span class="highlight">90/100</span><br /> (90%)</td>
-                        <td>24/32 <br />(75%)</td>
-                        <td>20%<br /> (18/20)</td>
-                    </tr>
-                    <tr>
-                        <td>Examen synthèse</td>
-                        <td><span class="highlight">97/100</span><br /> (97%)</td>
-                        <td>24/32<br /> (75%)</td>
-                        <td>20%<br /> (18/20)</td>
-                    </tr>
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                    @foreach (var note in noteTypeGroup.DistinctBy(n => n.Title))
+                    {
+                        <tr>
+                            <td>@note.Title</td>
+                            <td>@note.MaxScore</td>
+                            <td>@note.GetPercentage()%</td>
+                            <td>
+                                <MudButton Variant="Variant.Filled" Color="Color.Secondary" @onclick="() => OpenEditMaxScoreDialog(note.Title)">
+                                    Modifier
+                                </MudButton>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            }
         }
         else
         {
@@ -90,9 +59,41 @@
     public string Id { get; set; }
 
     private ClasseDTO ClasseDetails { get; set; }
+    private List<Note> Notes { get; set; }
+    private ILookup<string, Note> GroupedNotesByType { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
         ClasseDetails = await ClasseService.GetClasseByIdAsync(Id);
+        Notes = await NoteService.GetNotesByClasseIdAsync(Id);
+        GroupedNotesByType = Notes.ToLookup(n => n.TypeNote);
+    }
+
+    private void OpenAddNoteDialog()
+    {
+        var parameters = new DialogParameters { ["ClasseId"] = Id, ["OnNoteAdded"] = EventCallback.Factory.Create(this, OnNoteAdded) };
+        var options = new DialogOptions { CloseOnEscapeKey = true };
+        DialogService.Show<DialogAddNote>("Ajouter une note", parameters, options);
+    }
+
+    private void OpenEditMaxScoreDialog(string title)
+    {
+        var parameters = new DialogParameters { ["Title"] = title, ["ClasseId"] = Id, ["OnMaxScoreUpdated"] = EventCallback.Factory.Create(this, OnMaxScoreUpdated) };
+        var options = new DialogOptions { CloseOnEscapeKey = true };
+        DialogService.Show<DialogEditMaxScore>("Modifier la pondération", parameters, options);
+    }
+
+    private async Task OnNoteAdded()
+    {
+        Notes = await NoteService.GetNotesByClasseIdAsync(Id);
+        GroupedNotesByType = Notes.ToLookup(n => n.TypeNote);
+        StateHasChanged();
+    }
+
+    private async Task OnMaxScoreUpdated()
+    {
+        Notes = await NoteService.GetNotesByClasseIdAsync(Id);
+        GroupedNotesByType = Notes.ToLookup(n => n.TypeNote);
+        StateHasChanged();
     }
 }

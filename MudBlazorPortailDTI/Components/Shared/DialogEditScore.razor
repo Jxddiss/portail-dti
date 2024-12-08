@@ -1,0 +1,38 @@
+﻿@using MudBlazorPortailDTI.Models
+@inject NoteService NoteService
+
+<MudDialog Style="height: 20rem; width: 24rem">
+    <TitleContent>
+        Modifier le score
+    </TitleContent>
+    <DialogContent>
+        <MudForm @ref="form">
+            <MudTextField Label="Score" @bind-Value="Note.Score" Required="true" RequiredError="Score is required" />
+        </MudForm>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Annuler</MudButton>
+        <MudButton Color="Color.Primary" OnClick="Submit">Enregistrer</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] MudDialogInstance MudDialog { get; set; }
+    [Parameter] public Note Note { get; set; }
+    [Parameter] public EventCallback OnScoreUpdated { get; set; }
+
+    private MudForm form;
+
+    private async Task Submit()
+    {
+        await form.Validate();
+        if (form.IsValid)
+        {
+            await NoteService.UpdateNoteAsync(Note);
+            await OnScoreUpdated.InvokeAsync();
+            MudDialog.Close();
+        }
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+}

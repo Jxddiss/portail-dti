@@ -5,10 +5,10 @@
 @inject ClasseService ClasseService
 @inject IDialogService DialogService
 @inject UserService UserService
+@inject NavigationManager NavigationManager
 
 <div>
     <ContentPage Titre="@ClasseDetails?.Cours?.Title">
-
         @if (ClasseDetails != null)
         {
             <HeaderCour Classe="ClasseDetails"/>
@@ -23,7 +23,9 @@
             {
                 @foreach (var student in ClasseDetails.Students)
                 {
-                    <ProfilEtudiantItem Student="student" />
+                    <a href="/cours/@ClasseDetails.Id/notes/@student.Id">
+                        <ProfilEtudiantItem Student="student" />
+                    </a>
                 }
             }
         }
@@ -78,5 +80,10 @@
     {
         await LoadClasseDetails();
         StateHasChanged();
+    }
+
+    private void NavigateToNotes(string studentId)
+    {
+        NavigationManager.NavigateTo($"/Cours/{Id}/notes?studentId={studentId}");
     }
 }
