@@ -14,7 +14,7 @@ namespace ServiceEcole.Models
         public User Professeur { get; set; }
         public string Groupe { get; set; }
         public string? Session { get; set; }
-        public List<User> Students { get; set; } = new List<User>();
+        public List<string> StudentIds { get; set; } = new List<string>();
         public List<string> RemiseIds { get; set; } = new List<string>();
     }
 }

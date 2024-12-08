@@ -3,17 +3,28 @@
 @using MudBlazorPortailDTI.Components.Shared.Cours
 @using SharedClasses
 @inject ClasseService ClasseService
+@inject IDialogService DialogService
+@inject UserService UserService
 
 <div>
     <ContentPage Titre="@ClasseDetails?.Cours?.Title">
+
         @if (ClasseDetails != null)
         {
-            <HeaderCour Classe="ClasseDetails" />
-            <CustomSearchInput @bind-SearchText="_searchText" BorderRadius="10000px"/>
-            <ProfilEnseignantItem/>
-            @for (var i = 0; i < 4; i++)
+            <HeaderCour Classe="ClasseDetails"/>
+            <MudButton Style="margin-top: 1rem" Variant="Variant.Filled" Color="Color.Primary" @onclick="OpenAddMemberDialog">
+                Ajouter un membre
+            </MudButton>
+            @if (Professeur != null)
             {
-                <ProfilEtudiantItem />
+                <ProfilEnseignantItem Professeur="Professeur" />
+            }
+            @if (ClasseDetails.Students != null)
+            {
+                @foreach (var student in ClasseDetails.Students)
+                {
+                    <ProfilEtudiantItem Student="student" />
+                }
             }
         }
         else
@@ -26,13 +37,46 @@
 @code {
     [Parameter]
     public string Id { get; set; }
-    
-    private string _searchText = "";
-    
+
     private ClasseDTO ClasseDetails { get; set; }
+    private UserDTO Professeur { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
+        await LoadClasseDetails();
+    }
+
+    private async Task LoadClasseDetails()
+    {
         ClasseDetails = await ClasseService.GetClasseByIdAsync(Id);
+        if (ClasseDetails?.ProfesseurAuthId != null)
+        {
+            Professeur = await UserService.GetUserInfo(ClasseDetails.ProfesseurAuthId);
+        }
+        if (ClasseDetails?.StudentsAuthId != null)
+        {
+            ClasseDetails.Students = new List<UserDTO>();
+            foreach (var studentId in ClasseDetails.StudentsAuthId)
+            {
+                var student = await UserService.GetUserInfo(studentId);
+                if (student != null)
+                {
+                    ClasseDetails.Students.Add(student);
+                }
+            }
+        }
+    }
+
+    private void OpenAddMemberDialog()
+    {
+        var parameters = new DialogParameters { ["ClasseId"] = Id, ["OnMemberAdded"] = EventCallback.Factory.Create(this, OnMemberAdded) };
+        var options = new DialogOptions { CloseOnEscapeKey = true };
+        DialogService.Show<DialogAddMember>("Ajouter un membre", parameters, options);
+    }
+
+    private async Task OnMemberAdded()
+    {
+        await LoadClasseDetails();
+        StateHasChanged();
     }
 }

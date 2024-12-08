@@ -1,8 +1,4 @@
-﻿using System.Net.Http;
-using System.Net.Http.Json;
-using System.Threading.Tasks;
-using System.Collections.Generic;
-using SharedClasses;
+﻿using SharedClasses;
 
 namespace MudBlazorPortailDTI.Services
 {
@@ -19,7 +15,7 @@ namespace MudBlazorPortailDTI.Services
         {
             return await _httpClient.GetFromJsonAsync<List<ClasseDTO>>("https://localhost:7295/api/Classes");
         }
-        
+
         public async Task<ClasseDTO> GetClasseByIdAsync(string id)
         {
             try
@@ -29,10 +25,16 @@ namespace MudBlazorPortailDTI.Services
                 return await response.Content.ReadFromJsonAsync<ClasseDTO>();
             }
             catch (HttpRequestException ex) when (ex.StatusCode == System.Net.HttpStatusCode.NotFound)
-            {                
+            {
                 Console.WriteLine(id);
                 return null;
             }
+        }
+
+        public async Task AddStudentToClasseAsync(string classeId, string studentId)
+        {
+            var response = await _httpClient.PostAsJsonAsync($"https://localhost:7295/api/Classes/{classeId}/AddStudent", new { StudentId = studentId });
+            response.EnsureSuccessStatusCode();
         }
     }
 }
