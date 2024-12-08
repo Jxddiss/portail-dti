@@ -79,7 +79,9 @@
     {
         var options = new DialogOptions { CloseOnEscapeKey = true };
         var dialog = DialogService.Show<DialogFichier>("Ajouter un fichier", options);
+        long maxFileSize = 30 * 1024 * 1024;
         var result = await dialog.Result;
+
 
         if (!result.Canceled)
         {
@@ -90,7 +92,7 @@
             Directory.CreateDirectory(Path.GetDirectoryName(filePath));
             using (var stream = new FileStream(filePath, FileMode.Create))
             {
-                await file.OpenReadStream().CopyToAsync(stream);
+                await file.OpenReadStream(maxFileSize).CopyToAsync(stream);
             }
 
             var newFichier = new Fichier
