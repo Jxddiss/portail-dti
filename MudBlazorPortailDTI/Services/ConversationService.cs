@@ -2,6 +2,7 @@
 using MudBlazorPortailDTI.Data;
 using MudBlazorPortailDTI.Models;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace MudBlazorPortailDTI.Services
@@ -17,7 +18,6 @@ namespace MudBlazorPortailDTI.Services
 
         public async Task<List<Conversation>> GetConversationsByUserIdAsync(string userId)
         {
-
             var user = await _context.Users.FirstOrDefaultAsync(u => u.AuthServerId == userId);
             var oneOnOneConversations = await _context.Conversations
                 .Include(c => c.Utilisateur1)
@@ -25,10 +25,17 @@ namespace MudBlazorPortailDTI.Services
                 .Include(c => c.Messages)
                 .Where(c => (c.Utilisateur1.Id == user.Id || c.Utilisateur2.Id == user.Id) && c.ProjetId == null)
                 .ToListAsync();
-            var projectConversations = await _context.Conversations
+
+            var userProjects = _context.Projets
+                .AsEnumerable()
+                .Where(p => p.MembresId.Contains(userId))
+                .ToList();
+
+            var projectConversations = _context.Conversations
                 .Include(c => c.Messages)
-                .Where(c => c.ProjetId != null && _context.Projets.Any(p => p.MembresId.Contains(userId)))
-                .ToListAsync();
+                .AsEnumerable()
+                .Where(c => c.ProjetId != null && userProjects.Any(p => p.Id == c.ProjetId))
+                .ToList();
 
             return oneOnOneConversations.Concat(projectConversations).ToList();
         }
@@ -41,8 +48,6 @@ namespace MudBlazorPortailDTI.Services
                 .Include(c => c.Messages)
                 .FirstOrDefaultAsync(c => c.Id == id);
         }
-        
-        
 
         public async Task<Conversation> CreateConversationAsync(Conversation conversation)
         {
@@ -100,7 +105,7 @@ namespace MudBlazorPortailDTI.Services
             _context.Messages.Remove(message);
             await _context.SaveChangesAsync();
         }
-        
+
         public async Task<Conversation> GetOrCreateConversationAsync(string userId1, string userId2)
         {
             var conversation = await _context.Conversations
