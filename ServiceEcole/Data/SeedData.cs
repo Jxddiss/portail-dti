@@ -10,6 +10,8 @@ namespace ServiceEcole.Data
             using (var context = new ApplicationDbContext(
                 serviceProvider.GetRequiredService<DbContextOptions<ApplicationDbContext>>()))
             {
+                context.Database.EnsureCreated();
+
                 if (context.Cours.Any())
                 {
                     return;

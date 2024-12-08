@@ -115,7 +115,25 @@ namespace AuthPortal.Controllers
             }
             return users;
         }
-        
+
+        [Authorize(AuthenticationSchemes = OpenIddictValidationAspNetCoreDefaults.AuthenticationScheme)]
+        [HttpGet("~/api/userinfo/role/{roleName}"), Produces("application/json")]
+        public async Task<ActionResult<List<UserDTO>>> GetUsersByRole([FromRoute] string roleName)
+        {
+            var users = await _userManager.GetUsersInRoleAsync(roleName);
+            var userDTOs = users.Select(user => new UserDTO
+            {
+                Id = user.Id,
+                UserName = user.UserName ?? "",
+                Email = user.Email ?? "",
+                Avatar = user.Avatar,
+                Nom = user.Nom,
+                Prénom = user.Prénom
+            }).ToList();
+
+            return userDTOs;
+        }
+
         [Authorize(AuthenticationSchemes = OpenIddictValidationAspNetCoreDefaults.AuthenticationScheme)]
         [HttpGet("~/api/userinfo"), Produces("application/json")]
         public async Task<ActionResult<List<UserDTO>>> GetAllUsers()

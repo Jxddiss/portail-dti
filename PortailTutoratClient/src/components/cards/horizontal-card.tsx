@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { ComponentProps, FC } from 'react';
 import { Card } from '../ui/card';
 import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
@@ -6,13 +6,12 @@ import { Typography } from '../typography/typography';
 import { Separator } from '../ui/separator';
 import { LucideIcon } from 'lucide-react';
 
-type Props = {
+type Props = ComponentProps<typeof Card> & {
   nameLabel: string;
   nameSubLabel?: string;
   courseLabel: string;
   courseSubLabel?: string;
   avatar?: string;
-  className?: string;
   icon?: LucideIcon;
 };
 
@@ -29,7 +28,7 @@ const HorizontalCard: FC<Props> = ({
   return (
     <Card
       className={cn(
-        'h-14 flex overflow-hidden items-center bg-secondary flex-shrink-0',
+        'h-14 flex overflow-hidden items-center bg-secondary flex-shrink-0 cursor-pointer hover:bg-secondary/50 hover:border-border/50',
         className
       )}
       {...props}

@@ -1,6 +1,5 @@
 import { AppointmentRepositoryImplAxios } from '@/dao/axios/AppointmentRepositoryImplAxios';
-import { AppointmentRepositoryImplMock } from '@/dao/mock/AppointmentRepositoryImplMock';
-import { UserRepositoryImplMock } from '@/dao/mock/UserRepositoryImplMock';
+import { UserRepositoryImplAxios } from '@/dao/axios/UserRepositoryImplAxios';
 import { AppointmentService } from '@/services/AppointmentService';
 import { UserService } from '@/services/UserService';
 import { createContext, FC, PropsWithChildren, useContext } from 'react';
@@ -13,7 +12,7 @@ type DataProviderState = {
 };
 
 const initialState: DataProviderState = {
-  userService: new UserService(new UserRepositoryImplMock()),
+  userService: new UserService(new UserRepositoryImplAxios()),
   appointmentService: new AppointmentService(
     new AppointmentRepositoryImplAxios()
   ),

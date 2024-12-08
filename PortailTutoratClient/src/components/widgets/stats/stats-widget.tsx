@@ -1,4 +1,4 @@
-import { ComponentProps, FC, useEffect, useState } from 'react';
+import { ComponentProps, FC, useState } from 'react';
 import { Widget } from '../widget';
 import { useTranslation } from 'react-i18next';
 import { Typography } from '../../typography/typography';
@@ -25,11 +25,11 @@ import {
 import { TUser } from '@/types/auth.types';
 import { Badge } from '@/components/ui/badge';
 import { TimesheetGenerator } from './timesheet-generator';
-import { useData } from '@/providers/data-provider';
+import { useGetAppointments } from '@/dao/hooks/use-appointments';
+import { AppointmentStatus } from '@/enums/appointments';
 
-const getChartDataForDay = (
-  startDate: Date,
-  dayIndex: number,
+const getChartDataForDate = (
+  date: Date,
   appointments: TAppointment[],
   t: TFunction<'translation', undefined>
 ) => {
@@ -37,9 +37,9 @@ const getChartDataForDay = (
   const uniqueStudents = new Set<TUser>();
 
   appointments.forEach((a) => {
-    if (a.datetime.getDay() == dayIndex) {
+    if (new Date(a.datetime).getDay() == date.getDay()) {
       minutes += a.duration;
-      uniqueStudents.add(a.user);
+      uniqueStudents.add(a.tutor);
     }
   });
 
@@ -47,7 +47,7 @@ const getChartDataForDay = (
 
   return {
     day: t('statsWidget.day', {
-      date: addDays(startDate, dayIndex),
+      date: date,
     }),
     hours: hours > 0 ? hours : null,
     students: uniqueStudents.size > 0 ? uniqueStudents.size : null,
@@ -62,7 +62,8 @@ const getChartData = (
   const chartData = [];
 
   for (let i = 0; i < 7; i++) {
-    chartData.push(getChartDataForDay(startDate, i, appointments, t));
+    const date = addDays(startDate, i);
+    chartData.push(getChartDataForDate(date, appointments, t));
   }
 
   return chartData;
@@ -72,7 +73,7 @@ const getTotalStudents = (appointments: TAppointment[]) => {
   const uniqueStudents = new Set();
 
   appointments.forEach((appointment) => {
-    uniqueStudents.add(appointment.user);
+    uniqueStudents.add(appointment.tutor);
   });
 
   return uniqueStudents.size;
@@ -89,16 +90,21 @@ const StatsWidget: FC<Props> = ({
   showGenerateButton = false,
   ...props
 }) => {
-  const [appointments, setAppointments] = useState<TAppointment[]>([]);
   const [week, setWeek] = useState(0);
   const { t } = useTranslation();
-  const { appointmentService } = useData();
 
-  const weekStart = startOfWeek(startOfToday(), { weekStartsOn: 1 });
-  const date = addWeeks(weekStart, week);
+  const date = addWeeks(startOfToday(), week);
+  const weekStart = startOfWeek(date, { weekStartsOn: 1 });
   const weekEnd = endOfWeek(date, { weekStartsOn: 1 });
 
-  const chartData = getChartData(date, appointments, t);
+  const { data: appointments } = useGetAppointments({
+    startDate: weekStart,
+    endDate: weekEnd,
+    asTutor: true,
+    status: AppointmentStatus.Accepted,
+  });
+
+  const chartData = getChartData(weekStart, appointments, t);
   const totalStudentsHelped = getTotalStudents(appointments);
   const totalHours = appointments.reduce(
     (d, { duration }) => d + duration / 60,
@@ -116,19 +122,6 @@ const StatsWidget: FC<Props> = ({
     },
   } satisfies ChartConfig;
 
-  const getAppointments = async () => {
-    const { data } = await appointmentService.getAppointmentsFromDates(
-      date,
-      weekEnd
-    );
-
-    if (data) setAppointments(data);
-  };
-
-  useEffect(() => {
-    getAppointments();
-  }, [week]);
-
   return (
     <Widget
       variant='rounded'
@@ -141,7 +134,7 @@ const StatsWidget: FC<Props> = ({
           <div className='flex items-center gap-1 justify-between'>
             <Button
               variant={'navigation'}
-              size={'nav'}
+              size={'smIcon'}
               onClick={() => setWeek((prev) => prev - 1)}
             >
               <ChevronLeft />
@@ -155,7 +148,7 @@ const StatsWidget: FC<Props> = ({
             </Typography>
             <Button
               variant={'navigation'}
-              size={'nav'}
+              size={'smIcon'}
               onClick={() => setWeek((prev) => prev + 1)}
               disabled={week >= 0}
             >

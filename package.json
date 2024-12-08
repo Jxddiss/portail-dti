@@ -1,0 +1,11 @@
+{
+  "name": "portail-informatique",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "watch": "sh build.sh ./.env",
+    "run": ""
+  },
+  "author": "",
+  "license": "ISC"
+}

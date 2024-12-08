@@ -120,3 +120,24 @@ footer, nav {
     height: 50rem;
 }
 
+.btn-retour {
+    position: absolute;
+    top: 1%;
+    left: 1%;
+    height: 70px;
+    background: blue;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding : 1em;
+}
+
+.btn-retour a {
+    color: white !important;
+    text-decoration: none;
+}
+
+.btn-retour:hover {
+    scale: 1.05;
+}

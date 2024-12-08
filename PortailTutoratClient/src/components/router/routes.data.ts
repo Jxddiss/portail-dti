@@ -12,18 +12,29 @@ export const routes = defineRoutes({
     url: '/',
     breadcrumb: 'my_space',
   },
-  appointments: { url: 'appointments/', breadcrumb: 'my_appointments' },
-  hours: { url: 'hours/', breadcrumb: 'my_hours' },
-  tutor: { url: 'tutor/', breadcrumb: 'tutor_center' },
-  requests: { url: 'requests/', breadcrumb: 'explore_requests' },
-  help: { url: 'help/', breadcrumb: 'help' },
+  mySpace: {
+    url: 'home',
+    breadcrumb: 'my_space',
+  },
+  appointments: { url: 'appointments', breadcrumb: 'my_appointments' },
+  appointmentsCreation: {
+    url: 'create',
+    breadcrumb: 'appointment_create',
+  },
+  hours: { url: 'hours', breadcrumb: 'my_hours' },
+  tutor: { url: 'tutor', breadcrumb: 'tutor_center' },
+  requests: { url: 'requests', breadcrumb: 'explore_requests' },
+  help: { url: 'help', breadcrumb: 'help' },
 });
 
-export const absoluteRoutes: Record<keyof typeof routes, string> = {
+export const absoluteRoutes = {
   home: `${routes.home.url}`,
-  appointments: `${routes.home.url}${routes.appointments.url}`,
-  hours: `${routes.home.url}${routes.hours.url}`,
+  mySpace: `/${routes.mySpace.url}`,
+  appointments: `/${routes.mySpace.url}/${routes.appointments.url}`,
+  appointmentsCreation: `/${routes.mySpace.url}/${routes.appointments.url}/${routes.appointmentsCreation.url}`,
   tutor: `/${routes.tutor.url}`,
-  requests: `/${routes.tutor.url}${routes.requests.url}`,
+  tutorAppointments: `/${routes.tutor.url}/${routes.appointments.url}`,
+  hours: `/${routes.tutor.url}/${routes.hours.url}`,
+  requests: `/${routes.tutor.url}/${routes.requests.url}`,
   help: `/${routes.help.url}`,
 };

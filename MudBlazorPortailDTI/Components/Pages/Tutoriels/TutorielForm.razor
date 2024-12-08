@@ -56,7 +56,14 @@
             </MudToolBar>
         </MudStack>
         <h3>Description</h3>
-        <MudTextField @bind-Value="PlaceHolderInput" Variant="Variant.Outlined" Label="Description" AutoGrow="true" Lines="5" />
+        <TextEditor Toolbar="new Toolbar { ShowFullToolbar=true }" EditorContainerId="EditorContainer" @ref="@MyEditor" >
+        </TextEditor>
+        <button type="button" class="btn btn-primary" @onclick="getText">
+            Get Html
+        </button>
+        <div>
+            @((MarkupString)markup)
+        </div>
         <h3 class="mt-4">Fichiers supplémentaires</h3>
         <MudFileUpload 
             T="IReadOnlyList<IBrowserFile>" 
@@ -107,9 +114,12 @@
     private MudFileUpload<IBrowserFile>? _videoFileUpload;
     private List<string> _ressourceFileNames = new();
     private MudFileUpload<IReadOnlyList<IBrowserFile>>? _ressourceFileUploads;
+    TextEditor MyEditor;
+    string markup = "<h2>Test</h2>";
 
     private async Task ClearVideoFileInputAsync()
     {
+
         await (_videoFileUpload?.ClearAsync() ?? Task.CompletedTask);
         _videoFileName = "";
         ClearDragClass();
@@ -119,6 +129,11 @@
     {
         await (_ressourceFileUploads?.ClearAsync() ?? Task.CompletedTask);
         _ressourceFileNames.Clear();
+    }
+
+    private async Task getText()
+    {
+        markup = await MyEditor.GetHTML();
     }
 
     private Task OpenFilePickerAsync()

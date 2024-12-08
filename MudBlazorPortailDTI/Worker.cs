@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using MudBlazorPortailDTI.Data;
 using MudBlazorPortailDTI.Models;
+using static System.Formats.Asn1.AsnWriter;
 
 namespace MudBlazorPortailDTI
 {
@@ -13,6 +14,10 @@ namespace MudBlazorPortailDTI
 
         public async Task StartAsync(CancellationToken cancellationToken)
         {
+            await using var scope = _serviceProvider.CreateAsyncScope();
+            var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            await context.Database.EnsureCreatedAsync();
+
             await SeedDTIUsers();
         }
 

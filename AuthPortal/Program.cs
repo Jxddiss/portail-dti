@@ -5,7 +5,7 @@ using Quartz;
 using static OpenIddict.Abstractions.OpenIddictConstants;
 using AuthPortal;
 using Microsoft.IdentityModel.Tokens;
-using Microsoft.AspNetCore.Authentication.Cookies;
+using SharedClasses.SharedServices;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,8 +13,26 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
 {
-	options.UseSqlServer(builder.Configuration.GetConnectionString("LocalSqlServerConnection"));
+    var connectionString = Environment.GetEnvironmentVariable("DB_URI") ?? builder.Configuration.GetConnectionString("localSqlServerConnection");
+    options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
 	options.UseOpenIddict();
+});
+
+builder.Services.AddSingleton<MinioService>(serviceProvider =>
+{
+    var serviceUrl = Environment.GetEnvironmentVariable("MINIO_URL");
+    var accessKey = Environment.GetEnvironmentVariable("MINIO_ACCESS_KEY");
+    var secretKey = Environment.GetEnvironmentVariable("MINIO_SECRET_KEY");
+
+    var config = new Amazon.S3.AmazonS3Config
+    {
+        ServiceURL = serviceUrl,
+        ForcePathStyle = true
+    };
+
+    var credentials = new Amazon.Runtime.BasicAWSCredentials(accessKey, secretKey);
+
+    return new MinioService(new Amazon.S3.AmazonS3Client(credentials, config));
 });
 
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
@@ -91,6 +109,13 @@ builder.Services.AddCors(options =>
     });
 });
 
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -110,6 +135,7 @@ app.UseCors();
 
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseSession();
 
 app.Use(async (context, next) =>
 {

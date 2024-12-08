@@ -2,6 +2,7 @@
 using AuthPortal.Data;
 using static OpenIddict.Abstractions.OpenIddictConstants;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace AuthPortal
 {
@@ -15,7 +16,11 @@ namespace AuthPortal
 		public async Task StartAsync(CancellationToken cancellationToken)
 		{
 			await using var scope = _serviceProvider.CreateAsyncScope();
-			var scopemanager = scope.ServiceProvider.GetRequiredService<IOpenIddictScopeManager>();
+
+            var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            await context.Database.EnsureCreatedAsync();
+
+            var scopemanager = scope.ServiceProvider.GetRequiredService<IOpenIddictScopeManager>();
 
 			var apiScope = await scopemanager.FindByNameAsync("apitutorat");
 
@@ -33,10 +38,6 @@ namespace AuthPortal
 					"apitutorat"
 				}
 			});
-
-
-			var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-			await context.Database.EnsureCreatedAsync();
 
 			var manager = scope.ServiceProvider.GetRequiredService<IOpenIddictApplicationManager>();
 

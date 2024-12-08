@@ -14,6 +14,10 @@ class UserService {
   public getUsers() {
     return this.repository.getMany();
   }
+
+  public getUsersByRole(role: string) {
+    return this.repository.getByRole(role);
+  }
 }
 
 export { UserService };

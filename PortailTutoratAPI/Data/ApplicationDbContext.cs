@@ -6,6 +6,7 @@ namespace PortailTutoratAPI.Data
     public class ApplicationDbContext : DbContext
     {
         public DbSet<User> Users { get; set; }
+        public DbSet<Appointment> Appointments { get; set; }
 
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
             : base(options)
@@ -17,8 +18,16 @@ namespace PortailTutoratAPI.Data
             base.OnModelCreating(builder);
 
             builder.Entity<User>()
-                .HasIndex(u => u.AuthServerId)
+                .HasIndex(u => u.Id)
                 .IsUnique();
+
+            builder.Entity<Appointment>().HasOne(a => a.Tutor)
+                .WithMany()
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Entity<Appointment>().HasOne(a => a.Tutored)
+                .WithMany()
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

@@ -132,7 +132,7 @@
     {
         if(_isAuthentified)
         {
-            NavigationManager.NavigateTo("/authentication/logout", forceLoad : true);
+            NavigationManager.NavigateTo("/authentication/logout", forceLoad : true, replace : true);
         }
     }
 
@@ -140,7 +140,14 @@
     {
         if(_isAuthentified)
         {
-            NavigationManager.NavigateTo("https://localhost:7000");
+            // Get the current URL
+            var currentUrl = NavigationManager.Uri;
+
+            // Redirect to the profile page with the return URL set to the current app's login page + current URL
+            var encodedCurrentUrl = Uri.EscapeDataString(currentUrl);
+            var returnUrl = $"https://localhost:7131/authentication/login?returnUrl={encodedCurrentUrl}";
+
+            NavigationManager.NavigateTo($"https://localhost:7000/Identity/Account/Manage?returnUrl={returnUrl}", forceLoad: true);
         }
     }
 }
