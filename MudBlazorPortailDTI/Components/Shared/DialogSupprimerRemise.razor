@@ -1,0 +1,35 @@
+﻿<MudDialog>
+    <DialogContent>
+        <MudText>Voulez-vous vraiment supprimer cette remise et tous ses fichiers associés ?</MudText>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Annuler</MudButton>
+        <MudButton Color="Color.Error" Variant="Variant.Filled" OnClick="Submit">Supprimer</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter]
+    private MudDialogInstance MudDialog { get; set; }
+
+    [Parameter]
+    public string RemiseId { get; set; }
+
+    [Parameter]
+    public string ClasseId { get; set; }
+
+    [Inject]
+    private RemiseService RemiseService { get; set; }
+
+    [Inject]
+    private NavigationManager Navigation { get; set; }
+
+    private async Task Submit()
+    {
+        await RemiseService.DeleteRemiseAsync(RemiseId);
+        MudDialog.Close(DialogResult.Ok(true));
+        Navigation.NavigateTo($"/Cours/{ClasseId}");
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+}

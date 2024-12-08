@@ -1,0 +1,99 @@
+﻿@page "/Cours/{id}/notes"
+@using MudBlazorPortailDTI.Components.Shared.Cours
+@using MudBlazorPortailDTI.Components.Cour
+@using MudBlazorPortailDTI.Models
+@using SharedClasses
+@inject NoteService NoteService
+@inject ClasseService ClasseService
+@inject UserService UserService
+@inject NavigationManager NavigationManager
+@inject IDialogService DialogService
+
+<ContentPage Titre="@ClasseDetails?.Cours?.Title">
+    <div>
+        @if (ClasseDetails != null && Notes != null)
+        {
+            <HeaderCour Classe="ClasseDetails"/>
+            <MudButton Style="margin-top: 1rem" Variant="Variant.Filled" Color="Color.Primary" @onclick="OpenAddNoteDialog">
+                Ajouter une note
+            </MudButton>
+            @foreach (var noteTypeGroup in GroupedNotesByType)
+            {
+                <h3>@noteTypeGroup.Key</h3>
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Travail</th>
+                        <th>Pondération</th>
+                        <th>Moyenne</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var note in noteTypeGroup.DistinctBy(n => n.Title))
+                    {
+                        <tr>
+                            <td>@note.Title</td>
+                            <td>@note.MaxScore</td>
+                            <td>@note.GetPercentage()%</td>
+                            <td>
+                                <MudButton Variant="Variant.Filled" Color="Color.Secondary" @onclick="() => OpenEditMaxScoreDialog(note.Title)">
+                                    Modifier
+                                </MudButton>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            }
+        }
+        else
+        {
+            <p>Loading...</p>
+        }
+    </div>
+</ContentPage>
+
+@code {
+    [Parameter]
+    public string Id { get; set; }
+
+    private ClasseDTO ClasseDetails { get; set; }
+    private List<Note> Notes { get; set; }
+    private ILookup<string, Note> GroupedNotesByType { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        ClasseDetails = await ClasseService.GetClasseByIdAsync(Id);
+        Notes = await NoteService.GetNotesByClasseIdAsync(Id);
+        GroupedNotesByType = Notes.ToLookup(n => n.TypeNote);
+    }
+
+    private void OpenAddNoteDialog()
+    {
+        var parameters = new DialogParameters { ["ClasseId"] = Id, ["OnNoteAdded"] = EventCallback.Factory.Create(this, OnNoteAdded) };
+        var options = new DialogOptions { CloseOnEscapeKey = true };
+        DialogService.Show<DialogAddNote>("Ajouter une note", parameters, options);
+    }
+
+    private void OpenEditMaxScoreDialog(string title)
+    {
+        var parameters = new DialogParameters { ["Title"] = title, ["ClasseId"] = Id, ["OnMaxScoreUpdated"] = EventCallback.Factory.Create(this, OnMaxScoreUpdated) };
+        var options = new DialogOptions { CloseOnEscapeKey = true };
+        DialogService.Show<DialogEditMaxScore>("Modifier la pondération", parameters, options);
+    }
+
+    private async Task OnNoteAdded()
+    {
+        Notes = await NoteService.GetNotesByClasseIdAsync(Id);
+        GroupedNotesByType = Notes.ToLookup(n => n.TypeNote);
+        StateHasChanged();
+    }
+
+    private async Task OnMaxScoreUpdated()
+    {
+        Notes = await NoteService.GetNotesByClasseIdAsync(Id);
+        GroupedNotesByType = Notes.ToLookup(n => n.TypeNote);
+        StateHasChanged();
+    }
+}

@@ -1,0 +1,17 @@
+﻿@using MudBlazorPortailDTI.Models
+
+<a href="/cours/@Remise.ClasseId/remise/@Remise.Id">
+    <MudCard Style="width: 280px; margin: 10px;">
+        <MudCardContent>
+            <MudText Typo="Typo.body1">@Remise.Titre</MudText>
+            <MudText Typo="Typo.body2">@Remise.Description</MudText>
+            <MudText Typo="Typo.caption">Date de début: @Remise.DateDebut.ToShortDateString()</MudText>
+            <MudText Typo="Typo.caption">Date de fin: @Remise.DateFin.ToShortDateString()</MudText>
+        </MudCardContent>
+    </MudCard>
+</a>
+
+@code {
+[Parameter]
+public Remise Remise { get; set; }
+}

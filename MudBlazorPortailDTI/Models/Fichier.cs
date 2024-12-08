@@ -8,6 +8,8 @@ namespace MudBlazorPortailDTI.Models
 	{
 		public string Id = Guid.NewGuid().ToString();
 		public string? ProjetId { get; set; }
+		
+		public string? RemiseId { get; set; }
 		[Required]
 		public string UserId { get; set; }
 		[Required]

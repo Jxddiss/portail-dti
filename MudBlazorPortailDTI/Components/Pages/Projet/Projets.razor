@@ -5,6 +5,7 @@
 @using MudBlazorPortailDTI.Components.Projets
 @inject IDialogService DialogService
 @inject ProjetService ProjetService
+@inject ConversationService ConversationService
 @inject AuthenticationStateProvider AuthenticationStateProvider
 
 <ContentPage Titre="Mes projets">
@@ -75,6 +76,12 @@
             };
             await ProjetService.CreateProjetAsync(projet);
             ProjetsList = await ProjetService.GetProjetsAsync();
+
+            var conversation = new Conversation()
+            {
+                ProjetId = projet.Id
+            };
+            await ConversationService.CreateConversationAsync(conversation);
         }
     }
 }

@@ -1,0 +1,28 @@
+﻿::deep table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+::deep th, ::deep td {
+    padding: 10px;
+    text-align: left;
+}
+
+::deep tr {
+    padding-top: 30px;
+}
+
+::deep th {
+    padding-top: 20px;
+    border-bottom: solid 0.5px;
+    text-transform: uppercase;
+}
+
+::deep .highlight {
+    font-weight: bold;
+}
+
+::deep .btnNoteHeader {
+    background-color: lightgray;
+}
