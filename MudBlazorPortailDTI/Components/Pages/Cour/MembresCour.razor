@@ -2,7 +2,7 @@
 
 @using MudBlazorPortailDTI.Components.Cour
 @using MudBlazorPortailDTI.Components.Shared.Cours
-
+<div>
 <ContentPage Titre="Programmation">
     <HeaderCour/>
     <CustomSearchInput @bind-SearchText="_searchText" BorderRadius="10000px"/>
@@ -13,7 +13,7 @@
         <ProfilEtudiantItem />
     }
 </ContentPage>
-
+</div>
 
 @code {
     private string _searchText = "";
