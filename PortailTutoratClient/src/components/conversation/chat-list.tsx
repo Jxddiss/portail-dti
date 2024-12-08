@@ -10,9 +10,7 @@ type Props = {
 
 const MessageList: FC<Props> = ({ className, messages }) => {
   return (
-    <div
-      className={cn('flex flex-col gap-4 p-4 w-full overflow-auto', className)}
-    >
+    <div className={cn('flex flex-col gap-4 p-4', className)}>
       {messages.map((message) => (
         <ChatMessage key={message.id} message={message} />
       ))}

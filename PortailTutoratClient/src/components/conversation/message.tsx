@@ -2,6 +2,9 @@ import { FC } from 'react';
 import { Avatar, AvatarImage } from '../ui/avatar';
 import { useAuthentication } from '../auth/use-authentication';
 import { TMessage } from '@/types/appointments.types';
+import Linkify from 'react-linkify';
+import { cn } from '@/lib/utils';
+import { Link } from 'react-router-dom';
 
 type Props = {
   message: TMessage;
@@ -15,10 +18,23 @@ const ChatMessage: FC<Props> = ({ message }) => {
 
   if (isMe) {
     className += ' flex-row-reverse self-end justify-end bg-message-secondary';
-    messageClassName += ' items-end';
+    messageClassName += 'items-end';
   } else {
     className += ' flex-row bg-message-primary';
   }
+
+  const linkDecorator = (href: string, text: string, key: number) => {
+    return (
+      <Link
+        to={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={' text-chart-2 break-all'}
+      >
+        {href}
+      </Link>
+    );
+  };
 
   return (
     <div className={className}>
@@ -33,7 +49,11 @@ const ChatMessage: FC<Props> = ({ message }) => {
         <h1 className="font-bold">
           {message.sender.prénom} {message.sender.nom}
         </h1>
-        <p className={messageClassName}>{message.content}</p>
+        <p className={cn(messageClassName, ' whitespace-pre-wrap flex')}>
+          <Linkify componentDecorator={linkDecorator}>
+            {message.content}
+          </Linkify>
+        </p>
       </div>
     </div>
   );

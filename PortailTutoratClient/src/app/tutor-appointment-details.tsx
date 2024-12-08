@@ -11,6 +11,8 @@ const TutorAppointmentDetailsPage = () => {
 
   const { data: appointment } = useGetAppointmentById(id ?? '-1');
 
+  const { t } = useTranslation();
+
   if (!appointment) return '';
 
   return (

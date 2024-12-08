@@ -23,11 +23,11 @@ const AppointmentDetailsPage = () => {
         </TabsTrigger>
         <TabsTrigger value="chat">{t('appointment.chatTab')}</TabsTrigger>
       </TabsList>
-      <div className="grow">
-        <TabsContent value="details" className="">
+      <div className="h-full">
+        <TabsContent value="details">
           <AppointmentDetails {...appointment} />
         </TabsContent>
-        <TabsContent value="chat" className="min-h-full h-0 w-full">
+        <TabsContent value="chat" className="h-full">
           <AppointementConversation {...appointment} />
         </TabsContent>
       </div>
