@@ -8,7 +8,6 @@ namespace PortailTutoratAPI.Data
         public DbSet<User> Users { get; set; }
         public DbSet<Appointment> Appointments { get; set; }
         public DbSet<TutoratFile> Files { get; set; }
-        public DbSet<Conversation> Conversations { get; set; }
         public DbSet<Message> Messages { get; set; }
 
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)

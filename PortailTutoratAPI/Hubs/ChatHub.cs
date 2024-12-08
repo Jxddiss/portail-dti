@@ -19,38 +19,52 @@ namespace PortailTutoratAPI.Hubs
             _usersService = usersService;
         }
 
-        public override Task OnConnectedAsync()
+        public override async Task OnConnectedAsync()
         {
-            return base.OnConnectedAsync();
+            await base.OnConnectedAsync();
+
+            var claims = Context.User.Claims.ToList();
+            foreach (var claim in claims)
+            {
+                Console.WriteLine($"ClaimType: {claim.Type}, ClaimValue: {claim.Value}");
+            }
+
+            var currentUserId = Context.UserIdentifier;
+            Console.Write(currentUserId);
+            var appointements = await _context.Appointments
+                .Where(a=>a.Tutor.Id == currentUserId || a.Tutored.Id == currentUserId)
+                .ToListAsync();
+
+            foreach (var appointment in appointements)
+            {
+                await Groups.AddToGroupAsync(Context.ConnectionId, appointment.Id);
+            }
+
         }
 
-        public async Task SendMessage(string message, string conversationId)
+        public async Task SendMessage(string message, string appointementId)
         {
-            if ( String.IsNullOrEmpty(Context.UserIdentifier))
+            Console.Write("-------------------------------------------------------------- Send message Hit -----------------------------------------------------------");
+            if ( string.IsNullOrEmpty(Context.UserIdentifier))
             {
+                Console.Write("======================= User Null =====================================================================================================");
                 return;
             }
+
+            var user = new User { Id = Context.UserIdentifier };
+            _context.Attach(user);
 
             var userMessage = new Message
             {
                 Content = message,
                 Datetime = DateTime.Now,
-                Sender = { Id = Context.UserIdentifier },
+                Sender = user,
                 Type = "text",
-                ConversationId = conversationId
+                AppointmentId = appointementId
             };
 
             _context.Messages.Add(userMessage);
             await _context.SaveChangesAsync();
-
-            var conversation = await _context.Conversations
-                .Where(c => c.Id == conversationId)
-                .FirstOrDefaultAsync();
-
-            if (conversation == null || string.IsNullOrEmpty(conversation.AppointementId))
-            {
-                throw new Exception("Conversation or associated appointment not found.");
-            }
 
             var userDTO = await _usersService.GetUserInfo(Context.UserIdentifier);
             var messageDTO = new MessageDTO
@@ -63,16 +77,17 @@ namespace PortailTutoratAPI.Hubs
             };
 
 
-            await Clients.Group( conversationId ).ReceiveMessage( messageDTO );
+            await Clients.Group( appointementId ).ReceiveMessage( messageDTO );
         }
 
-        public async Task FetchMessages(string conversationId)
+        public async Task FetchMessages(string appointementId)
         {
-            var conversation = await _context.Conversations.Include(c => c.Messages)
-                .FirstAsync(c=> c.Id == conversationId);
+            var messages = await _context.Messages
+                .Include( m => m.Sender )
+                .Where(m => m.AppointmentId == appointementId).ToListAsync();
 
             var messagesDtos = new List<MessageDTO>();
-            foreach (var message in conversation.Messages)
+            foreach (var message in messages)
             {
                 var userDTO = await _usersService.GetUserInfo(message.Sender.Id);
                 messagesDtos.Add(new MessageDTO
@@ -88,34 +103,34 @@ namespace PortailTutoratAPI.Hubs
             await Clients.Caller.ReceiveMessageList( messagesDtos );
         }
 
-        public async Task SendTypingStatus(bool status, string conversationId)
+        public async Task SendTypingStatus(bool status, string appointementId)
         {
-            await Clients.Group(conversationId).ReceiveIsTyping(status);
+            await Clients.Group(appointementId).ReceiveIsTyping(status);
         }
 
-        public async Task Call(string conversationId)
+        public async Task Call(string appointementId)
         {
-            await Clients.Group(conversationId).OnCall();
+            await Clients.Group(appointementId).OnCall();
         }
 
-        public async Task SendOffer(string offer, string conversationId)
+        public async Task SendOffer(string offer, string appointementId)
         {
-            await Clients.Group(conversationId).ReceiveOffer(offer);
+            await Clients.Group(appointementId).ReceiveOffer(offer);
         }
 
-        public async Task SendAnswer(string answer, string conversationId)
+        public async Task SendAnswer(string answer, string appointementId)
         {
-            await Clients.Group(conversationId).ReceiveAnswer(answer);
+            await Clients.Group(appointementId).ReceiveAnswer(answer);
         }
 
-        public async Task SendCandidate(string candidate, string conversationId)
+        public async Task SendCandidate(string candidate, string appointementId)
         {
-            await Clients.Group(conversationId).ReceiveCandidate(candidate);
+            await Clients.Group(appointementId).ReceiveCandidate(candidate);
         }
 
-        public async Task Disconnect(string conversationId)
+        public async Task Disconnect(string appointementId)
         {
-            await Clients.Group(conversationId).DisconnectCall();
+            await Clients.Group(appointementId).DisconnectCall();
         }
     }
 }

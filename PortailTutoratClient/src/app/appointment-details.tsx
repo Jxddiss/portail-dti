@@ -10,11 +10,7 @@ const AppointmentDetailsPage = () => {
 
   if (!appointment) return '';
 
-  return (
-    <SocketProvider>
-      <AppointmentDetails {...appointment} />
-    </SocketProvider>
-  );
+  return <AppointmentDetails {...appointment} />;
 };
 
 export default AppointmentDetailsPage;

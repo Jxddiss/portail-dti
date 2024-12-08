@@ -16,8 +16,8 @@ namespace PortailTutoratAPI.Models
         public DateTimeOffset Datetime { get; set; }
         [Required]
         public string? Type { get; set; }
-        [ForeignKey("Conversation")]
-        public string ConversationId { get; set; }
+        [ForeignKey("Appointment")]
+        public string AppointmentId { get; set; }
 
     }
 }

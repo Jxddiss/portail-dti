@@ -1,7 +1,9 @@
+import { getAccessToken } from '@/components/auth/auth.config';
 import { CURRENT_API_URL } from '@/dao/constants/api.const';
 import { TMessage } from '@/types/appointments.types';
 import { HubConnectionBuilder, HubConnection } from '@microsoft/signalr';
-import { use } from 'i18next';
+import { se } from 'date-fns/locale';
+import { get } from 'http';
 import {
   createContext,
   FC,
@@ -41,8 +43,8 @@ type TSocketContext = {
   peerConnection: RTCPeerConnection | null;
   stream: MediaStream | null;
   remoteStream: MediaStream | null;
-  currentConversationId: string | null;
   callReceived: boolean;
+  startConnection: () => void;
   sendMessage: (message: string) => void;
   sendTypingStatus: (isTyping: boolean) => void;
   call: (conversationId: string) => void;
@@ -51,8 +53,8 @@ type TSocketContext = {
   sendCandidate: (candidate: RTCIceCandidate) => void;
   disconnectCall: () => void;
   setStream: (stream: MediaStream) => void;
-  setCurrentConversationId: (conversationId: string) => void;
   setCallReceived: (callReceived: boolean) => void;
+  setCurrentAppointmentId: (appointmentId: string) => void;
 };
 
 const initialState: TSocketContext = {
@@ -61,8 +63,8 @@ const initialState: TSocketContext = {
   peerConnection: null,
   stream: null,
   remoteStream: null,
-  currentConversationId: null,
   callReceived: false,
+  startConnection: () => {},
   sendMessage: () => {},
   sendTypingStatus: () => {},
   call: () => {},
@@ -71,8 +73,8 @@ const initialState: TSocketContext = {
   sendCandidate: () => {},
   disconnectCall: () => {},
   setStream: () => {},
-  setCurrentConversationId: () => {},
   setCallReceived: () => {},
+  setCurrentAppointmentId: () => {},
 };
 
 const SocketContext = createContext<TSocketContext>(initialState);
@@ -84,14 +86,19 @@ const SocketProvider: FC<Props> = ({ children }) => {
     useState<RTCPeerConnection | null>(null);
   const [stream, setStream] = useState<MediaStream | null>(null);
   const [remoteStream, setRemoteStream] = useState<MediaStream | null>(null);
-  const [currentConversationId, setCurrentConversationId] = useState<
+  const [callReceived, setCallReceived] = useState<boolean>(false);
+  const [currentAppointmentId, setCurrentAppointmentId] = useState<
     string | null
   >(null);
-  const [callReceived, setCallReceived] = useState<boolean>(false);
 
   useEffect(() => {
+    console.log('creating connection');
     const newConnection = new HubConnectionBuilder()
-      .withUrl(`${CURRENT_API_URL}/chat`)
+      .withUrl(`${CURRENT_API_URL}/conversation`, {
+        headers: {
+          Authorization: `Bearer ${getAccessToken()}`,
+        },
+      })
       .withAutomaticReconnect()
       .build();
 
@@ -174,7 +181,7 @@ const SocketProvider: FC<Props> = ({ children }) => {
     });
 
     setConnection(newConnection);
-  }, [peerConnection]);
+  }, []);
 
   useEffect(() => {
     peerConnection?.addTrack(
@@ -184,15 +191,32 @@ const SocketProvider: FC<Props> = ({ children }) => {
   }, [stream, peerConnection]);
 
   useEffect(() => {
-    connection?.start();
-    connection?.send(ChatServerEvents.FetchMessages);
-  }, [connection]);
+    console.log('starting connection hit');
+    if (connection) {
+      connection.stop();
+    }
+    if (currentAppointmentId) {
+      console.log('starting connection', currentAppointmentId);
+      startConnection();
+    }
+  }, [currentAppointmentId]);
+
+  const startConnection = async () => {
+    try {
+      await connection?.start();
+      connection?.send(ChatServerEvents.FetchMessages, currentAppointmentId);
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   const sendMessage = (message: string) => {
+    console.log('sending message', currentAppointmentId);
+    console.log('connection', connection);
     connection?.send(
       ChatServerEvents.SendMessage,
       message,
-      currentConversationId
+      currentAppointmentId
     );
   };
 
@@ -200,32 +224,28 @@ const SocketProvider: FC<Props> = ({ children }) => {
     connection?.send(
       ChatServerEvents.SendTypingStatus,
       isTyping,
-      currentConversationId
+      currentAppointmentId
     );
   };
 
   const sendOffer = (offer: RTCSessionDescription) => {
-    connection?.send(ChatServerEvents.SendOffer, offer, currentConversationId);
+    connection?.send(ChatServerEvents.SendOffer, offer, currentAppointmentId);
   };
 
   const sendAnswer = (answer: RTCSessionDescription) => {
-    connection?.send(
-      ChatServerEvents.SendAnswer,
-      answer,
-      currentConversationId
-    );
+    connection?.send(ChatServerEvents.SendAnswer, answer, currentAppointmentId);
   };
 
   const sendCandidate = (candidate: RTCIceCandidate) => {
     connection?.send(
       ChatServerEvents.SendCandidate,
       candidate,
-      currentConversationId
+      currentAppointmentId
     );
   };
 
   const disconnectCall = () => {
-    connection?.send(ChatServerEvents.Disconnect, currentConversationId);
+    connection?.send(ChatServerEvents.Disconnect, currentAppointmentId);
   };
 
   const call = (conversationId: string) => {
@@ -240,8 +260,8 @@ const SocketProvider: FC<Props> = ({ children }) => {
         peerConnection,
         stream,
         remoteStream,
-        currentConversationId,
         callReceived,
+        startConnection,
         sendMessage,
         sendTypingStatus,
         call,
@@ -249,9 +269,9 @@ const SocketProvider: FC<Props> = ({ children }) => {
         sendAnswer,
         sendCandidate,
         disconnectCall,
-        setCurrentConversationId,
         setStream,
         setCallReceived,
+        setCurrentAppointmentId,
       }}
     >
       {children}
