@@ -15,6 +15,7 @@ const AppointementConversation: FC<Props> = ({ id, ...props }) => {
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    console.log('setting current appointment id', id);
     setCurrentAppointmentId(id!);
   }, [id, setCurrentAppointmentId]);
 
