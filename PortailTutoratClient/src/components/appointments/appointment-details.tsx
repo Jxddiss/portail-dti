@@ -148,7 +148,7 @@ const AppointmentDetails: FC<Props> = ({
         <Tabs defaultValue="files" className="rounded-sm">
           <TabsList className="grid w-72 grid-cols-2 mb-2">
             <TabsTrigger value="files" className="flex items-center gap-2">
-              <Typography>{t('appointment.files')}</Typography>
+              {t('appointment.files')}
               <Badge className="p-1 h-5 aspect-square rounded-full border-none flex justify-center items-center leading-none">
                 {files?.length}
               </Badge>

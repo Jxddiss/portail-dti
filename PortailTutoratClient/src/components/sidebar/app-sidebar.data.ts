@@ -27,8 +27,8 @@ export const sidebarData: TNavData = {
       icon: Contact,
       items: [
         {
-          title: 'explore_requests',
-          url: absoluteRoutes.requests,
+          title: 'my_appointments',
+          url: absoluteRoutes.tutorAppointments,
         },
         {
           title: 'my_hours',

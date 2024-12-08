@@ -19,7 +19,7 @@ const AppointmentDetailsPage = () => {
     <Tabs defaultValue="details" className="rounded-sm h-full flex flex-col">
       <TabsList className="grid w-72 grid-cols-2 mb-2">
         <TabsTrigger value="details" className="flex items-center gap-2">
-          <Typography>{t('appointment.detailsTab')}</Typography>
+          {t('appointment.detailsTab')}
         </TabsTrigger>
         <TabsTrigger value="chat">{t('appointment.chatTab')}</TabsTrigger>
       </TabsList>

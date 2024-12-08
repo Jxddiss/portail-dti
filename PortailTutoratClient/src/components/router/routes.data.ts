@@ -23,7 +23,6 @@ export const routes = defineRoutes({
   },
   hours: { url: 'hours', breadcrumb: 'my_hours' },
   tutor: { url: 'tutor', breadcrumb: 'tutor_center' },
-  requests: { url: 'requests', breadcrumb: 'explore_requests' },
   help: { url: 'help', breadcrumb: 'help' },
 });
 
@@ -35,6 +34,5 @@ export const absoluteRoutes = {
   tutor: `/${routes.tutor.url}`,
   tutorAppointments: `/${routes.tutor.url}/${routes.appointments.url}`,
   hours: `/${routes.tutor.url}/${routes.hours.url}`,
-  requests: `/${routes.tutor.url}/${routes.requests.url}`,
   help: `/${routes.help.url}`,
 };
