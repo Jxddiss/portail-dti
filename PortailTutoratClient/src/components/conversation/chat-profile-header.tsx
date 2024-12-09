@@ -4,13 +4,20 @@ import { Card } from '../ui/card';
 import { Avatar, AvatarImage } from '../ui/avatar';
 import { Button } from '../ui/button';
 import { Video } from 'lucide-react';
+import { useSocket } from '@/providers/socket-provider';
 
 type Props = {
   user: TUser;
-  onCall: () => void;
 };
 
-const ConversationProfileHeader: FC<Props> = ({ user, onCall }) => {
+const ConversationProfileHeader: FC<Props> = ({ user }) => {
+  const { call, getUserMedia } = useSocket();
+
+  const handleBtnClick = async () => {
+    await getUserMedia();
+    call();
+  };
+
   return (
     <Card className="flex flex-wrap items-center justify-between p-3 gap-4">
       <div className="flex flex-wrap items-center gap-4">
@@ -28,7 +35,7 @@ const ConversationProfileHeader: FC<Props> = ({ user, onCall }) => {
           <h2 className="text-lg font-normal">{user.email}</h2>
         </div>
       </div>
-      <Button className=" rounded-full size-14" onClick={onCall}>
+      <Button className=" rounded-full size-14" onClick={handleBtnClick}>
         <Video />
       </Button>
     </Card>
