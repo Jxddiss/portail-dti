@@ -11,11 +11,10 @@ type Props = {
 };
 
 const ConversationProfileHeader: FC<Props> = ({ user }) => {
-  const { call, getUserMedia } = useSocket();
+  const { call } = useSocket();
 
   const handleBtnClick = async () => {
-    await getUserMedia();
-    call();
+    await call();
   };
 
   return (

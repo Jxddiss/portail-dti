@@ -7,11 +7,13 @@ import { useSocket } from '@/providers/socket-provider';
 import { TAppointment } from '@/types/appointments.types';
 import { FC, useEffect, useRef } from 'react';
 import VideoChat from './video-chat';
+import { ConfirmDialog } from '../dialog/confirm-dialog';
 
 type Props = TAppointment;
 
 const AppointementConversation: FC<Props> = ({ id, ...props }) => {
-  const { messages, setCurrentAppointmentId } = useSocket();
+  const { messages, setCurrentAppointmentId, offerCall, callReceived } =
+    useSocket();
 
   const bottomRef = useRef<HTMLDivElement>(null);
 
@@ -27,17 +29,20 @@ const AppointementConversation: FC<Props> = ({ id, ...props }) => {
   const { user } = useAppointmentUser({ ...props });
 
   return (
-    <div className="flex w-full h-full">
-      <VideoChat />
-      <div className="min-h-full h-0 flex-col flex gap-2">
-        <ConversationProfileHeader user={user} />
-        <List className="m-0 p-0">
-          <MessageList messages={messages} />
-          <div ref={bottomRef} />
-        </List>
-        <MessageInput />
+    <>
+      <div className="flex w-full h-full gap-2 relative">
+        <VideoChat />
+        <div className="min-h-full h-0 flex-col flex gap-2">
+          <ConversationProfileHeader user={user} />
+          <List className="m-0 p-0">
+            <MessageList messages={messages} />
+            <div ref={bottomRef} />
+          </List>
+          <MessageInput />
+        </div>
       </div>
-    </div>
+      {callReceived && <ConfirmDialog onConfirm={offerCall} />}
+    </>
   );
 };
 
