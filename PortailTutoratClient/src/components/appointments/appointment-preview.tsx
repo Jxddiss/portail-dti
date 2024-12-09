@@ -13,7 +13,10 @@ import { NavigateButton } from '../button/navigate-button';
 import { absoluteRoutes } from '../router/routes.data';
 import { usePatchAppointment } from '@/dao/hooks/use-appointments';
 import { ConfirmDialog } from '../dialog/confirm-dialog';
-import { useAppointmentUser } from '@/hooks/use-appointments';
+import {
+  useAppointmentActions,
+  useAppointmentUser,
+} from '@/hooks/use-appointments';
 
 type Props = TAppointment & {
   className?: string;
@@ -35,14 +38,15 @@ const AppointmentPreview: FC<Props> = ({
 
   const { user, asTutor } = useAppointmentUser({ tutor, tutored });
 
-  const patchAppointment = usePatchAppointment();
+  const { canCancelAppointment } = useAppointmentActions({
+    datetime,
+    duration,
+    tutor,
+    tutored,
+    status,
+  });
 
-  const canCancelAppointment = () => {
-    return (
-      status != AppointmentStatus.Refused &&
-      new Date(datetime).getTime() > new Date().getTime()
-    );
-  };
+  const patchAppointment = usePatchAppointment();
 
   const handleCancelAppointment = () => {
     patchAppointment.mutate({
@@ -102,7 +106,7 @@ const AppointmentPreview: FC<Props> = ({
           <Info />
           {t('appointment.details')}
         </NavigateButton>
-        {canCancelAppointment() && (
+        {canCancelAppointment && (
           <ConfirmDialog
             onConfirm={handleCancelAppointment}
             description={t('appointment.delete.confirmDescription')}

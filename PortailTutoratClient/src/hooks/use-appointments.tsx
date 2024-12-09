@@ -1,6 +1,6 @@
 import { useAuthentication } from '@/components/auth/use-authentication';
 import { TAppointment } from '@/types/appointments.types';
-import { addMinutes, format } from 'date-fns';
+import { addMinutes, format, isAfter, isBefore, subMinutes } from 'date-fns';
 import { useLocale } from './use-locale';
 import { AppointmentStatus } from '@/enums/appointments';
 
@@ -30,14 +30,31 @@ const useAppointmentDatetimeFormatting = (datetime: Date, duration: number) => {
   return { startTime, endTime, timeRange, date };
 };
 
-const useAppointmentActionBar = (appointment: TAppointment) => {
+const useAppointmentActions = (
+  appointment: Pick<
+    TAppointment,
+    'datetime' | 'duration' | 'tutor' | 'tutored' | 'status'
+  >
+) => {
   const { asTutor } = useAppointmentUser(appointment);
 
-  const canCancelAppointment = () => {
-    if (appointment.status != AppointmentStatus.Refused) {
-      return true;
-    }
+  const isBeforeAppointmentTime = (minusMinutes: number = 0) => {
+    return isBefore(subMinutes(new Date(), minusMinutes), appointment.datetime);
   };
+
+  const isAfterNow = (plusMinutes: number = 0) => {
+    isAfter(appointment.datetime, addMinutes(new Date(), plusMinutes));
+  };
+
+  const canCancelAppointment =
+    appointment.status != AppointmentStatus.Refused &&
+    isBeforeAppointmentTime();
+
+  return { canCancelAppointment };
 };
 
-export { useAppointmentUser, useAppointmentDatetimeFormatting };
+export {
+  useAppointmentUser,
+  useAppointmentDatetimeFormatting,
+  useAppointmentActions,
+};
