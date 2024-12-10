@@ -1,19 +1,61 @@
 ﻿@page "/tutoriels/creer"
 @using MudBlazorPortailDTI.Components.Tutoriels
 @using Blazored.TextEditor
+@using MudBlazorPortailDTI.Models
+@using SharedClasses.SharedServices
 @inject ISnackbar Snackbar
+@inject TutorielService TutorielService
+@inject MinioService MinioService
+@inject NavigationManager NavigationManager
 
 <PageTitle>Créer un tutoriel</PageTitle>
 
 <ContentPage Titre="Créer votre page de tutoriel">
-    <form class="tutoriel-form">
-        <MudTextField @bind-Value="PlaceHolderInput" Variant="Variant.Outlined" Label="Titre" />
+    <form @onsubmit="Submit" class="tutoriel-form">
+        <MudTextField @bind-Value="_tutoriel.Titre" Variant="Variant.Outlined" Label="Titre" />
+        <MudTextField @bind-Value="_tutoriel.Description" Variant="Variant.Outlined" Label="Description" />
         <RichTextEdit @ref="MyEditor" />
-        <div>
-            @((MarkupString)markup)
-        </div>
         <h3 class="mt-4">Fichiers supplémentaires</h3>
+        <div class=" flex">
+            <MudFileUpload T="IBrowserFile" FilesChanged="UploadFiles" @ref="_filesUploadRef">
+                <ActivatorContent>
+                    <MudFab Color="Color.Secondary"
+                            StartIcon="@Icons.Material.Filled.Image"
+                            Label="Ajouter des fichiers" />
+                </ActivatorContent>
+            </MudFileUpload>
+
+            <MudFileUpload T="IBrowserFile" FilesChanged="OnPreviewFileSelected" @ref="_previewUploadRef">
+                <ActivatorContent>
+                    <MudFab Color="Color.Success"
+                            StartIcon="@Icons.Material.Filled.AttachFile" />
+                </ActivatorContent>
+            </MudFileUpload>
+        </div>
+        <button type="submit" class="btn btn-primary">créer</button>
     </form>
+    <div class="flex ">
+        <MudText Typo="@Typo.h6">@_files.Count() File@(_files.Count() == 1 ? "" : "s"):</MudText>
+            <MudList T="string">
+        @if (_files != null || _previewFile != null)
+        {
+                @foreach (var file in _files)
+                {
+                    <MudListItem Icon="@Icons.Material.Filled.AttachFile" @key="@file">
+                        @file.Name <code>@file.Size bytes</code>
+                    </MudListItem>
+                }
+                @if (_previewFile != null)
+                {
+                    <MudListItem Icon="@Icons.Material.Filled.AttachFile">
+                        @_previewFile.Name <code>@_previewFile.Size bytes</code>
+                    </MudListItem>
+                }
+        }
+        </MudList>
+
+        
+    </div>
 </ContentPage>
 @code {
     [Parameter]
@@ -23,24 +65,29 @@
         "mud-width-full mud-height-full d-flex flex-column "+
         "align-items-center justify-content-center";
     private string _dragClass = DefaultDragClass;
-    private string _videoFileName = "";
-    private MudFileUpload<IBrowserFile>? _videoFileUpload;
+    IList<IBrowserFile> _files = new List<IBrowserFile>();
+    IList<string> _fileNames = new List<string>();
+    public IBrowserFile _previewFile { get; set; }
+    MudFileUpload<IBrowserFile> _filesUploadRef;
+    MudFileUpload<IBrowserFile> _previewUploadRef;
     RichTextEdit MyEditor;
-    string markup = "<h2>Test</h2>";
+    private Tutoriel _tutoriel = new Tutoriel();
 
     private async Task ClearVideoFileInputAsync()
     {
-
-        await (_videoFileUpload?.ClearAsync() ?? Task.CompletedTask);
-        _videoFileName = "";
+        await (_filesUploadRef?.ClearAsync() ?? Task.CompletedTask);
         ClearDragClass();
     }
 
-    private void Upload()
+    private void UploadFiles(IBrowserFile file)
     {
-        // Upload the files here
-        Snackbar.Configuration.PositionClass = Defaults.Classes.Position.TopCenter;
-        Snackbar.Add("TODO: Upload your files!");
+        _files.Add(file);
+        _fileNames.Add(file.Name);
+    }
+
+    private void OnPreviewFileSelected(IBrowserFile file)
+    {
+        _previewFile = file;
     }
 
     private void SetDragClass()
@@ -48,4 +95,32 @@
 
     private void ClearDragClass()
         => _dragClass = DefaultDragClass;
+
+    private async Task Submit()
+    {
+        _tutoriel.Contenu = await MyEditor.GetHTML();
+        _tutoriel.DateDePublication = DateTimeOffset.Now;
+        if( _previewFile != null)
+        {
+            using (var ms = new MemoryStream())
+            {
+                await _previewFile.OpenReadStream().CopyToAsync(ms);
+                _tutoriel.PreviewUrl =
+                    await MinioService
+                        .UploadFileAsync("dti",
+                            Guid.NewGuid().ToString(), ms, _previewFile.Name);
+            };
+        } 
+
+        if(_files.Count > 0)
+        {
+            await TutorielService.CreateTutorielAsync(_tutoriel, _fileNames, _files);
+        }
+        else
+        {
+            await TutorielService.CreateTutorielAsync(_tutoriel);
+        }
+
+        NavigationManager.NavigateTo("/tutoriels");
+    }
 }

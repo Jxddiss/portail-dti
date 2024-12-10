@@ -1,22 +1,26 @@
-﻿<div class="tutoriel-item">
-	<a class="tuto-img-container" href="/tutoriels/2">
+﻿@using MudBlazorPortailDTI.Models
+@using SharedClasses
+@inject UserService UserService
+
+<div class="tutoriel-item">
+	<a class="tuto-img-container" href="/tutoriels/@Tutoriel.Id">
 		<div class="img-overlay"></div>
-		<img src="https://keyholesoftware.com/wp-content/uploads/Spring-Boot.png" alt="Alternate Text" />
+		<img src="@Tutoriel.PreviewUrl" alt="Alternate Text" />
 	</a>
 	<div class="description">
 		<div class="titre-container">
-			<h4> Comment faire une application MVC en Spring? </h4>
+			<h4> @Tutoriel.Titre </h4>
 			<MudIconButton Icon="@Lucide.Bookmark.Markup" />
 		</div>
 		<div class="info-sup">
-			<span class="date"> 23 octobre 2025 </span>
+			<span class="date"> @Tutoriel.DateDePublication.DateTime.ToString() </span>
 		</div>
 		<div class="description-text">
 			Découvrez comment créer une application MVC en Spring, étape par étape, pour structurer votre code efficacement.
 		</div>
 		<hr />
 		<div class="auteur">
-			@@Dini Ahamada
+			@@@_auteurDto?.Prénom @_auteurDto?.Nom
 		</div>
 		<div class="tag-container">
 			<div class="tag">
@@ -27,5 +31,15 @@
 </div>
 
 @code {
+	[Parameter]
+	public Tutoriel Tutoriel { get; set; }
+	private UserDTO? _auteurDto;
 
+	protected override async Task OnInitializedAsync()
+	{
+		if(Tutoriel != null && Tutoriel.Auteur != null)
+		{
+			_auteurDto = await UserService.GetUserInfo(Tutoriel.Auteur.AuthServerId);
+		}
+	}
 }

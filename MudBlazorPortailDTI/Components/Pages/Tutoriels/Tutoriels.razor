@@ -1,5 +1,7 @@
 ﻿@page "/tutoriels"
 @using MudBlazorPortailDTI.Components.Tutoriels
+@using MudBlazorPortailDTI.Models
+@inject TutorielService TutorielService
 
 <PageTitle>Tutoriel</PageTitle>
 
@@ -12,13 +14,19 @@
     </div>
     <hr />
     <div class="list-tutos">
-        @for (var i = 0; i < 5; i++)
+        @foreach ( Tutoriel tuto in _tutoriels )
         {
-            <TutorielItem />
+            <TutorielItem Tutoriel="tuto"/>
         }
     </div>
 </ContentPage>
 
 @code {
     private string _searchText = "";
+    private List<Tutoriel> _tutoriels = new List<Tutoriel>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        _tutoriels = await TutorielService.GetTutorielsAsync();
+    }
 }

@@ -1,86 +1,29 @@
-﻿@page "/tutoriels/{id:int}"
+﻿@page "/tutoriels/{id}"
 @using MudBlazorPortailDTI.Components.Tutoriels
+@using MudBlazorPortailDTI.Models
+@using SharedClasses
 @inject IJSRuntime JSRuntime
+@inject TutorielService TutorielService
+@inject UserService UserService
 
-<PageTitle>Comment faire une application MVC en Spring?</PageTitle>
+<PageTitle>@_tutoriel?.Titre</PageTitle>
 
     <div class="page-container overflow-hidden p-5">
         <div class="tutoriel-container">
-            
-            <div>
-                <h1>Spring Boot MVC Tutorial</h1>
-
-                <p>
-                 Welcome to this tutorial on Spring Boot MVC. In this guide, we will cover the basics of setting up a Spring Boot MVC application, including controllers, views, and models.
-                </p>
-
-                <h2>1. Setting Up Your Spring Boot Project</h2>
-                <p>
-                    To start, create a new Spring Boot project using <a href="https://start.spring.io/">Spring Initializr</a>. Select the following dependencies:
-                </p>
-                <ul>
-                    <li>Spring Web</li>
-                    <li>Thymeleaf</li>
-                    <li>Spring Boot DevTools</li>
-                </ul>
-
-                <h3>Project Structure</h3>
-                <p>After generating the project, your directory structure should look like this:</p>
-                <pre><code>
-  src/
-  ├── main/
-  │   ├── java/
-  │   │   └── com.example.demo/
-  │   │       ├── DemoApplication.java
-  │   │       └── controller/
-  │   │           └── HelloController.java
-  │   ├── resources/
-  │       ├── application.properties
-  │       └── templates/
-  │           └── hello.html
-  </code></pre>
-
-                <h2>2. Creating a Controller</h2>
-                <p>
-                    A controller handles incoming HTTP requests and maps them to appropriate business logic. Here's an example:
-                </p>
-                <pre><code class="language-java">
-  package com.example.demo.controller;
-
-  import org.springframework.stereotype.Controller;
-  import org.springframework.ui.Model;
-  import org.springframework.web.bind.annotation.GetMapping;
-
-  @@Controller
-  public class HelloController {
-      @@GetMapping("/hello")
-      public String sayHello(Model model) {
-          model.addAttribute("message", "Welcome to Spring Boot MVC!");
-          return "hello";
-      }
-  }
-  </code></pre>
-
-
-                <h2>3. Creating a View</h2>
-                <p>
-                    Views are templates rendered by the controller. Place the following HTML in <code>src/main/resources/templates/hello.html</code>:
-                </p>
-                <pre><code class="language-html">
-                @(_htmlMarkup)
-  </code></pre>
-
-                <h2>4. Running the Application</h2>
-                <p>
-                    Run the application by executing the main method in <code>DemoApplication</code>. Navigate to <code>http://localhost:8080/hello</code> to see the output.
-                </p>
-
-                <h2>Conclusion</h2>
-                <p>
-                    You have successfully created a basic Spring Boot MVC application. Expand this further by adding more routes, models, and services to meet your application's requirements.
-                </p>
+        <div class="w-100 overflow-hidden rounded-2 mb-4 h-75 position-relative" >
+            <img class="w-100 h-100 object-fit-cover" src="@_tutoriel?.PreviewUrl" alt="Alternate Text" />
+            <div class="img-overlay"></div>
+            <div class="position-absolute z-4 bottom-0 left w-100">
+                <div class="tuto-author-info">
+                    <img src="@_userDto?.Avatar" alt="@_userDto?.UserName photo"/>
+                    <span class="primary-info">@_userDto?.Prénom @_userDto?.Nom</span>
+                    <span class="secondary-info">@@@_userDto?.Email</span>
+                </div>
             </div>
-           
+        </div>
+        <div>
+            @((MarkupString)_tutoriel?.Contenu)
+        </div>
             <TutorielRessources />
         </div>
         <div class="comments-section position-relative">
@@ -115,8 +58,16 @@
 
 @code {
     [Parameter]
-    public int Id { get; set; }
+    public string Id { get; set; }
     private string _comment = "";
+    private UserDTO? _userDto;
+    private Tutoriel? _tutoriel;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _tutoriel = await TutorielService.GetTutorielByIdAsync(Id);
+        _userDto = await UserService.GetUserInfo(_tutoriel.Auteur.AuthServerId);
+    }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -126,15 +77,5 @@
         }
     }
 
-    private string _htmlMarkup = @"
-        <!DOCTYPE html>
-        <html xmlns:th=""http://www.thymeleaf.org"">
-            <head>
-                <title>Hello Page</title>
-            </head>
-            <body>
-                <h1 th:text=""'Message: ' + ${message}""></h1>
-            </body>
-        </html>";
     
 }

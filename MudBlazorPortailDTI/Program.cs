@@ -10,6 +10,7 @@ using MudBlazorPortailDTI.Services;
 using System.Security.Claims;
 using MudBlazorPortailDTI.Hubs;
 using MudBlazorPortailDTI;
+using SharedClasses.SharedServices;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -40,6 +41,23 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
 });
 
+builder.Services.AddSingleton<MinioService>(serviceProvider =>
+{
+    var serviceUrl = Environment.GetEnvironmentVariable("MINIO_URL");
+    var accessKey = Environment.GetEnvironmentVariable("MINIO_ACCESS_KEY");
+    var secretKey = Environment.GetEnvironmentVariable("MINIO_SECRET_KEY");
+
+    var config = new Amazon.S3.AmazonS3Config
+    {
+        ServiceURL = serviceUrl,
+        ForcePathStyle = true
+    };
+
+    var credentials = new Amazon.Runtime.BasicAWSCredentials(accessKey, secretKey);
+
+    return new MinioService(new Amazon.S3.AmazonS3Client(credentials, config));
+});
+
 builder.Services.AddScoped<DTIUserService>();
 builder.Services.AddScoped<EvenementService>();
 builder.Services.AddScoped<ProjetService>();
@@ -50,6 +68,7 @@ builder.Services.AddScoped<ClasseService>();
 builder.Services.AddScoped<FichierService>();
 builder.Services.AddScoped<RemiseService>();
 builder.Services.AddScoped<NoteService>();
+builder.Services.AddScoped<TutorielService>();
 
 builder.Services.AddAuthentication(options =>
 {

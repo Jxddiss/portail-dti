@@ -34,24 +34,49 @@
             <span>
                 <button type="button" class="ql-code-block"></button>
             </span>
-
         </ToolbarContent>
     </BlazoredTextEditor>
     <br />
-    <button type="button" class="btn btn-primary" @onclick="GetHTML">Get HTML</button>
-    <div>
-        @((MarkupString)QuillHTMLContent)
-    </div>
+    <button type="button" class="btn btn-primary" @onclick="SeePreview">Voir un apércu</button>
+    <MudDialog @ref="MudDialog" Class="w-50 mw-100">
+        <TitleContent>
+            Apércu
+        </TitleContent>
+        <DialogContent>
+            <div>
+                @((MarkupString)QuillHTMLContent)
+            </div>
+        </DialogContent>
+        <DialogActions>
+            <MudButton Color="Color.Primary" OnClick="Fermer">Fermer</MudButton>
+        </DialogActions>
+    </MudDialog>
 </div>
 
 @code {
+    [CascadingParameter]
+    private MudDialog MudDialog { get; set; }
     private BlazoredTextEditor QuillHtml;
     private string QuillHTMLContent;
 
-    public async Task GetHTML()
+    public async Task SeePreview()
     {
         QuillHTMLContent = await this.QuillHtml.GetHTML();
+        await MudDialog.ShowAsync();
         StateHasChanged();
         await JSRuntime.InvokeVoidAsync("highlightJS.highlightAll");
     }
+
+    public async Task<string> GetHTML()
+    {
+        return await QuillHtml.GetHTML();
+    }
+
+
+    private async Task Fermer()
+    {
+        QuillHTMLContent = "";
+        await MudDialog.CloseAsync(DialogResult.Ok(new { QuillHTMLContent }));
+    }
+    
 }

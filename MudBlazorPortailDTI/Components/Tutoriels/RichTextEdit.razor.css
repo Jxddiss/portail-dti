@@ -1,1 +1,4 @@
-﻿
+﻿::deep .ql-editor {
+    resize: vertical;
+    min-height: 300px;
+}
