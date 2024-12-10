@@ -1,74 +1,136 @@
 ﻿@page "/tutoriels/{id:int}"
 @using MudBlazorPortailDTI.Components.Tutoriels
+@inject IJSRuntime JSRuntime
 
 <PageTitle>Comment faire une application MVC en Spring?</PageTitle>
 
-<ContentPage Titre="Comment faire une application MVC en Spring?">
+<ContentPage Titre="">
     <div class="page-container">
         <div class="tutoriel-container">
-            <div class="video-container">
-                <div class="video-holder">
-                    <iframe width="560" height="315" src="https://www.youtube.com/embed/k6Nmt-l1Bzc?si=cO3Lh-T-ZbknD_SD" 
-                        title="YouTube video player" 
-                        frameborder="0" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-                    </iframe>
-                </div>
-                <div class="info-sup">
-                    <span class="nb-vue">
-                        1023 vues
-                    </span>
-                    <span class="point"></span>
-                    <span class="date"> 23 octobre 2024 </span>
-                </div>
-            </div>
             
-            <div class="description mb-6">
-                <MudText Typo="Typo.body1">
-                    Découvrez comment créer une application MVC en Spring,
-                    étape par étape, pour structurer votre code efficacement.
-                    Comment bien structurer le code pour créer des applications web organisées,
-                    performantes et maintenables.
-                </MudText>
-                <hr />
-                <div class="author-holder">
-                    <MudAvatar Color="Color.Primary">
-                        D
-                    </MudAvatar>
-                    <div class="author-info">
-                        <span class="secondary-info">Auteur</span>
-                        <span class="primary-info">Dini Ahamada</span>
-                    </div>
-                </div>
+            <div>
+                <h1>Spring Boot MVC Tutorial</h1>
+
+                <p>
+                 Welcome to this tutorial on Spring Boot MVC. In this guide, we will cover the basics of setting up a Spring Boot MVC application, including controllers, views, and models.
+                </p>
+
+                <h2>1. Setting Up Your Spring Boot Project</h2>
+                <p>
+                    To start, create a new Spring Boot project using <a href="https://start.spring.io/">Spring Initializr</a>. Select the following dependencies:
+                </p>
+                <ul>
+                    <li>Spring Web</li>
+                    <li>Thymeleaf</li>
+                    <li>Spring Boot DevTools</li>
+                </ul>
+
+                <h3>Project Structure</h3>
+                <p>After generating the project, your directory structure should look like this:</p>
+                <pre><code>
+  src/
+  ├── main/
+  │   ├── java/
+  │   │   └── com.example.demo/
+  │   │       ├── DemoApplication.java
+  │   │       └── controller/
+  │   │           └── HelloController.java
+  │   ├── resources/
+  │       ├── application.properties
+  │       └── templates/
+  │           └── hello.html
+  </code></pre>
+
+                <h2>2. Creating a Controller</h2>
+                <p>
+                    A controller handles incoming HTTP requests and maps them to appropriate business logic. Here's an example:
+                </p>
+                <pre><code class="language-java">
+  package com.example.demo.controller;
+
+  import org.springframework.stereotype.Controller;
+  import org.springframework.ui.Model;
+  import org.springframework.web.bind.annotation.GetMapping;
+
+  @@Controller
+  public class HelloController {
+      @@GetMapping("/hello")
+      public String sayHello(Model model) {
+          model.addAttribute("message", "Welcome to Spring Boot MVC!");
+          return "hello";
+      }
+  }
+  </code></pre>
+
+                <h2>3. Creating a View</h2>
+                <p>
+                    Views are templates rendered by the controller. Place the following HTML in <code>src/main/resources/templates/hello.html</code>:
+                </p>
+                <pre><code class="language-html">
+                @(_htmlMarkup)
+  </code></pre>
+
+                <h2>4. Running the Application</h2>
+                <p>
+                    Run the application by executing the main method in <code>DemoApplication</code>. Navigate to <code>http://localhost:8080/hello</code> to see the output.
+                </p>
+
+                <h2>Conclusion</h2>
+                <p>
+                    You have successfully created a basic Spring Boot MVC application. Expand this further by adding more routes, models, and services to meet your application's requirements.
+                </p>
             </div>
+           
             <TutorielRessources />
         </div>
-        <div class="comments-holder">
-            @for ( var i=0; i<10; i++ )
-            {
-                <div class="commentaire">
-                    <div class="author-holder">
-                        <MudAvatar Color="Color.Primary">
-                            T
-                        </MudAvatar>
-                        <div class="author-info">
-                            <span class="primary-info">Teddy Cabrel Ekeu Mbouatchi</span>
-                            <span class="secondary-info">@@1875595</span>
+        <div class="comments-section">
+            <MudTextField @bind-Value="_comment" Label="Ajouter un commentaire" Variant="Variant.Outlined" />
+            <div class="comments-holder">
+                @for (var i = 0; i < 10; i++)
+                {
+                    <div class="commentaire">
+                        <div class="author-holder">
+                            <MudAvatar Color="Color.Primary">
+                                T
+                            </MudAvatar>
+                            <div class="author-info">
+                                <span class="primary-info">Teddy Cabrel Ekeu Mbouatchi</span>
+                                <span class="secondary-info">@@1875595</span>
+                            </div>
                         </div>
+                        <MudText Typo="Typo.body1">
+                            J’arrive pas à connecter la base de donnée, à l’aide.
+                        </MudText>
                     </div>
-                    <MudText Typo="Typo.body1">
-                        J’arrive pas à connecter la base de donnée, à l’aide.
-                    </MudText>
-                </div>
-            }
+                }
+            </div>
         </div>
+
     </div>
 </ContentPage>
 
 @code {
     [Parameter]
     public int Id { get; set; }
+    private string _comment = "";
 
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await JSRuntime.InvokeVoidAsync("PrismBlazor.highlight");
+        }
+    }
+
+    private string _htmlMarkup = @"
+        <!DOCTYPE html>
+        <html xmlns:th=""http://www.thymeleaf.org"">
+            <head>
+                <title>Hello Page</title>
+            </head>
+            <body>
+                <h1 th:text=""'Message: ' + ${message}""></h1>
+            </body>
+        </html>";
     
 }

@@ -1,105 +1,18 @@
 ﻿@page "/tutoriels/creer"
 @using MudBlazorPortailDTI.Components.Tutoriels
+@using Blazored.TextEditor
 @inject ISnackbar Snackbar
 
 <PageTitle>Créer un tutoriel</PageTitle>
 
-<ContentPage Titre="Titre">
+<ContentPage Titre="Créer votre page de tutoriel">
     <form class="tutoriel-form">
         <MudTextField @bind-Value="PlaceHolderInput" Variant="Variant.Outlined" Label="Titre" />
-        <MudStack Style="width: 100%">
-            <MudFileUpload T="IBrowserFile"
-                           @ref="@_videoFileUpload"
-                           OnFilesChanged="OnVideoInputFileChanged"
-                           Hidden="@false"
-                           InputClass="absolute mud-width-full mud-height-full overflow-hidden z-10"
-                           InputStyle="opacity:0"
-                           tabindex="-1"
-                           AppendMultipleFiles="false"
-                           @ondrop="@ClearDragClass"
-                           @ondragenter="@SetDragClass"
-                           @ondragleave="@ClearDragClass"
-                           @ondragend="@ClearDragClass">
-                <ActivatorContent>
-                    <MudPaper Height="300px"
-                              Outlined="true"
-                              Class="@_dragClass">
-                        <MudIcon Icon="@Lucide.Upload.Markup" Style="font-size: 5rem;"/>
-                        @if (!string.IsNullOrEmpty(_videoFileName))
-                        {
-                            <MudChip T="string"
-                                     Color="Color.Dark"
-                                     Text="@_videoFileName" />
-                        }
-                        else
-                        {
-                            <MudText Typo="Typo.h5">
-                                Télécharger une vidéo
-                            </MudText>
-                        }
-                    </MudPaper>
-                </ActivatorContent>
-            </MudFileUpload>
-            <MudToolBar Gutters="@false"
-                        Class="relative d-flex justify-end gap-4">
-                <MudButton Color="Color.Primary"
-                           OnClick="@OpenFilePickerAsync"
-                           Variant="Variant.Filled">
-                    Open file picker
-                </MudButton>
-                <MudButton Color="Color.Error"
-                           Disabled="@(string.IsNullOrEmpty(_videoFileName))"
-                           OnClick="@ClearVideoFileInputAsync"
-                           Variant="Variant.Filled">
-                    Clear
-                </MudButton>
-            </MudToolBar>
-        </MudStack>
-        <h3>Description</h3>
-        <TextEditor Toolbar="new Toolbar { ShowFullToolbar=true }" EditorContainerId="EditorContainer" @ref="@MyEditor" >
-        </TextEditor>
-        <button type="button" class="btn btn-primary" @onclick="getText">
-            Get Html
-        </button>
+        <RichTextEdit @ref="MyEditor" />
         <div>
             @((MarkupString)markup)
         </div>
         <h3 class="mt-4">Fichiers supplémentaires</h3>
-        <MudFileUpload 
-            T="IReadOnlyList<IBrowserFile>" 
-                AppendMultipleFiles 
-                @ref="_ressourceFileUploads"
-                OnFilesChanged="OnRessourceInputFileChanged"
-                Class="ressource-file-input">
-            <ActivatorContent>
-                <MudButton Variant="Variant.Filled"
-                           Color="Color.Primary"
-                           StartIcon="@Lucide.Upload.Markup">
-                    Ajouter
-                </MudButton>
-            </ActivatorContent>
-            <SelectedTemplate>
-                @if (context != null)
-                {
-                    @foreach (var file in context)
-                    {
-                        <MudChip T="string"
-                                 Color="Color.Dark"
-                                 Text="@file.Name" />
-                    }
-                }
-                else
-                {
-                    <MudText>No Files</MudText>
-                }
-            </SelectedTemplate>
-        </MudFileUpload>
-        <MudButton Color="Color.Error"
-                   Disabled="@(!_ressourceFileNames.Any())"
-                   OnClick="@ClearRessourcesFileInputAsync"
-                   Variant="Variant.Filled" Class="mt-2">
-            Clear
-        </MudButton>
     </form>
 </ContentPage>
 @code {
@@ -112,9 +25,7 @@
     private string _dragClass = DefaultDragClass;
     private string _videoFileName = "";
     private MudFileUpload<IBrowserFile>? _videoFileUpload;
-    private List<string> _ressourceFileNames = new();
-    private MudFileUpload<IReadOnlyList<IBrowserFile>>? _ressourceFileUploads;
-    TextEditor MyEditor;
+    RichTextEdit MyEditor;
     string markup = "<h2>Test</h2>";
 
     private async Task ClearVideoFileInputAsync()
@@ -123,33 +34,6 @@
         await (_videoFileUpload?.ClearAsync() ?? Task.CompletedTask);
         _videoFileName = "";
         ClearDragClass();
-    }
-
-    private async Task ClearRessourcesFileInputAsync()
-    {
-        await (_ressourceFileUploads?.ClearAsync() ?? Task.CompletedTask);
-        _ressourceFileNames.Clear();
-    }
-
-    private async Task getText()
-    {
-        markup = await MyEditor.GetHTML();
-    }
-
-    private Task OpenFilePickerAsync()
-        => _videoFileUpload?.OpenFilePickerAsync() ?? Task.CompletedTask;
-
-    private void OnVideoInputFileChanged(InputFileChangeEventArgs e)
-    {
-        ClearDragClass();
-        var file = e.File;
-        _videoFileName = file.Name;
-    }
-
-    private void OnRessourceInputFileChanged(InputFileChangeEventArgs e)
-    {
-        var files = e.GetMultipleFiles();
-        _ressourceFileNames = files.Select(f => f.Name).ToList();
     }
 
     private void Upload()

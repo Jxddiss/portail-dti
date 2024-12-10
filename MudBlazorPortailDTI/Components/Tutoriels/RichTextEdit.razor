@@ -1,0 +1,79 @@
+﻿@page "/editor"
+@using Blazored.TextEditor
+@inject IJSRuntime JSRuntime
+
+<div class="position-relative">
+    <select @bind="SelectedLanguage" class="position-absolute end-0 top-0">
+        <option value="plaintext">Plaintext</option>
+        <option value="javascript">JavaScript</option>
+        <option value="csharp">C#</option>
+        <option value="html">HTML</option>
+        <option value="css">CSS</option>
+        <option value="python">Python</option>
+        <option value="typescript">TypeScript</option>
+        <option value="sql">SQL</option>
+        <option value="java">Java</option>
+        <option value="php">PHP</option>
+        <option value="bash">Bash</option>
+        <option value="markdown">Markdown</option>
+        <option value="json">JSON</option>
+        <option value="xml">XML</option>
+        <option value="yaml">YAML</option>
+        <option value="kotlin">Kotlin</option>
+    </select>
+    
+    <BlazoredTextEditor @ref="QuillHtml">
+        <ToolbarContent>
+            <select class="ql-header">
+                <option selected=""></option>
+                <option value="1"></option>
+                <option value="2"></option>
+                <option value="3"></option>
+                <option value="4"></option>
+                <option value="5"></option>
+            </select>
+            <span class="ql-formats">
+                <button class="ql-bold"></button>
+                <button class="ql-italic"></button>
+                <button class="ql-underline"></button>
+                <button class="ql-strike"></button>
+            </span>
+            <span class="ql-formats">
+                <select class="ql-color"></select>
+                <select class="ql-background"></select>
+            </span>
+            <span class="ql-formats">
+                <button class="ql-list" value="ordered"></button>
+                <button class="ql-list" value="bullet"></button>
+            </span>
+            <span class="ql-formats">
+                <button class="ql-link"></button>
+            </span>
+            <span>
+                <MudIconButton OnClick="InsertCodeBlock" Icon="@Lucide.Code.Markup" />
+            </span>
+        </ToolbarContent>
+    </BlazoredTextEditor>
+    <br />
+    <button type="button" class="btn btn-primary" @onclick="GetHTML">Get HTML</button>
+    <div>
+        @((MarkupString)QuillHTMLContent)
+    </div>
+</div>
+
+@code {
+    private BlazoredTextEditor QuillHtml;
+    private string QuillHTMLContent;
+    private string SelectedLanguage = "csharp";
+
+    private async Task InsertCodeBlock()
+    {
+        await JSRuntime.InvokeVoidAsync("QuillFunctions.insertCodeBlock", "#QuillEditor", SelectedLanguage );
+    }
+
+    public async Task GetHTML()
+    {
+        QuillHTMLContent = await this.QuillHtml.GetHTML();
+        StateHasChanged();
+    }
+}
