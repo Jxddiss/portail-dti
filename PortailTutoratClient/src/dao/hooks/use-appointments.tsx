@@ -10,6 +10,7 @@ const queryKeys = {
   appointment: 'appointment',
   appointments: 'appointments',
   files: 'files',
+  activeAppointment: 'activeAppointment',
 };
 
 export const useGetAppointmentById = (id: string) => {
@@ -22,13 +23,31 @@ export const useGetAppointmentById = (id: string) => {
   });
 };
 
+export const useGetActiveAppointment = () => {
+  const { appointmentService } = useData();
+
+  return useQuery({
+    queryKey: [queryKeys.activeAppointment],
+    queryFn: () =>
+      appointmentService.getActiveAppointment().then((res) => res.data),
+    refetchInterval: 60000,
+    refetchOnWindowFocus: true,
+  });
+};
+
 export const useGetAppointments = (
   filterParams: TAppointmentFilterParams = {}
 ) => {
   const { appointmentService } = useData();
 
   return useQuery({
-    queryKey: [queryKeys.appointments, filterParams],
+    queryKey: [
+      queryKeys.appointments,
+      filterParams.status && filterParams.status,
+      filterParams.asTutor && filterParams.asTutor,
+      filterParams.startDate && filterParams.startDate.toString(),
+      filterParams.endDate && filterParams.endDate.toString(),
+    ],
     queryFn: () =>
       appointmentService.getAppointments(filterParams).then((res) => res.data),
     initialData: [],
@@ -60,7 +79,7 @@ export const usePatchAppointment = () => {
       appointmentService
         .patchAppointment(params.id, params.patchParams)
         .then((res) => res.data),
-    onSuccess: (id) => {
+    onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: [queryKeys.appointments],
       });

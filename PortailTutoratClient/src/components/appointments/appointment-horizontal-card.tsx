@@ -3,6 +3,7 @@ import { Avatar, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
 import {
   useAppointmentDatetimeFormatting,
+  useAppointmentPermissions,
   useAppointmentUser,
 } from '@/hooks/use-appointments';
 import { cn } from '@/lib/utils';
@@ -25,10 +26,18 @@ const AppointmentHorizontalCard: FC<Props> = ({
     duration
   );
 
+  const { canJoinAppointment } = useAppointmentPermissions({
+    datetime: datetime,
+    duration: duration,
+    ...props,
+  });
+
   return (
     <div
       className={cn(
         '@container rounded-lg flex overflow-hidden border shadow',
+        canJoinAppointment &&
+          ' border-chart-2 shadow-chart-2/20 shadow-lg transition-all',
         className
       )}
       {...props}

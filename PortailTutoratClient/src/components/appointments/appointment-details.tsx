@@ -20,6 +20,7 @@ import {
 } from '@/dao/hooks/use-appointments';
 import { useTranslation } from 'react-i18next';
 import { FileUploadForm } from '../forms/file-upload-form';
+import { AppointmentActionBar } from './appointment-action-bar';
 
 type Props = TAppointment;
 
@@ -101,27 +102,9 @@ const AppointmentDetails: FC<Props> = ({
           </div>
         </div>
         <div className="space-x-2">
-          {status == AppointmentStatus.Accepted && (
-            <Button
-              disabled={
-                new Date().getTime() < new Date(datetime).getTime() ||
-                new Date().getTime() >
-                  addMinutes(new Date(datetime), duration).getTime()
-              }
-            >
-              {t('appointment.joinBtn')}
-            </Button>
-          )}
-          {canCancelAppointment() && (
-            <ConfirmDialog onConfirm={handleCancelAppointment}>
-              <Button
-                variant={'destructive'}
-                disabled={new Date().getTime() > new Date(datetime).getTime()}
-              >
-                {t('appointment.cancel')}
-              </Button>
-            </ConfirmDialog>
-          )}
+          <AppointmentActionBar
+            {...{ id, datetime, duration, tutor, tutored, subject, status }}
+          />
         </div>
       </div>
 

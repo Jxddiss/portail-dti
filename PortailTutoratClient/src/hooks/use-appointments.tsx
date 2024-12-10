@@ -30,31 +30,76 @@ const useAppointmentDatetimeFormatting = (datetime: Date, duration: number) => {
   return { startTime, endTime, timeRange, date };
 };
 
-const useAppointmentActions = (
-  appointment: Pick<
-    TAppointment,
-    'datetime' | 'duration' | 'tutor' | 'tutored' | 'status'
-  >
-) => {
-  const { asTutor } = useAppointmentUser(appointment);
+const useAppointmentPermissions = ({
+  datetime,
+  duration,
+  tutor,
+  tutored,
+  status,
+}: Pick<
+  TAppointment,
+  'datetime' | 'duration' | 'tutor' | 'tutored' | 'status'
+>) => {
+  const { asTutor } = useAppointmentUser({ tutor, tutored });
 
-  const isBeforeAppointmentTime = (minusMinutes: number = 0) => {
-    return isBefore(subMinutes(new Date(), minusMinutes), appointment.datetime);
+  const currentDate = new Date();
+
+  const isBeforeAppointmentStartTime = (minusMinutes: number = 0) => {
+    return isBefore(currentDate, subMinutes(datetime, minusMinutes));
   };
 
-  const isAfterNow = (plusMinutes: number = 0) => {
-    isAfter(appointment.datetime, addMinutes(new Date(), plusMinutes));
+  const isBeforeAppointmentEndTime = (minusMinutes: number = 0) => {
+    return isBefore(
+      currentDate,
+      subMinutes(addMinutes(datetime, duration), minusMinutes)
+    );
+  };
+
+  const isAfterAppointmentStartTime = (plusMinutes: number = 0) => {
+    return isAfter(currentDate, addMinutes(datetime, plusMinutes));
+  };
+
+  const isAfterAppointmentEndTime = (plusMinutes: number = 0) => {
+    return isAfter(
+      currentDate,
+      addMinutes(addMinutes(datetime, duration), plusMinutes)
+    );
   };
 
   const canCancelAppointment =
-    appointment.status != AppointmentStatus.Refused &&
-    isBeforeAppointmentTime();
+    ((status == AppointmentStatus.Pending && !asTutor) ||
+      status == AppointmentStatus.Accepted) &&
+    isBeforeAppointmentStartTime();
 
-  return { canCancelAppointment };
+  const canRefuseAppointment =
+    status == AppointmentStatus.Pending &&
+    isBeforeAppointmentStartTime() &&
+    asTutor;
+
+  const canAcceptAppointment =
+    status == AppointmentStatus.Pending &&
+    isBeforeAppointmentStartTime() &&
+    asTutor;
+
+  const canJoinAppointment =
+    status == AppointmentStatus.Accepted &&
+    isAfterAppointmentStartTime() &&
+    isBeforeAppointmentEndTime();
+
+  const canAccessConversation =
+    status == AppointmentStatus.Accepted && isAfterAppointmentStartTime();
+
+  return {
+    canCancelAppointment,
+    canAcceptAppointment,
+    canRefuseAppointment,
+    canJoinAppointment,
+    canAccessConversation,
+  };
 };
 
 export {
   useAppointmentUser,
   useAppointmentDatetimeFormatting,
-  useAppointmentActions,
+  useAppointmentPermissions,
 };

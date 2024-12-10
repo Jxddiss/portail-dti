@@ -8,15 +8,13 @@ import { useLocale } from '@/hooks/use-locale';
 import { addMinutes, format } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 import { Info } from 'lucide-react';
-import { AppointmentStatus } from '@/enums/appointments';
 import { NavigateButton } from '../button/navigate-button';
 import { absoluteRoutes } from '../router/routes.data';
-import { usePatchAppointment } from '@/dao/hooks/use-appointments';
-import { ConfirmDialog } from '../dialog/confirm-dialog';
 import {
-  useAppointmentActions,
+  useAppointmentPermissions,
   useAppointmentUser,
 } from '@/hooks/use-appointments';
+import { AppointmentActionBar } from './appointment-action-bar';
 
 type Props = TAppointment & {
   className?: string;
@@ -37,28 +35,16 @@ const AppointmentPreview: FC<Props> = ({
   const { t } = useTranslation();
 
   const { user, asTutor } = useAppointmentUser({ tutor, tutored });
-
-  const { canCancelAppointment } = useAppointmentActions({
-    datetime,
-    duration,
-    tutor,
-    tutored,
-    status,
+  const { canJoinAppointment } = useAppointmentPermissions({
+    ...{ datetime, duration, tutor, tutored, status },
   });
-
-  const patchAppointment = usePatchAppointment();
-
-  const handleCancelAppointment = () => {
-    patchAppointment.mutate({
-      id: id!,
-      patchParams: { status: AppointmentStatus.Refused },
-    });
-  };
 
   return (
     <div
       className={cn(
         'border rounded-lg max-w-96 w-full p-4 space-y-4',
+        canJoinAppointment &&
+          ' border-chart-2 shadow-chart-2/20 shadow-lg transition-all',
         className
       )}
       {...props}
@@ -97,6 +83,7 @@ const AppointmentPreview: FC<Props> = ({
       <Separator />
       <div className="flex gap-2 justify-between">
         <NavigateButton
+          size={'sm'}
           to={`${
             asTutor
               ? absoluteRoutes.tutorAppointments
@@ -106,12 +93,9 @@ const AppointmentPreview: FC<Props> = ({
           <Info />
           {t('appointment.details')}
         </NavigateButton>
-        {canCancelAppointment && (
-          <ConfirmDialog
-            onConfirm={handleCancelAppointment}
-            description={t('appointment.delete.confirmDescription')}
-          />
-        )}
+        <AppointmentActionBar
+          {...{ id, datetime, duration, tutor, tutored, subject, status }}
+        />
       </div>
     </div>
   );

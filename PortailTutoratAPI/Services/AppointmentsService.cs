@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Amazon.Runtime.Internal.Util;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using OpenIddict.Abstractions;
 using PortailTutoratAPI.Controllers;
@@ -67,18 +68,36 @@ namespace PortailTutoratAPI.Services
             return appointmentDTO;
         }
 
+        public async Task<AppointmentDTO?> GetActive()
+        {
+            var now = DateTimeOffset.Now;
+            Console.WriteLine($"--------------------------------------------------------- {now}");
+            var appointment = await _context.Appointments.Where(a => a.Datetime <= now && a.Datetime.AddMinutes(a.Duration) >= now)
+                .Where(a => a.Tutor.Id == _currentUserService.UserId || a.Tutored.Id == _currentUserService.UserId)
+                .Where(a => a.Status == AppointmentStatus.Accepted)
+                .Include(a => a.Tutor)
+                .Include(a => a.Tutored)
+                .Include(a => a.Files)
+                .FirstOrDefaultAsync();
+
+            if (appointment == null) return null;
+
+            var appointmentDTO = await ConvertToDTO(appointment);
+            return appointmentDTO;
+        }
+
         public async Task<List<AppointmentDTO>> GetAppointments(AppointmentFilterParams filterParams)
         {
             var query = _context.Appointments.AsQueryable();
 
             if (filterParams.StartDate.HasValue)
             {
-                query = query.Where(a => a.Datetime >= filterParams.StartDate);
+                query = query.Where(a => a.Datetime >= filterParams.StartDate.Value);
             }
 
             if (filterParams.EndDate.HasValue)
             {
-                query = query.Where(a => a.Datetime <= filterParams.EndDate);
+                query = query.Where(a => a.Datetime <= filterParams.EndDate.Value);
             }
 
             if (filterParams.Status.HasValue)

@@ -3,7 +3,7 @@ import { Calendar } from '../../ui/calendar';
 import { Widget } from '../widget';
 import { Typography } from '../../typography/typography';
 import { useTranslation } from 'react-i18next';
-import { Plus } from 'lucide-react';
+import { CalendarIcon, Plus } from 'lucide-react';
 import { List } from '../../list/list';
 import { cn } from '@/lib/utils';
 import { endOfDay, startOfDay } from 'date-fns';
@@ -11,7 +11,7 @@ import { Link } from 'react-router-dom';
 import { absoluteRoutes } from '@/components/router/routes.data';
 import { useGetAppointments } from '@/dao/hooks/use-appointments';
 import { AppointmentStatus } from '@/enums/appointments';
-import { AppointmentNoContent } from '@/components/appointments/appointment-no-content';
+import { ContentPlaceholder } from '@/components/placeholder/content-placeholder';
 import { NavigateButton } from '@/components/button/navigate-button';
 import { AppointmentHorizontalCard } from '../../appointments/appointment-horizontal-card';
 
@@ -101,8 +101,10 @@ const AppointmentsWidget: FC<Props> = ({
             ))}
           </List>
         ) : (
-          <AppointmentNoContent
+          <ContentPlaceholder
             className={cn(!showVertical && '@2xl:h-0 @2xl:min-h-full')}
+            label={t('appointments.noContent')}
+            icon={CalendarIcon}
           />
         )}
       </div>

@@ -46,6 +46,7 @@ export default {
   },
   requestsWidget: {
     title: 'Requests ({{count}})',
+    noContent: 'No requests at the moment',
   },
   statsWidget: {
     title: 'Stats',
@@ -121,6 +122,10 @@ export default {
     statusLabel: 'Appointments status',
     noContent: 'No appointments currently available',
   },
+  appointmentBanner: {
+    startingSoon: 'Your appointment with {{fullname}} has started',
+    joinBtn: 'Join',
+  },
   confirmDialog: {
     title: 'Are you sure?',
     description: 'This action cannot be undone. Do you still want to continue?',
@@ -163,6 +168,7 @@ export default {
       'Your meeting has been successfully registered, awaiting tutor confirmation',
   },
   fileUploadForm: {
+    noFileYet: 'No files added yet',
     noFileSelected: 'No files selected',
     maxFileAllowed: 'Maximum 5 files allowed',
     invalidType: 'Invalid file type',
@@ -174,4 +180,5 @@ export default {
     uploadingBtn: 'Uploading...',
     submitBtn: 'Add file',
   },
+  noContentLabel: 'No content available',
 };
