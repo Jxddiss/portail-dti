@@ -11,10 +11,11 @@ type Props = {
 };
 
 const ConversationProfileHeader: FC<Props> = ({ user }) => {
-  const { call } = useSocket();
+  const { call, setIsCalling } = useSocket();
 
   const handleBtnClick = async () => {
     await call();
+    setIsCalling(true);
   };
 
   return (

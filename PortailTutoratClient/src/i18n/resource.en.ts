@@ -115,6 +115,7 @@ export default {
     notes: 'Notes',
     detailsTab: 'Details',
     chatTab: 'Chat',
+    videoCallConfirmation: 'Join video call?',
   },
   appointments: {
     dateSelectLabel: 'Starting from',

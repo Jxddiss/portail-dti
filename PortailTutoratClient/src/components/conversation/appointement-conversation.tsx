@@ -5,15 +5,23 @@ import { List } from '@/components/list/list';
 import { useAppointmentUser } from '@/hooks/use-appointments';
 import { useSocket } from '@/providers/socket-provider';
 import { TAppointment } from '@/types/appointments.types';
-import { FC, useEffect, useRef } from 'react';
+import { FC, useEffect, useRef, useState } from 'react';
 import VideoChat from './video-chat';
-import { ConfirmDialog } from '../dialog/confirm-dialog';
+import AcceptCallDialog from './accept-call';
 
 type Props = TAppointment;
 
 const AppointementConversation: FC<Props> = ({ id, ...props }) => {
-  const { messages, setCurrentAppointmentId, offerCall, callReceived } =
-    useSocket();
+  const {
+    messages,
+    setCurrentAppointmentId,
+    offerCall,
+    callReceived,
+    setCallReceived,
+    isCalling,
+    callEnded,
+  } = useSocket();
+  const [callAccepted, setCallAccepted] = useState(false);
 
   const bottomRef = useRef<HTMLDivElement>(null);
 
@@ -31,8 +39,8 @@ const AppointementConversation: FC<Props> = ({ id, ...props }) => {
   return (
     <>
       <div className="flex w-full h-full gap-2 relative">
-        <VideoChat />
-        <div className="min-h-full h-0 flex-col flex gap-2">
+        {(callAccepted || isCalling) && !callEnded && <VideoChat />}
+        <div className="min-h-full h-0 flex-col grow flex gap-2 transition-all">
           <ConversationProfileHeader user={user} />
           <List className="m-0 p-0">
             <MessageList messages={messages} />
@@ -41,7 +49,18 @@ const AppointementConversation: FC<Props> = ({ id, ...props }) => {
           <MessageInput />
         </div>
       </div>
-      {callReceived && <ConfirmDialog onConfirm={offerCall} />}
+      {callReceived && (
+        <AcceptCallDialog
+          onAccept={() => {
+            offerCall();
+            setCallAccepted(true);
+            setCallReceived(false);
+          }}
+          onDecline={() => {
+            setCallReceived(false);
+          }}
+        />
+      )}
     </>
   );
 };

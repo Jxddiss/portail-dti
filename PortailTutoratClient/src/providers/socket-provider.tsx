@@ -43,6 +43,12 @@ const config: RTCConfiguration = {
   bundlePolicy: 'max-compat',
 };
 
+const videoConfig = { video: true, audio: true };
+const screenConfig: DisplayMediaStreamOptions = {
+  video: true,
+  audio: true,
+};
+
 type Props = PropsWithChildren;
 
 type TSocketContext = {
@@ -51,30 +57,44 @@ type TSocketContext = {
   stream?: MediaStream;
   remoteStream?: MediaStream;
   callReceived: boolean;
+  isCalling: boolean;
+  callEnded: boolean;
+  setCallEnded: (callEnded: boolean) => void;
+  setIsCalling: (isCalling: boolean) => void;
   startConnection: () => void;
   sendMessage: (message: string) => void;
   sendTypingStatus: (isTyping: boolean) => void;
   offerCall: () => void;
-  disconnectCall: () => void;
+  hangUp: () => void;
   setCallReceived: (callReceived: boolean) => void;
   setCurrentAppointmentId: (appointmentId: string) => void;
   getUserMedia: () => void;
   call: () => void;
+  toggleMic: () => void;
+  toggleVideo: () => void;
+  toggleDisplay: () => void;
 };
 
 const initialState: TSocketContext = {
   messages: [],
   isTyping: false,
   callReceived: false,
+  isCalling: false,
+  callEnded: false,
+  setCallEnded: () => {},
+  setIsCalling: () => {},
   startConnection: () => {},
   sendMessage: () => {},
   sendTypingStatus: () => {},
   offerCall: () => {},
-  disconnectCall: () => {},
+  hangUp: () => {},
   setCallReceived: () => {},
   setCurrentAppointmentId: () => {},
   getUserMedia: () => {},
   call: () => {},
+  toggleMic: () => {},
+  toggleVideo: () => {},
+  toggleDisplay: () => {},
 };
 
 const SocketContext = createContext<TSocketContext>(initialState);
@@ -82,6 +102,7 @@ const SocketProvider: FC<Props> = ({ children }) => {
   const [connection, setConnection] = useState<HubConnection | null>(null);
   const [messages, setMessages] = useState<TMessage[]>([]);
   const [isTyping, setIsTyping] = useState<boolean>(false);
+  const [isCalling, setIsCalling] = useState<boolean>(false);
   const [stream, setStream] = useState<MediaStream | undefined>();
   const [remoteStream, setRemoteStream] = useState<MediaStream | undefined>();
   const [callReceived, setCallReceived] = useState<boolean>(false);
@@ -91,7 +112,9 @@ const SocketProvider: FC<Props> = ({ children }) => {
   const currentAppointmentIdRef = useRef<string | null>(null);
   const [peerConnection, setPeerConnection] =
     useState<RTCPeerConnection | null>(null);
+  const [callEnded, setCallEnded] = useState<boolean>(false);
   const peerConnectionRef = useRef<RTCPeerConnection | null>(null);
+  const camOpenRef = useRef<boolean>(false);
 
   useEffect(() => {
     console.log('creating connection');
@@ -200,10 +223,8 @@ const SocketProvider: FC<Props> = ({ children }) => {
     );
     connection?.on(ChatEvents.DisconnectCall, (appointementId: string) => {
       if (appointementId !== currentAppointmentIdRef.current) return;
-      peerConnection?.close();
-      setPeerConnection(null);
-      stream?.getTracks().forEach((track) => track.stop());
-      setStream(undefined);
+      disconnectCall();
+      setCallEnded(true);
     });
   }, [connection]);
 
@@ -235,9 +256,12 @@ const SocketProvider: FC<Props> = ({ children }) => {
     setMessages([]);
     setIsTyping(false);
     setCallReceived(false);
+    setIsCalling(false);
+    setCallEnded(false);
+    setStream(undefined);
+    setRemoteStream(undefined);
 
-    peerConnection?.close();
-    setPeerConnection(null);
+    disconnectCall();
 
     if (currentAppointmentId) {
       console.log(
@@ -255,6 +279,7 @@ const SocketProvider: FC<Props> = ({ children }) => {
   };
 
   const offerCall = async () => {
+    setCallEnded(false);
     const newPeerConnection = new RTCPeerConnection(config);
     const newStream = await getUserMedia();
     newStream?.getTracks().forEach((track) => {
@@ -348,6 +373,7 @@ const SocketProvider: FC<Props> = ({ children }) => {
   };
 
   const call = async () => {
+    setCallEnded(false);
     const newPeerConnection = new RTCPeerConnection(config);
     const newStream = await getUserMedia();
     newStream?.getTracks().forEach((track) => {
@@ -358,24 +384,79 @@ const SocketProvider: FC<Props> = ({ children }) => {
     connection?.send(ChatServerEvents.Call, currentAppointmentIdRef.current);
     setPeerConnection(newPeerConnection);
     setStream(newStream);
+    setIsCalling(true);
   };
 
-  const disconnectCall = () => {
+  const hangUp = () => {
+    disconnectCall();
+    setCallEnded(true);
     connection?.send(
       ChatServerEvents.Disconnect,
       currentAppointmentIdRef.current
     );
   };
 
+  const disconnectCall = () => {
+    peerConnectionRef.current?.getSenders().forEach((sender) => {
+      sender.track?.stop();
+    });
+    peerConnectionRef.current?.close();
+    peerConnectionRef.current = null;
+    stream?.getTracks().forEach((track) => {
+      track.stop();
+    });
+    remoteStream?.getTracks().forEach((track) => {
+      track.stop();
+    });
+    setPeerConnection(null);
+    setStream(undefined);
+    setRemoteStream(undefined);
+  };
+
   const getUserMedia = async () => {
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: true,
-        audio: false,
-      });
+      const stream = await navigator.mediaDevices.getUserMedia(videoConfig);
+      camOpenRef.current = true;
       return stream;
     } catch (error) {
       console.error('Error accessing media devices.', error);
+    }
+  };
+
+  const toggleMic = () => {
+    stream?.getAudioTracks().forEach((track) => {
+      track.enabled = !track.enabled;
+    });
+    setStream(stream);
+  };
+
+  const toggleVideo = () => {
+    stream?.getVideoTracks().forEach((track) => {
+      track.enabled = !track.enabled;
+    });
+    setStream(stream);
+  };
+
+  const toggleDisplay = async () => {
+    stream?.getVideoTracks()[0].stop();
+    if (camOpenRef.current) {
+      const stream = await navigator.mediaDevices.getDisplayMedia(screenConfig);
+      peerConnectionRef.current?.getSenders().forEach((sender) => {
+        if (sender.track?.kind === 'video') {
+          sender.replaceTrack(stream.getVideoTracks()[0]);
+        }
+      });
+      setStream(stream);
+      camOpenRef.current = false;
+    } else {
+      const stream = await navigator.mediaDevices.getUserMedia(videoConfig);
+      peerConnectionRef.current?.getSenders().forEach((sender) => {
+        if (sender.track?.kind === 'video') {
+          sender.replaceTrack(stream.getVideoTracks()[0]);
+        }
+      });
+      setStream(stream);
+      camOpenRef.current = true;
     }
   };
 
@@ -385,17 +466,24 @@ const SocketProvider: FC<Props> = ({ children }) => {
         messages,
         isTyping,
         callReceived,
+        isCalling,
+        callEnded,
         stream,
         remoteStream,
+        setCallEnded,
+        setIsCalling,
         startConnection,
         sendMessage,
         sendTypingStatus,
         offerCall,
-        disconnectCall,
+        hangUp,
         setCallReceived,
         setCurrentAppointmentId,
         getUserMedia,
         call,
+        toggleMic,
+        toggleVideo,
+        toggleDisplay,
       }}
     >
       {children}
