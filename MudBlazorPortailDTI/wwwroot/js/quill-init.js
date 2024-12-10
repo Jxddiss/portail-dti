@@ -3,142 +3,249 @@
         createQuill: function (
             quillElement, toolBar, readOnly,
             placeholder, theme, formats, debugLevel) {
-
-            Quill.register('modules/blotFormatter', QuillBlotFormatter.default);
-
-            var BlockEmbed = Quill.import('blots/block/embed');
-            class CustomCode extends BlockEmbed {
-                static create(value) {
-                    if (!value || !value.lang || !value.content) {
-                        throw new Error("Invalid code block content or language.");
-                    }
-
-                    let { lang, content } = value;
-                    let node = super.create(value);
-
-                    node.setAttribute('class', `line-numbers code-custom`);
-
-                    const code = document.createElement('code');
-                    code.setAttribute('class', `language-${lang}`);
-                    code.textContent = content;
-
-                    node.appendChild(code);
-                    node.setAttribute('data-start', '1');
-
-                    return node;
-                }
-
-                static value(node) {
-                    if (node.tagName === 'PRE' && !node.classList.contains('code-custom')) {
-                        return null; 
-                    }
-
-                    const code = node.firstChild;
-                    return {
-                        lang: code.getAttribute('class').replace('language-', ''),
-                        content: code.innerText
-                    };
-                }
+            if (window.QuillBlotFormatter && QuillBlotFormatter.default) {
+                Quill.register('modules/blotFormatter', QuillBlotFormatter.default);
             }
-            CustomCode.blotName = 'code-custom';
-            CustomCode.tagName = 'pre';
 
-            Quill.register('blots/code-custom', CustomCode);
+            var options = {
+                debug: debugLevel || 'info',
+                modules: {
+                    toolbar: toolBar,
+                    syntax: text => hljs.highlightAuto(text).value
+                },
+                placeholder: placeholder || '',
+                readOnly: readOnly || false,
+                theme: theme || 'snow'
+            };
 
-                var options = {
-                    debug: debugLevel,
-                    modules: {
-                        toolbar: toolBar,
-                        blotFormatter: {},
-                    },
-                    placeholder: placeholder,
-                    readOnly: readOnly,
-                    theme: theme
-                };
+            const quillInstance = new Quill(quillElement, options);
 
-                if (formats) {
-                    options.formats = formats;
-                }
+            quillElement.quilleditor = quillInstance;
 
-             new Quill(quillElement, options);
+            return true;
         },
+
         getQuillContent: function (quillElement) {
-            return JSON.stringify(quillElement.__quill.getContents());
-        },
-        getQuillText: function (quillElement) {
-            return quillElement.__quill.getText();
-        },
-        getQuillHTML: function (quillElement) {
-            return quillElement.__quill.root.innerHTML;
-        },
-        loadQuillContent: function (quillElement, quillContent) {
-            content = JSON.parse(quillContent);
-            return quillElement.__quill.setContents(content, 'api');
-        },
-        loadQuillHTMLContent: function (quillElement, quillHTMLContent) {
-            return quillElement.__quill.root.innerHTML = quillHTMLContent;
-        },
-        enableQuillEditor: function (quillElement, mode) {
-            quillElement.__quill.enable(mode);
-        },
-        insertQuillImage: function (quillElement, imageURL) {
-            var Delta = Quill.import('delta');
-            editorIndex = 0;
+            const editor = quillElement.quilleditor ||
+                (quillElement.__quill) ||
+                Quill.find(quillElement);
 
-            if (quillElement.__quill.getSelection() !== null) {
-                editorIndex = quillElement.__quill.getSelection().index;
+            if (!editor) {
+                console.error('No Quill editor found');
+                return null;
             }
 
-            return quillElement.__quill.updateContents(
+            try {
+                return JSON.stringify(editor.getContents());
+            } catch (error) {
+                console.error('Error getting Quill content:', error);
+                return null;
+            }
+        },
+
+        getQuillText: function (quillElement) {
+            const editor = quillElement.quilleditor ||
+                (quillElement.__quill) ||
+                Quill.find(quillElement);
+
+            if (!editor) {
+                console.error('No Quill editor found');
+                return '';
+            }
+
+            try {
+                return editor.getText();
+            } catch (error) {
+                console.error('Error getting Quill text:', error);
+                return '';
+            }
+        },
+
+        getQuillHTML: function (quillElement) {
+            const editor = quillElement.quilleditor ||
+                (quillElement.__quill) ||
+                Quill.find(quillElement);
+
+            if (!editor) {
+                console.error('No Quill editor found');
+                return '';
+            }
+
+            try {
+                let html = editor.root?.innerHTML ||
+                    editor.container?.innerHTML ||
+                    quillElement.querySelector('.ql-editor')?.innerHTML || '';
+
+                return window.QuillFunctions.convertCodeDivsToPreCode(html);
+            } catch (error) {
+                console.error('Error getting Quill HTML:', error);
+                return '';
+            }
+        },
+
+        loadQuillContent: function (quillElement, quillContent) {
+            const editor = quillElement.quilleditor ||
+                (quillElement.__quill) ||
+                Quill.find(quillElement);
+
+            if (!editor) {
+                console.error('No Quill editor found');
+                return;
+            }
+
+            try {
+                const content = JSON.parse(quillContent);
+                return editor.setContents(content, 'api');
+            } catch (error) {
+                console.error('Error loading Quill content:', error);
+            }
+        },
+
+        loadQuillHTMLContent: function (quillElement, quillHTMLContent) {
+            const editor = quillElement.quilleditor ||
+                (quillElement.__quill) ||
+                Quill.find(quillElement);
+
+            if (!editor) {
+                console.error('No Quill editor found');
+                return;
+            }
+
+            try {
+                const formattedHTML = window.QuillFunctions.convertPreCodeToCodeDiv(quillHTMLContent);
+
+                if (editor.root) {
+                    editor.root.innerHTML = formattedHTML;
+                } else if (editor.container) {
+                    editor.container.innerHTML = formattedHTML;
+                } else {
+                    const editorEl = quillElement.querySelector('.ql-editor');
+                    if (editorEl) {
+                        editorEl.innerHTML = formattedHTML;
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading Quill HTML content:', error);
+            }
+        },
+
+        enableQuillEditor: function (quillElement, mode) {
+            const editor = quillElement.quilleditor ||
+                (quillElement.__quill) ||
+                Quill.find(quillElement);
+
+            if (!editor) {
+                console.error('No Quill editor found');
+                return;
+            }
+
+            editor.enable(mode);
+        },
+
+        insertQuillImage: function (quillElement, imageURL) {
+            const editor = quillElement.quilleditor ||
+                (quillElement.__quill) ||
+                Quill.find(quillElement);
+
+            if (!editor) {
+                console.error('No Quill editor found');
+                return;
+            }
+
+            const Delta = Quill.import('delta');
+            let editorIndex = 0;
+            const selection = editor.getSelection();
+            if (selection) {
+                editorIndex = selection.index;
+            }
+
+            return editor.updateContents(
                 new Delta()
                     .retain(editorIndex)
-                    .insert({ image: imageURL },
-                        { alt: imageURL }));
+                    .insert({ image: imageURL }, { alt: imageURL })
+            );
         },
-        insertQuillText: function (quillElement, text) {
-            editorIndex = 0;
-            selectionLength = 0;
 
-            if (quillElement.__quill.getSelection() !== null) {
-                selection = quillElement.__quill.getSelection();
+        insertQuillText: function (quillElement, text) {
+            const editor = quillElement.quilleditor ||
+                (quillElement.__quill) ||
+                Quill.find(quillElement);
+
+            if (!editor) {
+                console.error('No Quill editor found');
+                return;
+            }
+
+            let editorIndex = 0;
+            let selectionLength = 0;
+            const selection = editor.getSelection();
+            if (selection) {
                 editorIndex = selection.index;
                 selectionLength = selection.length;
             }
 
-            return quillElement.__quill.deleteText(editorIndex, selectionLength)
-                .concat(quillElement.__quill.insertText(editorIndex, text));
+            return editor.deleteText(editorIndex, selectionLength)
+                .concat(editor.insertText(editorIndex, text));
         },
-        insertCodeBlock: function (selector, language) {
-            var quillElement = document.querySelector(selector);
-            if (quillElement) {
-                const quill = quillElement.__quill;
-                const range = quill.getSelection();
-                let codeBlockContent = '';
 
-                if (range && range.length > 0) {
-                    codeBlockContent = quill.getText(range.index, range.length);
-                }
+        convertCodeDivsToPreCode: function (html) {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
 
-                if (!codeBlockContent || codeBlockContent.trim() === "") {
-                    return;
-                }
+            const codeContainers = doc.querySelectorAll('div.ql-code-block-container');
 
-                const codeBlock = {
-                    lang: language,
-                    content: codeBlockContent
-                };
+            codeContainers.forEach(container => {
+                const language = container.querySelector('.ql-code-block')?.getAttribute('data-language') || 'plaintext';
 
-                if (range && range.length > 0) {
-                    quill.deleteText(range.index, range.length);
-                }
+                const pre = document.createElement('pre');
+                const code = document.createElement('code');
+                code.className = 'language-' + language;
 
-                if (range) {
-                    quill.insertEmbed(range.index, 'code-custom', codeBlock);
-                } else {
-                    quill.insertEmbed(quill.getLength(), 'code-custom', codeBlock);
-                }
-            }
-            Prism.highlightAll();
-        }
+                pre.style.whiteSpace = 'pre';
+
+                container.querySelectorAll('.ql-code-block').forEach(block => {
+                    const line = block.textContent;
+
+                    const textNode = document.createTextNode(line + '\n');
+                    code.appendChild(textNode);
+                });
+
+                pre.appendChild(code);
+
+                container.replaceWith(pre);
+            });
+
+            return doc.body.innerHTML;
+        },
+
+        convertPreCodeToCodeDiv: function (html) {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+
+            const preCodeBlocks = doc.querySelectorAll('pre code');
+
+            preCodeBlocks.forEach(preCode => {
+                const div = document.createElement('div');
+                div.className = 'ql-code-block-container';
+
+                const select = document.createElement('select');
+                select.className = 'ql-ui';
+                const language = preCode.className.replace('language-', '');
+                select.innerHTML = `<option value="${language}" selected>${language}</option>`;
+                div.appendChild(select);
+
+                const lines = preCode.textContent.split('\n');
+                lines.forEach(line => {
+                    const block = document.createElement('div');
+                    block.className = 'ql-code-block';
+                    block.textContent = line.trim();  
+                    div.appendChild(block);
+                });
+
+                preCode.replaceWith(div);
+            });
+
+            return doc.body.innerHTML;
+        },
     };
 })();

@@ -4,8 +4,7 @@
 
 <PageTitle>Comment faire une application MVC en Spring?</PageTitle>
 
-<ContentPage Titre="">
-    <div class="page-container">
+    <div class="page-container overflow-hidden p-5">
         <div class="tutoriel-container">
             
             <div>
@@ -62,6 +61,7 @@
   }
   </code></pre>
 
+
                 <h2>3. Creating a View</h2>
                 <p>
                     Views are templates rendered by the controller. Place the following HTML in <code>src/main/resources/templates/hello.html</code>:
@@ -83,8 +83,7 @@
            
             <TutorielRessources />
         </div>
-        <div class="comments-section">
-            <MudTextField @bind-Value="_comment" Label="Ajouter un commentaire" Variant="Variant.Outlined" />
+        <div class="comments-section position-relative">
             <div class="comments-holder">
                 @for (var i = 0; i < 10; i++)
                 {
@@ -104,10 +103,15 @@
                     </div>
                 }
             </div>
+        <div class="position-absolute bottom-0 start-0 end-0 bg-white p-1">
+            <MudTextField @bind-Value="_comment"
+            Label="Ajouter un commentaire" 
+            Variant="Variant.Outlined" />
         </div>
-
+        </div>
+        
     </div>
-</ContentPage>
+
 
 @code {
     [Parameter]
@@ -118,7 +122,7 @@
     {
         if (firstRender)
         {
-            await JSRuntime.InvokeVoidAsync("PrismBlazor.highlight");
+            await JSRuntime.InvokeVoidAsync("highlightJS.highlightAll");
         }
     }
 
