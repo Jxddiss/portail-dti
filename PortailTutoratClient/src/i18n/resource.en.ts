@@ -99,6 +99,7 @@ export default {
     formattedDate: '{{date, short}}',
   },
   appointment: {
+    label: 'Appointment',
     tutor: 'Tutor',
     tutored: 'Tutored student',
     details: 'More infos',
@@ -180,7 +181,7 @@ export default {
     noFileSelected: 'No files selected',
     maxFileAllowed: 'Maximum 5 files allowed',
     invalidType: 'Invalid file type',
-    maxFileSize: 'File size should not exceed 25MB',
+    maxFileSize: 'Total files size should not exceed 25MB',
     uploadSuccess: 'File succesfully uploaded',
     uploadSuccessDescription:
       'Your file has been successfully added to the appointment',

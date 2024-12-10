@@ -13,7 +13,7 @@ type Props = {
 const ChatMessage: FC<Props> = ({ message }) => {
   const { user } = useAuthentication();
   const isMe = message.sender.id === user?.id;
-  let className = 'flex gap-4 w-fit p-4 rounded-lg';
+  let className = 'flex gap-4 p-4 rounded-lg';
   let messageClassName = 'flex flex-col gap-2';
 
   if (isMe) {
@@ -28,7 +28,7 @@ const ChatMessage: FC<Props> = ({ message }) => {
       <Link
         to={href}
         target="_blank"
-        rel="noopener noreferrer"
+        rel="noopener noreferrer nofollow"
         className={' text-chart-2 break-all hover:underline'}
       >
         {href}
@@ -37,7 +37,7 @@ const ChatMessage: FC<Props> = ({ message }) => {
   };
 
   return (
-    <div className={className}>
+    <div className={cn('w-fit max-w-[85%]', className)}>
       <Avatar className="h-12 w-12">
         <AvatarImage
           className="h-full aspect-square"
@@ -45,11 +45,16 @@ const ChatMessage: FC<Props> = ({ message }) => {
           alt={message.sender.prénom}
         />
       </Avatar>
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-2 w-fit max-w-[calc(100%-4rem)]">
         <h1 className="font-bold">
           {message.sender.prénom} {message.sender.nom}
         </h1>
-        <p className={cn(messageClassName, ' whitespace-pre-wrap flex')}>
+        <p
+          className={cn(
+            messageClassName,
+            ' whitespace-pre-wrap flex break-words'
+          )}
+        >
           <Linkify componentDecorator={linkDecorator}>
             {message.content}
           </Linkify>

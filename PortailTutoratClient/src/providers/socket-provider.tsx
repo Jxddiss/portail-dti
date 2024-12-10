@@ -60,7 +60,7 @@ type TSocketContext = {
   remoteStream?: MediaStream;
   callReceived: boolean;
   isCalling: boolean;
-  callEnded: boolean;
+  isOnCall: boolean;
   setCallEnded: (callEnded: boolean) => void;
   setIsCalling: (isCalling: boolean) => void;
   startConnection: () => void;
@@ -82,7 +82,7 @@ const initialState: TSocketContext = {
   isTyping: false,
   callReceived: false,
   isCalling: false,
-  callEnded: false,
+  isOnCall: false,
   setCallEnded: () => {},
   setIsCalling: () => {},
   startConnection: () => {},
@@ -114,7 +114,7 @@ const SocketProvider: FC<Props> = ({ children }) => {
   const currentAppointmentIdRef = useRef<string | null>(null);
   const [peerConnection, setPeerConnection] =
     useState<RTCPeerConnection | null>(null);
-  const [callEnded, setCallEnded] = useState<boolean>(false);
+  const [isOnCall, setIsOnCall] = useState<boolean>(false);
   const peerConnectionRef = useRef<RTCPeerConnection | null>(null);
   const camOpenRef = useRef<boolean>(false);
   const { toast } = useToast();
@@ -229,7 +229,7 @@ const SocketProvider: FC<Props> = ({ children }) => {
       if (appointementId !== currentAppointmentIdRef.current) return;
       endCallToaster();
       disconnectCall();
-      setCallEnded(true);
+      setIsOnCall(false);
     });
   }, [connection]);
 
@@ -262,7 +262,7 @@ const SocketProvider: FC<Props> = ({ children }) => {
     setIsTyping(false);
     setCallReceived(false);
     setIsCalling(false);
-    setCallEnded(false);
+    setIsOnCall(false);
     setStream(undefined);
     setRemoteStream(undefined);
 
@@ -284,7 +284,7 @@ const SocketProvider: FC<Props> = ({ children }) => {
   };
 
   const offerCall = async () => {
-    setCallEnded(false);
+    setIsOnCall(true);
     const newPeerConnection = new RTCPeerConnection(config);
     const newStream = await getUserMedia();
     newStream?.getTracks().forEach((track) => {
@@ -335,8 +335,6 @@ const SocketProvider: FC<Props> = ({ children }) => {
       setRemoteStream(event.streams[0]);
     };
 
-    console.log('stream', stream);
-
     peerConnection.oniceconnectionstatechange = () => {
       if (peerConnection.iceConnectionState === 'disconnected') {
         connection?.send(
@@ -378,7 +376,7 @@ const SocketProvider: FC<Props> = ({ children }) => {
   };
 
   const call = async () => {
-    setCallEnded(false);
+    setIsOnCall(true);
     const newPeerConnection = new RTCPeerConnection(config);
     const newStream = await getUserMedia();
     newStream?.getTracks().forEach((track) => {
@@ -395,7 +393,7 @@ const SocketProvider: FC<Props> = ({ children }) => {
   const hangUp = () => {
     endCallToaster();
     disconnectCall();
-    setCallEnded(true);
+    setIsOnCall(false);
     connection?.send(
       ChatServerEvents.Disconnect,
       currentAppointmentIdRef.current
@@ -487,10 +485,10 @@ const SocketProvider: FC<Props> = ({ children }) => {
         isTyping,
         callReceived,
         isCalling,
-        callEnded,
+        isOnCall,
         stream,
         remoteStream,
-        setCallEnded,
+        setCallEnded: setIsOnCall,
         setIsCalling,
         startConnection,
         sendMessage,

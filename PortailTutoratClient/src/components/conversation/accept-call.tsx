@@ -44,13 +44,13 @@ const AcceptCallDialog: FC<Props> = ({ onAccept, onDecline, className }) => {
             className="bg-green-600 text-white font-bold text-9xl rounded-full [&_svg]:size-auto size-20"
             onClick={() => handleBtnClick(onAccept)}
           >
-            <PhoneOffIcon />
+            <PhoneIncoming />
           </Button>
           <Button
             className="bg-red-600 text-white font-bold text-9xl rounded-full [&_svg]:size-auto size-20"
             onClick={() => handleBtnClick(onDecline)}
           >
-            <PhoneIncoming />
+            <PhoneOffIcon />
           </Button>
         </div>
       </Card>

@@ -41,7 +41,9 @@ export const fileUploadSchema = z.object({
     )
     .refine(
       (files) => {
-        return files.every((file) => file.size <= fileSizeLimit);
+        const sum = files.reduce((sum, file) => sum + file.size, 0);
+        console.log(sum);
+        return sum <= fileSizeLimit;
       },
       {
         message: i18nKey('fileUploadForm.maxFileSize'),

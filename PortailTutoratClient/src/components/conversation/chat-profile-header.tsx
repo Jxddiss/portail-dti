@@ -3,7 +3,7 @@ import { FC } from 'react';
 import { Card } from '../ui/card';
 import { Avatar, AvatarImage } from '../ui/avatar';
 import { Button } from '../ui/button';
-import { Video } from 'lucide-react';
+import { Phone, Video } from 'lucide-react';
 import { useSocket } from '@/providers/socket-provider';
 
 type Props = {
@@ -11,7 +11,7 @@ type Props = {
 };
 
 const ConversationProfileHeader: FC<Props> = ({ user }) => {
-  const { call, setIsCalling } = useSocket();
+  const { call, setIsCalling, isOnCall } = useSocket();
 
   const handleBtnClick = async () => {
     await call();
@@ -35,9 +35,12 @@ const ConversationProfileHeader: FC<Props> = ({ user }) => {
           <h2 className="text-lg font-normal">{user.email}</h2>
         </div>
       </div>
-      <Button className=" rounded-full size-14" onClick={handleBtnClick}>
-        <Video />
-      </Button>
+      {!isOnCall && (
+        <Button className="" onClick={handleBtnClick}>
+          <Phone />
+          Appeler
+        </Button>
+      )}
     </Card>
   );
 };

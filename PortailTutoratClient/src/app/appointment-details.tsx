@@ -22,7 +22,7 @@ const AppointmentDetailsPage = () => {
   return (
     <Tabs
       defaultValue="details"
-      className="rounded-sm h-full flex flex-col"
+      className="rounded-sm h-full flex flex-col p-2 md:p-0"
       value={tab ?? 'details'}
     >
       <TabsList className="grid w-72 grid-cols-2 mb-2">
@@ -45,7 +45,7 @@ const AppointmentDetailsPage = () => {
         <TabsContent value="details">
           <AppointmentDetails {...appointment} />
         </TabsContent>
-        <TabsContent value="chat" className="h-full">
+        <TabsContent value="chat" className="h-[calc(100%-0.5rem)]">
           <AppointementConversation {...appointment} />
         </TabsContent>
       </div>

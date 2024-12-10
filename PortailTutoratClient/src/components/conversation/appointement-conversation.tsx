@@ -8,6 +8,9 @@ import { TAppointment } from '@/types/appointments.types';
 import { FC, useEffect, useRef, useState } from 'react';
 import VideoChat from './video-chat';
 import AcceptCallDialog from './accept-call';
+import { cn } from '@/lib/utils';
+import { Dot, MessageSquare, MessageSquareOff } from 'lucide-react';
+import { Button } from '../ui/button';
 
 type Props = TAppointment;
 
@@ -19,36 +22,75 @@ const AppointementConversation: FC<Props> = ({ id, ...props }) => {
     callReceived,
     setCallReceived,
     isCalling,
-    callEnded,
+    isOnCall,
     hangUp,
   } = useSocket();
+  const [showNotification, setShowNotification] = useState(false);
+  const [isChatOpen, setIsChatOpen] = useState(false);
   const [callAccepted, setCallAccepted] = useState(false);
 
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setCurrentAppointmentId(id!);
-  }, [id, setCurrentAppointmentId]);
+  }, [id]);
 
   useEffect(() => {
+    if (!isChatOpen) setShowNotification(true);
+
     bottomRef.current?.scrollIntoView();
   }, [messages]);
+
+  useEffect(() => {
+    if (isChatOpen) setShowNotification(false);
+  }, [isChatOpen]);
 
   const { user } = useAppointmentUser({ ...props });
 
   return (
     <>
-      <div className="flex w-full h-full gap-2 relative">
-        {(callAccepted || isCalling) && !callEnded && <VideoChat />}
-        <div className="min-h-full h-0 flex-col grow flex gap-2 transition-all">
-          <ConversationProfileHeader user={user} />
-          <List className="m-0 p-0">
-            <MessageList messages={messages} />
-            <div ref={bottomRef} />
-          </List>
-          <MessageInput />
+      <div className="h-full @container">
+        {isOnCall && (
+          <div
+            className={cn(
+              'absolute top-[4.5rem] md:top-[5rem] right-4 block @7xl:hidden'
+            )}
+          >
+            <Button
+              variant={'outline'}
+              onClick={() => setIsChatOpen((prev) => !prev)}
+            >
+              {!isChatOpen ? <MessageSquare /> : <MessageSquareOff />}
+            </Button>
+            {showNotification && (
+              <div className="absolute top-[-1.4rem] right-[-1.4rem] text-red-500">
+                <Dot size={50} />
+              </div>
+            )}
+          </div>
+        )}
+        <div className="flex h-full gap-2 relative items-center @container">
+          {isOnCall && <VideoChat />}
+          <div
+            className={cn(
+              'min-h-full w-full h-0 flex flex-col gap-2 transition-transform',
+              isOnCall &&
+                'absolute z-20 bg-background border rounded-lg drop-shadow-md w-full @xl:max-w-md p-2 right-0',
+              isOnCall &&
+                '@7xl:!translate-x-0 @7xl:bg-transparent @7xl:p-0 @7xl:h-0 @7xl:flex @7xl:static @7xl:w-1/3 @7xl:max-w-md @7xl:border-none',
+              isOnCall && !isChatOpen && 'hidden'
+            )}
+          >
+            <ConversationProfileHeader user={user} />
+            <List className={'m-0 p-0 w-full'}>
+              <MessageList messages={messages} />
+              <div ref={bottomRef} />
+            </List>
+            <MessageInput />
+          </div>
         </div>
       </div>
+
       {callReceived && (
         <AcceptCallDialog
           onAccept={() => {

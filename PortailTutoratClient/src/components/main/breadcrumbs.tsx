@@ -51,7 +51,9 @@ const MainBreadcrumbs: FC<Props> = () => {
             <BreadcrumbItem className="">
               <BreadcrumbPage>
                 <Link to={absoluteRoute}>
-                  {route ? t(`sidebar.${route.breadcrumb}`) : segmentKey}
+                  {route
+                    ? t(`sidebar.${route.breadcrumb}`)
+                    : t('appointment.label')}
                 </Link>
               </BreadcrumbPage>
             </BreadcrumbItem>

@@ -99,6 +99,7 @@ export default {
     formattedDate: '{{date, short}}',
   },
   appointment: {
+    label: 'Rendez-vous',
     tutor: 'Tuteur',
     tutored: 'Étudiant tutoré',
     details: 'Plus de détails',
@@ -181,7 +182,7 @@ export default {
     noFileSelected: 'Aucun fichier sélectionné',
     maxFileAllowed: 'Maximum de 5 fichiers autorisés',
     invalidType: 'Type de fichier invalide',
-    maxFileSize: 'La taille du fichier ne doit pas dépasser 25 Mo',
+    maxFileSize: 'La taille totale des fichiers ne doit pas dépasser 25 Mo',
     uploadSuccess: 'Fichier téléchargé avec succès',
     uploadSuccessDescription:
       'Votre fichier a été ajouté avec succès au rendez-vous',
