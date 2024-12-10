@@ -1,4 +1,3 @@
-import { AppointmentPreview } from '@/components/appointments/appointment-preview';
 import { AppointmentsList } from '@/components/appointments/appointments-list';
 import { NavigateButton } from '@/components/button/navigate-button';
 import { DatePicker } from '@/components/date-picker/date-picker';
@@ -9,6 +8,7 @@ import { AppointmentStatus } from '@/enums/appointments';
 import { cn } from '@/lib/utils';
 import { startOfDay } from 'date-fns';
 import { Plus } from 'lucide-react';
+import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DateParam, StringParam, useQueryParam } from 'use-query-params';
 
@@ -18,7 +18,11 @@ type TAppointmentStatusLabel = {
   styles?: string;
 };
 
-const AppointmentsPage = () => {
+type Props = {
+  asTutor?: boolean;
+};
+
+const AppointmentsPage: FC<Props> = ({ asTutor = false }) => {
   const [date, setDate] = useQueryParam('date', DateParam);
   const [status, setStatus] = useQueryParam('status', StringParam);
   const { t } = useTranslation();
@@ -104,6 +108,7 @@ const AppointmentsPage = () => {
       <AppointmentsList
         startDate={currentDate}
         status={AppointmentStatusLabels[currentStatus].status}
+        asTutor={asTutor}
       />
     </div>
   );

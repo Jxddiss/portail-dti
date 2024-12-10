@@ -13,6 +13,7 @@ export default {
     dark_theme: 'Thème sombre',
     light_theme: 'Thème clair',
     chat: 'Conversations',
+    portailDTI: 'Portail DTI',
   },
   user: {
     logoutButton: 'Déconnexion',
@@ -46,6 +47,7 @@ export default {
   },
   requestsWidget: {
     title: 'Demandes ({{count}})',
+    noContent: 'Aucune nouvelle demande',
   },
   statsWidget: {
     title: 'Statistiques',
@@ -128,6 +130,10 @@ export default {
     statusLabel: 'Status des rendez-vous',
     noContent: 'Aucun rendez-vous pour le moment',
   },
+  appointmentBanner: {
+    startingSoon: 'Votre rendez-vous avec {{fullname}} a débuté',
+    joinBtn: 'Rejoindre',
+  },
   confirmDialog: {
     title: 'Êtes vous certain?',
     description:
@@ -171,6 +177,7 @@ export default {
       'Votre rencontre a bien été enregistrer, en attente de confirmation du tuteur',
   },
   fileUploadForm: {
+    noFileYet: "Aucun fichier pour l'instant",
     noFileSelected: 'Aucun fichier sélectionné',
     maxFileAllowed: 'Maximum de 5 fichiers autorisés',
     invalidType: 'Type de fichier invalide',
@@ -182,4 +189,5 @@ export default {
     uploadingBtn: 'Téléversement...',
     submitBtn: 'Ajouter',
   },
+  noContentLabel: 'Aucun contenu disponible',
 };

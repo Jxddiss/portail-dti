@@ -21,7 +21,9 @@ export type TUserRepository = TBaseRepository<TUser> & {
   getByRole: (role: string) => Promise<TApiResponse<TUser[]>>;
 };
 
-export type TAppointmentRepository = TBaseRepository<TAppointment>;
+export type TAppointmentRepository = TBaseRepository<TAppointment> & {
+  getActive(): Promise<TApiResponse<TAppointment | null>>;
+};
 export type TFileRepository = TBaseRepository<TFile> & {
   getManyForAppointment(appointmentId: string): Promise<TApiResponse<TFile[]>>;
   createManyForAppointment(

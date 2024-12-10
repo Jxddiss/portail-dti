@@ -29,7 +29,7 @@ const ChatMessage: FC<Props> = ({ message }) => {
         to={href}
         target="_blank"
         rel="noopener noreferrer"
-        className={' text-chart-2 break-all'}
+        className={' text-chart-2 break-all hover:underline'}
       >
         {href}
       </Link>

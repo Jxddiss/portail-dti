@@ -29,6 +29,12 @@ namespace PortailTutoratAPI.Controllers
             return Ok(ApiResponseHelper.Success(await _service.GetById(id), 200));
         }
 
+        [HttpGet("active")]
+        public async Task<IActionResult> GetActive()
+        {
+            return Ok(ApiResponseHelper.Success(await _service.GetActive(), 200));
+        }
+
         [HttpGet]
         public async Task<IActionResult> GetMany([FromQuery] AppointmentFilterParams filterParams)
         {
