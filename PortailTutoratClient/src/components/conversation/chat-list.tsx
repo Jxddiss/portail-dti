@@ -1,5 +1,5 @@
 import { TMessage } from '@/types/appointments.types';
-import { FC, useEffect } from 'react';
+import { FC } from 'react';
 import ChatMessage from './message';
 import { cn } from '@/lib/utils';
 

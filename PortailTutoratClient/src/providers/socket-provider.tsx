@@ -2,14 +2,13 @@ import { getAccessToken } from '@/components/auth/auth.config';
 import { CURRENT_API_URL } from '@/dao/constants/api.const';
 import { TMessage } from '@/types/appointments.types';
 import { HubConnectionBuilder, HubConnection } from '@microsoft/signalr';
-import { se } from 'date-fns/locale';
-import { get } from 'http';
 import {
   createContext,
   FC,
   PropsWithChildren,
   useContext,
   useEffect,
+  useRef,
   useState,
 } from 'react';
 
@@ -35,46 +34,67 @@ enum ChatServerEvents {
   Disconnect = 'Disconnect',
 }
 
+const config: RTCConfiguration = {
+  iceServers: [
+    {
+      urls: 'stun:stun1.l.google.com:19302',
+    },
+  ],
+  bundlePolicy: 'max-compat',
+};
+
+const videoConfig = { video: true, audio: true };
+const screenConfig: DisplayMediaStreamOptions = {
+  video: true,
+  audio: true,
+};
+
 type Props = PropsWithChildren;
 
 type TSocketContext = {
   messages: TMessage[];
   isTyping: boolean;
-  peerConnection: RTCPeerConnection | null;
-  stream: MediaStream | null;
-  remoteStream: MediaStream | null;
+  stream?: MediaStream;
+  remoteStream?: MediaStream;
   callReceived: boolean;
+  isCalling: boolean;
+  callEnded: boolean;
+  setCallEnded: (callEnded: boolean) => void;
+  setIsCalling: (isCalling: boolean) => void;
   startConnection: () => void;
   sendMessage: (message: string) => void;
   sendTypingStatus: (isTyping: boolean) => void;
-  call: (conversationId: string) => void;
-  sendOffer: (offer: RTCSessionDescription) => void;
-  sendAnswer: (answer: RTCSessionDescription) => void;
-  sendCandidate: (candidate: RTCIceCandidate) => void;
-  disconnectCall: () => void;
-  setStream: (stream: MediaStream) => void;
+  offerCall: () => void;
+  hangUp: () => void;
   setCallReceived: (callReceived: boolean) => void;
   setCurrentAppointmentId: (appointmentId: string) => void;
+  getUserMedia: () => void;
+  call: () => void;
+  toggleMic: () => void;
+  toggleVideo: () => void;
+  toggleDisplay: () => void;
 };
 
 const initialState: TSocketContext = {
   messages: [],
   isTyping: false,
-  peerConnection: null,
-  stream: null,
-  remoteStream: null,
   callReceived: false,
+  isCalling: false,
+  callEnded: false,
+  setCallEnded: () => {},
+  setIsCalling: () => {},
   startConnection: () => {},
   sendMessage: () => {},
   sendTypingStatus: () => {},
-  call: () => {},
-  sendOffer: () => {},
-  sendAnswer: () => {},
-  sendCandidate: () => {},
-  disconnectCall: () => {},
-  setStream: () => {},
+  offerCall: () => {},
+  hangUp: () => {},
   setCallReceived: () => {},
   setCurrentAppointmentId: () => {},
+  getUserMedia: () => {},
+  call: () => {},
+  toggleMic: () => {},
+  toggleVideo: () => {},
+  toggleDisplay: () => {},
 };
 
 const SocketContext = createContext<TSocketContext>(initialState);
@@ -82,129 +102,253 @@ const SocketProvider: FC<Props> = ({ children }) => {
   const [connection, setConnection] = useState<HubConnection | null>(null);
   const [messages, setMessages] = useState<TMessage[]>([]);
   const [isTyping, setIsTyping] = useState<boolean>(false);
-  const [peerConnection, setPeerConnection] =
-    useState<RTCPeerConnection | null>(null);
-  const [stream, setStream] = useState<MediaStream | null>(null);
-  const [remoteStream, setRemoteStream] = useState<MediaStream | null>(null);
+  const [isCalling, setIsCalling] = useState<boolean>(false);
+  const [stream, setStream] = useState<MediaStream | undefined>();
+  const [remoteStream, setRemoteStream] = useState<MediaStream | undefined>();
   const [callReceived, setCallReceived] = useState<boolean>(false);
   const [currentAppointmentId, setCurrentAppointmentId] = useState<
     string | null
   >(null);
+  const currentAppointmentIdRef = useRef<string | null>(null);
+  const [peerConnection, setPeerConnection] =
+    useState<RTCPeerConnection | null>(null);
+  const [callEnded, setCallEnded] = useState<boolean>(false);
+  const peerConnectionRef = useRef<RTCPeerConnection | null>(null);
+  const camOpenRef = useRef<boolean>(false);
 
   useEffect(() => {
     console.log('creating connection');
     const newConnection = new HubConnectionBuilder()
       .withUrl(`${CURRENT_API_URL}/conversation`, {
-        headers: {
-          Authorization: `Bearer ${getAccessToken()}`,
-        },
+        accessTokenFactory: () => getAccessToken(),
       })
+      .configureLogging('Information')
       .withAutomaticReconnect()
       .build();
 
-    newConnection.on(
-      ChatEvents.ReceiveMessageList,
-      (messageList: TMessage[]) => {
-        setMessages(messageList);
-      }
-    );
-    newConnection.on(ChatEvents.ReceiveMessage, (message: TMessage) => {
-      setMessages((prevMessages) => [...prevMessages, message]);
-    });
-    newConnection.on(ChatEvents.ReceiveMessageList, (isTyping: boolean) => {
-      setIsTyping(isTyping);
-    });
-    newConnection.on(ChatEvents.OnCall, () => {
-      setCallReceived(true);
-      const newPeerConnection = new RTCPeerConnection();
-      newPeerConnection.onicecandidate = (event) => {
-        if (event.candidate) {
-          newConnection.send(ChatServerEvents.SendCandidate, event.candidate);
-        }
-      };
-      newPeerConnection.ontrack = (event) => {
-        setRemoteStream(event.streams[0]);
-      };
-      newPeerConnection.onnegotiationneeded = async () => {
-        const offer = await newPeerConnection.createOffer();
-        await newPeerConnection.setLocalDescription(offer);
-        newConnection.send(ChatServerEvents.SendOffer, offer);
-      };
-      newPeerConnection.oniceconnectionstatechange = () => {
-        if (newPeerConnection.iceConnectionState === 'disconnected') {
-          newConnection.send(ChatServerEvents.Disconnect);
-        }
-      };
-      setPeerConnection(newPeerConnection);
-    });
-    newConnection.on(
-      ChatEvents.ReceiveOffer,
-      async (offer: RTCSessionDescription) => {
-        const newPeerConnection = new RTCPeerConnection();
-        newPeerConnection.onicecandidate = (event) => {
-          if (event.candidate) {
-            newConnection.send(ChatEvents.ReceiveCandidate, event.candidate);
-          }
-        };
-        newPeerConnection.ontrack = (event) => {
-          setRemoteStream(event.streams[0]);
-        };
-        newPeerConnection.oniceconnectionstatechange = () => {
-          if (newPeerConnection.iceConnectionState === 'disconnected') {
-            newConnection.send(ChatEvents.DisconnectCall);
-          }
-        };
-        newPeerConnection.setRemoteDescription(
-          new RTCSessionDescription(offer)
-        );
-        const answer = await newPeerConnection.createAnswer();
-        await newPeerConnection.setLocalDescription(answer);
-        newConnection.send(ChatEvents.ReceiveAnswer, answer);
-        setPeerConnection(newPeerConnection);
-      }
-    );
-    newConnection.on(
-      ChatEvents.ReceiveAnswer,
-      (answer: RTCSessionDescription) => {
-        peerConnection?.setRemoteDescription(new RTCSessionDescription(answer));
-      }
-    );
-    newConnection.on(
-      ChatEvents.ReceiveCandidate,
-      (candidate: RTCIceCandidate) => {
-        peerConnection?.addIceCandidate(new RTCIceCandidate(candidate));
-      }
-    );
-    newConnection.on(ChatEvents.DisconnectCall, () => {
-      peerConnection?.close();
-      setPeerConnection(null);
-    });
-
     setConnection(newConnection);
+
+    return () => {
+      newConnection.stop();
+      peerConnection?.close();
+      stream?.getTracks().forEach((track) => track.stop());
+      setStream(undefined);
+      setPeerConnection(null);
+    };
   }, []);
 
   useEffect(() => {
-    peerConnection?.addTrack(
-      stream?.getTracks()[0] as MediaStreamTrack,
-      stream as MediaStream
-    );
-  }, [stream, peerConnection]);
+    currentAppointmentIdRef.current = currentAppointmentId;
+    handleConnectionChange();
+
+    return () => {
+      if (connection) {
+        connection
+          .stop()
+          .catch((error) =>
+            console.error('Error during cleanup connection stop:', error)
+          );
+      }
+    };
+  }, [currentAppointmentId, connection]);
 
   useEffect(() => {
-    console.log('starting connection hit');
+    connection?.on(
+      ChatEvents.ReceiveMessageList,
+      (messageList: TMessage[], appointementId: string) => {
+        console.log('Message list comming', appointementId);
+        console.log('currentAppointmentId', currentAppointmentIdRef.current);
+        if (appointementId !== currentAppointmentIdRef.current) return;
+        console.log('Message list here', appointementId);
+        setMessages(messageList);
+      }
+    );
+    connection?.on(
+      ChatEvents.ReceiveMessage,
+      (message: TMessage, appointementId: string) => {
+        if (appointementId !== currentAppointmentIdRef.current) return;
+        setMessages((prevMessages) => [...prevMessages, message]);
+      }
+    );
+    connection?.on(
+      ChatEvents.ReceiveIsTyping,
+      (isTyping: boolean, appointementId: string) => {
+        if (appointementId !== currentAppointmentIdRef.current) return;
+        setIsTyping(isTyping);
+      }
+    );
+    connection?.on(ChatEvents.OnCall, (appointementId: string) => {
+      if (appointementId !== currentAppointmentIdRef.current) return;
+      setCallReceived(true);
+    });
+    connection?.on(
+      ChatEvents.ReceiveOffer,
+      (response: string, appointementId: string) => {
+        if (appointementId !== currentAppointmentIdRef.current) return;
+        handleConfirmCall(new RTCSessionDescription(JSON.parse(response)));
+      }
+    );
+    connection?.on(
+      ChatEvents.ReceiveAnswer,
+      (response: string, appointementId: string) => {
+        if (appointementId !== currentAppointmentIdRef.current) return;
+        console.log('receiving answer', response);
+        const answer = new RTCSessionDescription(JSON.parse(response));
+        peerConnectionRef.current?.setRemoteDescription(
+          new RTCSessionDescription(answer)
+        );
+        console.log(
+          'setting peer connection with answer',
+          peerConnectionRef.current
+        );
+      }
+    );
+    connection?.on(
+      ChatEvents.ReceiveCandidate,
+      (response: string, appointementId: string) => {
+        console.log('receiving candidate', response);
+        if (appointementId !== currentAppointmentIdRef.current) return;
+        const candidate = JSON.parse(response);
+        peerConnectionRef.current?.addIceCandidate(
+          new RTCIceCandidate({
+            candidate: candidate.label,
+            sdpMid: candidate.id,
+          })
+        );
+        console.log(
+          'setting peer connection with candidate',
+          peerConnectionRef.current
+        );
+      }
+    );
+    connection?.on(ChatEvents.DisconnectCall, (appointementId: string) => {
+      if (appointementId !== currentAppointmentIdRef.current) return;
+      disconnectCall();
+      setCallEnded(true);
+    });
+  }, [connection]);
+
+  const sendOffer = async (peerConnection: RTCPeerConnection) => {
+    const offer = await peerConnection.createOffer();
+    await peerConnection.setLocalDescription(offer);
+    console.log('sending offer', offer);
+    connection?.send(
+      ChatServerEvents.SendOffer,
+      JSON.stringify(offer),
+      currentAppointmentIdRef.current
+    );
+    console.log('sending offer', offer);
+  };
+
+  const handleConnectionChange = async () => {
     if (connection) {
-      connection.stop();
+      try {
+        console.log(
+          'Stopping existing connection for appointment:',
+          currentAppointmentId
+        );
+        await connection.stop();
+      } catch (error) {
+        console.error('Error stopping connection:', error);
+      }
     }
+
+    setMessages([]);
+    setIsTyping(false);
+    setCallReceived(false);
+    setIsCalling(false);
+    setCallEnded(false);
+    setStream(undefined);
+    setRemoteStream(undefined);
+
+    disconnectCall();
+
     if (currentAppointmentId) {
-      console.log('starting connection', currentAppointmentId);
-      startConnection();
+      console.log(
+        'Starting new connection for appointment:',
+        currentAppointmentId
+      );
+      try {
+        await startConnection();
+      } catch (error) {
+        console.error('Error starting new connection:', error);
+      }
+    } else {
+      console.log('No appointment selected, not starting a connection.');
     }
-  }, [currentAppointmentId]);
+  };
+
+  const offerCall = async () => {
+    setCallEnded(false);
+    const newPeerConnection = new RTCPeerConnection(config);
+    const newStream = await getUserMedia();
+    newStream?.getTracks().forEach((track) => {
+      newPeerConnection.addTrack(track, newStream);
+    });
+    setupPeerConnection(newPeerConnection);
+    await sendOffer(newPeerConnection);
+    setPeerConnection(newPeerConnection);
+    peerConnectionRef.current = newPeerConnection;
+    setStream(newStream);
+  };
+
+  const handleConfirmCall = async (offer: RTCSessionDescription) => {
+    await peerConnectionRef.current?.setRemoteDescription(offer);
+    const answer = await peerConnectionRef.current?.createAnswer();
+    await peerConnectionRef.current?.setLocalDescription(answer);
+    console.log('sending answer', answer);
+    connection?.send(
+      ChatServerEvents.SendAnswer,
+      JSON.stringify(answer),
+      currentAppointmentIdRef.current
+    );
+  };
+
+  const setupPeerConnection = async (peerConnection: RTCPeerConnection) => {
+    peerConnection.onicegatheringstatechange = () => {
+      console.log('ICE Gathering State:', peerConnection.iceGatheringState);
+    };
+
+    peerConnection.onicecandidate = (event) => {
+      console.log('candidate event hit');
+      if (event.candidate) {
+        const candidate = {
+          type: 'candidate',
+          label: event.candidate.candidate,
+          id: event.candidate.sdpMid,
+        };
+        console.log('sending candidate', candidate);
+        connection?.send(
+          ChatServerEvents.SendCandidate,
+          JSON.stringify(candidate),
+          currentAppointmentIdRef.current
+        );
+      }
+    };
+
+    peerConnection.ontrack = (event) => {
+      setRemoteStream(event.streams[0]);
+    };
+
+    console.log('stream', stream);
+
+    peerConnection.oniceconnectionstatechange = () => {
+      if (peerConnection.iceConnectionState === 'disconnected') {
+        connection?.send(
+          ChatServerEvents.Disconnect,
+          currentAppointmentIdRef.current
+        );
+      }
+    };
+  };
 
   const startConnection = async () => {
     try {
       await connection?.start();
-      connection?.send(ChatServerEvents.FetchMessages, currentAppointmentId);
+      connection?.send(
+        ChatServerEvents.FetchMessages,
+        currentAppointmentIdRef.current
+      );
     } catch (error) {
       console.log(error);
     }
@@ -216,7 +360,7 @@ const SocketProvider: FC<Props> = ({ children }) => {
     connection?.send(
       ChatServerEvents.SendMessage,
       message,
-      currentAppointmentId
+      currentAppointmentIdRef.current
     );
   };
 
@@ -224,32 +368,96 @@ const SocketProvider: FC<Props> = ({ children }) => {
     connection?.send(
       ChatServerEvents.SendTypingStatus,
       isTyping,
-      currentAppointmentId
+      currentAppointmentIdRef.current
     );
   };
 
-  const sendOffer = (offer: RTCSessionDescription) => {
-    connection?.send(ChatServerEvents.SendOffer, offer, currentAppointmentId);
+  const call = async () => {
+    setCallEnded(false);
+    const newPeerConnection = new RTCPeerConnection(config);
+    const newStream = await getUserMedia();
+    newStream?.getTracks().forEach((track) => {
+      newPeerConnection.addTrack(track, newStream);
+    });
+    peerConnectionRef.current = newPeerConnection;
+    setupPeerConnection(newPeerConnection);
+    connection?.send(ChatServerEvents.Call, currentAppointmentIdRef.current);
+    setPeerConnection(newPeerConnection);
+    setStream(newStream);
+    setIsCalling(true);
   };
 
-  const sendAnswer = (answer: RTCSessionDescription) => {
-    connection?.send(ChatServerEvents.SendAnswer, answer, currentAppointmentId);
-  };
-
-  const sendCandidate = (candidate: RTCIceCandidate) => {
+  const hangUp = () => {
+    disconnectCall();
+    setCallEnded(true);
     connection?.send(
-      ChatServerEvents.SendCandidate,
-      candidate,
-      currentAppointmentId
+      ChatServerEvents.Disconnect,
+      currentAppointmentIdRef.current
     );
   };
 
   const disconnectCall = () => {
-    connection?.send(ChatServerEvents.Disconnect, currentAppointmentId);
+    peerConnectionRef.current?.getSenders().forEach((sender) => {
+      sender.track?.stop();
+    });
+    peerConnectionRef.current?.close();
+    peerConnectionRef.current = null;
+    stream?.getTracks().forEach((track) => {
+      track.stop();
+    });
+    remoteStream?.getTracks().forEach((track) => {
+      track.stop();
+    });
+    setPeerConnection(null);
+    setStream(undefined);
+    setRemoteStream(undefined);
   };
 
-  const call = (conversationId: string) => {
-    connection?.send(ChatServerEvents.Call, conversationId);
+  const getUserMedia = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia(videoConfig);
+      camOpenRef.current = true;
+      return stream;
+    } catch (error) {
+      console.error('Error accessing media devices.', error);
+    }
+  };
+
+  const toggleMic = () => {
+    stream?.getAudioTracks().forEach((track) => {
+      track.enabled = !track.enabled;
+    });
+    setStream(stream);
+  };
+
+  const toggleVideo = () => {
+    stream?.getVideoTracks().forEach((track) => {
+      track.enabled = !track.enabled;
+    });
+    setStream(stream);
+  };
+
+  const toggleDisplay = async () => {
+    stream?.getVideoTracks()[0].stop();
+    if (camOpenRef.current) {
+      const stream = await navigator.mediaDevices.getDisplayMedia(screenConfig);
+      peerConnectionRef.current?.getSenders().forEach((sender) => {
+        if (sender.track?.kind === 'video') {
+          sender.replaceTrack(stream.getVideoTracks()[0]);
+        }
+      });
+      setStream(stream);
+      camOpenRef.current = false;
+    } else {
+      const stream = await navigator.mediaDevices.getUserMedia(videoConfig);
+      peerConnectionRef.current?.getSenders().forEach((sender) => {
+        if (sender.track?.kind === 'video') {
+          sender.replaceTrack(stream.getVideoTracks()[0]);
+        }
+      });
+      setStream(stream);
+      camOpenRef.current = true;
+    }
   };
 
   return (
@@ -257,21 +465,25 @@ const SocketProvider: FC<Props> = ({ children }) => {
       value={{
         messages,
         isTyping,
-        peerConnection,
+        callReceived,
+        isCalling,
+        callEnded,
         stream,
         remoteStream,
-        callReceived,
+        setCallEnded,
+        setIsCalling,
         startConnection,
         sendMessage,
         sendTypingStatus,
-        call,
-        sendOffer,
-        sendAnswer,
-        sendCandidate,
-        disconnectCall,
-        setStream,
+        offerCall,
+        hangUp,
         setCallReceived,
         setCurrentAppointmentId,
+        getUserMedia,
+        call,
+        toggleMic,
+        toggleVideo,
+        toggleDisplay,
       }}
     >
       {children}

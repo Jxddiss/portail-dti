@@ -44,10 +44,8 @@ namespace PortailTutoratAPI.Hubs
 
         public async Task SendMessage(string message, string appointementId)
         {
-            Console.Write("-------------------------------------------------------------- Send message Hit -----------------------------------------------------------");
             if ( string.IsNullOrEmpty(Context.UserIdentifier))
             {
-                Console.Write("======================= User Null =====================================================================================================");
                 return;
             }
 
@@ -77,13 +75,14 @@ namespace PortailTutoratAPI.Hubs
             };
 
 
-            await Clients.Group( appointementId ).ReceiveMessage( messageDTO );
+            await Clients.Group( appointementId ).ReceiveMessage(messageDTO, appointementId);
         }
 
         public async Task FetchMessages(string appointementId)
         {
             var messages = await _context.Messages
                 .Include( m => m.Sender )
+                .OrderBy( m => m.Datetime )
                 .Where(m => m.AppointmentId == appointementId).ToListAsync();
 
             var messagesDtos = new List<MessageDTO>();
@@ -100,37 +99,38 @@ namespace PortailTutoratAPI.Hubs
                 });
             }
 
-            await Clients.Caller.ReceiveMessageList( messagesDtos );
+            await Clients.Caller.ReceiveMessageList( messagesDtos, appointementId);
         }
 
         public async Task SendTypingStatus(bool status, string appointementId)
         {
-            await Clients.Group(appointementId).ReceiveIsTyping(status);
+            await Clients.OthersInGroup(appointementId).ReceiveIsTyping(status, appointementId);
         }
 
         public async Task Call(string appointementId)
         {
-            await Clients.Group(appointementId).OnCall();
+            await Clients.OthersInGroup(appointementId).OnCall(appointementId);
         }
 
         public async Task SendOffer(string offer, string appointementId)
         {
-            await Clients.Group(appointementId).ReceiveOffer(offer);
+            Console.WriteLine($"offer received : {offer}");
+            await Clients.OthersInGroup(appointementId).ReceiveOffer(offer, appointementId);
         }
 
         public async Task SendAnswer(string answer, string appointementId)
         {
-            await Clients.Group(appointementId).ReceiveAnswer(answer);
+            await Clients.OthersInGroup(appointementId).ReceiveAnswer(answer, appointementId);
         }
 
         public async Task SendCandidate(string candidate, string appointementId)
         {
-            await Clients.Group(appointementId).ReceiveCandidate(candidate);
+            await Clients.OthersInGroup(appointementId).ReceiveCandidate(candidate, appointementId);
         }
 
         public async Task Disconnect(string appointementId)
         {
-            await Clients.Group(appointementId).DisconnectCall();
+            await Clients.OthersInGroup(appointementId).DisconnectCall(appointementId);
         }
     }
 }

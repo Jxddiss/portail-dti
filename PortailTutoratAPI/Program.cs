@@ -38,7 +38,10 @@ builder.Services.AddSingleton(serviceProvider =>
     return new MinioService(new Amazon.S3.AmazonS3Client(credentials, config));
 });
 
-builder.Services.AddSignalR();
+builder.Services.AddSignalR(options =>
+{
+    options.MaximumReceiveMessageSize = 1024 * 1024 * 10; // 10 MB
+});
 
 builder.Services.AddSingleton<IUserIdProvider, CustomUserIdProvider>();
 
