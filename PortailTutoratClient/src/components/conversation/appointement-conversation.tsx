@@ -20,6 +20,7 @@ const AppointementConversation: FC<Props> = ({ id, ...props }) => {
     setCallReceived,
     isCalling,
     callEnded,
+    hangUp,
   } = useSocket();
   const [callAccepted, setCallAccepted] = useState(false);
 
@@ -57,6 +58,7 @@ const AppointementConversation: FC<Props> = ({ id, ...props }) => {
             setCallReceived(false);
           }}
           onDecline={() => {
+            hangUp();
             setCallReceived(false);
           }}
         />
