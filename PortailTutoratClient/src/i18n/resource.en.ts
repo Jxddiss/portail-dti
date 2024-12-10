@@ -13,6 +13,7 @@ export default {
     dark_theme: 'Dark theme',
     light_theme: 'Light theme',
     chat: 'Chat',
+    portailDTI: 'CSD Portal',
   },
   user: {
     logoutButton: 'Log Out',

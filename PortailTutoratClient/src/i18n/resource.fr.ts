@@ -13,6 +13,7 @@ export default {
     dark_theme: 'Thème sombre',
     light_theme: 'Thème clair',
     chat: 'Conversations',
+    portailDTI: 'Portail DTI',
   },
   user: {
     logoutButton: 'Déconnexion',

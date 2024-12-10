@@ -35,4 +35,5 @@ export const absoluteRoutes = {
   tutorAppointments: `/${routes.tutor.url}/${routes.appointments.url}`,
   hours: `/${routes.tutor.url}/${routes.hours.url}`,
   help: `/${routes.help.url}`,
+  portailDTI: `https://localhost:7131/`,
 };
