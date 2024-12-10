@@ -37,7 +37,7 @@ const AcceptCallDialog: FC<Props> = ({ onAccept, onDecline, className }) => {
     >
       <Card className="w-full h-full flex flex-col items-center justify-around">
         <h1 className="text-2xl font-bold">
-          {t('appointment.videoCallConfirmation')}
+          {t('conversation.videoCallConfirmation')}
         </h1>
         <div className="flex gap-12">
           <Button

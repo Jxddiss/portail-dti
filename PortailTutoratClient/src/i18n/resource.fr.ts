@@ -115,7 +115,13 @@ export default {
     notes: 'Notes',
     detailsTab: 'Détails',
     chatTab: 'Conversation',
+  },
+  conversation: {
     videoCallConfirmation: "Rejoindre l'appel vidéo?",
+    callEnded: 'Appel terminé',
+    callEndedDescription: "L'appel vidéo a été terminé",
+    callRefused: 'Appel refusé',
+    callRefusedDescription: "L'appel vidéo a été refusé",
   },
   appointments: {
     dateSelectLabel: 'À partir du',

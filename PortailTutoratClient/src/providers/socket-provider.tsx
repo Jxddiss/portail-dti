@@ -1,5 +1,6 @@
 import { getAccessToken } from '@/components/auth/auth.config';
 import { CURRENT_API_URL } from '@/dao/constants/api.const';
+import { useToast } from '@/hooks/use-toast';
 import { TMessage } from '@/types/appointments.types';
 import { HubConnectionBuilder, HubConnection } from '@microsoft/signalr';
 import {
@@ -11,6 +12,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import { useTranslation } from 'react-i18next';
 
 enum ChatEvents {
   ReceiveMessageList = 'ReceiveMessageList',
@@ -115,6 +117,8 @@ const SocketProvider: FC<Props> = ({ children }) => {
   const [callEnded, setCallEnded] = useState<boolean>(false);
   const peerConnectionRef = useRef<RTCPeerConnection | null>(null);
   const camOpenRef = useRef<boolean>(false);
+  const { toast } = useToast();
+  const { t } = useTranslation();
 
   useEffect(() => {
     console.log('creating connection');
@@ -223,6 +227,7 @@ const SocketProvider: FC<Props> = ({ children }) => {
     );
     connection?.on(ChatEvents.DisconnectCall, (appointementId: string) => {
       if (appointementId !== currentAppointmentIdRef.current) return;
+      endCallToaster();
       disconnectCall();
       setCallEnded(true);
     });
@@ -388,6 +393,7 @@ const SocketProvider: FC<Props> = ({ children }) => {
   };
 
   const hangUp = () => {
+    endCallToaster();
     disconnectCall();
     setCallEnded(true);
     connection?.send(
@@ -411,6 +417,20 @@ const SocketProvider: FC<Props> = ({ children }) => {
     setPeerConnection(null);
     setStream(undefined);
     setRemoteStream(undefined);
+  };
+
+  const endCallToaster = () => {
+    let title = t('conversation.callEnded');
+    let message = t('conversation.callEndedDescription');
+    if (!peerConnectionRef.current?.currentRemoteDescription) {
+      message = t('conversation.callRefused');
+      title = t('conversation.callRefusedDescription');
+    }
+    toast({
+      title: title,
+      description: message,
+    });
+    return;
   };
 
   const getUserMedia = async () => {
