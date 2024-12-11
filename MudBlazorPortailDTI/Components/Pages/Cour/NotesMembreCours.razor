@@ -1,0 +1,89 @@
+﻿@page "/cours/{id}/notes/{etudiantId}"
+@using MudBlazorPortailDTI.Components.Shared.Cours
+@using MudBlazorPortailDTI.Components.Cour
+@using MudBlazorPortailDTI.Models
+@using SharedClasses
+@inject NoteService NoteService
+@inject ClasseService ClasseService
+@inject UserService UserService
+@inject NavigationManager NavigationManager
+@inject IDialogService DialogService
+
+<ContentPage Titre="@ClasseDetails?.Cours?.Title">
+    <div>
+        @if (ClasseDetails != null && Notes != null)
+        {
+            <HeaderCour Classe="ClasseDetails"/>
+            @if (Student != null)
+            {
+                <p>Notes de @Student?.Prénom @Student?.Nom</p>
+                @foreach (var noteTypeGroup in GroupedNotesByType)
+                {
+                    <h3>@noteTypeGroup.Key</h3>
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Travail</th>
+                            <th>Note obtenue</th>
+                            <th>Pourcentage</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var note in noteTypeGroup.DistinctBy(n => n.Title))
+                        {
+                            <tr>
+                                <td>@note.Title</td>
+                                <td>@note.Score / @note.MaxScore</td>
+                                <td>@note.GetPercentage()%</td>
+                                <td>
+                                    <MudButton Color="Color.Primary" OnClick="() => OpenEditScoreDialog(note)">Modifier</MudButton>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                }
+            }
+        }
+        else
+        {
+            <p>Loading...</p>
+        }
+    </div>
+</ContentPage>
+
+@code {
+    [Parameter]
+    public string Id { get; set; }
+
+    [Parameter]
+    public string EtudiantId { get; set; }
+
+    private ClasseDTO ClasseDetails { get; set; }
+    private List<Note> Notes { get; set; }
+    private UserDTO? Student { get; set; }
+    private ILookup<string, Note> GroupedNotesByType { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        ClasseDetails = await ClasseService.GetClasseByIdAsync(Id);
+        Notes = await NoteService.GetNotesByClasseIdAndUserIdAsync(Id, EtudiantId);
+        GroupedNotesByType = Notes.ToLookup(n => n.TypeNote);
+        Student = await UserService.GetUserInfo(EtudiantId);
+    }
+
+    private void OpenEditScoreDialog(Note note)
+    {
+        var parameters = new DialogParameters { ["Note"] = note, ["OnScoreUpdated"] = EventCallback.Factory.Create(this, OnScoreUpdated) };
+        var options = new DialogOptions { CloseOnEscapeKey = true };
+        DialogService.Show<DialogEditScore>("Modifier le score", parameters, options);
+    }
+
+    private async Task OnScoreUpdated()
+    {
+        Notes = await NoteService.GetNotesByClasseIdAndUserIdAsync(Id, EtudiantId);
+        GroupedNotesByType = Notes.ToLookup(n => n.TypeNote);
+        StateHasChanged();
+    }
+}

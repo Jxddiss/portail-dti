@@ -29,32 +29,35 @@
     </MudStack>
     <MudPaper Class="d-flex flex-wrap justify-content-between" Elevation="0">
         @foreach (var classe in ClasseList)
-        {
-        <MudCard Style="width:280px;border-radius:10px;background-color:#fef7ff" Class="mt-10 ">
-            <MudCardMedia Image="images/hackathon.jpg" Height="170" />
-            <MudCardContent>
-                <MudText Typo="Typo.body1">@classe.Cours.Title</MudText>
-                <MudText Typo="Typo.body2">@classe.Cours.CourseCode</MudText>
-            </MudCardContent>
+        { 
+            <a href="/Cours/@classe.Id">
+                <MudCard Style="width:280px;border-radius:10px;background-color:#fef7ff" Class="mt-10 ">
+                    <MudCardMedia Image="images/hackathon.jpg" Height="170" />
+                    <MudCardContent>
+                        <MudText Typo="Typo.body1">@classe.Cours.Title</MudText>
+                        <MudText Typo="Typo.body2">@classe.Cours.CourseCode</MudText>
+                    </MudCardContent>
 
-            <MudDivider DividerType="DividerType.Middle" Class=" fw-bold" />
+                    <MudDivider DividerType="DividerType.Middle" Class=" fw-bold" />
 
-            <div class="ml-4 mt-2 mb-2">
-                <MudText Typo="Typo.body2">
-                    <MudIcon Class="mr-1" Icon="@Icons.Material.Outlined.Person" Title="FPerson" />@classe.Professeur?.Prénom @classe.Professeur?.Nom.
-                </MudText>
+                    <div class="ml-4 mt-2 mb-2">
+                        <MudText Typo="Typo.body2">
+                            <MudIcon Class="mr-1" Icon="@Icons.Material.Outlined.Person" Title="FPerson" />@classe.Professeur?.Prénom @classe.Professeur?.Nom.
+                        </MudText>
 
-                <MudText Typo="Typo.body2">
-                    <MudIcon Class="mr-1" Icon="@Icons.Material.Outlined.Groups" Title="Group" />gr.@classe.Groupe
-                </MudText>
-            </div>
+                        <MudText Typo="Typo.body2">
+                            <MudIcon Class="mr-1" Icon="@Icons.Material.Outlined.Groups" Title="Group" />gr.@classe.Groupe
+                        </MudText>
+                    </div>
 
-            <MudDivider DividerType="DividerType.Middle"  Style="border-color:black" />
+                    <MudDivider DividerType="DividerType.Middle"  Style="border-color:black" />
 
-            <MudCardActions>
-                <p>Session Hiver 2024</p>
-            </MudCardActions>
-        </MudCard>
+                    <MudCardActions>
+                        <p>Session Hiver 2024</p>
+                    </MudCardActions>
+                </MudCard>
+            </a>
+        
         }
     </MudPaper>
 </ContentPage>

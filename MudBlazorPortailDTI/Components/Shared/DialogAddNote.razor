@@ -1,0 +1,66 @@
+﻿@using MudBlazorPortailDTI.Models
+@inject NoteService NoteService
+@inject NavigationManager NavigationManager
+
+<MudDialog Style="height: 20rem; width: 24rem">
+    <TitleContent>
+        Ajouter une note
+    </TitleContent>
+    <DialogContent>
+        <MudForm @ref="form">
+            <MudTextField Label="Title" @bind-Value="_title" Required="true" RequiredError="Title is required" />
+            <MudTextField Label="Max Score" @bind-Value="_maxScore" Required="true" RequiredError="Max Score is required" />
+            <MudSelect T="string" Label="TypeNote" @bind-Value="_typeNote" Required="true" RequiredError="TypeNote is required">
+                <MudSelectItem Value="Devoirs">Devoirs</MudSelectItem>
+                <MudSelectItem Value="Laboratoires">Laboratoires</MudSelectItem>
+                <MudSelectItem Value="Évaluations">Évaluations</MudSelectItem>
+                <MudSelectItem Value="Exercices">Exercices</MudSelectItem>
+                <MudSelectItem Value="Projets">Projets</MudSelectItem>
+            </MudSelect>
+        </MudForm>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Annuler</MudButton>
+        <MudButton Color="Color.Primary" OnClick="Submit">Ajouter</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] MudDialogInstance MudDialog { get; set; }
+    [Parameter] public string ClasseId { get; set; }
+    [Parameter] public EventCallback OnNoteAdded { get; set; }
+
+    private MudForm form;
+    private string _title;
+    private double _maxScore;
+    private string _typeNote;
+    
+    private string Devoirs = "Devoirs";
+    private string Laboratoires = "Laboratoires";
+    private string Évaluations = "Évaluations";
+    private string Exercices = "Exercices";
+    private string Projets = "Projets";
+    
+
+    private async Task Submit()
+    {
+        Console.WriteLine("TYPE DE NOTES :: ______" + _typeNote);
+        await form.Validate();
+        if (form.IsValid)
+        {
+            var note = new Note
+            {
+                Title = _title,
+                MaxScore = _maxScore,
+                TypeNote = _typeNote,
+                ClasseId = ClasseId,
+            };
+
+            await NoteService.AddNoteToAllStudentsAsync(note);
+            await OnNoteAdded.InvokeAsync();
+            MudDialog.Close();
+        }
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+}

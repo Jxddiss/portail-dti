@@ -69,11 +69,12 @@
         {
             var file = files[0];
             var uploadsFolder = Path.Combine(WebHostEnvironment.WebRootPath, "uploads", "projets");
+            long maxFileSize = 30 * 1024 * 1024;
             Directory.CreateDirectory(uploadsFolder);
             var filePath = Path.Combine(uploadsFolder, file.Name);
             using (var stream = new FileStream(filePath, FileMode.Create))
             {
-                await file.OpenReadStream().CopyToAsync(stream);
+                await file.OpenReadStream(maxFileSize).CopyToAsync(stream);
             }
             imageUrl = $"/uploads/projets/{file.Name}";
             MudDialog.Close(DialogResult.Ok(new { selectedCourseId, projectTitle, projectDescription, imageUrl }));
