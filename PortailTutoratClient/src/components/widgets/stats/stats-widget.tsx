@@ -49,7 +49,7 @@ const getChartDataForDate = (
     day: t('statsWidget.day', {
       date: date,
     }),
-    hours: hours > 0 ? hours : null,
+    hours: hours > 0 ? Math.round(hours * 10) / 10 : null,
     students: uniqueStudents.size > 0 ? uniqueStudents.size : null,
   };
 };
@@ -124,14 +124,14 @@ const StatsWidget: FC<Props> = ({
 
   return (
     <Widget
-      variant='rounded'
+      variant="rounded"
       className={cn('@container', className)}
       {...props}
     >
-      <div className='flex flex-col justify-center flex-grow gap-4 h-full w-full'>
-        <div className='flex flex-col gap-1 justify-between @md:flex-row @md:items-center @md:gap-2'>
-          <Typography variant='title'>{t('statsWidget.title')}</Typography>
-          <div className='flex items-center gap-1 justify-between'>
+      <div className="flex flex-col justify-center flex-grow gap-4 h-full w-full">
+        <div className="flex flex-col gap-1 justify-between @md:flex-row @md:items-center @md:gap-2">
+          <Typography variant="title">{t('statsWidget.title')}</Typography>
+          <div className="flex items-center gap-1 justify-between">
             <Button
               variant={'navigation'}
               size={'smIcon'}
@@ -140,9 +140,9 @@ const StatsWidget: FC<Props> = ({
               <ChevronLeft />
             </Button>
             <Typography
-              variant='muted'
-              size='xsmall'
-              className='@md:w-48 text-center'
+              variant="muted"
+              size="xsmall"
+              className="@md:w-48 text-center"
             >
               {t('statsWidget.currentWeek', { date: date })}
             </Typography>
@@ -157,23 +157,25 @@ const StatsWidget: FC<Props> = ({
           </div>
         </div>
 
-        <div className='flex flex-col-reverse gap-2 2xl:flex-row 2xl:items-center h-full w-full'>
-          <div className='flex gap-8 2xl:gap-4 2xl:flex-col 2xl:min-w-32 2xl:pt-4'>
+        <div className="flex flex-col-reverse gap-2 2xl:flex-row 2xl:items-center h-full w-full">
+          <div className="flex gap-8 2xl:gap-4 2xl:flex-col 2xl:min-w-32 2xl:pt-4">
             <div>
-              <Badge className=' bg-chart-1 rounded-sm'>
+              <Badge className=" bg-chart-1 rounded-sm">
                 {t('statsWidget.hours')}
               </Badge>
-              <Typography className=' px-2.5'>{totalHours}</Typography>
+              <Typography className=" px-2.5">
+                {Math.round(totalHours * 10) / 10}
+              </Typography>
             </div>
             <div>
-              <Badge className=' bg-chart-2 rounded-sm'>
+              <Badge className=" bg-chart-2 rounded-sm">
                 {t('statsWidget.studentsHelped')}
               </Badge>
-              <Typography className=' px-2.5'>{totalStudentsHelped}</Typography>
+              <Typography className=" px-2.5">{totalStudentsHelped}</Typography>
             </div>
           </div>
-          <Separator orientation={'vertical'} className=' hidden 2xl:flex ' />
-          <Separator orientation={'horizontal'} className='flex 2xl:hidden' />
+          <Separator orientation={'vertical'} className=" hidden 2xl:flex " />
+          <Separator orientation={'horizontal'} className="flex 2xl:hidden" />
           <ChartContainer config={chartConfig}>
             <ResponsiveContainer
               className={cn('aspect-video 2xl:aspect-auto', graphClassnames)}
@@ -181,7 +183,7 @@ const StatsWidget: FC<Props> = ({
               <BarChart data={chartData} margin={{ top: 20 }}>
                 <XAxis
                   dataKey={'day'}
-                  stroke='#888888'
+                  stroke="#888888"
                   fontSize={12}
                   tickLine={false}
                   axisLine={false}
@@ -191,26 +193,26 @@ const StatsWidget: FC<Props> = ({
                   content={<ChartTooltipContent hideLabel />}
                 />
                 <Bar
-                  dataKey='hours'
-                  fill='var(--color-hours)'
+                  dataKey="hours"
+                  fill="var(--color-hours)"
                   radius={[4, 4, 4, 4]}
                 >
                   <LabelList
-                    position='top'
+                    position="top"
                     offset={10}
-                    className='fill-foreground'
+                    className="fill-foreground"
                     fontSize={12}
                   />
                 </Bar>
                 <Bar
-                  dataKey='students'
-                  fill='var(--color-students)'
+                  dataKey="students"
+                  fill="var(--color-students)"
                   radius={[4, 4, 4, 4]}
                 >
                   <LabelList
-                    position='top'
+                    position="top"
                     offset={10}
-                    className='fill-foreground'
+                    className="fill-foreground"
                     fontSize={12}
                   />
                 </Bar>
@@ -218,7 +220,7 @@ const StatsWidget: FC<Props> = ({
             </ResponsiveContainer>
           </ChartContainer>
         </div>
-        <div className='self-end'>
+        <div className="self-end">
           {showGenerateButton && (
             <TimesheetGenerator
               date={date}
