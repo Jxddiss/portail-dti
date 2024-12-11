@@ -11,51 +11,64 @@
 <PageTitle>Créer un tutoriel</PageTitle>
 
 <ContentPage Titre="Créer votre page de tutoriel">
-    <form @onsubmit="Submit" class="tutoriel-form">
-        <MudTextField @bind-Value="_tutoriel.Titre" Variant="Variant.Outlined" Label="Titre" />
-        <MudTextField @bind-Value="_tutoriel.Description" Variant="Variant.Outlined" Label="Description" />
+    <form @onsubmit="HandleSubmit"
+        class="tutoriel-form position-relative d-flex flex-column gap-3">
+        <MudFab StartIcon="@Lucide.Plus.Markup" 
+            Color="Color.Success" 
+            ButtonType="ButtonType.Submit" 
+            Class="position-absolute end-0 top-0" 
+            Label="Créer"
+            Disabled="@_isFormInvalid"/>
+        <MudTextField 
+            Required @bind-Value="_tutoriel.Titre"
+            RequiredError="Le titre est obligatoire"
+            Variant="Variant.Outlined" 
+            Label="Titre" />
+        <MudTextField 
+            Required @bind-Value="_tutoriel.Description"
+            RequiredError="La description est obligatoire"
+            Variant="Variant.Outlined" 
+            Label="Description" />
         <RichTextEdit @ref="MyEditor" />
         <h3 class="mt-4">Fichiers supplémentaires</h3>
-        <div class=" flex">
-            <MudFileUpload T="IBrowserFile" FilesChanged="UploadFiles" @ref="_filesUploadRef">
+        <div class="d-flex gap-4">
+            <MudFileUpload T="IBrowserFile" Class="file-picker" FilesChanged="OnPreviewFileSelected" @ref="_previewUploadRef">
+                <ActivatorContent>
+                    <MudFab Color="Color.Success"
+                            StartIcon="@Icons.Material.Filled.Image"
+                            Label="Ajouter une image de couverture" />
+                </ActivatorContent>
+            </MudFileUpload>
+
+            <MudFileUpload T="IBrowserFile" Class="file-picker" FilesChanged="UploadFiles" @ref="_filesUploadRef">
                 <ActivatorContent>
                     <MudFab Color="Color.Secondary"
-                            StartIcon="@Icons.Material.Filled.Image"
+                            StartIcon="@Icons.Material.Filled.AttachFile"
                             Label="Ajouter des fichiers" />
                 </ActivatorContent>
             </MudFileUpload>
-
-            <MudFileUpload T="IBrowserFile" FilesChanged="OnPreviewFileSelected" @ref="_previewUploadRef">
-                <ActivatorContent>
-                    <MudFab Color="Color.Success"
-                            StartIcon="@Icons.Material.Filled.AttachFile" />
-                </ActivatorContent>
-            </MudFileUpload>
+            <div class="d-flex flex-wrap">
+                <MudText Typo="@Typo.h6">@_files.Count() File@(_files.Count() == 1 ? "" : "s"):</MudText>
+                <MudList T="string">
+                    @if (_files != null || _previewFile != null)
+                    {
+                        @foreach (var file in _files)
+                        {
+                            <MudListItem Icon="@Icons.Material.Filled.AttachFile" @key="@file">
+                                @file.Name <code>@file.Size bytes</code>
+                            </MudListItem>
+                        }
+                        @if (_previewFile != null)
+                        {
+                            <MudListItem Icon="@Icons.Material.Filled.AttachFile">
+                                @_previewFile.Name <code>@_previewFile.Size bytes</code>
+                            </MudListItem>
+                        }
+                    }
+                </MudList>
+            </div>
         </div>
-        <button type="submit" class="btn btn-primary">créer</button>
     </form>
-    <div class="flex ">
-        <MudText Typo="@Typo.h6">@_files.Count() File@(_files.Count() == 1 ? "" : "s"):</MudText>
-            <MudList T="string">
-        @if (_files != null || _previewFile != null)
-        {
-                @foreach (var file in _files)
-                {
-                    <MudListItem Icon="@Icons.Material.Filled.AttachFile" @key="@file">
-                        @file.Name <code>@file.Size bytes</code>
-                    </MudListItem>
-                }
-                @if (_previewFile != null)
-                {
-                    <MudListItem Icon="@Icons.Material.Filled.AttachFile">
-                        @_previewFile.Name <code>@_previewFile.Size bytes</code>
-                    </MudListItem>
-                }
-        }
-        </MudList>
-
-        
-    </div>
 </ContentPage>
 @code {
     [Parameter]
@@ -71,7 +84,12 @@
     MudFileUpload<IBrowserFile> _filesUploadRef;
     MudFileUpload<IBrowserFile> _previewUploadRef;
     RichTextEdit MyEditor;
-    private Tutoriel _tutoriel = new Tutoriel();
+    private Tutoriel _tutoriel = new Tutoriel()
+        {
+            Contenu = string.Empty
+        };
+    private bool _isFormInvalid => string.IsNullOrWhiteSpace(_tutoriel.Titre) ||
+                                string.IsNullOrWhiteSpace(_tutoriel.Description);
 
     private async Task ClearVideoFileInputAsync()
     {
@@ -96,9 +114,15 @@
     private void ClearDragClass()
         => _dragClass = DefaultDragClass;
 
-    private async Task Submit()
+    private async Task HandleSubmit()
     {
         _tutoriel.Contenu = await MyEditor.GetHTML();
+        if (string.IsNullOrWhiteSpace(_tutoriel.Contenu) || IsEmptyContent(_tutoriel.Contenu))
+        {
+            Snackbar.Add("Le contenu est obligatoire.", Severity.Error);
+            return;
+        }
+
         _tutoriel.DateDePublication = DateTimeOffset.Now;
         if( _previewFile != null)
         {
@@ -120,7 +144,13 @@
         {
             await TutorielService.CreateTutorielAsync(_tutoriel);
         }
-
+        Snackbar.Add("Tutoriel créé avec succès !", Severity.Success);
         NavigationManager.NavigateTo("/tutoriels");
+    }
+
+    private bool IsEmptyContent(string contenu)
+    {
+        string cleanedContent = contenu?.Trim().Replace("\n", "").Replace("\r", "").Replace("<p><br></p>", "");
+        return string.IsNullOrWhiteSpace(cleanedContent);
     }
 }

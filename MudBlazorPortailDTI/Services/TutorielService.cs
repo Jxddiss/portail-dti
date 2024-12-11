@@ -3,7 +3,6 @@ using Microsoft.EntityFrameworkCore;
 using MudBlazorPortailDTI.Data;
 using MudBlazorPortailDTI.Models;
 using SharedClasses.SharedServices;
-using System.IO;
 using System.Security.Claims;
 
 namespace MudBlazorPortailDTI.Services
@@ -24,14 +23,15 @@ namespace MudBlazorPortailDTI.Services
 		public async Task<List<Tutoriel>> GetTutorielsAsync()
 		{
 			return await _context.Tutoriels
-                .Include(u => u.Auteur)
+                .Include(t => t.Auteur)
+				.OrderByDescending(t => t.DateDePublication)
                 .ToListAsync();
 		}
 
 		public async Task<Tutoriel?> GetTutorielByIdAsync( string id  )
 		{
 			return await _context.Tutoriels
-				.Include(u => u.Auteur)
+				.Include(t => t.Auteur)
 				.FirstOrDefaultAsync( t => t.Id == id );
 		}
 

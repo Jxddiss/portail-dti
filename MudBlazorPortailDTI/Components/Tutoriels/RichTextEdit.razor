@@ -1,5 +1,6 @@
 ﻿@page "/editor"
 @using Blazored.TextEditor
+@using Ganss.Xss
 @inject IJSRuntime JSRuntime
 
 <div class="position-relative">
@@ -37,7 +38,7 @@
         </ToolbarContent>
     </BlazoredTextEditor>
     <br />
-    <button type="button" class="btn btn-primary" @onclick="SeePreview">Voir un apércu</button>
+    <MudFab StartIcon="@Lucide.Eye.Markup" OnClick="SeePreview" Label="Voir un apércu" />
     <MudDialog @ref="MudDialog" Class="w-50 mw-100">
         <TitleContent>
             Apércu
@@ -61,7 +62,7 @@
 
     public async Task SeePreview()
     {
-        QuillHTMLContent = await this.QuillHtml.GetHTML();
+        QuillHTMLContent = await GetHTML();
         await MudDialog.ShowAsync();
         StateHasChanged();
         await JSRuntime.InvokeVoidAsync("highlightJS.highlightAll");
@@ -69,7 +70,9 @@
 
     public async Task<string> GetHTML()
     {
-        return await QuillHtml.GetHTML();
+        var html = await QuillHtml.GetHTML();
+        var sanitizedHtml = SanitizeHtml(html);
+        return sanitizedHtml;
     }
 
 
@@ -77,6 +80,33 @@
     {
         QuillHTMLContent = "";
         await MudDialog.CloseAsync(DialogResult.Ok(new { QuillHTMLContent }));
+    }
+
+    private string SanitizeHtml(string htmlContent)
+    {
+        var sanitizer = new HtmlSanitizer();
+
+        sanitizer.AllowedTags.Add("p");
+        sanitizer.AllowedTags.Add("strong");
+        sanitizer.AllowedTags.Add("em");
+        sanitizer.AllowedTags.Add("b");
+        sanitizer.AllowedTags.Add("i");
+        sanitizer.AllowedTags.Add("u");
+        sanitizer.AllowedTags.Add("a");
+        sanitizer.AllowedTags.Add("img");
+        sanitizer.AllowedTags.Add("ul");
+        sanitizer.AllowedTags.Add("ol");
+        sanitizer.AllowedTags.Add("li");
+        sanitizer.AllowedTags.Add("pre");
+        sanitizer.AllowedTags.Add("code");
+
+        sanitizer.AllowedAttributes.Add("href");
+        sanitizer.AllowedAttributes.Add("src");
+        sanitizer.AllowedAttributes.Add("alt");
+        sanitizer.AllowedAttributes.Add("title");
+        sanitizer.AllowedAttributes.Add("class");
+
+        return sanitizer.Sanitize(htmlContent);
     }
     
 }
