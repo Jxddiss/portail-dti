@@ -10,69 +10,72 @@
 @inject AuthenticationStateProvider AuthenticationStateProvider
 @inject ProjetService ProjetService
 @inject DTIUserService DTIUserService
+@inject IDialogService DialogService
 
 <div class="main-page">
 
     <div class="liste-contact">
-        <div class="search-input" style="position: relative; width: 100%; margin-bottom: 0.65rem">
-            <input class="searchUserInput" style="width: 100%; border-radius: 6px; border-color: rgb(0,0,0,0.25); height: 2rem; padding-inline: 1rem" @bind="_searchText" @bind:event="oninput" type="text" placeholder="Search users..." />
-            <div class="search-results" style="position: absolute; background-color:rgb(255,255,255,0.8);backdrop-filter: blur(5px) ;  z-index: 1; width: 100%">
+        <div class="search-input">
+            <svg id="searchIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg>
+            <input class="searchUserInput" @bind="_searchText" @bind:event="oninput" type="text" placeholder="Search users..."/>
+            <div class="search-results">
                 @if (!string.IsNullOrEmpty(_searchText))
                 {
                     var filteredUsers = _users.Where(u => u.Nom.Contains(_searchText, StringComparison.OrdinalIgnoreCase) || u.Prénom.Contains(_searchText, StringComparison.OrdinalIgnoreCase)).ToList();
                     @foreach (var user in filteredUsers)
                     {
-                    <div class="search-result-item" style="width: 100%; height: 4rem; display: flex; border-bottom: rgb(0,0,0,0.9); padding-left: 1rem; gap: 2rem; align-items: center; align-content: center" @onclick="() => CreateConversation(user)">
-                        <MudAvatar Style="height:40px; width:40px; font-size:1.5rem;">
-                            <MudImage Src="@user.Avatar" Alt="user-avatar" />
-                        </MudAvatar>
-                        <p>@user.Prénom @user.Nom</p>
-                    </div>
+                        <div class="search-result-item" style="width: 100%; height: 4rem; display: flex; border-bottom: rgb(0,0,0,0.9); padding-left: 1rem; gap: 2rem; align-items: center; align-content: center" @onclick="() => CreateConversation(user)">
+                            <MudAvatar Style="height:40px; width:40px; font-size:1.5rem;">
+                                <MudImage Src="@user.Avatar" Alt="user-avatar"/>
+                            </MudAvatar>
+                            <p>@user.Prénom @user.Nom</p>
+                        </div>
                     }
                 }
             </div>
         </div>
         @foreach (var conversation in _conversations)
         {
+            var lastMessage = conversation.Messages.FirstOrDefault();
             if (conversation.IsGroupConversation)
             {
                 var project = _projects.FirstOrDefault(p => p.Id == conversation.ProjetId);
                 if (project != null)
                 {
-                    <div class="contact active mud-ripple" @onclick="() => OnConversationClick(conversation)">
+                    <div class="contact @(conversation == _selectedConversation ? "active" : "") mud-ripple" @onclick="() => OnConversationClick(conversation)">
                         <div class="contact-image">
-                            <MudAvatar Style="height:55px; width:55px; font-size:2rem;">
+                            <MudAvatar Style="height:65px; width:65px; font-size:2rem;">
                                 <MudImage Src="@project.UrlImage" Alt="project-image"/>
                             </MudAvatar>
                         </div>
                         <div class="contact-info">
-                            <div class="contact-name">@project.Title</div>
-                            <div class="contact-message">@conversation.Messages.LastOrDefault()?.Content</div>
-                            <span class="last-message-time">4m</span>
+                            <div class="contact-name" style="font-size: 1.55rem">@project.Title</div>
+                            <div class="contact-message">@lastMessage?.Content</div>
+                            <span class="last-message-time">@GetTimeAgo(lastMessage?.DateSent ?? DateTime.Now)</span>
                         </div>
                     </div>
                 }
             }
             else
             {
-                
                 var otherUserId = conversation.Utilisateur1?.Id == _userDTO.Id ? conversation.Utilisateur2?.Id : conversation.Utilisateur1?.Id;
                 var otherUser = _users.FirstOrDefault(u => u.Id == otherUserId);
-                
 
-                    <div class="contact active mud-ripple" @onclick="() => OnConversationClick(conversation)">
-                        <div class="contact-image">
-                            <MudAvatar Style="height:55px; width:55px; font-size:2rem;">
-                                <MudImage Src="@otherUser?.Avatar" Alt="user-avatar"/>
-                            </MudAvatar>
-                        </div>
-                        <div class="contact-info">
-                            <div class="contact-name">@otherUser?.Prénom @otherUser?.Nom</div>
-                            <div class="contact-message">@conversation.Messages.LastOrDefault()?.Content</div>
-                            <span class="last-message-time">4m</span>
-                        </div>
+                <div class="contact @(conversation == _selectedConversation ? "active" : "") mud-ripple" @onclick="() => OnConversationClick(conversation)">
+                    <div class="contact-image">
+                        <MudAvatar Style="height:65px; width:65px; font-size:2rem;">
+                            <MudImage Src="@otherUser?.Avatar" Alt="user-avatar"/>
+                        </MudAvatar>
                     </div>
-                
+                    <div class="contact-info">
+                        <div class="contact-name">@TruncateName(otherUser?.Prénom, otherUser?.Nom)</div>
+                        <div class="contact-email">
+                            <p>@@@otherUser?.Email.Split('@')[0]</p>
+                        </div>
+                        <div class="contact-message"><p>@TruncateMessage(lastMessage?.Content,20)</p></div>
+                        <span class="last-message-time">@GetTimeAgo(lastMessage?.DateSent ?? DateTime.Now)</span>
+                    </div>
+                </div>
             }
         }
     </div>
@@ -80,36 +83,45 @@
     {
         <div class="current-chat">
             <div class="current-contact">
-                <div class="current-contact-image">
-                    <MudAvatar Style="height:70px; width:70px; font-size:2rem;">
-                        @if (_selectedConversation.IsGroupConversation)
-                        {
+                <div class="current-contact-infoGroup">
+                    <div class="current-contact-image">
+                        <MudAvatar Style="height:70px; width:70px; font-size:2rem;">
+                            @if (_selectedConversation.IsGroupConversation)
+                            {
                             var project = _projects.FirstOrDefault(p => p.Id == _selectedConversation.ProjetId);
                             if (project != null)
                             {
-                                <MudImage Src="@project.UrlImage" Alt="project-image" />
+                            <MudImage Src="@project.UrlImage" Alt="project-image"/>
                             }
-                        }
-                        else
+                            }
+                            else
+                            {
+                            <MudImage Src="@_selectedUser?.Avatar" Alt="contact-image"/>
+                            }
+                        </MudAvatar>
+                    </div>
+                    <div class="current-contact-info">
+                        @if (_selectedConversation.IsGroupConversation)
                         {
-                            <MudImage Src="@_selectedUser?.Avatar" Alt="contact-image" />
-                        }
-                    </MudAvatar>
-                </div>
-                <div class="current-contact-info">
-                    @if (_selectedConversation.IsGroupConversation)
-                    {
                         var project = _projects.FirstOrDefault(p => p.Id == _selectedConversation.ProjetId);
                         if (project != null)
                         {
-                            <h3 class="current-contact-name">@project.Title</h3>
+                        <h3 class="current-contact-name">@project.Title</h3>
                         }
-                    }
-                    else
-                    {
+                        }
+                        else
+                        {
                         <h3 class="current-contact-name">@_selectedUser.Prénom @_selectedUser?.Nom</h3>
-                    }
-                    <div class="current-contact-status">En ligne</div>
+                        <div class="current-contact-status">
+                            <p>@@@_selectedUser?.Email.Split('@')[0]</p></div>
+
+                        }
+
+                    </div> 
+                </div>
+
+                <div class="btnDeleteHolder"  @onclick="OpenDeleteConversationDialog">
+                    <svg id="supprimerConvo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg>
                 </div>
             </div>
             <div class="chat-holder">
@@ -117,7 +129,7 @@
                 {
                     <div class="chat-item @(message.UserId == _userDTO.Id ? "left" : "")">
                         <div class="chat-item-image">
-                            <MudAvatar Style="height:40px; width:40px; font-size:1.5rem;">
+                            <MudAvatar Style="height:60px; width:60px; font-size:1.5rem;">
                                 <MudImage Src="@_users.FirstOrDefault(u => u.Id == message.UserId)?.Avatar" Alt="user-avatar" />
                             </MudAvatar>
                         </div>
@@ -164,7 +176,7 @@
     protected override async Task OnInitializedAsync()
     {
         var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
-        _user  = authState.User;
+        _user = authState.User;
         _isAuthentified = _user.Identity?.IsAuthenticated ?? false;
         if (_isAuthentified)
         {
@@ -179,13 +191,16 @@
         await LoadUsers();
         await LoadConversations();
         await LoadProjects();
-    }
 
+        if (_conversations.Any())
+        {
+            await OnConversationClick(_conversations.First());
+        }
+    }
+    
     private async Task LoadConversations()
     {
         _conversations = await ConversationService.GetConversationsByUserIdAsync(_userDTO.Id);
-        Console.WriteLine("****DING DING INDG CONVERSATIONS: "+_conversations.Count);
-        Console.WriteLine("-----------------"+_userDTO.Id+ "-----------------");
         StateHasChanged();
     }
 
@@ -218,8 +233,8 @@
     private async Task OnConversationClick(Conversation conversation)
     {
         _selectedConversation = conversation;
-        //clear search text
         _searchText = string.Empty;
+
         if (conversation.IsGroupConversation)
         {
             var project = _projects.FirstOrDefault(p => p.Id == conversation.ProjetId);
@@ -256,7 +271,6 @@
         await ConnectToWebSocket();
         await LoadMessages(_selectedConversation.Id);
     }
-
     private async Task ConnectToWebSocket()
     {
         _hubConnection = new HubConnectionBuilder()
@@ -336,5 +350,77 @@
         }
         return null;
       
+    }
+    private string TruncateName(string firstName, string lastName)
+    {
+        const int maxLength = 16;
+        string fullName = $"{firstName} {lastName}";
+        if (fullName.Length <= maxLength)
+        {
+            return fullName;
+        }
+        return fullName.Substring(0, maxLength) + "...";
+    }
+    private string GetTimeAgo(DateTime messageTime)
+    {
+        var timeSpan = DateTime.Now - messageTime;
+
+        if (timeSpan.TotalMinutes < 2)
+            return "now";
+        if (timeSpan.TotalMinutes < 60)
+            return $"{(int)timeSpan.TotalMinutes}mins";
+        if (timeSpan.TotalHours < 24)
+            return $"{(int)timeSpan.TotalHours}h";
+        if (timeSpan.TotalDays < 7)
+            return $"{(int)timeSpan.TotalDays}d";
+        if (timeSpan.TotalDays < 30)
+            return $"{(int)(timeSpan.TotalDays / 7)}w";
+        if (timeSpan.TotalDays < 365)
+            return $"{(int)(timeSpan.TotalDays / 30)}mo";
+    
+        return $"{(int)(timeSpan.TotalDays / 365)}y";
+    }
+    private string TruncateMessage(string message, int maxLength = 50)
+    {
+        if (string.IsNullOrEmpty(message))
+        {
+            return string.Empty;
+        }
+        if (message.Length <= maxLength)
+        {
+            return message;
+        }
+        return message.Substring(0, maxLength) + "...";
+    }
+    private async Task OpenDeleteConversationDialog()
+    {
+        var parameters = new DialogParameters { ["OnDeleteConfirmed"] = EventCallback.Factory.Create(this, DeleteConversation) };
+        var options = new DialogOptions { CloseOnEscapeKey = true };
+        var dialog = DialogService.Show<DialogSupprimerConversation>("Supprimer la conversation", parameters, options);
+        var result = await dialog.Result;
+
+        if (!result.Canceled)
+        {
+            await DeleteConversation();
+        }
+    }
+
+    private async Task DeleteConversation()
+    {
+        if (_selectedConversation != null)
+        {
+            var messages = await ConversationService.GetMessagesByConversationIdAsync(_selectedConversation.Id);
+            foreach (var message in messages)
+            {
+                await ConversationService.DeleteMessageAsync(message.Id);
+            }
+            
+            await ConversationService.DeleteConversationAsync(_selectedConversation.Id);
+            
+            _conversations.Remove(_selectedConversation);
+            _selectedConversation = null;
+            _messages.Clear();
+            StateHasChanged();
+        }
     }
 }
