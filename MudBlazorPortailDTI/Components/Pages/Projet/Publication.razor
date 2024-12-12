@@ -1,0 +1,89 @@
+﻿@page "/projet/etudiants"
+@using MudBlazorPortailDTI.Services
+@using MudBlazorPortailDTI.Models
+@using SharedClasses
+@inject PublicationEtudiantService PublicationService
+@inject UserService UserService
+
+<PageTitle>Projets étudiants</PageTitle>
+
+<ContentPage Titre="Projets étudiants">
+    <CustomSearchInput Placeholder="Rechercher un projet" @bind-SearchText="_searchText" SearchTextKeyUp="FilterPublications" BorderRadius="10000px" />
+    <hr />
+    <div class="list-projects">
+        @foreach (var publication in filteredPublications)
+        {
+            <div class="project-item">
+                <a class="img-container" href="/projet/etudiants/@publication.Id">
+                    <div class="img-overlay"></div>
+                    <img src="@publication.ImageUrl" alt="Image du projet" />
+                </a>
+                <div class="description">
+                    <div class="title-container">
+                        <h4>@publication.Titre</h4>
+                    </div>
+                    <div class="info-sup" style="margin-top: 1rem;">
+                        <span class="date">@publication.DatePublication.ToString("dd MMMM yyyy")</span>
+                    </div>
+                    <div class="description-text">
+                        @Truncate(publication.Description, 200)
+                    </div>
+                    <div class="author-holder" style="display: flex; gap: 1rem;" >
+                        @if (Users.TryGetValue(publication.UtilisateurId, out var author))
+                        {
+                            <img src="@author.Avatar" alt="pfp" style="height: 30px; width: 30px; border-radius: 50%; border: 1px solid rgb(0,0,0,0.6)" />
+                            <div class="author-info">
+                                <span class="primary-info">@author.Prénom @author.Nom</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</ContentPage>
+
+@code {
+    private string _searchText = "";
+    private List<PublicationEtudiant> _publications = new();
+    private List<PublicationEtudiant> filteredPublications = new();
+    private Dictionary<string, UserDTO> Users { get; set; } = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadPublicationsAsync();
+    }
+
+    private string Truncate(string text, int maxLength)
+    {
+        if (string.IsNullOrEmpty(text)) return text;
+        return text.Length <= maxLength ? text : text.Substring(0, maxLength) + "...";
+    }
+
+    private async Task LoadPublicationsAsync()
+    {
+        _publications = await PublicationService.GetAllPublicationsAsync();
+        var userIds = _publications.Select(p => p.UtilisateurId).ToList();
+        var users = await UserService.GetUsersInfo(userIds);
+        foreach (var user in users)
+        {
+            Users[user.Id] = user;
+        }
+        FilterPublications();
+    }
+
+    private void FilterPublications()
+    {
+        if (string.IsNullOrWhiteSpace(_searchText))
+        {
+            filteredPublications = _publications;
+        }
+        else
+        {
+            filteredPublications = _publications
+                .Where(p => p.Titre.Contains(_searchText, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
+        StateHasChanged();
+    }
+}

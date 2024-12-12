@@ -3,7 +3,6 @@ using Microsoft.EntityFrameworkCore;
 using MudBlazorPortailDTI.Data;
 using MudBlazorPortailDTI.Models;
 using SharedClasses.SharedServices;
-using System.IO;
 using System.Security.Claims;
 
 namespace MudBlazorPortailDTI.Services
@@ -24,49 +23,51 @@ namespace MudBlazorPortailDTI.Services
 		public async Task<List<Tutoriel>> GetTutorielsAsync()
 		{
 			return await _context.Tutoriels
-                .Include(u => u.Auteur)
+                .Include(t => t.Auteur)
+				.OrderByDescending(t => t.DateDePublication)
                 .ToListAsync();
 		}
 
 		public async Task<Tutoriel?> GetTutorielByIdAsync( string id  )
 		{
 			return await _context.Tutoriels
-				.Include(u => u.Auteur)
+				.Include(t => t.Auteur)
 				.FirstOrDefaultAsync( t => t.Id == id );
 		}
 
-		public async Task<Tutoriel> CreateTutorielAsync( Tutoriel tutoriel,IList<string> fileNames, IEnumerable<IBrowserFile> files )
-		{	
-			var userId = _httpContextAccessor?.HttpContext?.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-			var dtiUser = await _context.Users.FirstOrDefaultAsync( u => u.AuthServerId == userId);
-			
-			if (dtiUser == null) {
-				throw new Exception("Cant find the user");
-			}
+        public async Task<Tutoriel> CreateTutorielAsync(Tutoriel tutoriel, IList<byte[]> buffers, IList<string> fileNames)
+        {
+            var userId = _httpContextAccessor?.HttpContext?.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            var dtiUser = await _context.Users.FirstOrDefaultAsync(u => u.AuthServerId == userId);
+
+            if (dtiUser == null)
+            {
+                throw new Exception("Cant find the user");
+            }
 
             _context.Attach(dtiUser);
-            for ( int i = 0; i < fileNames.Count; i++ ) {
-				using (var stream = new MemoryStream())
-				{
-                    await files.ElementAt(i).OpenReadStream().CopyToAsync(stream);
-                    var filename = fileNames[i];
+            for (int i = 0; i < fileNames.Count; i++)
+            {
+                var filename = fileNames[i];
+                using (var stream = new MemoryStream(buffers[i]))
+                {
                     stream.Position = 0;
-                    var fichier = await _minioService.UploadFileAsync("dti", Guid.NewGuid().ToString(), stream, filename);
+                    var fichier = await _minioService.UploadFileAsync("dti", Guid.NewGuid().ToString(), stream, fileNames[i]);
                     tutoriel.Ressources.Add(new Fichier
                     {
                         Url = fichier,
                         UserId = dtiUser.Id,
                     });
                 }
-                
             }
-			tutoriel.Auteur =  dtiUser;
-			_context.Tutoriels.Add(tutoriel);
-			await _context.SaveChangesAsync(); 
-			return tutoriel;                  
-		}
+            tutoriel.Auteur = dtiUser;
+            _context.Tutoriels.Add(tutoriel);
+            await _context.SaveChangesAsync();
+            return tutoriel;
+        }
 
-		public async Task<Tutoriel> CreateTutorielAsync(Tutoriel tutoriel)
+
+        public async Task<Tutoriel> CreateTutorielAsync(Tutoriel tutoriel)
 		{
             var userId = _httpContextAccessor?.HttpContext?.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             var dtiUser = await _context.Users.FirstOrDefaultAsync(u => u.AuthServerId == userId);

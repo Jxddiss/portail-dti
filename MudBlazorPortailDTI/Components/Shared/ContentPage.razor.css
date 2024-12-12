@@ -1,7 +1,8 @@
-﻿.content-wrapper{
-    height:90%;
-    width:100%;
+﻿.content-wrapper {
+    height: 90%;
+    width: 100%;
     display: flex;
+    
 }
 
 .main-content {
@@ -10,6 +11,7 @@
     height: 100%;
     overflow-y: auto;
     overflow-x: hidden;
+
 }
 
 .widget{
@@ -17,24 +19,27 @@
     width: 20%;
     min-width:22rem;
     height:100%;
+
 }
 
 .coursHolder {
     background-color: var(--mud-palette-surface);
-    box-shadow: 4px 4px 10px 4px rgb(0,0,0,0.1);
-    border-radius: 10px;
     padding-block: 1rem;
     margin: auto;
     width: 90%;
+    background: linear-gradient(to right, var(--mud-palette-background-gray),var(--mud-palette-background));
+    border: 1px solid #dcdcdc;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
 }
 
 .coursHeader {
     display: flex;
     justify-content: space-between;
     border-bottom: 2px solid var(--mud-palette-drawer-text);
-    width:90%;
+    width: 90%;
     margin: 0 auto;
-    padding-bottom:0.5rem;
+    padding-bottom: 0.5rem;
 }
 .coursHeader h4 {
 }
@@ -87,13 +92,23 @@
     fill: var(--mud-palette-drawer-text);
 }
 .dateHolder {
-    margin: 0 auto;
-    width: 90%;
-    background-color: var(--mud-palette-background);
-    box-shadow: 4px 4px 10px 4px rgb(0,0,0,0.1);
-    margin-bottom:2rem;
-    border-radius:10px;
-    padding:0.1rem;
- 
+    width: 95%;
+    padding-left: 15px;
+    margin-bottom: 2rem;
 }
+::deep .mud-picker {
+    width: 100%;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    
+    border-radius: 8px;
+    margin: auto;
+    background-color: var(--mud-palette-background-gray);
+    height: 320px;
+}
+
+
+
+
+
+
 

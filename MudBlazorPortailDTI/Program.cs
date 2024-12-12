@@ -8,6 +8,7 @@ using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using Microsoft.AspNetCore.Authentication;
 using MudBlazorPortailDTI.Services;
 using System.Security.Claims;
+using Microsoft.AspNetCore.Http.Features;
 using MudBlazorPortailDTI.Hubs;
 using MudBlazorPortailDTI;
 using SharedClasses.SharedServices;
@@ -25,10 +26,12 @@ builder.Logging.ClearProviders();
 builder.Logging.AddConsole();
 builder.Logging.SetMinimumLevel(LogLevel.Debug);
 
+builder.Services.AddRazorPages();
+
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
-
+    
 builder.Services.AddSignalR(options =>
 {
     options.MaximumReceiveMessageSize = 32 * 1024;
@@ -69,6 +72,8 @@ builder.Services.AddScoped<FichierService>();
 builder.Services.AddScoped<RemiseService>();
 builder.Services.AddScoped<NoteService>();
 builder.Services.AddScoped<TutorielService>();
+builder.Services.AddScoped<PublicationEtudiantService>();
+builder.Services.AddScoped<CommentaireService>();
 
 builder.Services.AddAuthentication(options =>
 {
@@ -113,6 +118,10 @@ builder.Services.AddScoped<UserService>();
 builder.Services.AddHttpClient<UserService>(client =>
 {
     client.BaseAddress = new Uri("https://localhost:7000/");
+});
+builder.Services.Configure<FormOptions>(options =>
+{
+    options.MultipartBodyLengthLimit = 50 * 1024 * 1024;
 });
 
 builder.Services.AddMemoryCache();
@@ -164,6 +173,6 @@ app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 
 app.MapHub<ChatHub>("/chatHub");
-
+app.MapFallbackToPage("/_Host");
 
 app.Run();
