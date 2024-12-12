@@ -8,7 +8,7 @@
 <PageTitle>Projets étudiants</PageTitle>
 
 <ContentPage Titre="Projets étudiants">
-    <CustomSearchInput @bind-SearchText="_searchText" BorderRadius="10000px" />
+    <CustomSearchInput Placeholder="Rechercher un projet" @bind-SearchText="_searchText" BorderRadius="10000px" />
     <hr />
     <div class="list-projects">
         @foreach (var publication in _publications)

@@ -6,7 +6,7 @@
 <PageTitle>Événements</PageTitle>
 
 <ContentPage Titre="Événements">
-    <CustomSearchInput @bind-SearchText="_searchText" BorderRadius="10000px" />
+    <CustomSearchInput Placeholder="Rechercher un événement" @bind-SearchText="_searchText" BorderRadius="10000px" />
     <hr />
     <div class="list-evenements">
         @foreach (var evenement in _evenements)
