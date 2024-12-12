@@ -2,7 +2,7 @@
 @using SharedClasses
 @inject UserService UserService
 <a href="/evenements/@Evenement?.Id" class="evenement">
-    <div class="evenement_header">
+    <div class="evenement_header" style="background-color:@GetHeaderColor(Evenement?.Tags[0])">
         <h4>@Evenement?.Tags[0]</h4>
     </div>
     <img src="@Evenement?.UrlImage" alt="img" />
@@ -11,7 +11,7 @@
         <div class="evenementInfo">
             <ul>
                 <li>@_auteurDto?.Prénom @_auteurDto?.Nom</li>
-                <li>23 octobre 2024</li>
+                <li>@Evenement?.Date.ToString("dd MMMM yyyy")</li>
             </ul>
         </div>
     </div>
@@ -29,6 +29,20 @@
         {
             _auteurDto = await UserService.GetUserInfo(Evenement.Auteur.AuthServerId);
         }
+    }
+    
+    private string GetHeaderColor(string? tag)
+    {
+        return tag switch
+        {
+            "GameJam" => "blue",
+            "Information" => "green",
+            "Hackathon" => "red",
+            "Activité" => "yellow",
+            "Rencontre" => "purple",
+            "Avertissement" => "orange",
+            _ => "gray"
+        };
     }
 
 

@@ -8,6 +8,7 @@ using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using Microsoft.AspNetCore.Authentication;
 using MudBlazorPortailDTI.Services;
 using System.Security.Claims;
+using Microsoft.AspNetCore.Http.Features;
 using MudBlazorPortailDTI.Hubs;
 using MudBlazorPortailDTI;
 
@@ -94,6 +95,10 @@ builder.Services.AddScoped<UserService>();
 builder.Services.AddHttpClient<UserService>(client =>
 {
     client.BaseAddress = new Uri("https://localhost:7000/");
+});
+builder.Services.Configure<FormOptions>(options =>
+{
+    options.MultipartBodyLengthLimit = 50 * 1024 * 1024;
 });
 
 builder.Services.AddMemoryCache();
