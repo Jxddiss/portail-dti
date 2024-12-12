@@ -143,7 +143,7 @@
             </div>
             <div class="input-holder">
                 <MudIconButton Icon="@Lucide.Paperclip.Markup"/>
-                <input @bind="_messageInput" type="text" placeholder="Envoyer un message" />
+                <input @bind="_messageInput" type="text" placeholder="Envoyer un message" @onkeydown="HandleKeyDown" />
                 <MudIconButton Icon="@Lucide.Send.Markup" @onclick="Send" Disabled="!isConnected"/>
             </div>
         </div>
@@ -242,6 +242,17 @@
 
         StateHasChanged();
     }
+    
+    private async Task DisconnectFromWebSocket()
+    {
+        if (_hubConnection != null)
+        {
+            await _hubConnection.StopAsync();
+            await _hubConnection.DisposeAsync();
+            _hubConnection = null;
+        }
+    }
+    
 
     private async Task OnConversationClick(Conversation conversation)
     {
@@ -281,6 +292,8 @@
                 };
             }
         }
+
+        await DisconnectFromWebSocket();
         await ConnectToWebSocket();
         await LoadMessages(_selectedConversation.Id);
     }
@@ -434,6 +447,13 @@
             _selectedConversation = null;
             _messages.Clear();
             StateHasChanged();
+        }
+    }
+    private async Task HandleKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter")
+        {
+            await Send();
         }
     }
 }
