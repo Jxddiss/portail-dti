@@ -19,6 +19,7 @@ namespace MudBlazorPortailDTI
             await context.Database.EnsureCreatedAsync();
 
             await SeedDTIUsers();
+            await SeedEvents();
         }
 
         public async Task SeedDTIUsers()
@@ -61,6 +62,128 @@ namespace MudBlazorPortailDTI
             }
         }
 
+        public async Task SeedEvents()
+        {
+            /*
+             GameJam
+https://images.squarespace-cdn.com/content/v1/64ad6c9d3741186ab54a7bde/7212892f-1fc5-4f5f-b3ae-ad1d7c8bd22c/game+jam+2024_1280x720.png
+GameJam 2024 - Codez pour gagner !
+
+Plongez dans une aventure créative de 48 heures où votre imagination n'aura pas de limites ! Le GameJam 2024 est l’occasion idéale pour les étudiants passionnés de jeux vidéo et de programmation de concevoir un jeu unique en équipe. Que vous soyez débutant ou expert, vous pourrez partager vos idées, collaborer avec des pairs talentueux et relever des défis excitants. Prix en argent et récompenses pour les meilleurs jeux. Inscrivez-vous avant le 15 janvier !
+
+Information
+https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMErqQiPTqmMTgTV-IYlijP6_O7MZyp5gGtw&s
+Conférence sur l’intelligence artificielle au quotidien
+
+Découvrez comment l’IA transforme notre monde lors d'une conférence captivante animée par un expert du domaine. Apprenez comment cette technologie influence notre quotidien et explorez les possibilités pour l'avenir, de la médecine aux jeux vidéo. Questions et réponses en fin de session.
+
+Hackathon
+https://edison365.com/?seraph_accel_gci=wp-content%2Fuploads%2F2022%2F03%2FHow-do-hackathons-work-1024x576.png&n=4KfUhxpi4uNZ9Lci8eTREQ
+Hackathon Éco-Technologique 2024
+
+Le défi : créer une solution technologique pour un problème environnemental. Durant 36 heures, étudiants et professionnels s’associeront pour concevoir des prototypes innovants. Thèmes : gestion des déchets, énergies renouvelables et biodiversité. Faites une différence, tout en perfectionnant vos compétences !
+
+Activité
+https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQi1k6vR7YjBKylpOqRIXuk9iVEjlTfxy4x-Q&s
+Soirée cinéma rétro au Cégep
+
+Prenez une pause et venez redécouvrir des classiques du cinéma des années 80 et 90. Popcorn gratuit, ambiance décontractée et discussions animées après la projection. Amenez vos amis pour une soirée inoubliable !
+
+Rencontre
+https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7eSJ8Jb3AEnwQw4jd3toBDZJSMi1_LV-3Bww2cRN9OnnWT00DyCobq0GvA_Gu3hLC90w&usqp=CAU
+Rencontre avec un entrepreneur à succès
+
+Venez rencontrer Alex Dupuis, fondateur de StartupGo, une entreprise technologique québécoise qui cartonne. Il partagera son parcours, ses défis et ses conseils pour se lancer dans le monde des affaires. Parfait pour les aspirants entrepreneurs !
+
+
+Avertissement
+https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvTZKUHEWacuP6rik9dQaS1n-akYq9FKq0RQ&s
+Suspension temporaire de l’accès à la bibliothèque
+
+En raison de travaux de rénovation, la bibliothèque sera fermée du 18 au 22 décembre inclusivement. Nous vous encourageons à emprunter vos documents avant cette date. Nous nous excusons pour les inconvénients et vous remercions de votre compréhension.
+             */
+            await using var scope = _serviceProvider.CreateAsyncScope();
+            var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+
+            context.Database.EnsureCreated();
+
+            var event1 = new Evenement()
+            {
+                Titre = "GameJam 2024 - Codez pour gagner !",
+                UrlImage =
+                    "https://images.squarespace-cdn.com/content/v1/64ad6c9d3741186ab54a7bde/7212892f-1fc5-4f5f-b3ae-ad1d7c8bd22c/game+jam+2024_1280x720.png",
+                Description =
+                "Plongez dans une aventure créative de 48 heures où votre imagination n'aura pas de limites ! Le GameJam 2024 est l’occasion idéale pour les étudiants passionnés de jeux vidéo et de programmation de concevoir un jeu unique en équipe. Que vous soyez débutant ou expert, vous pourrez partager vos idées, collaborer avec des pairs talentueux et relever des défis excitants. Prix en argent et récompenses pour les meilleurs jeux. Inscrivez-vous avant le 15 janvier !",
+                Tags = new List<string>() { "GameJam" },
+                Date = DateTime.Now,
+                Auteur = context.Users.First()
+            };
+
+            var event2 = new Evenement()
+            {
+                Titre = "Conférence sur l’intelligence artificielle au quotidien",
+                UrlImage =
+                    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMErqQiPTqmMTgTV-IYlijP6_O7MZyp5gGtw",
+                Description =
+                    "Découvrez comment l’IA transforme notre monde lors d'une conférence captivante animée par un expert du domaine. Apprenez comment cette technologie influence notre quotidien et explorez les possibilités pour l'avenir, de la médecine aux jeux vidéo. Questions et réponses en fin de session.",
+                Tags = new List<string>() { "Information" },
+                Date = DateTime.Now,
+                Auteur = context.Users.First()
+            };
+            
+            var event3 = new Evenement()
+            {
+                Titre = "Hackathon Éco-Technologique 2024",
+                UrlImage =
+                    "https://edison365.com/?seraph_accel_gci=wp-content%2Fuploads%2F2022%2F03%2FHow-do-hackathons-work-1024x576.png&n=4KfUhxpi4uNZ9Lci8eTREQ",
+                Description =
+                    "Le défi : créer une solution technologique pour un problème environnemental. Durant 36 heures, étudiants et professionnels s’associeront pour concevoir des prototypes innovants. Thèmes : gestion des déchets, énergies renouvelables et biodiversité. Faites une différence, tout en perfectionnant vos compétences !",
+                Tags = new List<string>() { "Hackathon" },
+                Date = DateTime.Now,
+                Auteur = context.Users.First()
+            };
+            
+            var event4 = new Evenement()
+            {
+                Titre = "Soirée cinéma rétro au Cégep",
+                UrlImage =
+                    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQi1k6vR7YjBKylpOqRIXuk9iVEjlTfxy4x-Q&s",
+                Description =
+                    "Prenez une pause et venez redécouvrir des classiques du cinéma des années 80 et 90. Popcorn gratuit, ambiance décontractée et discussions animées après la projection. Amenez vos amis pour une soirée inoubliable !",
+                Tags = new List<string>() { "Activité" },
+                Date = DateTime.Now,
+                Auteur = context.Users.First()
+            };
+            
+            var event5 = new Evenement()
+            {
+                Titre = "Rencontre avec un entrepreneur à succès",
+                UrlImage =
+                    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7eSJ8Jb3AEnwQw4jd3toBDZJSMi1_LV-3Bww2cRN9OnnWT00DyCobq0GvA_Gu3hLC90w&usqp=CAU",
+                Description =
+                    "Venez rencontrer Alex Dupuis, fondateur de StartupGo, une entreprise technologique québécoise qui cartonne. Il partagera son parcours, ses défis et ses conseils pour se lancer dans le monde des affaires. Parfait pour les aspirants entrepreneurs !",
+                Tags = new List<string>() { "Rencontre" },
+                Date = DateTime.Now,
+                Auteur = context.Users.First()
+            };
+
+            var event6 = new Evenement()
+            {
+                Titre = "Suspension temporaire de l’accès à la bibliothèque",
+                UrlImage =
+                    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvTZKUHEWacuP6rik9dQaS1n-akYq9FKq0RQ&s",
+                Description =
+                    "En raison de travaux de rénovation, la bibliothèque sera fermée du 18 au 22 décembre inclusivement. Nous vous encourageons à emprunter vos documents avant cette date. Nous nous excusons pour les inconvénients et vous remercions de votre compréhension.",
+                Tags = new List<string>() { "Avertissement" },
+                Date = DateTime.Now,
+                Auteur = context.Users.First()
+            };
+            
+            context.Evenements.AddRange(event1, event2, event3, event4, event5, event6);
+            await context.SaveChangesAsync();
+
+
+        }
         public Task StopAsync(CancellationToken cancellationToken) => Task.CompletedTask;
     }
 }
