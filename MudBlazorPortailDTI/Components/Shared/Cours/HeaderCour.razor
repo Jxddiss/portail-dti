@@ -1,4 +1,9 @@
-﻿@using SharedClasses
+﻿@using MudBlazorPortailDTI.Models
+@using SharedClasses
+@using MudBlazorPortailDTI.Components.Shared.Cours
+@using MudBlazorPortailDTI.Components.Cour
+@inject NavigationManager NavigationManager
+@inject ClasseService ClasseService
 @code {
     [Parameter]
     public ClasseDTO Classe { get; set; }
@@ -28,6 +33,26 @@
                     <MudIcon Class="ml-1" Icon="@Icons.Material.Outlined.People" Title="member"/>Membre
                 </MudButton>
             </a>
+            @if (IsCoursePage())
+            {
+                <MudButton Style="margin-left:auto;width:150px;height:50px;" Variant="Variant.Filled" Color="Color.Error" @onclick="OpenDialogClick">
+                    Ajouter une remise
+                </MudButton>
+            }
+
+            @if (IsNotesPage())
+            {
+                <MudButton Style="margin-left:auto;width:150px;height:50px;" Variant="Variant.Filled" Color="Color.Error" @onclick="OpenAddNoteDialogClick">
+                    Ajouter une note
+                </MudButton>
+            }
+
+            @if (IsMembrePage())
+            {
+                <MudButton Style="margin-left:auto;width:150px;height:50px;" Variant="Variant.Filled" Color="Color.Error" @onclick="OnAddMemberClick">
+                    Ajouter un membre
+                </MudButton>
+            }
         </MudPaper>
         <MudDivider DividerType="DividerType.FullWidth" Style="border-color:black" />
     </div>
@@ -36,3 +61,23 @@ else
 {
     <p>Loading...</p>
 }
+
+@code{
+    [Parameter]
+    public Func<Task> OpenDialogClick { get; set; }
+    [Parameter]
+    public Action OpenAddNoteDialogClick { get; set; }
+
+
+    [Parameter]
+    public Action OnAddMemberClick { get; set; }
+
+    private bool IsCoursePage() =>
+        NavigationManager.Uri.Contains("/Cours/") && !NavigationManager.Uri.Contains("/membres") && !NavigationManager.Uri.Contains("/notes");
+
+    private bool IsMembrePage() =>
+        NavigationManager.Uri.Contains("/Cours/") && NavigationManager.Uri.Contains("/membres");
+
+    private bool IsNotesPage() =>
+        NavigationManager.Uri.Contains("/Cours/") && NavigationManager.Uri.Contains("/notes");
+}         
