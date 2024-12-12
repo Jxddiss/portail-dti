@@ -51,6 +51,8 @@ builder.Services.AddScoped<ClasseService>();
 builder.Services.AddScoped<FichierService>();
 builder.Services.AddScoped<RemiseService>();
 builder.Services.AddScoped<NoteService>();
+builder.Services.AddScoped<PublicationEtudiantService>();
+builder.Services.AddScoped<CommentaireService>();
 
 builder.Services.AddAuthentication(options =>
 {
