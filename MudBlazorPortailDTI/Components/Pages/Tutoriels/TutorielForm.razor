@@ -41,7 +41,7 @@
                 </ActivatorContent>
             </MudFileUpload>
 
-            <MudFileUpload T="IBrowserFile" Class="file-picker" FilesChanged="UploadFiles" @ref="_filesUploadRef">
+            <MudFileUpload T="IReadOnlyList<IBrowserFile>" Class="file-picker" AppendMultipleFiles FilesChanged="UploadFiles" @ref="_filesUploadRef">
                 <ActivatorContent>
                     <MudFab Color="Color.Secondary"
                             StartIcon="@Icons.Material.Filled.AttachFile"
@@ -49,14 +49,14 @@
                 </ActivatorContent>
             </MudFileUpload>
             <div class="d-flex flex-wrap">
-                <MudText Typo="@Typo.h6">@_files.Count() File@(_files.Count() == 1 ? "" : "s"):</MudText>
+                <MudText Typo="@Typo.h6">@_fileNames.Count() File@(_fileNames.Count() == 1 ? "" : "s"):</MudText>
                 <MudList T="string">
-                    @if (_files != null || _previewFile != null)
+                    @if (_fileNames != null || _previewFile != null)
                     {
-                        @foreach (var file in _files)
+                        @foreach (var fileName in _fileNames)
                         {
-                            <MudListItem Icon="@Icons.Material.Filled.AttachFile" @key="@file">
-                                @file.Name <code>@file.Size bytes</code>
+                            <MudListItem Icon="@Icons.Material.Filled.AttachFile" @key="@fileName">
+                                @fileName
                             </MudListItem>
                         }
                         @if (_previewFile != null)
@@ -79,10 +79,10 @@
         "mud-width-full mud-height-full d-flex flex-column "+
         "align-items-center justify-content-center";
     private string _dragClass = DefaultDragClass;
-    IList<IBrowserFile> _files = new List<IBrowserFile>();
+    IList<byte[]> _buffers = new List<byte[]>();
     IList<string> _fileNames = new List<string>();
     public IBrowserFile _previewFile { get; set; }
-    MudFileUpload<IBrowserFile> _filesUploadRef;
+    MudFileUpload<IReadOnlyList<IBrowserFile>> _filesUploadRef;
     MudFileUpload<IBrowserFile> _previewUploadRef;
     RichTextEdit MyEditor;
     private Tutoriel _tutoriel = new Tutoriel()
@@ -98,10 +98,22 @@
         ClearDragClass();
     }
 
-    private void UploadFiles(IBrowserFile file)
+    private async Task UploadFiles(IReadOnlyList<IBrowserFile> files)
     {
-        _files.Add(file);
-        _fileNames.Add(file.Name);
+        foreach (var file in files)
+        {
+            if(_fileNames.Contains(file.Name))
+            {
+                continue;
+            }
+
+            using (var stream = new MemoryStream())
+            {
+                await file.OpenReadStream().CopyToAsync(stream);
+                _buffers.Add(stream.GetBuffer());
+            };
+            _fileNames.Add(file.Name);
+        }
     }
 
     private void OnPreviewFileSelected(IBrowserFile file)
@@ -137,9 +149,9 @@
             };
         } 
 
-        if(_files.Count > 0)
+        if(_fileNames.Count > 0)
         {
-            await TutorielService.CreateTutorielAsync(_tutoriel, _fileNames, _files);
+            await TutorielService.CreateTutorielAsync(_tutoriel, _buffers, _fileNames);
         }
         else
         {
