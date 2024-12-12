@@ -35,21 +35,21 @@
             </a>
             @if (IsCoursePage())
             {
-                <MudButton Style="margin-left:auto;width:150px;height:50px;" Variant="Variant.Filled" Color="Color.Error" @onclick="OpenDialogClick">
+                <MudButton  Style="margin-left:auto;width:200px;height:30px;" Variant="Variant.Filled" Color="Color.Error" @onclick="OpenDialogClick">
                     Ajouter une remise
                 </MudButton>
             }
 
             @if (IsNotesPage())
             {
-                <MudButton Style="margin-left:auto;width:150px;height:50px;" Variant="Variant.Filled" Color="Color.Error" @onclick="OpenAddNoteDialogClick">
+                <MudButton Style="margin-left:auto;width:200px;height:30px;" Variant="Variant.Filled" Color="Color.Error" @onclick="OpenAddNoteDialogClick">
                     Ajouter une note
                 </MudButton>
             }
 
             @if (IsMembrePage())
             {
-                <MudButton Style="margin-left:auto;width:150px;height:50px;" Variant="Variant.Filled" Color="Color.Error" @onclick="OnAddMemberClick">
+                <MudButton Style="margin-left:auto;width:200px;height:30px;" Variant="Variant.Filled" Color="Color.Error" @onclick="OnAddMemberClick">
                     Ajouter un membre
                 </MudButton>
             }

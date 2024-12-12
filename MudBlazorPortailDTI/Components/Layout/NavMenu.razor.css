@@ -79,10 +79,9 @@
 
 
 
-::deep .nav-link:hover {
-    background-color: rgba(255,255,255,0.1);
-    color: var(--mud-palette-text-primary);
-}
+    ::deep .nav-link:hover {
+        color: #eb1f4c;
+    }
 
 .nav-portail {
     display: none;
