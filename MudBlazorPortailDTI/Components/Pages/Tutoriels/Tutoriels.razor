@@ -2,15 +2,19 @@
 @using MudBlazorPortailDTI.Components.Tutoriels
 @using MudBlazorPortailDTI.Models
 @inject TutorielService TutorielService
+@inject AuthenticationStateProvider AuthenticationStateProvider
 
 <PageTitle>Tutoriel</PageTitle>
 
 <ContentPage Titre="Tutoriels">
     <div class="d-flex g-2 align-content-center" >
         <CustomSearchInput @bind-SearchText="_searchText" BorderRadius="10000px" />
-        <a href="/tutoriels/creer" >
-            <MudIconButton  Class="w-100 h-100" Icon="@Lucide.Plus.Markup" />
-        </a>
+        @if(_canCreate)
+        {
+            <a href="/tutoriels/creer">
+                <MudIconButton Class="w-100 h-100" Icon="@Lucide.Plus.Markup" />
+            </a>
+        }
     </div>
     <hr />
     <div class="list-tutos">
@@ -24,9 +28,12 @@
 @code {
     private string _searchText = "";
     private List<Tutoriel> _tutoriels = new List<Tutoriel>();
+    private bool _canCreate = false;
 
     protected override async Task OnInitializedAsync()
     {
         _tutoriels = await TutorielService.GetTutorielsAsync();
+        var user = (await AuthenticationStateProvider.GetAuthenticationStateAsync()).User;
+        _canCreate = user.IsInRole("Tuteur") || user.IsInRole("Enseignant") || user.IsInRole("Admin");
     }
 }
