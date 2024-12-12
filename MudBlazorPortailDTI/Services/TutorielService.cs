@@ -32,6 +32,7 @@ namespace MudBlazorPortailDTI.Services
 		{
 			return await _context.Tutoriels
 				.Include(t => t.Auteur)
+                .Include(t => t.Ressources)
 				.FirstOrDefaultAsync( t => t.Id == id );
 		}
 
@@ -52,7 +53,8 @@ namespace MudBlazorPortailDTI.Services
                 using (var stream = new MemoryStream(buffers[i]))
                 {
                     stream.Position = 0;
-                    var fichier = await _minioService.UploadFileAsync("dti", Guid.NewGuid().ToString(), stream, fileNames[i]);
+                    var key = $"{Guid.NewGuid().ToString()}_{filename}";
+                    var fichier = await _minioService.UploadFileAsync("dti", key, stream, filename);
                     tutoriel.Ressources.Add(new Fichier
                     {
                         Url = fichier,

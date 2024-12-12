@@ -1,10 +1,10 @@
 ﻿<MudTextField @bind-Value="SearchText"
-              Variant="Variant.Outlined"
-              Adornment="Adornment.Start"
-              AdornmentIcon="@Lucide.Search.Markup"
-              Placeholder="@_placeholder"
-              DebounceInterval="500"
-              @onkeyup="HandleKeyUp">
+	Variant="Variant.Outlined" 
+	Adornment="Adornment.Start"
+	AdornmentIcon="@Lucide.Search.Markup"
+    Placeholder="@Placeholder"
+	DebounceInterval="500"
+    @onkeyup="HandleKeyUp">
 </MudTextField>
 
 <style>
@@ -15,7 +15,8 @@
 
 @code {
     private string _searchText;
-    private string _placeholder = "Rechercher un tutoriel";
+    [Parameter]
+    public string Placeholder { get; set; } = "Rechercher";
 
     [Parameter]
     public string SearchText {
@@ -32,17 +33,10 @@
     public EventCallback<string> SearchTextChanged { get; set; }
 
     [Parameter]
-    public EventCallback SearchTextKeyUp { get; set; }
-
-    [Parameter]
     public string BorderRadius { get; set; } = "var(--mud-default-borderradius)";
 
     [Parameter]
-    public string Placeholder
-    {
-        get => _placeholder;
-        set => _placeholder = value;
-    }
+    public EventCallback SearchTextKeyUp { get; set; }
 
     private async Task HandleKeyUp(KeyboardEventArgs args)
     {
