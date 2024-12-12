@@ -1,15 +1,44 @@
 ﻿@using MudBlazorPortailDTI.Models
 
 <a href="/cours/@Remise.ClasseId/remise/@Remise.Id">
-    <MudCard Style="width: 280px; margin: 10px;">
-        <MudCardContent>
-            <MudText Typo="Typo.body1">@Remise.Titre</MudText>
-            <MudText Typo="Typo.body2">@Remise.Description</MudText>
-            <MudText Typo="Typo.caption">Date de début: @Remise.DateDebut.ToShortDateString()</MudText>
-            <MudText Typo="Typo.caption">Date de fin: @Remise.DateFin.ToShortDateString()</MudText>
+ 
+
+    <MudCard Style="width: 185px; height: 210px; overflow: hidden; border-radius: 16px; border: 1px solid #ddd; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1); transition: all 0.3s ease;" Class="mr-2 mb-2 card-hover">
+        <div style="height: 150px; display: flex; justify-content: center; align-items: center; background-color: #404072; transition: background-color 0.3s;">
+            <MudIcon Style="width: 65%; height: 65%; color:white;" Icon="@Lucide.FileText.Markup" />
+        </div>
+
+        <MudCardContent Style="padding: 0; display: flex; flex-direction: column; align-items: flex-start; width:165px;">
+            <MudText Typo="Typo.body1"
+                     Style="font-weight: 500;
+                    margin-left: 8px;
+                    transition: color 0.3s;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                    width: 100%;"
+                     title="@Remise.Titre">
+                @Remise.Titre
+            </MudText>
+            
+            <MudText Style="color: grey; font-weight: 500; font-size: 0.8em; margin-left: 8px; margin-bottom:25px; transition: color 0.3s;">
+                Date limite: @Remise.DateFin.ToShortDateString()
+            </MudText>
         </MudCardContent>
     </MudCard>
+
+
+
 </a>
+
+<style>
+    .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+
+</style>
 
 @code {
 [Parameter]

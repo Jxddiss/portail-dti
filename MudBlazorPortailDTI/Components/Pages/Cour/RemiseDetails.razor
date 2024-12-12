@@ -6,15 +6,49 @@
 @inject ClasseService ClasseService
 @inject IDialogService DialogService
 
-<ContentPage Titre="@remiseDetails?.Titre">
+<ContentPage Titre="@ClasseDetails?.Cours?.Title">
     @if (remiseDetails != null)
     {
         <div>
             <HeaderCour Classe="ClasseDetails" />
-            <MudText Typo="Typo.h5" Class="m-3 mt-10">Titre: @remiseDetails.Titre</MudText>
-            <MudText Typo="Typo.body1" Class="m-3">Description: @remiseDetails.Description</MudText>
-            <MudText Typo="Typo.body1" Class="m-3">Date de début: @remiseDetails.DateDebut.ToShortDateString()</MudText>
-            <MudText Typo="Typo.body1" Class="m-3">Date de fin: @remiseDetails.DateFin.ToShortDateString()</MudText>
+
+            <MudPaper Class="p-5 mx-4 my-6" Elevation="4" Style="border-radius: 16px; background-color: var(--mud-palette-background-gray);">
+                
+                <MudText Typo="Typo.h4" Class="mb-7" Style="font-weight: bold; font-size: 1.8rem;">
+                    @remiseDetails.Titre
+                </MudText>
+
+               
+                <MudContainer Class="mb-4">
+                    <MudText Typo="Typo.body1" Class="mb-2" Style="font-size: 1.1rem; ">
+                        <span style="font-weight: bold;">Description :</span>
+                    </MudText>
+                    <MudText Typo="Typo.body2" Style="line-height: 1.7; ">
+                        @remiseDetails.Description
+                    </MudText>
+                </MudContainer>
+
+             
+                <MudContainer Class="d-flex flex-row justify-content-between align-items-center mt-4">
+                    <MudItem>
+                        <MudText Typo="Typo.body1" Class="mb-1" Style="font-size: 1rem; font-weight: bold;">
+                            Date de début :
+                        </MudText>
+                        <MudText Typo="Typo.body2" Style="font-size: 1rem; color: var(--mud-palette-text-secondary);">
+                            @remiseDetails.DateDebut.ToShortDateString()
+                        </MudText>
+                    </MudItem>
+                    <MudItem>
+                        <MudText Typo="Typo.body1" Class="mb-1" Style="font-size: 1rem; font-weight: bold;">
+                            Date de fin :
+                        </MudText>
+                        <MudText Typo="Typo.body2" Style="font-size: 1rem; color: var(--mud-palette-text-secondary);">
+                            @remiseDetails.DateFin.ToShortDateString()
+                        </MudText>
+                    </MudItem>
+                </MudContainer>
+                <MudButton Style="width:200px;height:30px;" Class="mt-8" Color="Color.Error" Variant="Variant.Filled" OnClick="OpenDeleteDialog">Supprimer la remise</MudButton>
+            </MudPaper>
 
             @if (remiseDetails.Fichiers != null && remiseDetails.Fichiers.Any())
             {
@@ -27,7 +61,7 @@
                 </MudPaper>
             }
 
-            <MudButton Color="Color.Error" Variant="Variant.Filled" OnClick="OpenDeleteDialog">Supprimer la remise</MudButton>
+            
         </div>
     }
     else

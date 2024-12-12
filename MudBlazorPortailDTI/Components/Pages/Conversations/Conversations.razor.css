@@ -1,4 +1,52 @@
-﻿.main-page{
+﻿
+.searchUserInput{
+    position: relative;
+    width: 100%;
+    height: 3rem !important;
+    background-color: rgb(0,0,0,0.15);
+    padding-left: 3rem;
+    border-radius: 6px;
+    font-size: 18px;
+    transition: 0.15s ease-in-out;
+}
+#searchIcon{
+    position: absolute;
+    top: 28%;
+    left: 3.5%;
+    height: 1.5rem;
+    opacity: 0.35;
+    transition: transform 0.15s ease-in-out;
+}
+.searchUserInput:focus{
+    scale: 1.025;
+    outline: none;
+    border: none;
+    background-color: rgb(0,0,0,0.2);
+}
+.searchUserInput:focus + #searchIcon {
+    transform: scale(1.1);
+}
+
+.search-input{
+    position: relative;
+    width: 100%;
+    margin-bottom: 0.65rem;
+}
+
+
+
+.search-results{
+    position: absolute;
+    background-color:rgb(255,255,255,0.8);
+    backdrop-filter: blur(5px);
+    z-index: 1;
+    width: 100%;
+}
+.search-result-item p{
+    font-size: 1.1rem;
+}
+
+.main-page{
     width:100%;
     height:95%;
     display:flex;
@@ -13,32 +61,53 @@
     height : 100%;
     overflow : auto;
     gap: 0.5em;
+    overflow-x: hidden;
 }
 
 .contact {
     display: flex;
+    align-items: center;
     gap: 1em;
     padding: 0.5em;
-    border-radius: var(--mud-default-borderradius);
-    min-height: fit-content;
+    border-radius: 6px;
+    transition: 0.15s ease-in-out;
+    /*background-color: rgba(96, 141, 239, 0.15);*/
 }
-
+.contact-image{
+    margin-left: 0.5rem;
+}
+.contact-info p{
+    margin: 0;
+}
 .contact.active {
-    background-color: var(--mud-palette-table-lines);
+    background-color: rgba(96, 141, 239, 0.15);
 }
 
 .contact:hover {
-    background-color: var(--mud-palette-table-lines);
+    background-color: rgba(96, 141, 239, 0.15);
     cursor: pointer;
 }
 
 .contact-info{
     position:relative;
     flex:1;
+    gap:0;
 }
 
 .contact-name {
+    font-size: 1.2rem;
     font-weight: 600;
+    color: rgb(0,0,0,0.50);
+}
+.contact-email {
+    font-size: 1.2rem;
+    color: rgb(0,0,0,0.25);
+    margin: 0;
+}
+.contact-message{
+    font-size: 1.1rem;
+    color: #6078EF;
+    opacity: 0.85;
 }
 
 .last-message-time{
@@ -49,21 +118,50 @@
 
 .current-chat {
     flex: 1;
-    border-radius: var(--mud-default-borderradius);
+    border-radius: 6px;
     box-shadow: 0px 2px 4px -1px rgba(0, 0, 0, .2), 0px 4px 5px 0px rgba(0, 0, 0, .14), 0px 1px 10px 0px rgba(0, 0, 0, .12);
     padding: 1em;
     display: flex;
     flex-direction: column;
+    transform: translateY(-83px);
+    height: 111%;   
 }
-
+.current-contact-status{
+    font-size: 1.2rem;
+    opacity: 0.8;
+}
+.current-contact-status p{
+    margin: 0;
+}
 .current-contact {
     width: 100%;
-    background-color: var(--mud-palette-table-lines);
-    border-radius: var(--mud-default-borderradius);
+    background-color: rgba(96, 141, 239, 0.12);
+    border-radius: 6px;
     padding: 1em;
     display: flex;
     gap: 1em;
+    justify-content: space-between;
     margin-bottom: 1em;
+}
+#supprimerConvo{
+    height: 2.5rem;
+    width: 2.5rem;
+    fill: rgb(0,0,0,0.5);
+    transition: 0.15s ease-in-out;
+    margin-right: 1.5rem;
+}
+#supprimerConvo:hover{
+    fill: rgba(213, 69, 69, 0.5);
+    scale: 1.025;
+    cursor: pointer;
+}
+.current-contact-infoGroup{
+    display: flex;
+}
+.btnDeleteHolder{
+    height: 100%;
+    display: flex;
+    align-items: center;
 }
 
 .chat-holder {
@@ -78,6 +176,9 @@
     display: flex;
     gap: 1em;
     max-width: 40%;
+    font-size: 1.22rem;
+    margin-left: 1.5rem;
+    margin-bottom: 1.5rem;
 }
 
 .chat-item-image{
@@ -87,10 +188,12 @@
 .chat-item.left{
     align-self: flex-end;
     flex-direction: row-reverse;
+    margin-right: 0;
+    margin-right: 1.5rem;
 }
 
 .chat-item-text {
-    background-color: var(--mud-palette-table-lines);
+    background-color: #E3E3E3;
     padding: 1em;
     border-radius: 10px 10px 10px 10px /10px 10px 10px 0%;
 }
@@ -101,10 +204,10 @@
 
 .input-holder {
     width: 100%;
-    border-radius: var(--mud-default-borderradius);
+    border-radius: 6px;
     display: flex;
-    font-size: 1rem;
-    height: 3em;
+    font-size: 1.5rem;
+    height: 3.1em;
     align-items: center;
     background-color: var(--mud-palette-table-lines);
 }
@@ -124,8 +227,6 @@
     outline: none;
 }
 
-.searchUserInput{
-    width: 100%;
-    border-radius: 7px;
-    border-color: rgb(0,0,0,0.5);
-}
+
+
+

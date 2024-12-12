@@ -9,9 +9,19 @@
     ThumbIcon="@(_isDarkMode ? Lucide.CloudMoon.Markup : Lucide.Sun.Markup)"
     />
 
-
 @code {
-    MudTheme _theme = new MudTheme();
+    MudTheme _theme = new MudTheme()
+    {
+            PaletteLight = new PaletteLight()
+            {
+                PrimaryLighten = "#f5f5f5",
+
+            },
+            PaletteDark = new PaletteDark()
+            {
+                PrimaryLighten = "rgba(39, 39, 47, 1)"
+            }
+    };
     private bool _isDarkMode;
     private bool _initialized;
     private string _thumbIcon;

@@ -21,58 +21,61 @@
             </div>
         </div>
     </div>
-    <hr />
+    <MudDivider DividerType="DividerType.Middle" Class="my-3"/>
     <label class="navbar-toggler" for="navbar-toggler"></label>
     <input type="checkbox" title="Navigation menu" id="navbar-toggler" hidden/>
 
     <div class="nav-portail" >
-        <MudText Typo="Typo.h5" Class="px-3 mb-5" Style="font-weight:500;" >Menu</MudText>
+        <MudText Typo="Typo.h6" Class="px-3 mb-5"  >Menu</MudText>
         <nav class="d-flex flex-column flex-grow-1 gap-2 overflow-auto">
             <NavLink class="nav-link mud-ripple" href="" Match="NavLinkMatch.All">
                 <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.Dashboard"></MudIcon>
-                <MudText Style="font-weight: bold;">@localizer["Home"]</MudText>
+                <MudText>@localizer["Home"]</MudText>
             </NavLink>
+
             <NavLink class="nav-link mud-ripple" href="cours" Match="NavLinkMatch.All">
                 <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.School"></MudIcon>
-                <MudText Style="font-weight: bold;">@localizer["Class"]</MudText>
+                <MudText>@localizer["Class"]</MudText>
             </NavLink>
+
             <NavLink class="nav-link mud-ripple" href="tutoriels" Match="NavLinkMatch.All">
                 <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.Class"></MudIcon>
-                <MudText Style="font-weight: bold;">@localizer["Tutorial"]</MudText>
+                <MudText>@localizer["Tutorial"]</MudText>
             </NavLink>
-            <NavLink class="nav-link mud-ripple" target="`_blank" href="http://localhost:3000" Match="NavLinkMatch.All">
+
+            <NavLink class="nav-link mud-ripple" target="_blank" href="http://localhost:3000" Match="NavLinkMatch.All">
                 <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.PermContactCalendar"></MudIcon>
-                <MudText Style="font-weight: bold;">@localizer["Tutoring"]</MudText>
+                <MudText>@localizer["Tutoring"]</MudText>
             </NavLink>
+
             <NavLink class="nav-link mud-ripple" href="projets" Match="NavLinkMatch.All">
                 <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.PeopleAlt"></MudIcon>
-                <MudText Style="font-weight: bold;">@localizer["Project"]</MudText>
+                <MudText>@localizer["Project"]</MudText>
             </NavLink>
+
             <NavLink class="nav-link mud-ripple" href="conversations" Match="NavLinkMatch.All">
                 <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.Chat"></MudIcon>
-                <MudText Style="font-weight: bold;">@localizer["Conversation"]</MudText>
+                <MudText>@localizer["Conversation"]</MudText>
             </NavLink>
-            <NavLink class="nav-link mud-ripple" href="parametre">
-                <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.Settings"></MudIcon>
-                <MudText Style="font-weight: bold;">@localizer["Settings"]</MudText>
-            </NavLink>
+
+           
         </nav>
         <MudMenu 
             AriaLabel="Open user menu" 
-            Class="d-flex justify-content-around ps-2 p-2 align-items-center gap-2 mud-ripple"
+            Class="d-flex justify-content-around mb-4 ps-2 p-2 align-items-center gap-2 mud-ripple"
             AnchorOrigin="Origin.TopRight">
             <ActivatorContent>
-                <MudAvatar object-center
+                <MudAvatar object-center Size="Size.Medium"
                            Rounded
                            Variant="Variant.Outlined">
 
                     <MudImage Src="@_userDTO.Avatar" />
                 </MudAvatar>
                 <div class="flex-grow-1">
-                    <MudText Typo="Typo.h6" Style="font-weight: 500;">
+                    <MudText Typo=" Typo.body2" Style="font-weight: 500;">
                         @_userDTO.Prénom @_userDTO.Nom
                     </MudText>
-                    <MudText>@_userDTO.Email</MudText>
+                    <MudText Typo=" Typo.caption">@_userDTO.Email</MudText>
                 </div>
                 <MudIcon Icon="@Lucide.ChevronsUpDown.Markup" />
             </ActivatorContent>

@@ -11,10 +11,9 @@
     <ContentPage Titre="@ClasseDetails?.Cours?.Title">
         @if (ClasseDetails != null)
         {
-            <HeaderCour Classe="ClasseDetails"/>
-            <MudButton Style="margin-top: 1rem" Variant="Variant.Filled" Color="Color.Primary" @onclick="OpenAddMemberDialog">
-                Ajouter un membre
-            </MudButton>
+            <HeaderCour Classe="ClasseDetails" OnAddMemberClick="OpenAddMemberDialog" />
+            
+            <div  class="scroll-etudiant">
             @if (Professeur != null)
             {
                 <ProfilEnseignantItem Professeur="Professeur" />
@@ -28,6 +27,7 @@
                     </a>
                 }
             }
+            </div>
         }
         else
         {
