@@ -36,5 +36,11 @@ namespace MudBlazorPortailDTI.Services
             var response = await _httpClient.PostAsJsonAsync($"https://localhost:7295/api/Classes/{classeId}/AddStudent", new { StudentId = studentId });
             response.EnsureSuccessStatusCode();
         }
+        
+        public async Task AddClasseAsync(ClasseDTO classe)
+        {
+            var response = await _httpClient.PostAsJsonAsync("https://localhost:7295/api/Classes", classe);
+            response.EnsureSuccessStatusCode();
+        }
     }
 }
