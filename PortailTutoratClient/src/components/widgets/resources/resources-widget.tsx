@@ -13,45 +13,43 @@ type Props = ComponentProps<typeof Widget>;
 const fakeResourcesData: TResource[] = [
   {
     title: 'CCMDD',
-    description:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec dignissim interdum lorem, eleifend varius velit consequat ac. Fusce eu mollis orci. Praesent eu enim quis mauris rutrum gravida. In a tellus id elit pellentesque ultricies. Suspendisse sed commodo est.',
+    description: "Un outil indispensable pour l'apprentissage du français",
     tags: ['french'],
     url: 'https://ameliofrancais.ccdmd.qc.ca/',
   },
   {
-    title: 'Progression',
+    title: 'W3 Schools',
     description:
-      'Morbi quis mi eu neque convallis congue. Morbi quam tortor, aliquet ac nibh ac, pharetra cursus tellus. Nunc a arcu eget massa scelerisque posuere sit amet sed leo.',
-    tags: ['programming', 'math'],
-    url: '#',
+      "Un site web rempli de ressources pour apprendre à coder dans tous les languages de programmations souhaités, remplis de tutoriels intéressants et d'exercices",
+    tags: ['programming'],
+    url: 'https://www.w3schools.com/',
   },
   {
-    title: 'MathLeFun',
-    description:
-      'Interdum et malesuada fames ac ante ipsum primis in faucibus.',
+    title: 'Mathletics',
+    description: 'The world’s leading online math program',
     tags: ['math'],
-    url: '#',
+    url: 'https://www.mathletics.com/ca/',
   },
   {
-    title: 'MathLeFun',
+    title: 'PluralSight',
     description:
-      'Phasellus nibh nunc, consequat sit amet rutrum nec, hendrerit nec augue. Nunc vulputate tincidunt nunc id laoreet.',
-    tags: ['math'],
-    url: '#',
+      'Develop critical tech skills. Cut cycle times. Build happier, healthier tech teams. And innovate smarter using AI. All with Pluralsight.',
+    tags: ['programming'],
+    url: 'https://www.pluralsight.com/',
   },
   {
-    title: 'MathLeFun',
+    title: 'Code Academy',
     description:
-      'Phasellus nibh nunc, consequat sit amet rutrum nec, hendrerit nec augue. Nunc vulputate tincidunt nunc id laoreet.',
-    tags: ['math'],
-    url: '#',
+      'Une panoplie de cours pour approfondir vos connaissances en programmation.',
+    tags: ['programming'],
+    url: 'https://www.codecademy.com/',
   },
   {
-    title: 'MathLeFun',
+    title: 'Brilliant',
     description:
-      'Phasellus nibh nunc, consequat sit amet rutrum nec, hendrerit nec augue. Nunc vulputate tincidunt nunc id laoreet.',
+      "Un site offrant des exercices d'apprentissage par jour pour une grande variété de sujets.",
     tags: ['math'],
-    url: '#',
+    url: 'https://brilliant.org/',
   },
 ];
 
@@ -60,20 +58,20 @@ const ResourcesWidget: FC<Props> = ({ className, ...props }) => {
 
   return (
     <Widget
-      variant='rounded'
+      variant="rounded"
       className={cn(
         'flex flex-col gap-4 bg-chart-3 text-background max-h-80 lg:max-h-full',
         className
       )}
       {...props}
     >
-      <div className='flex items-center gap-2'>
+      <div className="flex items-center gap-2">
         <Info />
-        <Typography tag='h3' variant='title' className=''>
+        <Typography tag="h3" variant="title" className="">
           {t('resourcesWidget.title')}
         </Typography>
       </div>
-      <List className='lg:min-h-52 lg:h-0'>
+      <List className="lg:min-h-52 lg:h-0">
         {fakeResourcesData.map((r, i) => (
           <ResourcesItem key={i} {...r} />
         ))}

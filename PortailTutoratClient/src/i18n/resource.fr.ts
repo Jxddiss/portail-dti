@@ -40,7 +40,7 @@ export default {
     step1: 'Remplir le formulaire',
     step2: 'Trouver un tuteur',
     step3: 'Confirmer une date de rencontre',
-    step4: 'Rencontre ton tuteur',
+    step4: 'Rencontrer ton tuteur',
   },
   resourcesWidget: {
     title: 'Ressources utiles',
