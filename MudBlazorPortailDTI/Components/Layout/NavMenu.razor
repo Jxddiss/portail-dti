@@ -57,27 +57,14 @@
                 <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.Chat"></MudIcon>
                 <MudText>@localizer["Conversation"]</MudText>
             </NavLink>
-            <div class="navItem">
-                <div class="mainNavContent">
-                    <NavLink class="nav-link mud-ripple" href="evenements" Match="NavLinkMatch.All">
-                        <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.CalendarMonth"></MudIcon>
-                        <MudText>@localizer["Events"]</MudText>
+            
+            <NavLink class="nav-link mud-ripple" href="evenements" Match="NavLinkMatch.All">
+                <MudIcon object-contain Style="height:25px; width:25px;" Icon="@Icons.Material.Outlined.CalendarMonth"></MudIcon>
+                <MudText>@localizer["Events"]</MudText>
+            </NavLink>
+    
+    
 
-                    </NavLink>
-                    <div class="extendBtn">
-                        <input id="checkEvent" type="checkbox"/>
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512">
-                            <path d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/>
-                        </svg>
-                    </div>
-                </div>
-                <div class="extendMenu">
-                    <div class="vrBar"></div>
-                    <div class="navOptions">
-                        <a href="evenements/creer">Créer événement</a>
-                    </div>
-                </div>
-            </div>
            
         </nav>
         <MudMenu 
