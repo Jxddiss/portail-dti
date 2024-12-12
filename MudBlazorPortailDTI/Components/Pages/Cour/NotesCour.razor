@@ -3,6 +3,8 @@
 @using MudBlazorPortailDTI.Components.Cour
 @using MudBlazorPortailDTI.Models
 @using SharedClasses
+@using MudBlazorPortailDTI.Components.Shared.Cours
+
 @inject NoteService NoteService
 @inject ClasseService ClasseService
 @inject UserService UserService
@@ -13,10 +15,8 @@
     <div>
         @if (ClasseDetails != null && Notes != null)
         {
-            <HeaderCour Classe="ClasseDetails"/>
-            <MudButton Style="margin-top: 1rem" Variant="Variant.Filled" Color="Color.Primary" @onclick="OpenAddNoteDialog">
-                Ajouter une note
-            </MudButton>
+            <HeaderCour Classe="ClasseDetails" OpenAddNoteDialogClick="OpenAddNoteDialog" />
+           <div class="mt-6"></div>
             @foreach (var noteTypeGroup in GroupedNotesByType)
             {
                 <h3>@noteTypeGroup.Key</h3>
@@ -37,7 +37,7 @@
                             <td>@note.MaxScore</td>
                             <td>@note.GetPercentage()%</td>
                             <td>
-                                <MudButton Variant="Variant.Filled" Color="Color.Secondary" @onclick="() => OpenEditMaxScoreDialog(note.Title)">
+                                <MudButton Variant="Variant.Filled" Color="Color.Success" @onclick="() => OpenEditMaxScoreDialog(note.Title)">
                                     Modifier
                                 </MudButton>
                             </td>

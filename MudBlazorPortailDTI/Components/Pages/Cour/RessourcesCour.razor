@@ -11,16 +11,20 @@
     @if (ClasseDetails != null)
     {
         <div>
-            <HeaderCour Classe="ClasseDetails" />
-            <MudButton Style="margin-top: 1rem" Variant="Variant.Filled" Color="Color.Primary" @onclick="OpenDialog">
-                Ajouter une remise
-            </MudButton>
+            <HeaderCour Classe="ClasseDetails" OpenDialogClick="OpenDialog" />
+            
 
             @if (groupedRemises != null)
             {
                 @foreach (var group in groupedRemises)
                 {
-                    <MudText Typo="Typo.h5" Class="m-3 mt-10">@group.Key</MudText>
+                    <MudText Style="border-radius: 10px; padding: 2px 10px;transition: all 0.3s ease; font-weight:700"
+                             Typo="Typo.h6"
+                             Align="Align.Center"
+                             Class="m-3 mt-10 mb-15  ">
+                        @group.Key
+                    </MudText>
+
                     <MudPaper Elevation="0" Class="d-flex flex-wrap ml-2">
                         @foreach (var remise in group.Value)
                         {
