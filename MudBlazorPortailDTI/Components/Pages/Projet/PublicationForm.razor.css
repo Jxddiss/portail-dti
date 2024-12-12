@@ -154,3 +154,51 @@
     backdrop-filter: blur(10px);
     background-color: rgb(255,255,255,0.75);
 }
+
+.btnImporter{
+    align-self: start;
+    margin-left: 3rem;
+}
+.project-list-modal{
+    align-self: start;
+    margin-left: 3rem;
+    margin-block: 2rem;
+}
+.project-list-modal ul{
+    display: flex;
+    gap: 0.65rem;
+}
+.project-list-modal ul li{
+    height: 10rem;
+    width: 18rem;
+    border-radius: 8px;
+    background-color: rgb(0,0,0,0.13);
+    box-shadow: 3px 3px 12px 5px rgb(0,0,0,0.05);
+    padding: 0.5rem;
+    cursor: pointer;
+    transition: 0.15s ease-in-out;
+}
+.project-list-modal ul li:hover{
+      background-color: rgb(0,0,0,0.18);
+}
+.titleText{
+    font-size: 1.2rem;
+}
+.headerInfo{
+    display: flex;
+    gap: 1rem;
+}
+.headerInfo img{
+    height: 4rem;
+    height: 4rem;
+    border-radius: 7px;
+    object-fit: cover;
+}
+.textInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.textInfo p{
+    margin:0;
+}
