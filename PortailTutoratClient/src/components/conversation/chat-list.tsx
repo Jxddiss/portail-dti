@@ -1,0 +1,21 @@
+import { TMessage } from '@/types/appointments.types';
+import { FC } from 'react';
+import ChatMessage from './message';
+import { cn } from '@/lib/utils';
+
+type Props = {
+  className?: string;
+  messages: TMessage[];
+};
+
+const MessageList: FC<Props> = ({ className, messages }) => {
+  return (
+    <div className={cn('flex w-full flex-col gap-4 p-4', className)}>
+      {messages.map((message) => (
+        <ChatMessage key={message.id} message={message} />
+      ))}
+    </div>
+  );
+};
+
+export default MessageList;

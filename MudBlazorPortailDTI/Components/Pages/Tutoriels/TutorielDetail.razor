@@ -7,53 +7,27 @@
 @inject UserService UserService
 
 <PageTitle>@_tutoriel?.Titre</PageTitle>
-
-    <div class="page-container overflow-hidden p-5">
+<ContentPage Titre="@_tutoriel?.Titre">
+    <div class="page-container overflow-hidden p-2">
         <div class="tutoriel-container">
-        <div class="w-100 overflow-hidden rounded-2 mb-4 h-75 position-relative" >
-            <img class="w-100 h-100 object-fit-cover" src="@_tutoriel?.PreviewUrl" alt="Alternate Text" />
-            <div class="img-overlay"></div>
-            <div class="position-absolute z-4 bottom-0 left w-100">
-                <div class="tuto-author-info">
-                    <img src="@_userDto?.Avatar" alt="@_userDto?.UserName photo"/>
-                    <span class="primary-info">@_userDto?.Prénom @_userDto?.Nom</span>
-                    <span class="secondary-info">@@@_userDto?.Email</span>
+            <div class="w-100 overflow-hidden rounded-2 mb-4 h-75 position-relative">
+                <img class="w-100 h-100 object-fit-cover" src="@_tutoriel?.PreviewUrl" alt="Alternate Text" />
+                <div class="img-overlay"></div>
+                <div class="position-absolute z-4 bottom-0 left w-100">
+                    <div class="tuto-author-info">
+                        <img src="@_userDto?.Avatar" alt="@_userDto?.UserName photo" />
+                        <span class="primary-info">@_userDto?.Prénom @_userDto?.Nom</span>
+                        <span class="secondary-info">@@@_userDto?.Email</span>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div>
-            @((MarkupString)_tutoriel?.Contenu)
-        </div>
-            <TutorielRessources />
-        </div>
-        <div class="comments-section position-relative">
-            <div class="comments-holder">
-                @for (var i = 0; i < 10; i++)
-                {
-                    <div class="commentaire">
-                        <div class="author-holder">
-                            <MudAvatar Color="Color.Primary">
-                                T
-                            </MudAvatar>
-                            <div class="author-info">
-                                <span class="primary-info">Teddy Cabrel Ekeu Mbouatchi</span>
-                                <span class="secondary-info">@@1875595</span>
-                            </div>
-                        </div>
-                        <MudText Typo="Typo.body1">
-                            J’arrive pas à connecter la base de donnée, à l’aide.
-                        </MudText>
-                    </div>
-                }
+            <div>
+                @((MarkupString)_tutoriel?.Contenu)
             </div>
-        <div class="position-absolute bottom-0 start-0 end-0 bg-white p-1">
-            <MudTextField @bind-Value="_comment"
-            Label="Ajouter un commentaire" 
-            Variant="Variant.Outlined" />
+            <TutorielRessources Fichiers="_tutoriel?.Ressources" />
         </div>
-        </div>
-        
     </div>
+</ContentPage>
 
 
 @code {

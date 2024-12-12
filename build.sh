@@ -42,7 +42,7 @@ done
 
 echo "Running PortailTutoratClient"
 cd PortailTutoratClient && yarn dev & 
-start http://localhost:3000
+start https://localhost:3000
 
 echo "Done starting all projects"
 

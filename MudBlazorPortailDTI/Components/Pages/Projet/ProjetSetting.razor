@@ -1,9 +1,12 @@
 ﻿@page "/projets/{id}/setting"
+@using Microsoft.EntityFrameworkCore.Metadata.Internal
 @using MudBlazorPortailDTI.Components.Projets
 @using SharedClasses
 @inject ProjetService ProjetService
 @inject ClasseService ClasseService
 @inject UserService UserService
+@inject IDialogService DialogService
+@inject NavigationManager Navigation
 
 <ContentPage Titre="">
     <div class="projetContent">
@@ -39,6 +42,7 @@
             </MudForm>
         </MudCardContent>
     </MudCard>
+    <MudButton Color="Color.Error" Variant="Variant.Filled" OnClick="OpenDeleteDialog">Supprimer le projet</MudButton>
 </ContentPage>
 
 @code {
@@ -99,4 +103,19 @@
             await ProjetService.UpdateProjetAsync(projet);
         }
     }
+    
+    private async Task OpenDeleteDialog()
+    {
+        var parameters = new DialogParameters { ["ContentText"] = "Êtes-vous sûr de vouloir supprimer ce projet ? Cela supprimera également tous les fichiers, tâches et conversations associés." };
+        var options = new DialogOptions { CloseOnEscapeKey = true };
+        var dialog = DialogService.Show<DeleteProjectDialog>("Confirmation de suppression", parameters, options);
+        var result = await dialog.Result;
+
+        if (!result.Canceled)
+        {
+            await ProjetService.DeleteProjetWithRelatedDataAsync(Id);
+            Navigation.NavigateTo("/projets");
+        }
+    }
+    
 }

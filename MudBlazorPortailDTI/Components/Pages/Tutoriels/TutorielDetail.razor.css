@@ -1,7 +1,7 @@
 ﻿
 .page-container {
     display: flex;
-    height: 95%;
+    height: 93%;
     gap: 2em;
 }
 
@@ -21,7 +21,8 @@
 
 .tutoriel-container {
     align-items: center;
-    width: 100%;
+    width: 90%;
+    margin-inline: auto;
     gap: 1em;
     overflow-y: auto;
     padding: 0.5em;

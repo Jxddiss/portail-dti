@@ -64,12 +64,14 @@
                     </MudButton>
                 }
 
-                @if (IsMembrePage())
-                {
-                    <MudButton Style="margin-left:auto;width:200px;height:30px;" Variant="Variant.Filled" Color="Color.Error" @onclick="OnAddMemberClick">
-                        Ajouter un membre
-                    </MudButton>
-                }
+            @if (IsMembrePage())
+            {
+                <MudButton Style="margin-left:auto;width:200px;height:30px;" Variant="Variant.Filled" Color="Color.Error" @onclick="OnAddMemberClick">
+                    Ajouter un membre
+                </MudButton>
+                <MudButton Style="margin-left:30px;height:30px;" Variant="Variant.Filled" Color="Color.Error" @onclick="OnAddMultipleMembersClick">
+                    Ajouter plusieurs membres
+                </MudButton>
             }
         </MudPaper>
         <MudDivider DividerType="DividerType.FullWidth" Style="border-color:black" />
@@ -89,38 +91,8 @@ else
 
     [Parameter]
     public Action OnAddMemberClick { get; set; }
-    private UserDTO _userDTO = new UserDTO()
-        {
-            Id = "1",
-            UserName = "@1875595",
-            Email = "1875595@crosemont.qc.ca",
-            Avatar = "https://robohash.org/teddy",
-            Prénom = "Teddy",
-            Nom = "Cabrel"
-        };
-    private ClaimsPrincipal _user;
-    private bool _isAuthentified = false;
-
-    protected override async Task OnInitializedAsync()
-    {
-        var user = (await AuthenticationStateProvider.GetAuthenticationStateAsync()).User;
-        _canCreate = user.IsInRole("Tuteur") || user.IsInRole("Enseignant") || user.IsInRole("Admin");
-        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
-        _user = authState.User;
-        _isAuthentified = _user.Identity?.IsAuthenticated ?? false;
-
-        if (_isAuthentified)
-        {
-            var claims = _user.Claims;
-            _userDTO.Id = claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
-            _userDTO.UserName = claims.FirstOrDefault(c => c.Type == ClaimTypes.Name)?.Value;
-            _userDTO.Email = claims.FirstOrDefault(c => c.Type == ClaimTypes.Email)?.Value;
-            _userDTO.Avatar = claims.FirstOrDefault(c => c.Type == "picture")?.Value;
-            _userDTO.Prénom = claims.FirstOrDefault(c => c.Type == "given_name")?.Value;
-            _userDTO.Nom = claims.FirstOrDefault(c => c.Type == "family_name")?.Value;
-        }
-    }
-
+    [Parameter]
+    public Action OnAddMultipleMembersClick { get; set; }
 
     private bool IsCoursePage() =>
         NavigationManager.Uri.Contains("/Cours/") && !NavigationManager.Uri.Contains("/membres") && !NavigationManager.Uri.Contains("/notes");

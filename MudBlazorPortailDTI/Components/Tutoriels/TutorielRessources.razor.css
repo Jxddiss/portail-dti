@@ -1,37 +1,57 @@
-﻿::deep .custom-bg {
-    background-color: var(--mud-palette-table-lines);
+﻿.ressources-container {
+    height: 20em;
+    border-radius: 8px;
+    background: linear-gradient(to right, var(--mud-palette-background-gray), var(--mud-palette-background));
+    border: 1px solid #dcdcdc;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    width:90%;
+    margin-top: 3em;
+    overflow: hidden;
 }
 
-.ressources-container {
-    width: 100%;
-}
-
-.panel-content{
+.ressource-header {
+    padding-block: 1rem;
+    margin: auto;
     display: flex;
+    gap: 1em;
+    border-bottom: 2px solid var(--mud-palette-drawer-text);
+    width: 95%;
+    padding-bottom: 0.5rem;
     align-items: center;
-    gap: 2em;
 }
 
 .item-container {
+    overflow: auto;
+    display: flex;
+    flex-wrap: wrap;
+    padding:1em;
+    gap: 1em;
+    height: 80%;
+}
+
+.item {
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
-    padding: 0.5em;
-    border-radius: var(--mud-default-borderradius);
+    align-items: center;
+    height: 8em;
+    width: 8em;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    gap: 0.5em;
+    padding: 0.2em;
 }
 
-.item-container:hover {
-    box-shadow: 
-        0px 2px 4px -1px rgba(0, 0, 0, .2), 
-        0px 4px 5px 0px rgba(0, 0, 0, .14), 
-        0px 1px 10px 0px rgba(0, 0, 0, .12);
-    cursor: pointer;
+.item span {
+    width: 95%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align:center;
 }
 
-.item-container:active {
-    box-shadow: 
-        0px 5px 5px -3px rgba(0, 0, 0, .2), 
-        0px 8px 10px 1px rgba(0, 0, 0, .14), 
-        0px 3px 14px 2px rgba(0, 0, 0, .12);
+.item:hover {
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    cursor:pointer;
+    color: var(--mud-text-primary)
 }

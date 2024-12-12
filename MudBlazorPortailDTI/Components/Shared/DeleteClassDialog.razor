@@ -1,0 +1,29 @@
+﻿@using SharedClasses
+@inject NavigationManager Navigation
+@inject ClasseService ClasseService
+
+<MudDialog>
+    <TitleContent>
+        Confirmer la suppression
+    </TitleContent>
+    <DialogContent>
+        <MudText>Êtes-vous sûr de vouloir supprimer cette classe ? Cette action est irréversible.</MudText>
+    </DialogContent>
+    <DialogActions>
+        <MudButton Color="Color.Secondary" OnClick="Cancel">Annuler</MudButton>
+        <MudButton Color="Color.Error" OnClick="Confirm">Supprimer</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] MudDialogInstance MudDialog { get; set; }
+    [Parameter] public ClasseDTO Classe { get; set; }
+
+    private void Cancel() => MudDialog.Cancel();
+
+    private async Task Confirm()
+    {
+        await ClasseService.DeleteClasseAsync(Classe.Id);
+        MudDialog.Close(DialogResult.Ok(true));
+    }
+}

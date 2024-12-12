@@ -1,4 +1,5 @@
 ﻿@page "/conversations"
+@page "/conversations/{ProjetId}"
 @using System.Security.Claims
 @using Microsoft.AspNetCore.SignalR.Client
 @using MudBlazorPortailDTI.Models
@@ -150,6 +151,9 @@
 </div>
 
 @code {
+    [Parameter]
+    public string? ProjetId { get; set; }
+
     private HubConnection _hubConnection;
     private List<Message> _messages = new();
     private List<Conversation> _conversations = new();
@@ -192,7 +196,16 @@
         await LoadConversations();
         await LoadProjects();
 
-        if (_conversations.Any())
+        if (!string.IsNullOrEmpty(ProjetId))
+        {
+            Console.WriteLine($"ProjetId: {ProjetId}"); // Debugging line
+            var projectConversations = _conversations.Where(c => c.ProjetId == ProjetId).ToList();
+            if (projectConversations.Any())
+            {
+                await OnConversationClick(projectConversations.First());
+            }
+        }
+        else if (_conversations.Any())
         {
             await OnConversationClick(_conversations.First());
         }

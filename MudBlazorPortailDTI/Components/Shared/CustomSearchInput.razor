@@ -1,36 +1,45 @@
-﻿
-
-<MudTextField @bind-Value="SearchText"
+﻿<MudTextField @bind-Value="SearchText"
 	Variant="Variant.Outlined" 
 	Adornment="Adornment.Start"
 	AdornmentIcon="@Lucide.Search.Markup"
-	Placeholder="Rechercher un tutoriel"
-	DebounceInterval="500">
+    Placeholder="@Placeholder"
+	DebounceInterval="500"
+    @onkeyup="HandleKeyUp">
 </MudTextField>
 
 <style>
-	.mud-input-outlined-border {
-		border-radius: @BorderRadius !important;
-	}
+ .mud-input-outlined-border {
+  border-radius: @BorderRadius !important;
+ }
 </style>
 
 @code {
-	private string _searchText;
+    private string _searchText;
+    [Parameter]
+    public string Placeholder { get; set; } = "Rechercher";
 
-	[Parameter]
-	public string SearchText {
-		get => _searchText;
-		set
-		{
-			if (_searchText == value) return;
-			_searchText = value;
-			SearchTextChanged.InvokeAsync(value);
-		} 
-	}
+    [Parameter]
+    public string SearchText {
+        get => _searchText;
+        set
+        {
+            if (_searchText == value) return;
+            _searchText = value;
+            SearchTextChanged.InvokeAsync(value);
+        } 
+    }
 
-	[Parameter]
-	public EventCallback<string> SearchTextChanged { get; set; }
+    [Parameter]
+    public EventCallback<string> SearchTextChanged { get; set; }
 
-	[Parameter]
-	public string BorderRadius { get; set; } = "var(--mud-default-borderradius)";
+    [Parameter]
+    public string BorderRadius { get; set; } = "var(--mud-default-borderradius)";
+
+    [Parameter]
+    public EventCallback SearchTextKeyUp { get; set; }
+
+    private async Task HandleKeyUp(KeyboardEventArgs args)
+    {
+        await SearchTextKeyUp.InvokeAsync();
+    }
 }

@@ -2,6 +2,7 @@
 using ServiceEcole.Data;
 using SharedClasses;
 using Microsoft.EntityFrameworkCore;
+using ServiceEcole.Models;
 
 namespace ServiceEcole.Controllers
 {
@@ -80,6 +81,47 @@ namespace ServiceEcole.Controllers
             classe.StudentIds.Add(request.StudentId);
             await _context.SaveChangesAsync();
             return Ok();
+        }
+        
+        [HttpPost]
+        public async Task<ActionResult<ClasseDTO>> PostClasse(Classe classe)
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            var newClasse = new Classe
+            {
+                Id = classe.Id,
+                CoursId = classe.CoursId,
+                Professeur = classe.Professeur,
+                Groupe = classe.Groupe,
+                Session = classe.Session,
+                StudentIds = classe.StudentIds,
+                RemiseIds = classe.RemiseIds
+            };
+
+            _context.Classes.Add(classe);
+            await _context.SaveChangesAsync();
+
+            return CreatedAtAction("GetClasseByIdAsync", new { id = classe.Id }, newClasse);
+        }
+        
+        //delte classe by id
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteClasse(string id)
+        {
+            var classe = await _context.Classes.FindAsync(id);
+            if (classe == null)
+            {
+                return NotFound();
+            }
+
+            _context.Classes.Remove(classe);
+            await _context.SaveChangesAsync();
+
+            return NoContent();
         }
     }
 
