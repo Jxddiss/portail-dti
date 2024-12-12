@@ -29,6 +29,7 @@
 
 .img-container {
     height: 95%;
+    width: 25%;
     align-self: center;
     border-radius: 15px;
     overflow: hidden;
@@ -40,6 +41,7 @@ img {
     object-fit: cover;
     z-index: 0;
     position: relative;
+    width: 100%;
 }
 
 .img-overlay {
@@ -55,6 +57,7 @@ img {
 .description {
     display: flex;
     flex-direction: column;
+    width: 75%;
 }
 
 .title-container {
