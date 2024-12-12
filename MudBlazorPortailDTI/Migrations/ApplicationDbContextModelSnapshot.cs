@@ -22,6 +22,35 @@ namespace MudBlazorPortailDTI.Migrations
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
 
+            modelBuilder.Entity("MudBlazorPortailDTI.Models.Commentaire", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DatePublication")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("PublicationEtudiantId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UtilisateurId")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PublicationEtudiantId");
+
+                    b.ToTable("Commentaires");
+                });
+
             modelBuilder.Entity("MudBlazorPortailDTI.Models.Conversation", b =>
                 {
                     b.Property<string>("Id")
@@ -87,7 +116,8 @@ namespace MudBlazorPortailDTI.Migrations
 
                     b.Property<string>("Titre")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
 
                     b.Property<string>("UrlImage")
                         .IsRequired()
@@ -231,6 +261,46 @@ namespace MudBlazorPortailDTI.Migrations
                     b.ToTable("Projets");
                 });
 
+            modelBuilder.Entity("MudBlazorPortailDTI.Models.PublicationEtudiant", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DatePublication")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("LienVideo")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Membres")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Titre")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("UtilisateurId")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("PublicationsEtudiants");
+                });
+
             modelBuilder.Entity("MudBlazorPortailDTI.Models.Remise", b =>
                 {
                     b.Property<string>("Id")
@@ -332,6 +402,17 @@ namespace MudBlazorPortailDTI.Migrations
                     b.ToTable("Tutoriels");
                 });
 
+            modelBuilder.Entity("MudBlazorPortailDTI.Models.Commentaire", b =>
+                {
+                    b.HasOne("MudBlazorPortailDTI.Models.PublicationEtudiant", "PublicationEtudiant")
+                        .WithMany("Commentaires")
+                        .HasForeignKey("PublicationEtudiantId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("PublicationEtudiant");
+                });
+
             modelBuilder.Entity("MudBlazorPortailDTI.Models.Conversation", b =>
                 {
                     b.HasOne("MudBlazorPortailDTI.Models.DTIUser", "Utilisateur1")
@@ -414,6 +495,11 @@ namespace MudBlazorPortailDTI.Migrations
                     b.Navigation("Fichiers");
 
                     b.Navigation("Taches");
+                });
+
+            modelBuilder.Entity("MudBlazorPortailDTI.Models.PublicationEtudiant", b =>
+                {
+                    b.Navigation("Commentaires");
                 });
 
             modelBuilder.Entity("MudBlazorPortailDTI.Models.Remise", b =>

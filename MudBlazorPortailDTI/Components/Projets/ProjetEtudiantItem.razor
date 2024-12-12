@@ -1,0 +1,24 @@
+﻿@using MudBlazorPortailDTI.Models
+
+<div class="tutoriel-item">
+    <a class="tuto-img-container" href="/projet/etudiants/@Publication.Id">
+        <div class="img-overlay"></div>
+        <img src="@Publication.ImageUrl" alt="Image du projet" />
+    </a>
+    <div class="description">
+        <div class="titre-container">
+            <h4>@Publication.Titre</h4>
+        </div>
+        <div class="info-sup">
+            <span class="date">@Publication.DatePublication.ToString("dd MMMM yyyy")</span>
+        </div>
+        <div class="description-text">
+            @Publication.Description
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public PublicationEtudiant Publication { get; set; }
+}

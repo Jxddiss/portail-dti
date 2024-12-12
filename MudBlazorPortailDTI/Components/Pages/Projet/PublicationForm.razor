@@ -1,0 +1,135 @@
+﻿@page "/projet/etudiants/creer"
+@using System.Security.Claims
+@using MudBlazorPortailDTI.Models
+@inject IWebHostEnvironment env
+@inject NavigationManager Navigation
+@inject PublicationEtudiantService PublicationService
+@inject UserService UserService
+@using Microsoft.AspNetCore.Components.Forms
+@using SharedClasses
+@inject AuthenticationStateProvider AuthenticationStateProvider
+
+<ContentPage Titre="Créer une publication">
+    <form class="creerForm" enctype="multipart/form-data" @onsubmit="CreatePublication">
+        <label>Titre</label>
+        <input type="text" placeholder="Titre de la publication" @bind="_publication.Titre" />
+
+        <label style="position: relative;" class="custum-file-upload" for="file">
+            <div class="icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                    <path d="M246.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-128 128c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 109.3 192 320c0 17.7 14.3 32 32 32s32-14.3 32-32l0-210.7 73.4 73.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-128-128zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64c0 53 43 96 96 96l256 0c53 0 96-43 96-96l0-64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64c0 17.7-14.3 32-32 32L96 448c-17.7 0-32-14.3-32-32l0-64z"/>
+                </svg>
+            </div>
+            <div class="text">
+                <span>Téléverser une image</span>
+            </div>
+            <InputFile Style="height: 100%;width: 100%;position: absolute;opacity: 0; cursor: pointer" type="file" OnChange="HandleFileSelected" accept="image/*" />
+        </label>
+
+        <label>Description</label>
+        <textarea placeholder="Description de la publication" @bind="_publication.Description"></textarea>
+
+        <label>Lien YouTube</label>
+        <input type="text" placeholder="Lien YouTube de la vidéo" @bind="_publication.LienVideo" />
+
+        <label>Membres</label>
+        <div class="search-input">
+            <input class="searchUserInput" style="width: 100%" @bind="_searchText" @bind:event="oninput" type="text" placeholder="Search users..." />
+            <div class="search-results">
+                @if (!string.IsNullOrEmpty(_searchText))
+                {
+                    var filteredUsers = _users.Where(u => $"{u.Prénom} {u.Nom}".Contains(_searchText, StringComparison.OrdinalIgnoreCase)).ToList();
+                    @foreach (var user in filteredUsers)
+                    {
+                        <div class="search-result-item" style="width: 100%; height: 4rem; cursor: pointer;  display: flex; border-bottom: rgb(0,0,0,0.9); padding-left: 1rem; gap: 2rem; align-items: center; align-content: center" @onclick="() => AddMember(user)">
+                            <p>@user.Prénom @user.Nom</p>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+        <div class="selected-members">
+            @foreach (var member in _selectedMembers)
+            {
+                <div class="member-item" style="display: flex; align-items: center; gap: 1rem;">
+                    <p>@member.Prénom @member.Nom</p>
+                    <a @onclick="() => RemoveMember(member)" class="btn btn-danger">X</a>
+                </div>
+            }
+        </div>
+
+        <button type="submit" class="btn btn-primary">Créer la publication</button>
+    </form>
+</ContentPage>
+
+@code {
+    private PublicationEtudiant _publication = new PublicationEtudiant();
+    private IBrowserFile? _selectedFile;
+    private string? _imagePreviewUrl;
+    private string _searchText = "";
+    private List<UserDTO> _users = new();
+    private List<UserDTO> _selectedMembers = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        _users = await UserService.GetAllUsers();
+        Console.WriteLine(_users.Count);
+        _publication.Membres = new List<string>(); // Initialize the Membres list
+    }
+
+    private void HandleFileSelected(InputFileChangeEventArgs e)
+    {
+        _selectedFile = e.File;
+        var buffer = new byte[_selectedFile.Size];
+        _selectedFile.OpenReadStream().Read(buffer, 0, (int)_selectedFile.Size);
+        _imagePreviewUrl = $"data:{_selectedFile.ContentType};base64,{Convert.ToBase64String(buffer)}";
+    }
+
+    private void AddMember(UserDTO user)
+    {
+        if (!_selectedMembers.Contains(user))
+        {
+            _selectedMembers.Add(user);
+            _publication.Membres.Add($"{user.Prénom} {user.Nom}");
+            _searchText = "";
+        }
+    }
+
+    private void RemoveMember(UserDTO user)
+    {
+        if (_selectedMembers.Contains(user))
+        {
+            _selectedMembers.Remove(user);
+            _publication.Membres.Remove(user.Id);
+        }
+    }
+
+    private async Task CreatePublication()
+    {
+        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        var user = authState.User;
+        var userId = user.Claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
+
+        if (userId == null)
+        {
+            throw new InvalidOperationException("User is not authenticated.");
+        }
+
+        _publication.UtilisateurId = userId;
+
+        if (_selectedFile != null)
+        {
+            var fileName = _selectedFile.Name;
+            var filePath = Path.Combine(env.WebRootPath, "uploads", fileName);
+
+            Directory.CreateDirectory(Path.Combine(env.WebRootPath, "uploads"));
+
+            await using var fileStream = new FileStream(filePath, FileMode.Create);
+            await _selectedFile.OpenReadStream(50 * 1024 * 1024).CopyToAsync(fileStream);
+            _publication.ImageUrl = $"/uploads/{fileName}";
+        }
+
+        await PublicationService.CreatePublicationAsync(_publication);
+        Navigation.NavigateTo("/projet/etudiants");
+    }
+}
