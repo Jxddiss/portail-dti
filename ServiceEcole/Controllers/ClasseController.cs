@@ -82,30 +82,46 @@ namespace ServiceEcole.Controllers
             await _context.SaveChangesAsync();
             return Ok();
         }
-        
+
         [HttpPost]
-        public async Task<ActionResult<ClasseDTO>> PostClasse(Classe classe)
+        public async Task<ActionResult<ClasseDTO>> PostClasse([FromBody] ClasseDTO classeDto)
         {
-            if (!ModelState.IsValid)
-            {
+            Console.WriteLine($"classedto : {classeDto}");
+
+            var prof = await _context.Users.FirstOrDefaultAsync(p => p.AuthServerId == classeDto.ProfesseurAuthId);
+
+            if (prof == null) {
+                prof = new User
+                {
+                    AuthServerId = classeDto.ProfesseurAuthId
+                };
+                _context.Users.Add(prof);
+                _context.SaveChanges();
+            }
+
+            var cours = await _context.Cours.FirstOrDefaultAsync(c => c.Id == classeDto.CoursId);
+            if (cours == null) { 
+                
                 return BadRequest(ModelState);
             }
 
-            var newClasse = new Classe
+            _context.Attach(prof);
+            _context.Attach(cours);
+
+            var classe = new Classe
             {
-                Id = classe.Id,
-                CoursId = classe.CoursId,
-                Professeur = classe.Professeur,
-                Groupe = classe.Groupe,
-                Session = classe.Session,
-                StudentIds = classe.StudentIds,
-                RemiseIds = classe.RemiseIds
+                Id = Guid.NewGuid().ToString(),
+                CoursId = cours.Id,
+                Cours = cours,
+                Professeur = prof,
+                Groupe = "3",
+                Session = "Automne 2024",
             };
 
             _context.Classes.Add(classe);
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction("GetClasseByIdAsync", new { id = classe.Id }, newClasse);
+            return CreatedAtAction("GetClasseByIdAsync", new { id = classe.Id }, classe);
         }
         
         //delte classe by id

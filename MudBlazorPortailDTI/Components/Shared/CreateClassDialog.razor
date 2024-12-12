@@ -54,16 +54,7 @@
         await form.Validate();
         if (form.IsValid)
         {
-            var newClasse = new ClasseDTO
-            {
-                Id = Guid.NewGuid().ToString(),
-                Cours = CoursList.FirstOrDefault(c => c.Id == selectedCourseId),
-                Groupe = group,
-                Session = session,
-                ProfesseurAuthId = currentUserId,
-                StudentsAuthId = new List<string>(),
-                Remises = new List<string>()
-            };
+            var newClasse = new ClasseDTO(  CoursList.FirstOrDefault(c => c.Id == selectedCourseId), currentUserId,group, session, selectedCourseId);
 
             try
             {
