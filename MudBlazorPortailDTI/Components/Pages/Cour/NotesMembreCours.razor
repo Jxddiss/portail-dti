@@ -17,7 +17,7 @@
             <HeaderCour Classe="ClasseDetails"/>
             @if (Student != null)
             {
-                <p>Notes de @Student?.Prénom @Student?.Nom</p>
+                <h3>Notes de @Student?.Prénom @Student?.Nom</h3>
                 @foreach (var noteTypeGroup in GroupedNotesByType)
                 {
                     <h3>@noteTypeGroup.Key</h3>
