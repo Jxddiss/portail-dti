@@ -174,11 +174,13 @@ const TimesheetDocument: FC<Props> = ({
 }) => {
   const { t } = useTranslation();
 
+  const roundedTotalHours = Math.round(totalHours * 100) / 100;
+
   return (
     <Document>
       <Page
-        size='A4'
-        orientation='landscape'
+        size="A4"
+        orientation="landscape"
         style={tw('bg-gray-900 text-white p-8')}
       >
         <View style={tw('border border-gray-600 p-6 w-full')}>
@@ -197,7 +199,7 @@ const TimesheetDocument: FC<Props> = ({
           <View style={tw('mt-4')}>
             <View style={tw('flex flex-row justify-between text-xs')}>
               <Text>
-                {t('timesheet.totalHours')}: {totalHours}
+                {t('timesheet.totalHours')}: {roundedTotalHours}
               </Text>
               <Text>
                 {t('timesheet.appointmentsCount')}: {appointments.length}

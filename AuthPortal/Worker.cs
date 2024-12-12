@@ -128,11 +128,11 @@ namespace AuthPortal
 				DisplayName = "React client application",
 				RedirectUris =
 			{
-				new Uri("http://localhost:3000/")
+				new Uri("https://localhost:3000/")
 			},
 				PostLogoutRedirectUris =
 			{
-				new Uri("http://localhost:3000/")
+				new Uri("https://localhost:3000/")
 			},
 				Permissions =
 			{

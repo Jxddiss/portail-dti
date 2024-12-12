@@ -15,6 +15,10 @@ class AppointmentService {
     return this.repository.get(id);
   }
 
+  public getActiveAppointment() {
+    return this.repository.getActive();
+  }
+
   public getAppointments(filterParams: TAppointmentFilterParams) {
     return this.repository.getMany(filterParams);
   }

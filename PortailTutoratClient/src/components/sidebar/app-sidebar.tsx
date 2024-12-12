@@ -23,10 +23,10 @@ const AppSidebar: FC<Props> = ({ ...props }) => {
       : 'w-12 aspect-square transition-all';
 
   return (
-    <Sidebar variant='inset' collapsible='icon' {...props}>
+    <Sidebar variant="inset" collapsible="icon" {...props}>
       <SidebarHeader>
         <Button variant={'ghost'} size={'icon'} className={logoStyle}>
-          <img src='/tutorat_logo.svg' />
+          <img src="/tutorat_logo.svg" />
         </Button>
         <Separator />
       </SidebarHeader>

@@ -59,13 +59,75 @@ namespace PortailTutoratAPI.Migrations
                     b.ToTable("Appointments");
                 });
 
-            modelBuilder.Entity("PortailTutoratAPI.Models.FileDTO", b =>
+            modelBuilder.Entity("PortailTutoratAPI.Models.Comment", b =>
                 {
                     b.Property<string>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("varchar(255)");
 
                     b.Property<string>("AppointmentId")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTimeOffset?>("Datetime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("Edited")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("UserId")
+                        .HasColumnType("varchar(255)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Comments");
+                });
+
+            modelBuilder.Entity("PortailTutoratAPI.Models.Message", b =>
+                {
+                    b.Property<string>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("AppointmentId")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Content")
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTimeOffset>("Datetime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("SenderId")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SenderId");
+
+                    b.ToTable("Messages");
+                });
+
+            modelBuilder.Entity("PortailTutoratAPI.Models.TutoratFile", b =>
+                {
+                    b.Property<string>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("AppointmentId")
+                        .IsRequired()
                         .HasColumnType("varchar(255)");
 
                     b.Property<DateTimeOffset>("Date")
@@ -116,11 +178,33 @@ namespace PortailTutoratAPI.Migrations
                     b.Navigation("Tutored");
                 });
 
-            modelBuilder.Entity("PortailTutoratAPI.Models.FileDTO", b =>
+            modelBuilder.Entity("PortailTutoratAPI.Models.Comment", b =>
+                {
+                    b.HasOne("PortailTutoratAPI.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("PortailTutoratAPI.Models.Message", b =>
+                {
+                    b.HasOne("PortailTutoratAPI.Models.User", "Sender")
+                        .WithMany()
+                        .HasForeignKey("SenderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Sender");
+                });
+
+            modelBuilder.Entity("PortailTutoratAPI.Models.TutoratFile", b =>
                 {
                     b.HasOne("PortailTutoratAPI.Models.Appointment", null)
                         .WithMany("Files")
-                        .HasForeignKey("AppointmentId");
+                        .HasForeignKey("AppointmentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("PortailTutoratAPI.Models.Appointment", b =>

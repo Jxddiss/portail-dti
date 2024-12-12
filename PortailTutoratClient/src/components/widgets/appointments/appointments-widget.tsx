@@ -3,17 +3,15 @@ import { Calendar } from '../../ui/calendar';
 import { Widget } from '../widget';
 import { Typography } from '../../typography/typography';
 import { useTranslation } from 'react-i18next';
-import { Button } from '../../ui/button';
-import { ChevronRight, Plus } from 'lucide-react';
+import { CalendarIcon, Plus } from 'lucide-react';
 import { List } from '../../list/list';
 import { cn } from '@/lib/utils';
-import { endOfDay, format, startOfDay } from 'date-fns';
-import { HorizontalCard } from '@/components/cards/horizontal-card';
+import { endOfDay, startOfDay } from 'date-fns';
 import { Link } from 'react-router-dom';
 import { absoluteRoutes } from '@/components/router/routes.data';
 import { useGetAppointments } from '@/dao/hooks/use-appointments';
 import { AppointmentStatus } from '@/enums/appointments';
-import { AppointmentNoContent } from '@/components/appointments/appointment-no-content';
+import { ContentPlaceholder } from '@/components/placeholder/content-placeholder';
 import { NavigateButton } from '@/components/button/navigate-button';
 import { AppointmentHorizontalCard } from '../../appointments/appointment-horizontal-card';
 
@@ -52,12 +50,12 @@ const AppointmentsWidget: FC<Props> = ({
 
   return (
     <Widget
-      variant='box'
+      variant="box"
       className={cn('flex flex-col gap-4 bg-background @container', className)}
       {...props}
     >
-      <div className='flex justify-between flex-wrap gap-2'>
-        <Typography tag='h3' variant='title'>
+      <div className="flex justify-between flex-wrap gap-2">
+        <Typography tag="h3" variant="title">
           {t('appointmentsWidget.title', {
             count: appointments?.length,
           })}
@@ -65,7 +63,7 @@ const AppointmentsWidget: FC<Props> = ({
         {!asTutor && (
           <NavigateButton
             to={absoluteRoutes.appointmentsCreation}
-            className='@sm:w-fit w-full'
+            className="@sm:w-fit w-full"
           >
             <Plus />
             {t('appointmentsWidget.button')}
@@ -81,7 +79,7 @@ const AppointmentsWidget: FC<Props> = ({
       >
         <Calendar
           className={cn(!showVertical && '@2xl:max-h-[19.5rem]')}
-          mode='single'
+          mode="single"
           selected={date}
           onSelect={handleSelectedDate}
         />
@@ -93,14 +91,20 @@ const AppointmentsWidget: FC<Props> = ({
             )}
           >
             {appointments?.map((a, i) => (
-              <Link key={i} to={`${detailsUrl}/${a.id}`}>
+              <Link
+                key={i}
+                to={`${detailsUrl}/${a.id}`}
+                className="hover:bg-accent/50 rounded-lg"
+              >
                 <AppointmentHorizontalCard {...a} />
               </Link>
             ))}
           </List>
         ) : (
-          <AppointmentNoContent
+          <ContentPlaceholder
             className={cn(!showVertical && '@2xl:h-0 @2xl:min-h-full')}
+            label={t('appointments.noContent')}
+            icon={CalendarIcon}
           />
         )}
       </div>

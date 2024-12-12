@@ -12,6 +12,8 @@ export default {
     language: 'Français',
     dark_theme: 'Thème sombre',
     light_theme: 'Thème clair',
+    chat: 'Conversations',
+    portailDTI: 'Portail DTI',
   },
   user: {
     logoutButton: 'Déconnexion',
@@ -38,13 +40,14 @@ export default {
     step1: 'Remplir le formulaire',
     step2: 'Trouver un tuteur',
     step3: 'Confirmer une date de rencontre',
-    step4: 'Rencontre ton tuteur',
+    step4: 'Rencontrer ton tuteur',
   },
   resourcesWidget: {
     title: 'Ressources utiles',
   },
   requestsWidget: {
     title: 'Demandes ({{count}})',
+    noContent: 'Aucune nouvelle demande',
   },
   statsWidget: {
     title: 'Statistiques',
@@ -96,6 +99,7 @@ export default {
     formattedDate: '{{date, short}}',
   },
   appointment: {
+    label: 'Rendez-vous',
     tutor: 'Tuteur',
     tutored: 'Étudiant tutoré',
     details: 'Plus de détails',
@@ -111,12 +115,25 @@ export default {
     descriptionLabel: 'Description du rendez-vous',
     noDescription: 'Aucune description',
     files: 'Fichiers',
-    notes: 'Notes',
+    comments: 'Commentaires',
+    detailsTab: 'Détails',
+    chatTab: 'Conversation',
+  },
+  conversation: {
+    videoCallConfirmation: "Rejoindre l'appel vidéo?",
+    callEnded: 'Appel terminé',
+    callEndedDescription: "L'appel vidéo a été terminé",
+    callRefused: 'Appel refusé',
+    callRefusedDescription: "L'appel vidéo a été refusé",
   },
   appointments: {
     dateSelectLabel: 'À partir du',
     statusLabel: 'Status des rendez-vous',
     noContent: 'Aucun rendez-vous pour le moment',
+  },
+  appointmentBanner: {
+    startingSoon: 'Votre rendez-vous avec {{fullname}} a débuté',
+    joinBtn: 'Rejoindre',
   },
   confirmDialog: {
     title: 'Êtes vous certain?',
@@ -128,6 +145,7 @@ export default {
   button: {
     accept: 'Accepter',
     refuse: 'Refuser',
+    delete: 'Supprimer',
   },
   datetimePicker: {
     label: 'Choisi une date',
@@ -159,5 +177,26 @@ export default {
     creationSuccess: 'La rencontre a été créé avec succès',
     creationSuccessDescription:
       'Votre rencontre a bien été enregistrer, en attente de confirmation du tuteur',
+  },
+  fileUploadForm: {
+    noFileYet: "Aucun fichier pour l'instant",
+    noFileSelected: 'Aucun fichier sélectionné',
+    maxFileAllowed: 'Maximum de 5 fichiers autorisés',
+    invalidType: 'Type de fichier invalide',
+    maxFileSize: 'La taille totale des fichiers ne doit pas dépasser 25 Mo',
+    uploadSuccess: 'Fichier téléchargé avec succès',
+    uploadSuccessDescription:
+      'Votre fichier a été ajouté avec succès au rendez-vous',
+    label: 'Téléverser des fichiers',
+    uploadingBtn: 'Téléversement...',
+    submitBtn: 'Ajouter',
+  },
+  noContentLabel: 'Aucun contenu disponible',
+  comments: {
+    placeholder: 'Ajouter un commentaire...',
+    addButton: 'Ajouter',
+    cancelConfirmationTitle: 'Êtes vous certain?',
+    cancelConfirmationDescription:
+      'Le contenu du message sera perdu, voulez-vous continuer?',
   },
 };

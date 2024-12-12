@@ -12,6 +12,9 @@ import { DataProvider } from './providers/data-provider.tsx';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { QueryParamProvider } from 'use-query-params';
 import { ReactRouter6Adapter } from 'use-query-params/adapters/react-router-6';
+import { SocketProvider } from './providers/socket-provider.tsx';
+import { AppointmentBanner } from './components/appointments/appointment-banner.tsx';
+import { TooltipProvider } from './components/ui/tooltip.tsx';
 
 const queryClient = new QueryClient();
 
@@ -24,7 +27,12 @@ createRoot(document.getElementById('root')!).render(
             <DataProvider>
               <BrowserRouter>
                 <QueryParamProvider adapter={ReactRouter6Adapter}>
-                  <App />
+                  <SocketProvider>
+                    <TooltipProvider>
+                      <App />
+                      <AppointmentBanner />
+                    </TooltipProvider>
+                  </SocketProvider>
                 </QueryParamProvider>
               </BrowserRouter>
             </DataProvider>

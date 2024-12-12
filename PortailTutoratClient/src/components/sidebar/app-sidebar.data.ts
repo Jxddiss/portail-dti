@@ -1,4 +1,4 @@
-import { Contact, HelpCircle, Home } from 'lucide-react';
+import { Building, Contact, HelpCircle, Home } from 'lucide-react';
 import { TNavData } from './app-sidebar.types';
 import { absoluteRoutes } from '../router/routes.data';
 
@@ -27,14 +27,19 @@ export const sidebarData: TNavData = {
       icon: Contact,
       items: [
         {
-          title: 'explore_requests',
-          url: absoluteRoutes.requests,
+          title: 'my_appointments',
+          url: absoluteRoutes.tutorAppointments,
         },
         {
           title: 'my_hours',
           url: absoluteRoutes.hours,
         },
       ],
+    },
+    {
+      title: 'portailDTI',
+      url: absoluteRoutes.portailDTI,
+      icon: Building,
     },
     {
       title: 'help',

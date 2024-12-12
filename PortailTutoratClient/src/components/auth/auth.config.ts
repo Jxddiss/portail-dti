@@ -15,8 +15,8 @@ const webStorage = new WebStorageStateStore({
 export const oidcConfig: AuthProviderProps = {
   authority,
   client_id,
-  redirect_uri: 'http://localhost:3000/',
-  post_logout_redirect_uri: 'http://localhost:3000/',
+  redirect_uri: 'https://localhost:3000/',
+  post_logout_redirect_uri: 'https://localhost:3000/',
   loadUserInfo: true,
   scope: 'openid email offline_access profile apitutorat roles',
   userStore: webStorage,

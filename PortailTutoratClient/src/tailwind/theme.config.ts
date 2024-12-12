@@ -56,6 +56,27 @@ export const themeConfig = {
         border: 'hsl(var(--sidebar-border))',
         ring: 'hsl(var(--sidebar-ring))',
       },
+      message: {
+        DEFAULT: 'hsl(var(--chat-primary))',
+        primary: 'hsl(var(--chat-primary))',
+        secondary: 'hsl(var(--chat-secondary))',
+      },
+    },
+    animation: {
+      growWidth: 'growWidth 0.3s ease-in-out forwards',
+      bounceInOut:
+        'bounceInOut 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+    },
+    keyframes: {
+      growWidth: {
+        '0%': { width: '0%' },
+        '100%': { width: '75%' },
+      },
+      bounceInOut: {
+        '0%': { transform: 'scale(0.3)' },
+        '50%': { transform: 'scale(1.3)' },
+        '100%': { transform: 'scale(1)' },
+      },
     },
   },
 };
