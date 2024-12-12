@@ -23,8 +23,15 @@
             </div>
             <InputFile type="file" OnChange="HandleFileSelected" accept="image/*" />
         </label>
-        <label>Étiquettes</label>
-        <input type="text" placeholder="Type d'événement" @bind="_tags" />
+        <label>Type d'événement</label>
+        <select @bind="_selectedTag">
+            <option value="GameJam">GameJam</option>
+            <option value="Information">Information</option>
+            <option value="Hackathon">Hackathon</option>
+            <option value="Activité">Activité</option>
+            <option value="Rencontre">Rencontre</option>
+            <option value="Avertissement">Avertissement</option>
+        </select>
         <label>Description</label>
         <textarea placeholder="Description de l'événement" @bind="_evenement.Description"></textarea>
         <button type="submit" class="btn btn-primary">Créer l'événement</button>
@@ -32,10 +39,9 @@
 </ContentPage>
 
 @code {
-
     private Evenement _evenement = new Evenement();
-    private string _tags;
-    
+    private string _selectedTag;
+
     protected override async Task OnInitializedAsync()
     {
         var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
@@ -64,17 +70,19 @@
         {
             var fileName = _selectedFile.Name;
             var filePath = Path.Combine(env.WebRootPath, "uploads", fileName);
-            
+
             Directory.CreateDirectory(Path.Combine(env.WebRootPath, "uploads"));
-        
+
             await using var fileStream = new FileStream(filePath, FileMode.Create);
-            await _selectedFile.OpenReadStream().CopyToAsync(fileStream);
+            await _selectedFile.OpenReadStream(50 * 1024 * 1024).CopyToAsync(fileStream); // Set maxAllowedSize to 50 MB
             _evenement.UrlImage = $"/uploads/{fileName}";
         }
-        if (!_tags.IsNullOrEmpty())
+
+        if (!string.IsNullOrEmpty(_selectedTag))
         {
-            _evenement.Tags = _tags.Split(',').ToList();
+            _evenement.Tags = new List<string> { _selectedTag };
         }
+
         await evenementService.CreateEvenementAsync(_evenement);
         Navigation.NavigateTo("/evenements");
     }

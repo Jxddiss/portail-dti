@@ -16,6 +16,7 @@ namespace MudBlazorPortailDTI.Services
         public async Task<List<Evenement>> GetEvenementsAsync()
         {
             return await _context.Evenements
+                .OrderByDescending(e => e.Date)
                 .ToListAsync();
         }
         
