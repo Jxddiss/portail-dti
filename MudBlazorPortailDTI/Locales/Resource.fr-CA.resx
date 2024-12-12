@@ -144,4 +144,7 @@
   <data name="Logout" xml:space="preserve">
     <value>Déconnexion</value>
   </data>
+  <data name="Events" xml:space="preserve">
+    <value>Événements</value>
+  </data>
 </root>
