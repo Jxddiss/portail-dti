@@ -1,86 +1,54 @@
-﻿.projetContent {
-    padding: 1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
+﻿.taskHolder{
+    display:flex;
+    width:100%;
+    gap:1.5rem;
 }
 
-.taskHolder {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    justify-content: space-around;
+.taskContainer{
+    height:25rem;
+    width:33%;
+    background-color:rgb(0,0,0,0.1);
+    border-radius:8px;
 }
+.taskHeader{
+    display:flex;
+    align-items:center;
+    align-content:center;
 
-.taskContainer {
-    flex: 1 1 calc(30% - 1rem);
-    max-width: 30%;
-    background-color: #f9f9f9;
-    border-radius: 12px;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-    display: flex;
-    flex-direction: column;
+    gap:0.5rem;
+    height:2rem;
+    padding-inline:1rem;
+    padding-block:1rem;
 }
-
-.taskHeader {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #e0e0e0;
-    border-radius: 12px 12px 0 0;
-    padding: 1rem;
+.taskHeader p{
+    margin:0;
+    font-size:18px;
+    margin-top:1rem;
 }
-
-    .taskHeader p {
-        margin: 0;
-        font-weight: bold;
-        font-size: 1.2rem;
-        color: #333;
-    }
-
-.taskCount {
-    background-color: #d1d1d1;
-    padding: 0.5rem 1rem;
-    border-radius: 20px;
-    font-weight: bold;
-    color: #555;
+.taskHeader p:last-child{
+    background-color:rgb(0,0,0,0.15);
+    width:1.5rem;
+    text-align:center;
+    border-radius:4px;
 }
-
 .taskScroller {
-    padding: 1rem;
-    flex: 1;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: #ccc #f9f9f9;
+
+    padding-inline: 1rem;
+    gap: 1rem;
+    height: 20rem;
+    overflow-y: overlay;
 }
 
-    .taskScroller::-webkit-scrollbar {
-        width: 8px;
-    }
-
-    .taskScroller::-webkit-scrollbar-thumb {
-        background: #ccc;
-        border-radius: 4px;
-    }
-
-.addTask {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 3rem;
-    border: 2px dashed #d1d1d1;
-    border-radius: 8px;
-    transition: background-color 0.2s ease;
-    margin-top: 1rem;
-    cursor: pointer;
+.addTask{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border: 2px dashed rgb(0,0,0,0.2);
+    height:5rem;
+    border-radius:8px;
+    transition: 0.1s ease-in-out;
 }
-
-    .addTask a {
-        color: #007bff;
-        text-decoration: none;
-        font-weight: bold;
-    }
-
-    .addTask:hover {
-        background-color: #f1f1f1;
-    }
+.addTask:hover{
+    background-color:rgb(0,0,0,0.05);
+    cursor:pointer;
+}
