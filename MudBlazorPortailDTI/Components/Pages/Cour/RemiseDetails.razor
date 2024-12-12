@@ -3,6 +3,7 @@
 @using MudBlazorPortailDTI.Models
 @using SharedClasses
 @inject RemiseService RemiseService
+@inject AuthenticationStateProvider AuthenticationStateProvider
 @inject ClasseService ClasseService
 @inject IDialogService DialogService
 
@@ -47,7 +48,10 @@
                         </MudText>
                     </MudItem>
                 </MudContainer>
+            @if (_canCreate)
+            {
                 <MudButton Style="width:200px;height:30px;" Class="mt-8" Color="Color.Error" Variant="Variant.Filled" OnClick="OpenDeleteDialog">Supprimer la remise</MudButton>
+            }
             </MudPaper>
 
             @if (remiseDetails.Fichiers != null && remiseDetails.Fichiers.Any())
@@ -79,6 +83,8 @@
 
     private Remise remiseDetails { get; set; }
     private ClasseDTO ClasseDetails { get; set; }
+    private bool _canCreate = false;
+
 
     protected override async Task OnInitializedAsync()
     {
@@ -87,6 +93,8 @@
         {
             ClasseDetails = await ClasseService.GetClasseByIdAsync(remiseDetails.ClasseId);
         }
+        var user = (await AuthenticationStateProvider.GetAuthenticationStateAsync()).User;
+        _canCreate = user.IsInRole("Tuteur") || user.IsInRole("Enseignant") || user.IsInRole("Admin");
     }
 
     private void OpenDeleteDialog()

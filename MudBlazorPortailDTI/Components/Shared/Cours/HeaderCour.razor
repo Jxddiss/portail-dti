@@ -3,6 +3,7 @@
 @using MudBlazorPortailDTI.Components.Shared.Cours
 @using MudBlazorPortailDTI.Components.Cour
 @inject NavigationManager NavigationManager
+@inject AuthenticationStateProvider AuthenticationStateProvider
 @inject ClasseService ClasseService
 @code {
     [Parameter]
@@ -33,25 +34,28 @@
                     <MudIcon Class="ml-1" Icon="@Icons.Material.Outlined.People" Title="member"/>Membre
                 </MudButton>
             </a>
-            @if (IsCoursePage())
+            @if (_canCreate)
             {
-                <MudButton  Style="margin-left:auto;width:200px;height:30px;" Variant="Variant.Filled" Color="Color.Error" @onclick="OpenDialogClick">
-                    Ajouter une remise
-                </MudButton>
-            }
+                @if (IsCoursePage())
+                {
+                    <MudButton  Style="margin-left:auto;width:200px;height:30px;" Variant="Variant.Filled" Color="Color.Error" @onclick="OpenDialogClick">
+                        Ajouter une remise
+                    </MudButton>
+                }
 
-            @if (IsNotesPage())
-            {
-                <MudButton Style="margin-left:auto;width:200px;height:30px;" Variant="Variant.Filled" Color="Color.Error" @onclick="OpenAddNoteDialogClick">
-                    Ajouter une note
-                </MudButton>
-            }
+                @if (IsNotesPage())
+                {
+                    <MudButton Style="margin-left:auto;width:200px;height:30px;" Variant="Variant.Filled" Color="Color.Error" @onclick="OpenAddNoteDialogClick">
+                        Ajouter une note
+                    </MudButton>
+                }
 
-            @if (IsMembrePage())
-            {
-                <MudButton Style="margin-left:auto;width:200px;height:30px;" Variant="Variant.Filled" Color="Color.Error" @onclick="OnAddMemberClick">
-                    Ajouter un membre
-                </MudButton>
+                @if (IsMembrePage())
+                {
+                    <MudButton Style="margin-left:auto;width:200px;height:30px;" Variant="Variant.Filled" Color="Color.Error" @onclick="OnAddMemberClick">
+                        Ajouter un membre
+                    </MudButton>
+                }
             }
         </MudPaper>
         <MudDivider DividerType="DividerType.FullWidth" Style="border-color:black" />
@@ -67,10 +71,15 @@ else
     public Func<Task> OpenDialogClick { get; set; }
     [Parameter]
     public Action OpenAddNoteDialogClick { get; set; }
-
+    private bool _canCreate = false;
 
     [Parameter]
     public Action OnAddMemberClick { get; set; }
+    protected override async Task OnInitializedAsync()
+    {
+        var user = (await AuthenticationStateProvider.GetAuthenticationStateAsync()).User;
+        _canCreate = user.IsInRole("Tuteur") || user.IsInRole("Enseignant") || user.IsInRole("Admin");
+    }
 
     private bool IsCoursePage() =>
         NavigationManager.Uri.Contains("/Cours/") && !NavigationManager.Uri.Contains("/membres") && !NavigationManager.Uri.Contains("/notes");
