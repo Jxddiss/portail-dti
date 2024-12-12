@@ -1,5 +1,4 @@
 import { TUser } from '@/types/auth.types';
-import { TFile } from './files.types';
 import { AppointmentStatus } from '@/enums/appointments';
 
 export type TAppointment = {
@@ -11,7 +10,6 @@ export type TAppointment = {
   status: AppointmentStatus;
   tutor: TUser;
   tutored: TUser;
-  files: TFile[];
 };
 
 export type TAppointmentFilterParams = {
@@ -27,4 +25,27 @@ export type TAppointmentPatchParams = {
   datetime?: Date;
   duration?: number;
   status?: AppointmentStatus;
+};
+
+export type TMessage = {
+  id: string;
+  content: string;
+  sender: TUser;
+  datetime: Date;
+  type: 'text';
+};
+
+export type TAppointmentConversation = {
+  id: string;
+  appointmentId: string;
+  messages: TMessage[];
+};
+
+export type TAppointmentComment = {
+  id?: string;
+  appointmentId: string;
+  user: TUser;
+  content: string;
+  datetime: Date;
+  edited: boolean;
 };

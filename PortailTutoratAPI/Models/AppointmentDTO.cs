@@ -16,6 +16,6 @@ namespace PortailTutoratAPI.Models
         public AppointmentStatus Status { get; set; }
         public UserDTO Tutor { get; set; }
         public UserDTO Tutored { get; set; }
-        public List<FileDTO> Files { get; set; } = new List<FileDTO>();
+        public List<TutoratFile> Files { get; set; } = new List<TutoratFile>();
     }
 }

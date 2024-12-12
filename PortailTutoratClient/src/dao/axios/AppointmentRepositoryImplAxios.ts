@@ -1,7 +1,8 @@
 import { BaseRepositoryImplAxios } from './BaseRepositoryImplAxios';
-import { ApiCollection } from '@/dao/constants/api.const';
-import { TAppointmentRepository } from '../Repository';
+import { ApiCollection, CURRENT_API_URL } from '@/dao/constants/api.const';
+import { TApiResponse, TAppointmentRepository } from '../Repository';
 import { TAppointment } from '@/types/appointments.types';
+import { convertToApiResponse } from './AxiosClient';
 
 class AppointmentRepositoryImplAxios
   extends BaseRepositoryImplAxios<TAppointment>
@@ -11,6 +12,14 @@ class AppointmentRepositoryImplAxios
 
   get(id: string) {
     return super.get(id);
+  }
+
+  async getActive(): Promise<TApiResponse<TAppointment | null>> {
+    const instance = this.createInstance();
+    const result = await instance
+      .get<TAppointment | null>(`${CURRENT_API_URL}/${this.collection}/active`)
+      .then(convertToApiResponse);
+    return result;
   }
 
   getMany(params?: any) {

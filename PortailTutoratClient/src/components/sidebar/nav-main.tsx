@@ -42,16 +42,32 @@ export function NavMain({ items }: { items: TNavItem[] }) {
             }
           }
 
+          if (!item.items) {
+            return (
+              <SidebarMenuItem>
+                <Link to={item.url} className="w-full">
+                  <SidebarMenuButton
+                    isActive={location.pathname == item.url}
+                    tooltip={t(`sidebar.${item.title}`)}
+                  >
+                    {item.icon && <item.icon />}
+                    <span>{t(`sidebar.${item.title}`)}</span>
+                  </SidebarMenuButton>
+                </Link>
+              </SidebarMenuItem>
+            );
+          }
+
           return (
             <Collapsible
               key={item.title}
               asChild
               defaultOpen={item.isActive}
-              className='group/collapsible'
+              className="group/collapsible"
             >
               <SidebarMenuItem>
-                <CollapsibleTrigger className='flex w-full items-center gap-2'>
-                  <Link to={item.url} className='w-full'>
+                <CollapsibleTrigger className="flex w-full items-center gap-2">
+                  <Link to={item.url} className="w-full">
                     <SidebarMenuButton
                       isActive={location.pathname == item.url}
                       tooltip={t(`sidebar.${item.title}`)}
@@ -62,7 +78,7 @@ export function NavMain({ items }: { items: TNavItem[] }) {
                   </Link>
                   <ChevronRight
                     size={18}
-                    className='ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90'
+                    className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90"
                   />
                 </CollapsibleTrigger>
                 <CollapsibleContent>

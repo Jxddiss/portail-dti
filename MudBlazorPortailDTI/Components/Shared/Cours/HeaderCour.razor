@@ -52,6 +52,9 @@
                 <MudButton Style="margin-left:auto;width:200px;height:30px;" Variant="Variant.Filled" Color="Color.Error" @onclick="OnAddMemberClick">
                     Ajouter un membre
                 </MudButton>
+                <MudButton Style="margin-left:30px;height:30px;" Variant="Variant.Filled" Color="Color.Error" @onclick="OnAddMultipleMembersClick">
+                    Ajouter plusieurs membres
+                </MudButton>
             }
         </MudPaper>
         <MudDivider DividerType="DividerType.FullWidth" Style="border-color:black" />
@@ -71,6 +74,8 @@ else
 
     [Parameter]
     public Action OnAddMemberClick { get; set; }
+    [Parameter]
+    public Action OnAddMultipleMembersClick { get; set; }
 
     private bool IsCoursePage() =>
         NavigationManager.Uri.Contains("/Cours/") && !NavigationManager.Uri.Contains("/membres") && !NavigationManager.Uri.Contains("/notes");

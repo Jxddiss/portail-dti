@@ -2,11 +2,11 @@
 @using SharedClasses
 @inject UserService UserService
 
-<div class="tutoriel-item">
-	<a class="tuto-img-container" href="/tutoriels/@Tutoriel.Id">
+<a class="tutoriel-item" href="/tutoriels/@Tutoriel.Id">
+	<div class="tuto-img-container">
 		<div class="img-overlay"></div>
 		<img src="@Tutoriel.PreviewUrl" alt="Alternate Text" />
-	</a>
+	</div>
 	<div class="description">
 		<div class="titre-container">
 			<h4> @Tutoriel.Titre </h4>
@@ -16,19 +16,14 @@
 			<span class="date"> @Tutoriel.DateDePublication.DateTime.ToString() </span>
 		</div>
 		<div class="description-text">
-			Découvrez comment créer une application MVC en Spring, étape par étape, pour structurer votre code efficacement.
+			@Tutoriel.Description
 		</div>
 		<hr />
 		<div class="auteur">
 			@@@_auteurDto?.Prénom @_auteurDto?.Nom
 		</div>
-		<div class="tag-container">
-			<div class="tag">
-				Application web 2
-			</div>
-		</div>
 	</div>
-</div>
+</a>
 
 @code {
 	[Parameter]

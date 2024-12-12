@@ -1,16 +1,19 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using MudBlazorPortailDTI.Data;
 using MudBlazorPortailDTI.Models;
+using Microsoft.Extensions.Hosting;
 
 namespace MudBlazorPortailDTI.Services
 {
     public class ProjetService
     {
         private readonly ApplicationDbContext _context;
+        private readonly IWebHostEnvironment env;
         
-        public ProjetService(ApplicationDbContext context)
+        public ProjetService(ApplicationDbContext context, IWebHostEnvironment env)
         {
             _context = context;
+            this.env = env;
         }
         
         public async Task<List<Projet>> GetProjetsAsync()
@@ -57,6 +60,35 @@ namespace MudBlazorPortailDTI.Services
         public async Task<List<Projet>> GetProjetsByAdminAsync(string adminId)
         {
             return await _context.Projets.Where(p => p.AdminId == adminId).ToListAsync();
+        }
+        
+        public async Task DeleteProjetWithRelatedDataAsync(string id)
+        {
+            var projet = await GetProjetByIdAsync(id);
+            if (projet != null)
+            {
+                // Delete related files
+                foreach (var fichier in projet.Fichiers)
+                {
+                    // Assuming files are stored in a directory
+                    var filePath = Path.Combine(env.WebRootPath, "uploads", fichier.Url);
+                    if (File.Exists(filePath))
+                    {
+                        File.Delete(filePath);
+                    }
+                }
+
+                // Delete related tasks
+                _context.Taches.RemoveRange(projet.Taches);
+
+                // Delete related conversations
+                var conversations = await _context.Conversations.Where(c => c.ProjetId == id).ToListAsync();
+                _context.Conversations.RemoveRange(conversations);
+
+                // Delete the project
+                _context.Projets.Remove(projet);
+                await _context.SaveChangesAsync();
+            }
         }
     }
 }

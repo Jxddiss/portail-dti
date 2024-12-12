@@ -4,6 +4,7 @@ import {
   BreadcrumbItem,
   BreadcrumbLink,
   BreadcrumbList,
+  BreadcrumbPage,
   BreadcrumbSeparator,
 } from '../ui/breadcrumb';
 import { useTranslation } from 'react-i18next';
@@ -21,7 +22,7 @@ const MainBreadcrumbs: FC<Props> = () => {
 
   const DisplayHomeBreadcrumb = () => {
     return (
-      <BreadcrumbItem key={'rootBreadcrumb'} className='hidden md:block'>
+      <BreadcrumbItem key={'rootBreadcrumb'} className="hidden md:block">
         <BreadcrumbLink>
           <Link to={routes.home.url}>
             {t(`sidebar.${routes.home.breadcrumb}`)}
@@ -34,21 +35,40 @@ const MainBreadcrumbs: FC<Props> = () => {
   const DisplayBreadcrumbs = () => {
     const segments = pathname.split('/').filter((s) => s);
 
+    let absoluteRoute = '';
+
     return segments.map((segment, i) => {
       const segmentKey = segment as keyof typeof routes;
       const route = routes[segmentKey];
-      if (!route) return;
+
+      const isCurrentPage = i == segments.length - 1;
+
+      absoluteRoute += '/' + segmentKey;
 
       return (
         <Fragment key={i}>
-          <BreadcrumbItem className='hidden md:block'>
-            <BreadcrumbLink>
-              <Link to={absoluteRoutes[segmentKey]}>
-                {t(`sidebar.${route.breadcrumb}`)}
-              </Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          {segments.length - 1 !== i && <BreadcrumbSeparator />}
+          {isCurrentPage ? (
+            <BreadcrumbItem className="">
+              <BreadcrumbPage>
+                <Link to={absoluteRoute}>
+                  {route
+                    ? t(`sidebar.${route.breadcrumb}`)
+                    : t('appointment.label')}
+                </Link>
+              </BreadcrumbPage>
+            </BreadcrumbItem>
+          ) : (
+            <BreadcrumbItem className="hidden md:block">
+              <BreadcrumbLink>
+                <Link to={absoluteRoute}>
+                  {route ? t(`sidebar.${route.breadcrumb}`) : segmentKey}
+                </Link>
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+          )}
+          {segments.length - 1 !== i && (
+            <BreadcrumbSeparator className="hidden md:block" />
+          )}
         </Fragment>
       );
     });

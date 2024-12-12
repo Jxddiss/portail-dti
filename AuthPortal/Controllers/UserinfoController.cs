@@ -9,6 +9,7 @@ using OpenIddict.Server.AspNetCore;
 using static OpenIddict.Abstractions.OpenIddictConstants;
 using SharedClasses;
 using OpenIddict.Validation.AspNetCore;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
 namespace AuthPortal.Controllers
 {
@@ -16,10 +17,14 @@ namespace AuthPortal.Controllers
     public class UserinfoController : Controller
 	{
 		private readonly UserManager<ApplicationUser> _userManager;
+        private readonly IUserStore<ApplicationUser> _userStore;
 
-		public UserinfoController(UserManager<ApplicationUser> userManager)
-			=> _userManager = userManager;
-
+        public UserinfoController(UserManager<ApplicationUser> userManager, 
+            IUserStore<ApplicationUser> userStore)
+        { 
+			_userManager = userManager;
+            _userStore = userStore;
+        }
         //
         // GET: /api/userinfo
         [Authorize(AuthenticationSchemes = OpenIddictServerAspNetCoreDefaults.AuthenticationScheme)]
@@ -151,5 +156,78 @@ namespace AuthPortal.Controllers
 
 	        return userDTOs;
         }
+
+        [Authorize(AuthenticationSchemes = OpenIddictValidationAspNetCoreDefaults.AuthenticationScheme)]
+        [HttpPost("~/api/userinfo/createmany"), Produces("application/json")]
+        public async Task<ActionResult<List<UserDTO>>> CreateManyUsers([FromBody] List<UserDTO> users)
+        {
+            var listDtos = new List<UserDTO>();
+            foreach (var userDTO in users) 
+            {
+                var existingUser = await _userManager.FindByEmailAsync(userDTO.Email);
+                if (existingUser != null) {
+                    userDTO.AuthServerId = existingUser.Id;
+                    userDTO.Id = existingUser.Id;
+                    
+                    if (string.IsNullOrEmpty(existingUser.UserName)) {
+                        userDTO.UserName = existingUser.UserName;
+                    }
+
+                    if (string.IsNullOrEmpty(userDTO.Avatar)) {
+                        userDTO.Avatar = existingUser.Avatar;
+                    }
+
+                    listDtos.Add(userDTO);
+                }
+                else
+                {
+                    var userName = $"{userDTO.Prénom.Substring(0, 1).ToLower()}{RemoveSpecialChars(userDTO.Nom).ToLower()}";
+                    
+                    userName = await VerifyUserName(userName, 0);
+                    var newUser = new ApplicationUser
+                    {
+                        Id = Guid.NewGuid().ToString(),
+                        Prénom = userDTO.Prénom,
+                        Nom = userDTO.Nom,
+                        Avatar = $"https://robohash.org/{userDTO.Prénom}",
+                        EmailConfirmed = true,
+                        Email = userDTO.Email
+                    };
+                    await _userStore.SetUserNameAsync(newUser, userName, CancellationToken.None);
+
+                    var result = await _userManager.CreateAsync(newUser, "Password123!");
+                    if (result.Succeeded)
+                    {
+                        await _userManager.AddToRoleAsync(newUser, "Etudiant");
+                        userDTO.AuthServerId = newUser.Id;
+                        userDTO.Id = newUser.Id;
+                        userDTO.UserName = userName;
+                        userDTO.Avatar = newUser.Avatar;
+                        listDtos.Add(userDTO);
+                    }
+                }
+            }
+
+            return listDtos;
+        }
+
+        private string RemoveSpecialChars(string username)
+        {
+            return new string(username.Where(c => Char.IsLetterOrDigit(c)).ToArray());
+        }
+
+        private async Task<string> VerifyUserName(string username, int count)
+        {
+            var existingUserName = await _userManager.FindByNameAsync(username);
+            if (existingUserName == null)
+            {
+                return username;
+            }
+            else
+            {
+                return await VerifyUserName($"{username}{count}", count+1);
+            }
+        }
+
     }
 }

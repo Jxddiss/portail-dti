@@ -33,7 +33,7 @@
         <RichTextEdit @ref="MyEditor" />
         <h3 class="mt-4">Fichiers supplémentaires</h3>
         <div class="d-flex gap-4">
-            <MudFileUpload T="IBrowserFile" Class="file-picker" FilesChanged="OnPreviewFileSelected" @ref="_previewUploadRef">
+            <MudFileUpload T="IBrowserFile" Accept=".png, .jpg, .gif" Class="file-picker" FilesChanged="OnPreviewFileSelected" @ref="_previewUploadRef">
                 <ActivatorContent>
                     <MudFab Color="Color.Success"
                             StartIcon="@Icons.Material.Filled.Image"
@@ -41,7 +41,7 @@
                 </ActivatorContent>
             </MudFileUpload>
 
-            <MudFileUpload T="IReadOnlyList<IBrowserFile>" Class="file-picker" AppendMultipleFiles FilesChanged="UploadFiles" @ref="_filesUploadRef">
+            <MudFileUpload Accept=".png, .jpg, .gif, .zip, .doc, .docx, .pdf" T="IReadOnlyList<IBrowserFile>" Class="file-picker" AppendMultipleFiles FilesChanged="UploadFiles" @ref="_filesUploadRef">
                 <ActivatorContent>
                     <MudFab Color="Color.Secondary"
                             StartIcon="@Icons.Material.Filled.AttachFile"
@@ -139,15 +139,16 @@
         _tutoriel.DateDePublication = DateTimeOffset.Now;
         if( _previewFile != null)
         {
+            var key = $"{Guid.NewGuid().ToString()}{_previewFile.Name}";
             using (var ms = new MemoryStream())
             {
                 await _previewFile.OpenReadStream().CopyToAsync(ms);
                 _tutoriel.PreviewUrl =
                     await MinioService
                         .UploadFileAsync("dti",
-                            Guid.NewGuid().ToString(), ms, _previewFile.Name);
+                            key, ms, _previewFile.Name);
             };
-        } 
+        }
 
         if(_fileNames.Count > 0)
         {

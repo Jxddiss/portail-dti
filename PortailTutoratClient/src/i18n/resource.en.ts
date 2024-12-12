@@ -12,6 +12,8 @@ export default {
     language: 'English',
     dark_theme: 'Dark theme',
     light_theme: 'Light theme',
+    chat: 'Chat',
+    portailDTI: 'CSD Portal',
   },
   user: {
     logoutButton: 'Log Out',
@@ -45,6 +47,7 @@ export default {
   },
   requestsWidget: {
     title: 'Requests ({{count}})',
+    noContent: 'No requests at the moment',
   },
   statsWidget: {
     title: 'Stats',
@@ -96,6 +99,7 @@ export default {
     formattedDate: '{{date, short}}',
   },
   appointment: {
+    label: 'Appointment',
     tutor: 'Tutor',
     tutored: 'Tutored student',
     details: 'More infos',
@@ -111,12 +115,25 @@ export default {
     descriptionLabel: 'Appointment description',
     noDescription: 'No description',
     files: 'Files',
-    notes: 'Notes',
+    comments: 'Comments',
+    detailsTab: 'Details',
+    chatTab: 'Chat',
+  },
+  conversation: {
+    videoCallConfirmation: 'Join video call?',
+    callEnded: 'Call ended',
+    callEndedDescription: 'The video call has ended',
+    callRefused: 'Call refused',
+    callRefusedDescription: 'The video call has been refused',
   },
   appointments: {
     dateSelectLabel: 'Starting from',
     statusLabel: 'Appointments status',
     noContent: 'No appointments currently available',
+  },
+  appointmentBanner: {
+    startingSoon: 'Your appointment with {{fullname}} has started',
+    joinBtn: 'Join',
   },
   confirmDialog: {
     title: 'Are you sure?',
@@ -127,6 +144,7 @@ export default {
   button: {
     accept: 'Accept',
     refuse: 'Refuse',
+    delete: 'Delete',
   },
   datetimePicker: {
     label: 'Pick a date',
@@ -158,5 +176,26 @@ export default {
     creationSuccess: 'The appointment was successfully created',
     creationSuccessDescription:
       'Your meeting has been successfully registered, awaiting tutor confirmation',
+  },
+  fileUploadForm: {
+    noFileYet: 'No files added yet',
+    noFileSelected: 'No files selected',
+    maxFileAllowed: 'Maximum 5 files allowed',
+    invalidType: 'Invalid file type',
+    maxFileSize: 'Total files size should not exceed 25MB',
+    uploadSuccess: 'File succesfully uploaded',
+    uploadSuccessDescription:
+      'Your file has been successfully added to the appointment',
+    label: 'Upload files',
+    uploadingBtn: 'Uploading...',
+    submitBtn: 'Add file',
+  },
+  noContentLabel: 'No content available',
+  comments: {
+    placeholder: 'Add a comment...',
+    addButton: 'Add',
+    cancelConfirmationTitle: 'Are you sure?',
+    cancelConfirmationDescription:
+      'The content of your comment will be lost, do you want to continue?',
   },
 };

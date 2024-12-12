@@ -1,0 +1,80 @@
+﻿@using System.Security.Claims
+@using SharedClasses
+@inject CoursService CoursService
+@inject ClasseService ClasseService
+@inject NavigationManager Navigation
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject UserService UserService
+
+<MudDialog Style="height: 32rem; width: 24rem">
+    <TitleContent>
+        Créer une classe
+    </TitleContent>
+    <DialogContent>
+        <MudForm @ref="form">
+            <MudSelect T="string" Style="margin-top: 1rem" Label="Cours" @bind-Value="selectedCourseId" Required="true" RequiredError="Cours est requis">
+                @foreach (var cours in CoursList)
+                {
+                    <MudSelectItem T="string" Value="@(cours.Id)">@cours.Title</MudSelectItem>
+                }
+            </MudSelect>
+            <MudTextField Style="margin-top: 1.5rem" Label="Groupe" @bind-Value="group" Required="true" RequiredError="Groupe est requis"/>
+            <MudTextField Style="margin-top: 1rem" Label="Session" @bind-Value="session" Required="true" RequiredError="Session est requise"/>
+        </MudForm>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Annuler</MudButton>
+        <MudButton Color="Color.Primary" OnClick="Submit">Confirmer</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter]
+    private MudDialogInstance MudDialog { get; set; }
+
+    private MudForm form;
+    private string selectedCourseId;
+    private string group;
+    private string session;
+    private List<CoursDTO> CoursList = new List<CoursDTO>();
+    private string currentUserId;
+
+    protected override async Task OnInitializedAsync()
+    {
+        CoursList = await CoursService.GetAllCoursAsync();
+        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        var user = authState.User;
+        currentUserId = user.Claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+
+    private async Task Submit()
+    {
+        await form.Validate();
+        if (form.IsValid)
+        {
+            var newClasse = new ClasseDTO
+            {
+                Id = Guid.NewGuid().ToString(),
+                Cours = CoursList.FirstOrDefault(c => c.Id == selectedCourseId),
+                Groupe = group,
+                Session = session,
+                ProfesseurAuthId = currentUserId,
+                StudentsAuthId = new List<string>(),
+                Remises = new List<string>()
+            };
+
+            try
+            {
+                await ClasseService.AddClasseAsync(newClasse);
+                MudDialog.Close(DialogResult.Ok(newClasse));
+                Navigation.NavigateTo("/cours");
+            }
+            catch (HttpRequestException ex)
+            {
+                Console.WriteLine($"Error: {ex.Message}");
+            }
+        }
+    }
+}
