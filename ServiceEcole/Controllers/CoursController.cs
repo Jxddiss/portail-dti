@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using ServiceEcole.Data;
 using ServiceEcole.Models;
+using SharedClasses;
 
 namespace ServiceEcole.Controllers
 {
@@ -18,9 +19,18 @@ namespace ServiceEcole.Controllers
 
         // GET: api/Cours
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Cours>>> GetCours()
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<CoursDTO>>> GetCours()
         {
-            return await _context.Cours.Include(c => c.Classes).ToListAsync();
+            var cours = await _context.Cours.ToListAsync();
+            var coursDTOs = cours.Select(c => new CoursDTO
+            {
+                Id = c.Id,
+                Title = c.Title,
+                CourseCode = c.CourseCode
+            }).ToList();
+
+            return Ok(coursDTOs);
         }
 
         // GET: api/Cours/5
