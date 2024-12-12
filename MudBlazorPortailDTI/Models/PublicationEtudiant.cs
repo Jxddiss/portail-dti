@@ -25,9 +25,8 @@ public class PublicationEtudiant
 
     [Required(ErrorMessage = "La date de publication est requise.")]
     public DateTime DatePublication { get; set; }
-
-    [Required(ErrorMessage = "L'utilisateur est requis.")]
-    public DTIUser Utilisateur { get; set; }
+    
+    public string UtilisateurId { get; set; }
 
     public List<Commentaire> Commentaires { get; set; } = new List<Commentaire>();
 }
