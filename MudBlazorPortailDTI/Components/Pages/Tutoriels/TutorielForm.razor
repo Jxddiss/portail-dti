@@ -1,105 +1,74 @@
 ﻿@page "/tutoriels/creer"
 @using MudBlazorPortailDTI.Components.Tutoriels
+@using Blazored.TextEditor
+@using MudBlazorPortailDTI.Models
+@using SharedClasses.SharedServices
 @inject ISnackbar Snackbar
+@inject TutorielService TutorielService
+@inject MinioService MinioService
+@inject NavigationManager NavigationManager
+@attribute [Authorize(Roles = "Tuteur,Enseignant,Admin")]
 
 <PageTitle>Créer un tutoriel</PageTitle>
 
-<ContentPage Titre="Titre">
-    <form class="tutoriel-form">
-        <MudTextField @bind-Value="PlaceHolderInput" Variant="Variant.Outlined" Label="Titre" />
-        <MudStack Style="width: 100%">
-            <MudFileUpload T="IBrowserFile"
-                           @ref="@_videoFileUpload"
-                           OnFilesChanged="OnVideoInputFileChanged"
-                           Hidden="@false"
-                           InputClass="absolute mud-width-full mud-height-full overflow-hidden z-10"
-                           InputStyle="opacity:0"
-                           tabindex="-1"
-                           AppendMultipleFiles="false"
-                           @ondrop="@ClearDragClass"
-                           @ondragenter="@SetDragClass"
-                           @ondragleave="@ClearDragClass"
-                           @ondragend="@ClearDragClass">
+<ContentPage Titre="Créer votre page de tutoriel">
+    <form @onsubmit="HandleSubmit"
+        class="tutoriel-form position-relative d-flex flex-column gap-3">
+        <MudFab StartIcon="@Lucide.Plus.Markup" 
+            Color="Color.Success" 
+            ButtonType="ButtonType.Submit" 
+            Class="position-absolute end-0 top-0" 
+            Label="Créer"
+            Disabled="@_isFormInvalid"/>
+        <MudTextField 
+            Required @bind-Value="_tutoriel.Titre"
+            RequiredError="Le titre est obligatoire"
+            Variant="Variant.Outlined" 
+            Label="Titre" />
+        <MudTextField 
+            Required @bind-Value="_tutoriel.Description"
+            RequiredError="La description est obligatoire"
+            Variant="Variant.Outlined" 
+            Label="Description" />
+        <RichTextEdit @ref="MyEditor" />
+        <h3 class="mt-4">Fichiers supplémentaires</h3>
+        <div class="d-flex gap-4">
+            <MudFileUpload T="IBrowserFile" Class="file-picker" FilesChanged="OnPreviewFileSelected" @ref="_previewUploadRef">
                 <ActivatorContent>
-                    <MudPaper Height="300px"
-                              Outlined="true"
-                              Class="@_dragClass">
-                        <MudIcon Icon="@Lucide.Upload.Markup" Style="font-size: 5rem;"/>
-                        @if (!string.IsNullOrEmpty(_videoFileName))
-                        {
-                            <MudChip T="string"
-                                     Color="Color.Dark"
-                                     Text="@_videoFileName" />
-                        }
-                        else
-                        {
-                            <MudText Typo="Typo.h5">
-                                Télécharger une vidéo
-                            </MudText>
-                        }
-                    </MudPaper>
+                    <MudFab Color="Color.Success"
+                            StartIcon="@Icons.Material.Filled.Image"
+                            Label="Ajouter une image de couverture" />
                 </ActivatorContent>
             </MudFileUpload>
-            <MudToolBar Gutters="@false"
-                        Class="relative d-flex justify-end gap-4">
-                <MudButton Color="Color.Primary"
-                           OnClick="@OpenFilePickerAsync"
-                           Variant="Variant.Filled">
-                    Open file picker
-                </MudButton>
-                <MudButton Color="Color.Error"
-                           Disabled="@(string.IsNullOrEmpty(_videoFileName))"
-                           OnClick="@ClearVideoFileInputAsync"
-                           Variant="Variant.Filled">
-                    Clear
-                </MudButton>
-            </MudToolBar>
-        </MudStack>
-        <h3>Description</h3>
-        <TextEditor Toolbar="new Toolbar { ShowFullToolbar=true }" EditorContainerId="EditorContainer" @ref="@MyEditor" >
-        </TextEditor>
-        <button type="button" class="btn btn-primary" @onclick="getText">
-            Get Html
-        </button>
-        <div>
-            @((MarkupString)markup)
-        </div>
-        <h3 class="mt-4">Fichiers supplémentaires</h3>
-        <MudFileUpload 
-            T="IReadOnlyList<IBrowserFile>" 
-                AppendMultipleFiles 
-                @ref="_ressourceFileUploads"
-                OnFilesChanged="OnRessourceInputFileChanged"
-                Class="ressource-file-input">
-            <ActivatorContent>
-                <MudButton Variant="Variant.Filled"
-                           Color="Color.Primary"
-                           StartIcon="@Lucide.Upload.Markup">
-                    Ajouter
-                </MudButton>
-            </ActivatorContent>
-            <SelectedTemplate>
-                @if (context != null)
-                {
-                    @foreach (var file in context)
+
+            <MudFileUpload T="IReadOnlyList<IBrowserFile>" Class="file-picker" AppendMultipleFiles FilesChanged="UploadFiles" @ref="_filesUploadRef">
+                <ActivatorContent>
+                    <MudFab Color="Color.Secondary"
+                            StartIcon="@Icons.Material.Filled.AttachFile"
+                            Label="Ajouter des fichiers" />
+                </ActivatorContent>
+            </MudFileUpload>
+            <div class="d-flex flex-wrap">
+                <MudText Typo="@Typo.h6">@_fileNames.Count() File@(_fileNames.Count() == 1 ? "" : "s"):</MudText>
+                <MudList T="string">
+                    @if (_fileNames != null || _previewFile != null)
                     {
-                        <MudChip T="string"
-                                 Color="Color.Dark"
-                                 Text="@file.Name" />
+                        @foreach (var fileName in _fileNames)
+                        {
+                            <MudListItem Icon="@Icons.Material.Filled.AttachFile" @key="@fileName">
+                                @fileName
+                            </MudListItem>
+                        }
+                        @if (_previewFile != null)
+                        {
+                            <MudListItem Icon="@Icons.Material.Filled.AttachFile">
+                                @_previewFile.Name <code>@_previewFile.Size bytes</code>
+                            </MudListItem>
+                        }
                     }
-                }
-                else
-                {
-                    <MudText>No Files</MudText>
-                }
-            </SelectedTemplate>
-        </MudFileUpload>
-        <MudButton Color="Color.Error"
-                   Disabled="@(!_ressourceFileNames.Any())"
-                   OnClick="@ClearRessourcesFileInputAsync"
-                   Variant="Variant.Filled" Class="mt-2">
-            Clear
-        </MudButton>
+                </MudList>
+            </div>
+        </div>
     </form>
 </ContentPage>
 @code {
@@ -110,53 +79,46 @@
         "mud-width-full mud-height-full d-flex flex-column "+
         "align-items-center justify-content-center";
     private string _dragClass = DefaultDragClass;
-    private string _videoFileName = "";
-    private MudFileUpload<IBrowserFile>? _videoFileUpload;
-    private List<string> _ressourceFileNames = new();
-    private MudFileUpload<IReadOnlyList<IBrowserFile>>? _ressourceFileUploads;
-    TextEditor MyEditor;
-    string markup = "<h2>Test</h2>";
+    IList<byte[]> _buffers = new List<byte[]>();
+    IList<string> _fileNames = new List<string>();
+    public IBrowserFile _previewFile { get; set; }
+    MudFileUpload<IReadOnlyList<IBrowserFile>> _filesUploadRef;
+    MudFileUpload<IBrowserFile> _previewUploadRef;
+    RichTextEdit MyEditor;
+    private Tutoriel _tutoriel = new Tutoriel()
+        {
+            Contenu = string.Empty
+        };
+    private bool _isFormInvalid => string.IsNullOrWhiteSpace(_tutoriel.Titre) ||
+                                string.IsNullOrWhiteSpace(_tutoriel.Description);
 
     private async Task ClearVideoFileInputAsync()
     {
-
-        await (_videoFileUpload?.ClearAsync() ?? Task.CompletedTask);
-        _videoFileName = "";
+        await (_filesUploadRef?.ClearAsync() ?? Task.CompletedTask);
         ClearDragClass();
     }
 
-    private async Task ClearRessourcesFileInputAsync()
+    private async Task UploadFiles(IReadOnlyList<IBrowserFile> files)
     {
-        await (_ressourceFileUploads?.ClearAsync() ?? Task.CompletedTask);
-        _ressourceFileNames.Clear();
+        foreach (var file in files)
+        {
+            if(_fileNames.Contains(file.Name))
+            {
+                continue;
+            }
+
+            using (var stream = new MemoryStream())
+            {
+                await file.OpenReadStream().CopyToAsync(stream);
+                _buffers.Add(stream.GetBuffer());
+            };
+            _fileNames.Add(file.Name);
+        }
     }
 
-    private async Task getText()
+    private void OnPreviewFileSelected(IBrowserFile file)
     {
-        markup = await MyEditor.GetHTML();
-    }
-
-    private Task OpenFilePickerAsync()
-        => _videoFileUpload?.OpenFilePickerAsync() ?? Task.CompletedTask;
-
-    private void OnVideoInputFileChanged(InputFileChangeEventArgs e)
-    {
-        ClearDragClass();
-        var file = e.File;
-        _videoFileName = file.Name;
-    }
-
-    private void OnRessourceInputFileChanged(InputFileChangeEventArgs e)
-    {
-        var files = e.GetMultipleFiles();
-        _ressourceFileNames = files.Select(f => f.Name).ToList();
-    }
-
-    private void Upload()
-    {
-        // Upload the files here
-        Snackbar.Configuration.PositionClass = Defaults.Classes.Position.TopCenter;
-        Snackbar.Add("TODO: Upload your files!");
+        _previewFile = file;
     }
 
     private void SetDragClass()
@@ -164,4 +126,44 @@
 
     private void ClearDragClass()
         => _dragClass = DefaultDragClass;
+
+    private async Task HandleSubmit()
+    {
+        _tutoriel.Contenu = await MyEditor.GetHTML();
+        if (string.IsNullOrWhiteSpace(_tutoriel.Contenu) || IsEmptyContent(_tutoriel.Contenu))
+        {
+            Snackbar.Add("Le contenu est obligatoire.", Severity.Error);
+            return;
+        }
+
+        _tutoriel.DateDePublication = DateTimeOffset.Now;
+        if( _previewFile != null)
+        {
+            using (var ms = new MemoryStream())
+            {
+                await _previewFile.OpenReadStream().CopyToAsync(ms);
+                _tutoriel.PreviewUrl =
+                    await MinioService
+                        .UploadFileAsync("dti",
+                            Guid.NewGuid().ToString(), ms, _previewFile.Name);
+            };
+        } 
+
+        if(_fileNames.Count > 0)
+        {
+            await TutorielService.CreateTutorielAsync(_tutoriel, _buffers, _fileNames);
+        }
+        else
+        {
+            await TutorielService.CreateTutorielAsync(_tutoriel);
+        }
+        Snackbar.Add("Tutoriel créé avec succès !", Severity.Success);
+        NavigationManager.NavigateTo("/tutoriels");
+    }
+
+    private bool IsEmptyContent(string contenu)
+    {
+        string cleanedContent = contenu?.Trim().Replace("\n", "").Replace("\r", "").Replace("<p><br></p>", "");
+        return string.IsNullOrWhiteSpace(cleanedContent);
+    }
 }

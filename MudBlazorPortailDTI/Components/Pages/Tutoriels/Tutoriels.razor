@@ -1,19 +1,39 @@
 ﻿@page "/tutoriels"
 @using MudBlazorPortailDTI.Components.Tutoriels
+@using MudBlazorPortailDTI.Models
+@inject TutorielService TutorielService
+@inject AuthenticationStateProvider AuthenticationStateProvider
 
 <PageTitle>Tutoriel</PageTitle>
 
 <ContentPage Titre="Tutoriels">
-    <CustomSearchInput @bind-SearchText="_searchText" BorderRadius="10000px" />
+    <div class="d-flex g-2 align-content-center" >
+        <CustomSearchInput @bind-SearchText="_searchText" BorderRadius="10000px" />
+        @if(_canCreate)
+        {
+            <a href="/tutoriels/creer">
+                <MudIconButton Class="w-100 h-100" Icon="@Lucide.Plus.Markup" />
+            </a>
+        }
+    </div>
     <hr />
     <div class="list-tutos">
-        @for (var i = 0; i < 5; i++)
+        @foreach ( Tutoriel tuto in _tutoriels )
         {
-            <TutorielItem />
+            <TutorielItem Tutoriel="tuto"/>
         }
     </div>
 </ContentPage>
 
 @code {
     private string _searchText = "";
+    private List<Tutoriel> _tutoriels = new List<Tutoriel>();
+    private bool _canCreate = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _tutoriels = await TutorielService.GetTutorielsAsync();
+        var user = (await AuthenticationStateProvider.GetAuthenticationStateAsync()).User;
+        _canCreate = user.IsInRole("Tuteur") || user.IsInRole("Enseignant") || user.IsInRole("Admin");
+    }
 }

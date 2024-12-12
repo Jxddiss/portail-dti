@@ -8,6 +8,7 @@
     gap: 1em;
 }
 
-::deep #EditorContainer {
-    min-height: 300px;
+.tutoriel-form {
+    padding: 1rem;
+    padding-top: 3rem;
 }
