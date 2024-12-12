@@ -16,6 +16,11 @@ namespace MudBlazorPortailDTI.Services
             return await _httpClient.GetFromJsonAsync<List<ClasseDTO>>("https://localhost:7295/api/Classes");
         }
 
+        public async Task<List<ClasseDTO>> GetAllUsersClassesAsync(string userid)
+        {
+            return await _httpClient.GetFromJsonAsync<List<ClasseDTO>>("https://localhost:7295/api/Classes/student/" + userid);
+        }
+
         public async Task<ClasseDTO> GetClasseByIdAsync(string id)
         {
             try

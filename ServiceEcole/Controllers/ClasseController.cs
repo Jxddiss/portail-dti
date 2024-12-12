@@ -70,6 +70,45 @@ namespace ServiceEcole.Controllers
             return Ok(classeDTO);
         }
 
+        [HttpGet("student/{id}")]
+        public async Task<ActionResult<IEnumerable<ClasseDTO>>> GetClassesByStudentId(string id)
+        {
+            var classes =  _context.Classes
+                .Include(p => p.Professeur)
+                .Include(c => c.Cours)
+                .AsEnumerable()
+                .Where(c => c.StudentIds.Contains(id) || c.Professeur.Id == id);
+
+            var listdtos = new List<ClasseDTO>();
+            
+            if (classes == null)
+            {
+                return Ok(listdtos);
+            }
+
+            foreach(var classe in classes) {
+                var classeDTO = new ClasseDTO
+                {
+                    Id = classe.Id,
+                    Cours = classe.Cours != null ? new CoursDTO
+                    {
+                        Id = classe.Cours.Id,
+                        Title = classe.Cours.Title,
+                        CourseCode = classe.Cours.CourseCode
+                    } : null,
+                    ProfesseurAuthId = classe.Professeur?.AuthServerId,
+                    Groupe = classe.Groupe,
+                    Session = classe.Session,
+                    StudentsAuthId = classe.StudentIds ?? new List<string>(),
+                    Remises = classe.RemiseIds ?? new List<string>(),
+                };
+                listdtos.Add(classeDTO);
+            }
+            
+            return Ok(listdtos);
+        }
+
+
         [HttpPost("{id}/AddStudent")]
         public async Task<IActionResult> AddStudentToClasse(string id, [FromBody] AddStudentRequest request)
         {

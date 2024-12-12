@@ -3,7 +3,9 @@
 @inject UserService UserService
 @using SharedClasses
 @using MudBlazor
+@using System.Security.Claims
 @inject IDialogService DialogService
+@inject AuthenticationStateProvider AuthenticationStateProvider
 
 <ContentPage Titre="Mes Classes">
     <MudText Class="pt-5">Session</MudText>
@@ -69,10 +71,27 @@
 @code {
     private List<ClasseDTO> ClasseList = new List<ClasseDTO>();
     private IDialogReference _dialog;
+    private bool _canSeeAll;
 
     protected override async Task OnInitializedAsync()
     {
-        ClasseList = await ClasseService.GetAllClassesAsync();
+        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        var userId = authState.User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
+
+        _canSeeAll = authState.User.IsInRole("Admin");
+
+        if (_canSeeAll)
+        {
+            ClasseList = await ClasseService.GetAllClassesAsync();
+
+        }
+        else
+        {
+            ClasseList = await ClasseService.GetAllUsersClassesAsync(userId);
+
+        }
+
+
         foreach (var classe in ClasseList)
         {
             classe.Professeur = await UserService.GetUserInfo(classe.ProfesseurAuthId);
