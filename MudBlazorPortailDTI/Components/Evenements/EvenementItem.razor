@@ -2,8 +2,8 @@
 @using SharedClasses
 @inject UserService UserService
 <a href="/evenements/@Evenement?.Id" class="evenement">
-    <div class="evenement_header" style="background-color:@GetHeaderColor(Evenement?.Tags[0])">
-        <h4>@Evenement?.Tags[0]</h4>
+    <div class="evenement_header" style="background-color:@GetHeaderColor(Evenement?.Tags?.FirstOrDefault())">
+        <h4>@Evenement?.Tags?.FirstOrDefault()</h4>
     </div>
     <img src="@Evenement?.UrlImage" alt="img" />
     <div class="evenement_footer">
@@ -17,12 +17,12 @@
     </div>
 </a>
 
-@code{
+@code {
     [Parameter]
     public Evenement? Evenement { get; set; }
 
     private UserDTO? _auteurDto;
-    
+
     protected override async Task OnInitializedAsync()
     {
         if (Evenement?.Auteur?.AuthServerId != null)
@@ -30,7 +30,7 @@
             _auteurDto = await UserService.GetUserInfo(Evenement.Auteur.AuthServerId);
         }
     }
-    
+
     private string GetHeaderColor(string? tag)
     {
         return tag switch
@@ -44,6 +44,4 @@
             _ => "gray"
         };
     }
-
-
 }
