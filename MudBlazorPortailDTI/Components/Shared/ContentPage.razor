@@ -27,6 +27,7 @@
             {
                 @foreach (var classe in ClasseList.Take(3))
                 {
+                    <a href="" @onclick="() => RedirectCourID(classe.Id)">
                     <div class="cours">
                         <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJSZZpx_mBZI277Y2jaan3s9CF2g52JHlFog&s" />
                         <div class="coursInfo">
@@ -34,12 +35,13 @@
                             <p>@classe?.Cours?.CourseCode</p>
                         </div>
                         <!-- Utilisation d'un gestionnaire d'événements -->
-                        <a href="" @onclick="() => RefreshPage(classe.Id)">
+                        
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512">
                                 <path d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z" />
                             </svg>
-                        </a>
+                        
                     </div>
+                    </a>
                 }
             }
             else
@@ -65,7 +67,7 @@
     }
 
     
-    private void RefreshPage(string classeId)
+    private void RedirectCourID(string classeId)
     {
      
         NavigationManager.NavigateTo($"/Cours/{classeId}");
