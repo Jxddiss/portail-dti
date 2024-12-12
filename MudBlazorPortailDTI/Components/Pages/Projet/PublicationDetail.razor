@@ -1,0 +1,74 @@
+﻿@page "/projet/etudiants/{id:int}"
+@using MudBlazorPortailDTI.Components.Tutoriels
+
+<PageTitle>Comment faire une application MVC en Spring?</PageTitle>
+
+<ContentPage Titre="Comment faire une application MVC en Spring?">
+    <div class="page-container">
+        <div class="tutoriel-container">
+            <div class="video-container">
+                <div class="video-holder">
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/k6Nmt-l1Bzc?si=cO3Lh-T-ZbknD_SD" 
+                        title="YouTube video player" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="info-sup">
+                    <span class="nb-vue">
+                        1023 vues
+                    </span>
+                    <span class="point"></span>
+                    <span class="date"> 23 octobre 2024 </span>
+                </div>
+            </div>
+            
+            <div class="description mb-6">
+                <MudText Typo="Typo.body1">
+                    Découvrez comment créer une application MVC en Spring,
+                    étape par étape, pour structurer votre code efficacement.
+                    Comment bien structurer le code pour créer des applications web organisées,
+                    performantes et maintenables.
+                </MudText>
+                <hr />
+                <div class="author-holder">
+                    <MudAvatar Color="Color.Primary">
+                        D
+                    </MudAvatar>
+                    <div class="author-info">
+                        <span class="secondary-info">Auteur</span>
+                        <span class="primary-info">Dini Ahamada</span>
+                    </div>
+                </div>
+            </div>
+            <TutorielRessources />
+        </div>
+        <div class="comments-holder">
+            @for ( var i=0; i<10; i++ )
+            {
+                <div class="commentaire">
+                    <div class="author-holder">
+                        <MudAvatar Color="Color.Primary">
+                            T
+                        </MudAvatar>
+                        <div class="author-info">
+                            <span class="primary-info">Teddy Cabrel Ekeu Mbouatchi</span>
+                            <span class="secondary-info">@@1875595</span>
+                        </div>
+                    </div>
+                    <MudText Typo="Typo.body1">
+                        J’arrive pas à connecter la base de donnée, à l’aide.
+                    </MudText>
+                </div>
+            }
+        </div>
+    </div>
+</ContentPage>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    
+}

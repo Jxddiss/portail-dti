@@ -1,0 +1,19 @@
+﻿@page "/projet/etudiants"
+@using MudBlazorPortailDTI.Components.Tutoriels
+
+<PageTitle>Projets étudiants</PageTitle>
+
+<ContentPage Titre="Projets étudiants">
+    <CustomSearchInput @bind-SearchText="_searchText" BorderRadius="10000px" />
+    <hr />
+    <div class="list-tutos">
+        @for (var i = 0; i < 5; i++)
+        {
+            <TutorielItem />
+        }
+    </div>
+</ContentPage>
+
+@code {
+    private string _searchText = "";
+}
