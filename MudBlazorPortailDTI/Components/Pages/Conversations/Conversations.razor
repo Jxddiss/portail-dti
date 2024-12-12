@@ -35,6 +35,7 @@
         </div>
         @foreach (var conversation in _conversations)
         {
+            var lastMessage = conversation.Messages.FirstOrDefault();
             if (conversation.IsGroupConversation)
             {
                 var project = _projects.FirstOrDefault(p => p.Id == conversation.ProjetId);
@@ -42,41 +43,38 @@
                 {
                     <div class="contact @(conversation == _selectedConversation ? "active" : "") mud-ripple" @onclick="() => OnConversationClick(conversation)">
                         <div class="contact-image">
-                            <MudAvatar Style="height:55px; width:55px; font-size:2rem;">
+                            <MudAvatar Style="height:65px; width:65px; font-size:2rem;">
                                 <MudImage Src="@project.UrlImage" Alt="project-image"/>
                             </MudAvatar>
                         </div>
                         <div class="contact-info">
-                            <div class="contact-name">@project.Title</div>
-                            <div class="contact-message">@conversation.Messages.LastOrDefault()?.Content</div>
-                            <span class="last-message-time">4m</span>
+                            <div class="contact-name" style="font-size: 1.55rem">@project.Title</div>
+                            <div class="contact-message">@lastMessage?.Content</div>
+                            <span class="last-message-time">@GetTimeAgo(lastMessage?.DateSent ?? DateTime.Now)</span>
                         </div>
                     </div>
                 }
             }
             else
             {
-                
                 var otherUserId = conversation.Utilisateur1?.Id == _userDTO.Id ? conversation.Utilisateur2?.Id : conversation.Utilisateur1?.Id;
                 var otherUser = _users.FirstOrDefault(u => u.Id == otherUserId);
 
-
-                    <div class="contact @(conversation == _selectedConversation ? "active" : "") mud-ripple" @onclick="() => OnConversationClick(conversation)">
-                        <div class="contact-image">
-                            <MudAvatar Style="height:65px; width:65px; font-size:2rem;">
-                                <MudImage  Src="@otherUser?.Avatar" Alt="user-avatar"/>
-                            </MudAvatar>
-                        </div>
-                        <div class="contact-info">
-                            <div class="contact-name">@TruncateName(otherUser?.Prénom, otherUser?.Nom)</div>
-                            <div class="contact-email">
-                                <p>@@@otherUser?.Email.Split('@')[0]</p>
-                            </div>
-                            <div class="contact-message"><p>@conversation.Messages.LastOrDefault()?.Content</p></div>
-                            <span class="last-message-time">@GetTimeAgo(conversation.Messages.LastOrDefault()?.DateSent ?? DateTime.Now)</span>
-                        </div>
+                <div class="contact @(conversation == _selectedConversation ? "active" : "") mud-ripple" @onclick="() => OnConversationClick(conversation)">
+                    <div class="contact-image">
+                        <MudAvatar Style="height:65px; width:65px; font-size:2rem;">
+                            <MudImage Src="@otherUser?.Avatar" Alt="user-avatar"/>
+                        </MudAvatar>
                     </div>
-                
+                    <div class="contact-info">
+                        <div class="contact-name">@TruncateName(otherUser?.Prénom, otherUser?.Nom)</div>
+                        <div class="contact-email">
+                            <p>@@@otherUser?.Email.Split('@')[0]</p>
+                        </div>
+                        <div class="contact-message"><p>@TruncateMessage(lastMessage?.Content,20)</p></div>
+                        <span class="last-message-time">@GetTimeAgo(lastMessage?.DateSent ?? DateTime.Now)</span>
+                    </div>
+                </div>
             }
         }
     </div>
@@ -112,8 +110,10 @@
                     else
                     {
                         <h3 class="current-contact-name">@_selectedUser.Prénom @_selectedUser?.Nom</h3>
+                        <div class="current-contact-status"><p>@@@_selectedUser?.Email.Split('@')[0]</p></div>
+                        
                     }
-                    <div class="current-contact-status">En ligne</div>
+                    
                 </div>
             </div>
             <div class="chat-holder">
@@ -121,7 +121,7 @@
                 {
                     <div class="chat-item @(message.UserId == _userDTO.Id ? "left" : "")">
                         <div class="chat-item-image">
-                            <MudAvatar Style="height:40px; width:40px; font-size:1.5rem;">
+                            <MudAvatar Style="height:60px; width:60px; font-size:1.5rem;">
                                 <MudImage Src="@_users.FirstOrDefault(u => u.Id == message.UserId)?.Avatar" Alt="user-avatar" />
                             </MudAvatar>
                         </div>
@@ -373,5 +373,17 @@
             return $"{(int)(timeSpan.TotalDays / 30)}mo";
     
         return $"{(int)(timeSpan.TotalDays / 365)}y";
+    }
+    private string TruncateMessage(string message, int maxLength = 50)
+    {
+        if (string.IsNullOrEmpty(message))
+        {
+            return string.Empty;
+        }
+        if (message.Length <= maxLength)
+        {
+            return message;
+        }
+        return message.Substring(0, maxLength) + "...";
     }
 }
