@@ -91,7 +91,7 @@ namespace PortailTutoratAPI.Services
 
         public async Task<Comment> Delete(string id)
         {
-            var comment = await _context.Comments.Where(c => c.Id == id).FirstOrDefaultAsync();
+            var comment = await _context.Comments.Where(c => c.Id == id).Include(c => c.User).FirstOrDefaultAsync();
 
             if (_currentUserService.UserId != comment.User.Id)
             {

@@ -6,6 +6,7 @@ import { Input } from '../ui/input';
 import { useTranslation } from 'react-i18next';
 import {
   useCreateComment,
+  useDeleteComment,
   useGetCommentsByAppointment,
 } from '@/dao/hooks/use-comments';
 import { useAuthentication } from '../auth/use-authentication';
@@ -32,6 +33,7 @@ const AppointmentComments: FC<Props> = ({ appointmentId }) => {
   const { data: comments } = useGetCommentsByAppointment(appointmentId);
 
   const createComment = useCreateComment();
+  const deleteComment = useDeleteComment();
 
   const commentInputRef = useRef<HTMLTextAreaElement>(null);
 
@@ -50,6 +52,10 @@ const AppointmentComments: FC<Props> = ({ appointmentId }) => {
 
     commentInputRef.current.value = '';
     setCommentOpen(false);
+  };
+
+  const handleDeleteComment = (id: string) => {
+    deleteComment.mutate(id);
   };
 
   useEffect(() => {
@@ -88,7 +94,7 @@ const AppointmentComments: FC<Props> = ({ appointmentId }) => {
               title={t('comments.cancelConfirmationTitle')}
               description={t('comments.cancelConfirmationDescription')}
               onConfirm={() => setCommentOpen(false)}
-            ></ConfirmDialog>
+            />
           </div>
         </div>
       ) : (
@@ -120,6 +126,19 @@ const AppointmentComments: FC<Props> = ({ appointmentId }) => {
                   {comment.content}
                 </Linkify>
               </Typography>
+              {comment.user.id == user?.id && (
+                <div className="flex gap-4">
+                  <ConfirmDialog
+                    title={t('comments.cancelConfirmationTitle')}
+                    description={t('comments.cancelConfirmationDescription')}
+                    onConfirm={() => handleDeleteComment(comment.id!)}
+                  >
+                    <Button className="p-0" variant={'link'} size="sm">
+                      {t('button.delete')}
+                    </Button>
+                  </ConfirmDialog>
+                </div>
+              )}
             </div>
           ))}
         </div>

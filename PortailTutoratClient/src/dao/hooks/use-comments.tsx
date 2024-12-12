@@ -51,8 +51,7 @@ export const useDeleteComment = () => {
   const { commentService } = useData();
 
   return useMutation({
-    mutationFn: (comment: TAppointmentComment) =>
-      commentService.deleteComment(comment),
+    mutationFn: (id: string) => commentService.deleteComment(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [queryKeys.comments] });
     },

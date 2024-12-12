@@ -145,6 +145,7 @@ export default {
   button: {
     accept: 'Accepter',
     refuse: 'Refuser',
+    delete: 'Supprimer',
   },
   datetimePicker: {
     label: 'Choisi une date',

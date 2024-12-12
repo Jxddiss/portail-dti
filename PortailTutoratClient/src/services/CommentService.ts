@@ -20,8 +20,8 @@ class CommentService {
     return this.repository.update(id, comment);
   }
 
-  public deleteComment(comment: TAppointmentComment) {
-    return this.repository.delete(comment);
+  public deleteComment(id: string) {
+    return this.repository.delete(id);
   }
 }
 
