@@ -111,7 +111,7 @@ else
     protected override async Task OnInitializedAsync()
     {
         var user = (await AuthenticationStateProvider.GetAuthenticationStateAsync()).User;
-        _canCreate = user.IsInRole("Tuteur") || user.IsInRole("Enseignant") || user.IsInRole("Admin");
+        _canCreate =  user.IsInRole("Enseignant") || user.IsInRole("Admin");
         var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
         _user = authState.User;
         _isAuthentified = _user.Identity?.IsAuthenticated ?? false;
