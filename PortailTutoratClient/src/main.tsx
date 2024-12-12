@@ -14,6 +14,7 @@ import { QueryParamProvider } from 'use-query-params';
 import { ReactRouter6Adapter } from 'use-query-params/adapters/react-router-6';
 import { SocketProvider } from './providers/socket-provider.tsx';
 import { AppointmentBanner } from './components/appointments/appointment-banner.tsx';
+import { TooltipProvider } from './components/ui/tooltip.tsx';
 
 const queryClient = new QueryClient();
 
@@ -27,8 +28,10 @@ createRoot(document.getElementById('root')!).render(
               <BrowserRouter>
                 <QueryParamProvider adapter={ReactRouter6Adapter}>
                   <SocketProvider>
-                    <App />
-                    <AppointmentBanner />
+                    <TooltipProvider>
+                      <App />
+                      <AppointmentBanner />
+                    </TooltipProvider>
                   </SocketProvider>
                 </QueryParamProvider>
               </BrowserRouter>

@@ -18,10 +18,6 @@ const File: FC<Props> = ({ name, date, src, ...props }) => {
       {...props}
     >
       <div className="h-20 w-full bg-primary/20 flex items-center justify-center relative">
-        <img
-          src={src}
-          className="absolute left-0 right-0 bottom-0 top-0 object-cover h-20 w-full"
-        />
         <span>
           <FolderArchive className="h-12 w-12 text-foreground/50" />
         </span>

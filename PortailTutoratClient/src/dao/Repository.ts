@@ -1,4 +1,4 @@
-import { TAppointment } from '@/types/appointments.types';
+import { TAppointment, TAppointmentComment } from '@/types/appointments.types';
 import { TUser } from '@/types/auth.types';
 import { TFile } from '@/types/files.types';
 
@@ -30,4 +30,10 @@ export type TFileRepository = TBaseRepository<TFile> & {
     appointmentId: string,
     formData: FormData
   ): Promise<TApiResponse<TFile[]>>;
+};
+
+export type TCommentRepository = TBaseRepository<TAppointmentComment> & {
+  getManyByAppointmentId(
+    appointmentId: string
+  ): Promise<TApiResponse<TAppointmentComment[]>>;
 };

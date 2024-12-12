@@ -4,6 +4,7 @@ export enum ApiCollection {
   Users = 'users',
   Appointments = 'appointments',
   Files = 'files',
+  Comments = 'comments',
 }
 
 export enum ApiResponseStatus {

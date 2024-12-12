@@ -115,7 +115,7 @@ export default {
     descriptionLabel: 'Appointment description',
     noDescription: 'No description',
     files: 'Files',
-    notes: 'Notes',
+    comments: 'Comments',
     detailsTab: 'Details',
     chatTab: 'Chat',
   },
@@ -190,4 +190,11 @@ export default {
     submitBtn: 'Add file',
   },
   noContentLabel: 'No content available',
+  comments: {
+    placeholder: 'Add a comment...',
+    addButton: 'Add',
+    cancelConfirmationTitle: 'Are you sure?',
+    cancelConfirmationDescription:
+      'The content of your comment will be lost, do you want to continue?',
+  },
 };

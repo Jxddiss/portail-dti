@@ -115,7 +115,7 @@ export default {
     descriptionLabel: 'Description du rendez-vous',
     noDescription: 'Aucune description',
     files: 'Fichiers',
-    notes: 'Notes',
+    comments: 'Commentaires',
     detailsTab: 'Détails',
     chatTab: 'Conversation',
   },
@@ -191,4 +191,11 @@ export default {
     submitBtn: 'Ajouter',
   },
   noContentLabel: 'Aucun contenu disponible',
+  comments: {
+    placeholder: 'Ajouter un commentaire...',
+    addButton: 'Ajouter',
+    cancelConfirmationTitle: 'Êtes vous certain?',
+    cancelConfirmationDescription:
+      'Le contenu du message sera perdu, voulez-vous continuer?',
+  },
 };

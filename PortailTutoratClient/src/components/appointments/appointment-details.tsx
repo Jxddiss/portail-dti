@@ -4,23 +4,18 @@ import { Separator } from '@/components/ui/separator';
 import { TAppointment } from '@/types/appointments.types';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
-import { addMinutes } from 'date-fns';
 import { FC } from 'react';
 import { FilesViewer } from '../files/files-viewer';
-import { Button } from '../ui/button';
 import { AppointmentStatus } from '@/enums/appointments';
 import {
   useAppointmentDatetimeFormatting,
   useAppointmentUser,
 } from '@/hooks/use-appointments';
-import { ConfirmDialog } from '../dialog/confirm-dialog';
-import {
-  useGetAppointmentFiles,
-  usePatchAppointment,
-} from '@/dao/hooks/use-appointments';
+import { useGetAppointmentFiles } from '@/dao/hooks/use-appointments';
 import { useTranslation } from 'react-i18next';
 import { FileUploadForm } from '../forms/file-upload-form';
 import { AppointmentActionBar } from './appointment-action-bar';
+import { AppointmentComments } from './appointment-comments';
 
 type Props = TAppointment;
 
@@ -44,22 +39,6 @@ const AppointmentDetails: FC<Props> = ({
   const { data: files } = useGetAppointmentFiles(id!);
 
   const { t } = useTranslation();
-
-  const patchAppointment = usePatchAppointment();
-
-  const canCancelAppointment = () => {
-    return (
-      status != AppointmentStatus.Refused &&
-      new Date(datetime).getTime() > new Date().getTime()
-    );
-  };
-
-  const handleCancelAppointment = () => {
-    patchAppointment.mutate({
-      id: id!,
-      patchParams: { status: AppointmentStatus.Refused },
-    });
-  };
 
   const statusBadge = () => {
     return (
@@ -136,7 +115,9 @@ const AppointmentDetails: FC<Props> = ({
                 {files?.length}
               </Badge>
             </TabsTrigger>
-            <TabsTrigger value="notes">{t('appointment.notes')}</TabsTrigger>
+            <TabsTrigger value="comments">
+              {t('appointment.comments')}
+            </TabsTrigger>
           </TabsList>
           <Separator />
           <div>
@@ -149,7 +130,9 @@ const AppointmentDetails: FC<Props> = ({
                 <FileUploadForm appointmentId={id!} />
               </div>
             </TabsContent>
-            <TabsContent value="notes"></TabsContent>
+            <TabsContent value="comments">
+              <AppointmentComments appointmentId={id!} />
+            </TabsContent>
           </div>
         </Tabs>
       </div>

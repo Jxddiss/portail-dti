@@ -40,3 +40,12 @@ export type TAppointmentConversation = {
   appointmentId: string;
   messages: TMessage[];
 };
+
+export type TAppointmentComment = {
+  id?: string;
+  appointmentId: string;
+  user: TUser;
+  content: string;
+  datetime: Date;
+  edited: boolean;
+};

@@ -21,13 +21,12 @@ const AppointementConversation: FC<Props> = ({ id, ...props }) => {
     offerCall,
     callReceived,
     setCallReceived,
-    isCalling,
     isOnCall,
     hangUp,
   } = useSocket();
   const [showNotification, setShowNotification] = useState(false);
   const [isChatOpen, setIsChatOpen] = useState(false);
-  const [callAccepted, setCallAccepted] = useState(false);
+  const chatRef = useRef<HTMLDivElement>(null);
 
   const bottomRef = useRef<HTMLDivElement>(null);
 
@@ -36,13 +35,20 @@ const AppointementConversation: FC<Props> = ({ id, ...props }) => {
   }, [id]);
 
   useEffect(() => {
-    if (!isChatOpen) setShowNotification(true);
+    if (
+      !isChatOpen &&
+      window.getComputedStyle(chatRef.current!).display === 'none'
+    )
+      setShowNotification(true);
 
     bottomRef.current?.scrollIntoView();
   }, [messages]);
 
   useEffect(() => {
-    if (isChatOpen) setShowNotification(false);
+    if (isChatOpen) {
+      bottomRef.current?.scrollIntoView();
+      setShowNotification(false);
+    }
   }, [isChatOpen]);
 
   const { user } = useAppointmentUser({ ...props });
@@ -63,7 +69,7 @@ const AppointementConversation: FC<Props> = ({ id, ...props }) => {
               {!isChatOpen ? <MessageSquare /> : <MessageSquareOff />}
             </Button>
             {showNotification && (
-              <div className="absolute top-[-1.4rem] right-[-1.4rem] text-red-500">
+              <div className="absolute top-[-1.4rem] right-[-1.4rem] text-red-500 pointer-events-none">
                 <Dot size={50} />
               </div>
             )}
@@ -72,6 +78,7 @@ const AppointementConversation: FC<Props> = ({ id, ...props }) => {
         <div className="flex h-full gap-2 relative items-center @container">
           {isOnCall && <VideoChat />}
           <div
+            ref={chatRef}
             className={cn(
               'min-h-full w-full h-0 flex flex-col gap-2 transition-transform',
               isOnCall &&
@@ -95,7 +102,6 @@ const AppointementConversation: FC<Props> = ({ id, ...props }) => {
         <AcceptCallDialog
           onAccept={() => {
             offerCall();
-            setCallAccepted(true);
             setCallReceived(false);
           }}
           onDecline={() => {
