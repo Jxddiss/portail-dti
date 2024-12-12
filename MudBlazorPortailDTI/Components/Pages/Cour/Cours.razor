@@ -27,35 +27,44 @@
             </MudSelect>
         </MudStack>
     </MudStack>
-    <MudPaper Class="d-flex flex-wrap justify-content-between" Elevation="0">
+    <MudPaper Class="d-flex flex-wrap " Elevation="0">
         @foreach (var classe in ClasseList)
         { 
             <a href="/Cours/@classe.Id">
-                <MudCard Style="width:280px;border-radius:10px;background-color:#fef7ff" Class="mt-10 ">
-                    <MudCardMedia Image="images/hackathon.jpg" Height="170" />
+                <MudCard Elevation="4" Style="width: 300px; border-radius: 16px; border: 1px solid #e0e0e0; background-color: var(--mud-palette-background-gray);" Class="mt-10 mr-5">
+                    <MudCardMedia Image="images/cour.jpeg" Height="170" Style="border-top-left-radius: 16px; border-top-right-radius: 16px; object-fit: cover;" />
+
                     <MudCardContent>
-                        <MudText Typo="Typo.body1">@classe.Cours.Title</MudText>
-                        <MudText Typo="Typo.body2">@classe.Cours.CourseCode</MudText>
-                    </MudCardContent>
-
-                    <MudDivider DividerType="DividerType.Middle" Class=" fw-bold" />
-
-                    <div class="ml-4 mt-2 mb-2">
-                        <MudText Typo="Typo.body2">
-                            <MudIcon Class="mr-1" Icon="@Icons.Material.Outlined.Person" Title="FPerson" />@classe.Professeur?.Prénom @classe.Professeur?.Nom.
+                        <MudText Typo="Typo.h6" Class="mb-1 font-weight-bold"
+                                 Style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;"
+                                 title="@classe.Cours.Title">
+                            @classe.Cours.Title
                         </MudText>
 
-                        <MudText Typo="Typo.body2">
-                            <MudIcon Class="mr-1" Icon="@Icons.Material.Outlined.Groups" Title="Group" />gr.@classe.Groupe
+                        <MudText Typo="Typo.body2" Class="text-muted">@classe.Cours.CourseCode</MudText>
+                    </MudCardContent>
+
+                    <MudDivider DividerType="DividerType.Middle" Class="mb-2" Style="border-color: black;" />
+
+                    <div class="ml-4 mt-2 mb-2">
+                        <MudText Typo="Typo.body2" Class="d-flex align-items-center">
+                            <MudIcon Class="mr-1" Icon="@Icons.Material.Outlined.Person" Title="FPerson" />
+                            <span class="font-weight-medium">@classe.Professeur?.Prénom @classe.Professeur?.Nom</span>
+                        </MudText>
+                        <MudText Typo="Typo.body2" Class="d-flex align-items-center">
+                            <MudIcon Class="mr-1" Icon="@Icons.Material.Outlined.Groups" Title="Group" />
+                            <span class="font-weight-medium">gr.@classe.Groupe</span>
                         </MudText>
                     </div>
 
-                    <MudDivider DividerType="DividerType.Middle"  Style="border-color:black" />
+                    <MudDivider DividerType="DividerType.Middle" Style="border-color: black; margin-bottom: 10px;" />
 
                     <MudCardActions>
-                        <p>Session Hiver 2024</p>
+                        <MudText Typo="Typo.caption" Class="text-center text-muted">Session Hiver 2024</MudText>
                     </MudCardActions>
                 </MudCard>
+
+
             </a>
         
         }

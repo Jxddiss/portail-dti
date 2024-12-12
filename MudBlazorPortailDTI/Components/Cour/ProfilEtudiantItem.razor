@@ -4,7 +4,7 @@
     public UserDTO Student { get; set; }
 }
 
-<MudPaper Elevation="0" Height="80px" Class="mt-2 d-flex" Style="background-color:#e7e7e7;">
+<MudPaper Elevation="0" Height="80px" Width="98%" Class="mt-2 d-flex" Style="background-color:var(--mud-palette-background-gray);">
     <div style="height:100%;width:80px" class="d-flex justify-content-center align-items-center">
         <MudAvatar Size="Size.Large">
             <MudImage Src="@Student.Avatar" />
@@ -14,7 +14,7 @@
         <MudText Style="font-weight:700" Typo="Typo.body1">
             @Student.Prénom @Student.Nom
         </MudText>
-        <MudText Style="font-weight:500;color:dimgrey;" Typo="Typo.body2">@Student.UserName<MudIconButton Class="pl-1 p-0" Icon="@Icons.Material.Outlined.Mail" Size="Size.Small"></MudIconButton></MudText>
+        <MudText Style="font-weight:500;color:dimgrey;" Typo="Typo.body2">@Student.Email<MudIconButton href="@($"mailto:{Student.Email}?subject=Demande d'information&body=Bonjour,%0A%0AJe souhaiterais te parler à propos de...")" Class="pl-1 p-0" Icon="@Icons.Material.Outlined.Mail" Size="Size.Small"></MudIconButton></MudText>
         <MudText Style="color:darkgrey" Typo="Typo.caption">Étudiant/Étudiante</MudText>
     </div>
 </MudPaper>
