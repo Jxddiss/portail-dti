@@ -23,10 +23,10 @@
             </div>
             <MudButton Style="height: 3rem" Variant="Variant.Filled" Color="Color.Primary" @onclick="OpenDialogAsync">Créer un projet</MudButton>
         </div>
-        <CustomSearchInput Placeholder="Rechercher un projet" @bind-SearchText="_searchText" BorderRadius="10000px"/>
+        <CustomSearchInput Placeholder="Rechercher un projet" @bind-SearchText="_searchText" SearchTextKeyUp="FilterProjets" BorderRadius="10000px"/>
         <hr/>
         <div class="list-projets">
-            @foreach (var projet in ProjetsList)
+            @foreach (var projet in filteredProjets)
             {
                 <ProjetItem Projet="@projet"/>
             }
@@ -40,6 +40,7 @@
     private ClaimsPrincipal _user;
     private string _userId;
     private List<Models.Projet> ProjetsList = new List<Models.Projet>();
+    private List<Models.Projet> filteredProjets = new List<Models.Projet>();
 
     protected override async Task OnInitializedAsync()
     {
@@ -51,6 +52,22 @@
         }
 
         ProjetsList = await ProjetService.GetProjetsAsync();
+        FilterProjets();
+    }
+
+    private void FilterProjets()
+    {
+        if (string.IsNullOrWhiteSpace(_searchText))
+        {
+            filteredProjets = ProjetsList;
+        }
+        else
+        {
+            filteredProjets = ProjetsList
+                .Where(p => p.Title.Contains(_searchText, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
+        StateHasChanged();
     }
 
     private async Task OpenDialogAsync()
@@ -76,6 +93,7 @@
             };
             await ProjetService.CreateProjetAsync(projet);
             ProjetsList = await ProjetService.GetProjetsAsync();
+            FilterProjets();
 
             var conversation = new Conversation()
             {
