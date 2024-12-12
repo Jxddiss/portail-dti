@@ -7,7 +7,7 @@ public class Commentaire
 {
     [Key]
     public int Id { get; set; }
-    public int UtilisateurId { get; set; }
+    public string UtilisateurId { get; set; }
     public string Message { get; set; }
     public DateTime DatePublication { get; set; }
     public int PublicationEtudiantId { get; set; }
