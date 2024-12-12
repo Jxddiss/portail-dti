@@ -42,5 +42,10 @@ namespace MudBlazorPortailDTI.Services
             var response = await _httpClient.PostAsJsonAsync("https://localhost:7295/api/Classes", classe);
             response.EnsureSuccessStatusCode();
         }
+        public async Task DeleteClasseAsync(string id)
+        {
+            var response = await _httpClient.DeleteAsync($"https://localhost:7295/api/Classes/{id}");
+            response.EnsureSuccessStatusCode();
+        }
     }
 }

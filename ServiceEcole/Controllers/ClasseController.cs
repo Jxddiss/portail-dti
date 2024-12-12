@@ -107,6 +107,22 @@ namespace ServiceEcole.Controllers
 
             return CreatedAtAction("GetClasseByIdAsync", new { id = classe.Id }, newClasse);
         }
+        
+        //delte classe by id
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteClasse(string id)
+        {
+            var classe = await _context.Classes.FindAsync(id);
+            if (classe == null)
+            {
+                return NotFound();
+            }
+
+            _context.Classes.Remove(classe);
+            await _context.SaveChangesAsync();
+
+            return NoContent();
+        }
     }
 
     public class AddStudentRequest
