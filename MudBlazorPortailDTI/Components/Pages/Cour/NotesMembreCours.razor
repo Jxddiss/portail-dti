@@ -17,10 +17,10 @@
             <HeaderCour Classe="ClasseDetails"/>
             @if (Student != null)
             {
-                <h3>Notes de @Student?.Prénom @Student?.Nom</h3>
+                <MudText Style="text-align:end; text-transform:uppercase;">Notes de @Student?.Prénom @Student?.Nom</MudText>
                 @foreach (var noteTypeGroup in GroupedNotesByType)
                 {
-                    <h3>@noteTypeGroup.Key</h3>
+                    <h3 style="padding-top:30px">@noteTypeGroup.Key</h3>
                     <table>
                         <thead>
                             <tr>
@@ -37,7 +37,7 @@
                         @foreach (var note in noteTypeGroup.DistinctBy(n => n.Title))
                         {
                             <tr>
-                                <td>@note.Title</td>
+                                <td width="300px">@note.Title</td>
                                 <td>@note.Score / @note.MaxScore</td>
                                 <td>@note.GetPercentage()%</td>
                                 @if (_canCreate)

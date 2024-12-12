@@ -23,8 +23,9 @@
         <MudPaper Elevation="0" Width="100%" Height="25%" Class="d-flex flex-row p-2 pl-5 " Style="overflow-x: auto; white-space: nowrap;max-width: calc(4 * 15vw + 3 * 0.5rem);">
             @foreach (var tuto in _tutoriels.Take(4))
             {
-                var backgroundStyle = $"{GetBackgroundStyle(tuto.PreviewUrl)}white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;";
 
+                var backgroundStyle = $"{GetBackgroundStyle(tuto.PreviewUrl)}white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;";
+                <a  href="/tutoriels/@tuto.Id">
                 <MudPaper Elevation="4" Width="14vw" Height="100%" Class="d-flex mr-2 custom-paper-outer" Style="border-radius: 10px; background-color: black; border: 1px solid;">
                     <MudPaper Elevation="0" Width="inherit" Height="100%"
                               Style="@backgroundStyle"
@@ -41,13 +42,13 @@
 
                     </MudPaper>
                 </MudPaper>
-
+                </a>
             }
         </MudPaper>
 
         <MudPaper Elevation="0" Width="100%" Height="5%" Class="d-flex  p-2 pl-5 mt-10">
-            <MudText Class="mb-auto" Style="font-size:2.1vh; font-weight:500;">Vos remises</MudText>
-            <MudText Class="ml-auto pr-10" Style="color:grey;">Voir tout</MudText>
+            <MudText Class="mb-3" Style="font-size:2.1vh; font-weight:500;">Vos remises</MudText>
+            
         </MudPaper>
 
         <MudPaper Elevation="0" Width="100%" Height="45%" Style="overflow-y:auto;">

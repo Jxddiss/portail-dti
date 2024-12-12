@@ -8,19 +8,22 @@
 		<img src="@Tutoriel.PreviewUrl" alt="Alternate Text" />
 	</div>
 	<div class="description">
-		<div class="titre-container">
-			<h4> @Tutoriel.Titre </h4>
+		<div class="titre-container" style="width: 650px; overflow: hidden; white-space: nowrap;">
+			<h4 style="  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: 0;" title="@Tutoriel.Titre">
+				@Tutoriel.Titre
+			</h4>
 			<MudIconButton Icon="@Lucide.Bookmark.Markup" />
 		</div>
+
 		<div class="info-sup">
-			<span class="date"> @Tutoriel.DateDePublication.DateTime.ToString() </span>
+			<span class="date"> @Tutoriel.DateDePublication.ToString("d MMMM yyyy", CultureInfo.GetCultureInfo("fr-FR")) </span>
 		</div>
 		<div class="description-text">
 			@Tutoriel.Description
 		</div>
 		<hr />
 		<div class="auteur">
-			@@@_auteurDto?.Prénom @_auteurDto?.Nom
+			@_auteurDto?.Prénom @_auteurDto?.Nom
 		</div>
 	</div>
 </a>

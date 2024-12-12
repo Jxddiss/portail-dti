@@ -27,21 +27,21 @@
             @if (_canCreate)
             {
                 <a href="/Cours/@Classe.Id/notes">
-                    <MudBadge Dot="true" Color="Color.Error" Style="font-size: 1.5rem;" Class="mx-6 my-4">
+                    <MudPaper  Class="mx-6 my-4">
                         <MudButton Style="width:150px;height:30px;box-shadow:none;" Class="pt-0 pb-0 btnNoteHeader" Variant="Variant.Filled">
                             <MudIcon Class="ml-1" Icon="@Icons.Material.Outlined.Notes" Title="note" />Notes
                         </MudButton>
-                    </MudBadge>
+                    </MudPaper>
                 </a>
             }
             else
             {
                 <a href="/cours/@Classe.Id/notes/@_userDTO.Id">
-                    <MudBadge Dot="true" Color="Color.Error" Style="font-size: 1.5rem;" Class="mx-6 my-4">
+                    <MudPaper  Class="mx-6 my-4">
                         <MudButton Style="width:150px;height:30px;box-shadow:none;" Class="pt-0 pb-0 btnNoteHeader" Variant="Variant.Filled">
                             <MudIcon Class="ml-1" Icon="@Icons.Material.Outlined.Notes" Title="note" />Notes
                         </MudButton>
-                    </MudBadge>
+                    </MudPaper>
                 </a>
             }
             <a href="/Cours/@Classe.Id/membres">
