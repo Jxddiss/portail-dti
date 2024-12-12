@@ -3,11 +3,13 @@
 @using MudBlazorPortailDTI.Components.Tutoriels
 @using MudBlazorPortailDTI.Models
 @using SharedClasses
+@using System.Security.Claims
 @inject TutorielService TutorielService
+@inject AuthenticationStateProvider AuthenticationStateProvider
 @rendermode InteractiveServer
 
 <PageTitle>Home</PageTitle>
-<ContentPage Titre="Bienvenue Teddy">
+<ContentPage Titre="@PageTitle">
     <MudPaper Elevation="0" Height="80vh">
         <MudPaper Elevation="0" Width="100%" Height="5%" Class="d-flex " Style="color:grey;font-size:2vh">
             <MudText Style="font-size:2vh" Elevation="0">@DateTime.Now.ToString("dd MMMM yyyy")</MudText>
@@ -90,10 +92,44 @@
         new Element { Remise = "Devoir 5: Wordle", Cours = "Application native 1", DateDeRemise = "28 septembre 2024", Note = "89/100", Status = "En cours" },
         new Element { Remise = "Remise sprint 2", Cours = "Service d'échange de donnée", DateDeRemise = "17 septembre 2024", Note = "89/100", Status = "Remis" }
     };
+    private UserDTO _userDTO = new UserDTO()
+        {
+            Id = "1",
+            UserName = "@1875595",
+            Email = "1875595@crosemont.qc.ca",
+            Avatar = "https://robohash.org/teddy",
+            Prénom = "Teddy",
+            Nom = "Cabrel"
+        };
+    private ClaimsPrincipal _user;
+    private bool _isAuthentified = false;
+    private string PageTitle { get; set; } = "Bienvenue Invité"; 
 
     protected override async Task OnInitializedAsync()
     {
         _tutoriels = await TutorielService.GetTutorielsAsync();
+        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        _user = authState.User;
+        _isAuthentified = _user.Identity?.IsAuthenticated ?? false;
+
+        if (_isAuthentified)
+        {
+            var claims = _user.Claims;
+            _userDTO.Id = claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
+            _userDTO.UserName = claims.FirstOrDefault(c => c.Type == ClaimTypes.Name)?.Value;
+            _userDTO.Email = claims.FirstOrDefault(c => c.Type == ClaimTypes.Email)?.Value;
+            _userDTO.Avatar = claims.FirstOrDefault(c => c.Type == "picture")?.Value;
+            _userDTO.Prénom = claims.FirstOrDefault(c => c.Type == "given_name")?.Value;
+            _userDTO.Nom = claims.FirstOrDefault(c => c.Type == "family_name")?.Value;
+        }
+        if (_userDTO?.Prénom != null)
+        {
+            PageTitle = $"Bienvenue {_userDTO.Prénom}"; 
+        }
+        else
+        {
+            PageTitle = "Bienvenue Invité";
+        }
     }
 
     private class Element
