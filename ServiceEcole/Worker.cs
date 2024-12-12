@@ -135,8 +135,128 @@ namespace ServiceEcole
                         }
                     }
             };
+            
+            var cours4 = new Cours
+            {
+                Id = Guid.NewGuid().ToString(),
+                Title = "Évaluation de composants logiciels et matériels",
+                CourseCode = "420-G43-RO ",
+                Classes = new List<Classe>
+                {
+                    new Classe
+                    {
+                        Id = Guid.NewGuid().ToString(),
+                        Professeur = context.Users.FirstOrDefault(u =>
+                            u.AuthServerId == "c7b2a4e5-f2bf-4b28-9b7e-6fba2c59b6e3"),
+                        Groupe = "4",
+                        Session = "Automne 2024",
+                        RemiseIds = new List<string>(),
+                        StudentIds = new List<string>()
+                    }
+                }
+            };
+            
+            var cours5 = new Cours
+            {
+                Id = Guid.NewGuid().ToString(),
+                Title = "Sécurité informatique pour logiciels",
+                CourseCode = "420-G54-RO",
+                Classes = new List<Classe>
+                {
+                    new Classe
+                    {
+                        Id = Guid.NewGuid().ToString(),
+                        Professeur = context.Users.FirstOrDefault(u =>
+                            u.AuthServerId == "9fa27b8c-f6ec-4db7-bafc-3c72f5b28af4"),
+                        Groupe = "5",
+                        Session = "Hiver 2025",
+                        RemiseIds = new List<string>(),
+                        StudentIds = new List<string>()
+                    }
+                }
+            };
+            
+            var cours6 = new Cours
+            {
+                Id = Guid.NewGuid().ToString(),
+                Title = "Applications Web 3",
+                CourseCode = "420-G63-RO",
+                Classes = new List<Classe>
+                {
+                    new Classe
+                    {
+                        Id = Guid.NewGuid().ToString(),
+                        Professeur = context.Users.FirstOrDefault(u =>
+                            u.AuthServerId == "5afc9b7c-8f24-4cfa-b7e6-b27e5c8fa9ec"),
+                        Groupe = "6",
+                        Session = "Automne 2024",
+                        RemiseIds = new List<string>(),
+                        StudentIds = new List<string>()
+                    }
+                }
+            };
+            
+            var cours7 = new Cours
+            {
+                Id = Guid.NewGuid().ToString(),
+                Title = "Objets connectés",
+                CourseCode = "420-G74-RO",
+                Classes = new List<Classe>
+                {
+                    new Classe
+                    {
+                        Id = Guid.NewGuid().ToString(),
+                        Professeur = context.Users.FirstOrDefault(u =>
+                            u.AuthServerId == "5afc9b7c-8f24-4cfa-b7e6-b27e5c8fa9ec"),
+                        Groupe = "7",
+                        Session = "Hiver 2025",
+                        RemiseIds = new List<string>(),
+                        StudentIds = new List<string>()
+                    }
+                }
+            };
+            
+            var cours8 = new Cours
+            {
+                Id = Guid.NewGuid().ToString(),
+                Title = "Soutien informatique logiciel",
+                CourseCode = "420-G34-RO",
+                Classes = new List<Classe>
+                {
+                    new Classe
+                    {
+                        Id = Guid.NewGuid().ToString(),
+                        Professeur = context.Users.FirstOrDefault(u =>
+                            u.AuthServerId == "5afc9b7c-8f24-4cfa-b7e6-b27e5c8fa9ec"),
+                        Groupe = "8",
+                        Session = "Hiver 2025",
+                        RemiseIds = new List<string>(),
+                        StudentIds = new List<string>()
+                    }
+                }
+            };
+            
+            var cours9 = new Cours
+            {
+                Id = Guid.NewGuid().ToString(),
+                Title = "Psychologie et communication professionnelle",
+                CourseCode = "350-143-RO",
+                Classes = new List<Classe>
+                {
+                    new Classe
+                    {
+                        Id = Guid.NewGuid().ToString(),
+                        Professeur = context.Users.FirstOrDefault(u =>
+                            u.AuthServerId == "5afc9b7c-8f24-4cfa-b7e6-b27e5c8fa9ec"),
+                        Groupe = "9",
+                        Session = "Hiver 2025",
+                        RemiseIds = new List<string>(),
+                        StudentIds = new List<string>()
+                    }
+                }
+            };
 
-            context.Cours.AddRange(cours1, cours2, cours3);
+            context.Cours.AddRange(cours1, cours2, cours3, cours4, cours5, cours6, cours7, cours8, cours9);
             await context.SaveChangesAsync();
         }
 

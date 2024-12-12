@@ -26,6 +26,8 @@
     background-color: var(--mud-palette-surface);
     padding-block: 1rem;
     margin: auto;
+    height: 21rem;
+    overflow-y: auto;
     width: 90%;
     background: linear-gradient(to right, var(--mud-palette-background-gray),var(--mud-palette-background));
     border: 1px solid #dcdcdc;
