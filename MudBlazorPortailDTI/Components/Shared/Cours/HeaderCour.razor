@@ -2,9 +2,11 @@
 @using SharedClasses
 @using MudBlazorPortailDTI.Components.Shared.Cours
 @using MudBlazorPortailDTI.Components.Cour
+@using System.Security.Claims
 @inject NavigationManager NavigationManager
 @inject AuthenticationStateProvider AuthenticationStateProvider
 @inject ClasseService ClasseService
+@inject IStringLocalizer<Resource> localizer
 @code {
     [Parameter]
     public ClasseDTO Classe { get; set; }
@@ -22,13 +24,25 @@
                     <MudIcon Class="mr-1" Icon="@Icons.Material.Outlined.Source" Title="Ressource"/>Ressources
                 </MudButton>
             </a>
-            <a href="/Cours/@Classe.Id/notes">
-                <MudBadge Dot="true" Color="Color.Error" Style="font-size: 1.5rem;" Class="mx-6 my-4">
-                    <MudButton Style="width:150px;height:30px;box-shadow:none;" Class="pt-0 pb-0 btnNoteHeader" Variant="Variant.Filled">
-                        <MudIcon Class="ml-1" Icon="@Icons.Material.Outlined.Notes" Title="note"/>Notes
-                    </MudButton>
-                </MudBadge>
-            </a>
+            @if (_canCreate){
+                <a href="/Cours/@Classe.Id/notes">
+                    <MudBadge Dot="true" Color="Color.Error" Style="font-size: 1.5rem;" Class="mx-6 my-4">
+                        <MudButton Style="width:150px;height:30px;box-shadow:none;" Class="pt-0 pb-0 btnNoteHeader" Variant="Variant.Filled">
+                            <MudIcon Class="ml-1" Icon="@Icons.Material.Outlined.Notes" Title="note"/>Notes
+                        </MudButton>
+                    </MudBadge>
+                </a>
+            }
+            else
+            {
+                <a href="/cours/@Classe.Id/notes/@_userDTO.Id">
+                    <MudBadge Dot="true" Color="Color.Error" Style="font-size: 1.5rem;" Class="mx-6 my-4">
+                        <MudButton Style="width:150px;height:30px;box-shadow:none;" Class="pt-0 pb-0 btnNoteHeader" Variant="Variant.Filled">
+                            <MudIcon Class="ml-1" Icon="@Icons.Material.Outlined.Notes" Title="note" />Notes
+                        </MudButton>
+                    </MudBadge>
+                    </a>
+            }
             <a href="/Cours/@Classe.Id/membres">
                 <MudButton Style="width:150px;height:30px;box-shadow:none;" Class="pt-0 pb-0 btnMembreHeader" Variant="Variant.Filled">
                     <MudIcon Class="ml-1" Icon="@Icons.Material.Outlined.People" Title="member"/>Membre
@@ -75,11 +89,38 @@ else
 
     [Parameter]
     public Action OnAddMemberClick { get; set; }
+    private UserDTO _userDTO = new UserDTO()
+        {
+            Id = "1",
+            UserName = "@1875595",
+            Email = "1875595@crosemont.qc.ca",
+            Avatar = "https://robohash.org/teddy",
+            Prénom = "Teddy",
+            Nom = "Cabrel"
+        };
+    private ClaimsPrincipal _user;
+    private bool _isAuthentified = false;
+
     protected override async Task OnInitializedAsync()
     {
         var user = (await AuthenticationStateProvider.GetAuthenticationStateAsync()).User;
         _canCreate = user.IsInRole("Tuteur") || user.IsInRole("Enseignant") || user.IsInRole("Admin");
+        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        _user = authState.User;
+        _isAuthentified = _user.Identity?.IsAuthenticated ?? false;
+
+        if (_isAuthentified)
+        {
+            var claims = _user.Claims;
+            _userDTO.Id = claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
+            _userDTO.UserName = claims.FirstOrDefault(c => c.Type == ClaimTypes.Name)?.Value;
+            _userDTO.Email = claims.FirstOrDefault(c => c.Type == ClaimTypes.Email)?.Value;
+            _userDTO.Avatar = claims.FirstOrDefault(c => c.Type == "picture")?.Value;
+            _userDTO.Prénom = claims.FirstOrDefault(c => c.Type == "given_name")?.Value;
+            _userDTO.Nom = claims.FirstOrDefault(c => c.Type == "family_name")?.Value;
+        }
     }
+
 
     private bool IsCoursePage() =>
         NavigationManager.Uri.Contains("/Cours/") && !NavigationManager.Uri.Contains("/membres") && !NavigationManager.Uri.Contains("/notes");
