@@ -114,3 +114,7 @@
     display: none;
     opacity: 0;
 }
+.validation-message {
+    color: red;
+    font-size: 14px;
+}

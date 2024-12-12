@@ -7,35 +7,48 @@
 @inject AuthenticationStateProvider AuthenticationStateProvider
 @inject DTIUserService DTIUserService
 @inject NavigationManager Navigation
+@using Microsoft.AspNetCore.Components.Forms
 
 <ContentPage Titre="">
-    <form class="creerForm" @onsubmit="CreateEvenement" enctype="multipart/form-data">
-        <label>Titre</label>
-        <input type="text" placeholder="Titre de l'événement" @bind="_evenement.Titre" />
-        <label style="position: relative;" class="custum-file-upload" for="file">
-            <div class="icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
-                    <path d="M246.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-128 128c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 109.3 192 320c0 17.7 14.3 32 32 32s32-14.3 32-32l0-210.7 73.4 73.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-128-128zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64c0 53 43 96 96 96l256 0c53 0 96-43 96-96l0-64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64c0 17.7-14.3 32-32 32L96 448c-17.7 0-32-14.3-32-32l0-64z"/>
-                </svg>
-            </div>
-            <div class="text">
-                <span>Téléverser une image</span>
-            </div>
-            <InputFile Style="height: 100%;width: 100%;position: absolute;opacity: 0; cursor: pointer" type="file" OnChange="HandleFileSelected" accept="image/*" />
-        </label>
-        <label>Type d'événement</label>
-        <select @bind="_selectedTag">
-            <option value="GameJam">GameJam</option>
-            <option value="Information">Information</option>
-            <option value="Hackathon">Hackathon</option>
-            <option value="Activité">Activité</option>
-            <option value="Rencontre">Rencontre</option>
-            <option value="Avertissement">Avertissement</option>
-        </select>
-        <label>Description</label>
-        <textarea placeholder="Description de l'événement" @bind="_evenement.Description"></textarea>
-        <button type="submit" class="btn btn-primary">Créer l'événement</button>
-    </form>
+    <EditForm Model="_evenement" OnValidSubmit="CreateEvenement">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <form class="creerForm" enctype="multipart/form-data">
+            <label>Titre</label>
+            <input type="text" placeholder="Titre de l'événement" @bind="_evenement.Titre" />
+            <ValidationMessage For="@(() => _evenement.Titre)" class="validation-message" />
+
+            <label style="position: relative;" class="custum-file-upload" for="file">
+                <div class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                        <path d="M246.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-128 128c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 109.3 192 320c0 17.7 14.3 32 32 32s32-14.3 32-32l0-210.7 73.4 73.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-128-128zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64c0 53 43 96 96 96l256 0c53 0 96-43 96-96l0-64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64c0 17.7-14.3 32-32 32L96 448c-17.7 0-32-14.3-32-32l0-64z"/>
+                    </svg>
+                </div>
+                <div class="text">
+                    <span>Téléverser une image</span>
+                </div>
+                <InputFile Style="height: 100%;width: 100%;position: absolute;opacity: 0; cursor: pointer" type="file" OnChange="HandleFileSelected" accept="image/*" />
+            </label>
+            <ValidationMessage For="@(() => _evenement.UrlImage)" class="validation-message" />
+
+            <label>Type d'événement</label>
+            <select @bind="_selectedTag">
+                <option value="GameJam">GameJam</option>
+                <option value="Information">Information</option>
+                <option value="Hackathon">Hackathon</option>
+                <option value="Activité">Activité</option>
+                <option value="Rencontre">Rencontre</option>
+                <option value="Avertissement">Avertissement</option>
+            </select>
+
+            <label>Description</label>
+            <textarea placeholder="Description de l'événement" @bind="_evenement.Description"></textarea>
+            <ValidationMessage For="@(() => _evenement.Description)" class="validation-message" />
+
+            <button type="submit" class="btn btn-primary">Créer l'événement</button>
+        </form>
+    </EditForm>
 </ContentPage>
 
 @code {
