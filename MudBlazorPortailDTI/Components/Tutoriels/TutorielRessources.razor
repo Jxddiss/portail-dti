@@ -1,50 +1,46 @@
-﻿<div class="ressources-container">
-    <!-- tabbed window avec fichier et exercices -->
-    <MudTabs Rounded="true" ApplyEffectsToContainer="true" PanelClass="pa-6 custom-bg" TabHeaderClass="custom-bg" Border="true" Outlined="true">
-        <MudTabPanel Text="Fichiers" Icon="@Lucide.Folder.Markup">
-            <div class="panel-content">
-                <div class="item-container mud-ripple">
-                    <MudIcon Icon="@Lucide.FolderArchive.Markup" Style="font-size: 4rem;" />
-                    <span>fileName.ext</span>
-                </div>
-                <div class="item-container mud-ripple">
-                    <MudIcon Icon="@Lucide.FolderArchive.Markup" Style="font-size: 4rem;" />
-                    <span>fileName.ext</span>
-                </div>
-                <div class="item-container mud-ripple">
-                    <MudIcon Icon="@Lucide.Image.Markup" Style="font-size: 4rem;" />
-                    <span>fileName.ext</span>
-                </div>
-                <MudIconButton 
-                    Icon="@Lucide.Plus.Markup" 
-                    Variant="Variant.Filled"
-                    Size="Size.Large" 
-                    Style="width: 60px; height: 60px"/>
-            </div>
-        </MudTabPanel>
-        <MudTabPanel Text="Exercices" Icon="@Lucide.Pencil.Markup">
-            <div class="panel-content">
-                <div class="item-container mud-ripple">
-                    <MudIcon Icon="@Lucide.FolderArchive.Markup" Style="font-size: 4rem;" />
-                    <span>fileName.ext</span>
-                </div>
-                <div class="item-container mud-ripple">
-                    <MudIcon Icon="@Lucide.FolderArchive.Markup" Style="font-size: 4rem;" />
-                    <span>fileName.ext</span>
-                </div>
-                <div class="item-container mud-ripple">
-                    <MudIcon Icon="@Lucide.FolderArchive.Markup" Style="font-size: 4rem;" />
-                    <span>fileName.ext</span>
-                </div>
-                <MudIconButton Icon="@Lucide.Plus.Markup"
-                               Variant="Variant.Filled"
-                               Size="Size.Large"
-                               Style="width: 60px; height: 60px" />
-            </div>
-        </MudTabPanel>
-    </MudTabs>
+﻿@using MudBlazorPortailDTI.Models
+<div class="ressources-container">
+    <div class="ressource-header">
+        <h4>Fichiers supplémentaires</h4>
+        <MudIcon Icon="@Lucide.File.Markup" />
+    </div>
+    <div class="item-container">
+        @if(Fichiers != null && Fichiers.Count > 0)
+        {
+            @for (var i = 0; i < Fichiers.Count; i++)
+            {
+                <a href="@Fichiers[i].Url" download="@_fileNames[i]" class="item mud-ripple">
+                    <MudIcon Icon="@Lucide.FileDown.Markup" Class="w-50 h-50" />
+                    <span>@_fileNames[i]</span>
+                </a>
+            }
+        }
+    </div>
 </div>
 
 @code {
+    [Parameter]
+    public IList<Fichier>? Fichiers { get; set; } = new List<Fichier>();
+    public IList<string> _fileNames = new List<string>();
 
+    public override async Task SetParametersAsync(ParameterView parameters)
+    {
+        await base.SetParametersAsync(parameters);
+
+        if(Fichiers != null)
+        {
+            foreach (Fichier fichier in Fichiers)
+            {
+                var fileName = fichier.Url.Split('_').Last().Split("?").First();
+                if (!string.IsNullOrEmpty(fileName))
+                {
+                    _fileNames.Add(fileName);
+                }
+                else
+                {
+                    _fileNames.Add(fichier.Url);
+                }
+            }
+        }
+    }
 }
