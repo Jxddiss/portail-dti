@@ -1,39 +1,57 @@
 ﻿@page "/"
-@using MudBlazorPortailDTI.Components.Shared.Home
+@using MudBlazorPortailDTI.Components.Shared
+@using MudBlazorPortailDTI.Components.Tutoriels
+@using MudBlazorPortailDTI.Models
+@using SharedClasses
+@inject TutorielService TutorielService
 @rendermode InteractiveServer
 
 <PageTitle>Home</PageTitle>
 <ContentPage Titre="Bienvenue Teddy">
-    <MudPaper Elevation="0"  Height="80vh">
-        
-
+    <MudPaper Elevation="0" Height="80vh">
         <MudPaper Elevation="0" Width="100%" Height="5%" Class="d-flex " Style="color:grey;font-size:2vh">
-            <MudText Style="font-size:2vh" Elevation="0" >@DateTime.Now.ToString("dd MMMM yyyy")</MudText>
+            <MudText Style="font-size:2vh" Elevation="0">@DateTime.Now.ToString("dd MMMM yyyy")</MudText>
             <MudText Style="font-size:2vh" Elevation="0" Class="ml-auto pr-10">Semaine 8</MudText>
         </MudPaper>
+
         <MudPaper Elevation="0" Width="100%" Height="7%" Class="d-flex flex-column p-2 pl-5">
-            <MudText Class=" mt-auto" Style="font-size:2.1vh; font-weight:500;">Évènement à venir</MudText>
+            <MudText Class="mt-auto" Style="font-size:2.1vh; font-weight:500;">Évènement à venir</MudText>
         </MudPaper>
 
-        <MudPaper Elevation="0" Width="100%" Height="25%" Class="d-flex flex-row p-2 pl-5 " Style="overflow-x: auto; white-space: nowrap;max-width: calc(4 * 15vw + 3 * 0.5rem); ">
-    @for (var i = 0; i < 4; i++) 
-    {
-       <HomeItem/>
-    }
-</MudPaper>
+        <MudPaper Elevation="0" Width="100%" Height="25%" Class="d-flex flex-row p-2 pl-5 " Style="overflow-x: auto; white-space: nowrap;max-width: calc(4 * 15vw + 3 * 0.5rem);">
+            @foreach (var tuto in _tutoriels.Take(4))
+            {
+                var backgroundStyle = $"{GetBackgroundStyle(tuto.PreviewUrl)}white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;";
 
+                <MudPaper Elevation="4" Width="14vw" Height="100%" Class="d-flex mr-2 custom-paper-outer" Style="border-radius: 10px; background-color: black; border: 1px solid;">
+                    <MudPaper Elevation="0" Width="inherit" Height="100%"
+                              Style="@backgroundStyle"
+                              Class="d-flex flex-column mt-auto custom-paper-inner">
 
+                        <!-- Titre prend la moitié de l'espace -->
+                        <MudText Class="p-2 flex-grow-1" Style="font-size: 1.2vw; overflow: hidden; text-overflow: ellipsis;" title="@tuto.Titre">
+                            @tuto.Titre
+                        </MudText>
+
+                        <!-- Date de publication prend le reste de l'espace -->
+                        <MudText Class="p-1 pt-0 pb-0 m-1 mt-auto mr-auto" Style="font-size: 1vw;">
+                            @tuto.DateDePublication.ToString("d MMMM yyyy", CultureInfo.GetCultureInfo("fr-FR"))
+                        </MudText>
+
+                    </MudPaper>
+                </MudPaper>
+
+            }
+        </MudPaper>
 
         <MudPaper Elevation="0" Width="100%" Height="5%" Class="d-flex  p-2 pl-5 mt-10">
-            <MudText  Class=" mb-auto"  Style="font-size:2.1vh; font-weight:500;">Vos remises</MudText>
+            <MudText Class="mb-auto" Style="font-size:2.1vh; font-weight:500;">Vos remises</MudText>
             <MudText Class="ml-auto pr-10" Style="color:grey;">Voir tout</MudText>
         </MudPaper>
- 
+
         <MudPaper Elevation="0" Width="100%" Height="45%" Style="overflow-y:auto;">
             <MudTable Elevation="0" Items="@Elements.Take(5)" Hover="true" Class="small-table">
-
                 <HeaderContent>
-
                     <MudTh>Remise</MudTh>
                     <MudTh>Cours</MudTh>
                     <MudTh>Date de remise</MudTh>
@@ -49,57 +67,35 @@
                 </RowTemplate>
             </MudTable>
         </MudPaper>
-
-          
-
     </MudPaper>
-   
-   
 </ContentPage>
 
-@* <MudDatePicker ShowToolbar="false" Elevation="4" PickerVariant="PickerVariant.Static" /> *@
-
 @code {
+    private string GetBackgroundStyle(string previewUrl) =>
+        !string.IsNullOrEmpty(previewUrl)
+            ? $"background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('{previewUrl}'); " +
+              "background-size: cover; background-position: center; color: white; border-radius: 10px;"
+            : "background-color: gray; color: white; border-radius: 10px;";
+
     private List<BreadcrumbItem> _itemsTableau = new List<BreadcrumbItem>
     {
-        new BreadcrumbItem("Accueil",href:null,disabled:true)
-
+        new BreadcrumbItem("Accueil", href: null, disabled: true)
     };
-}
 
-@code {
-    MudTheme _theme = new MudTheme()
-        {
-            PaletteLight = new PaletteLight()
-            {
-                Primary = Colors.Blue.Default,
-                Secondary = Colors.Green.Accent4,
-                AppbarBackground = Colors.Red.Default,
-            },
-            PaletteDark = new PaletteDark()
-            {
-                Primary = Colors.Blue.Lighten1,
-                Secondary = Colors.Blue.Accent4,
-                AppbarBackground = Colors.Cyan.Default,
-            },
-
-            LayoutProperties = new LayoutProperties()
-            {
-                DrawerWidthLeft = "260px",
-                DrawerWidthRight = "300px"
-            }
-        };
-    private bool _isDarkMode;
-}
-@code {
+    private List<Tutoriel> _tutoriels = new List<Tutoriel>();
     private List<Element> Elements = new List<Element>
-     {
+    {
         new Element { Remise = "Lab 2: Appel d'offre", Cours = "Évaluation de composants", DateDeRemise = "28 octobre 2024", Note = "89/100", Status = "Remis" },
         new Element { Remise = "Devoir 8: Terrain", Cours = "Jeux vidéo", DateDeRemise = "22 octobre 2024", Note = "89/100", Status = "Retard" },
         new Element { Remise = "Travail pratique 1 : OOP", Cours = "Programmation 2", DateDeRemise = "12 octobre 2024", Note = "89/100", Status = "Remis" },
         new Element { Remise = "Devoir 5: Wordle", Cours = "Application native 1", DateDeRemise = "28 septembre 2024", Note = "89/100", Status = "En cours" },
         new Element { Remise = "Remise sprint 2", Cours = "Service d'échange de donnée", DateDeRemise = "17 septembre 2024", Note = "89/100", Status = "Remis" }
     };
+
+    protected override async Task OnInitializedAsync()
+    {
+        _tutoriels = await TutorielService.GetTutorielsAsync();
+    }
 
     private class Element
     {
