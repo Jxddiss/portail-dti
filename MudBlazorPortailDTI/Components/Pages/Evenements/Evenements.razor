@@ -2,21 +2,31 @@
 @using MudBlazorPortailDTI.Components.Evenements
 @using MudBlazorPortailDTI.Models
 @inject EvenementService evenementService
+@inject AuthenticationStateProvider AuthenticationStateProvider
 
 <PageTitle>Événements</PageTitle>
 
 <ContentPage Titre="Événements">
-    <CustomSearchInput Placeholder="Rechercher un événement" @bind-SearchText="_searchText" SearchTextKeyUp="FilterEvenements" BorderRadius="10000px" />
-    <hr />
+    <div class="d-flex g-2 align-content-center" >
+        <CustomSearchInput Placeholder="Rechercher un événement" @bind-SearchText="_searchText" SearchTextKeyUp="FilterEvenements" BorderRadius="10000px"/>
+        @if (_canCreate)
+        {
+            <a href="/evenements/creer">
+                <MudIconButton Class="w-100 h-100" Icon="@Lucide.Plus.Markup"/>
+            </a>
+        }
+    </div>
+    <hr/>
     <div class="list-evenements">
         @foreach (var evenement in filteredEvenements)
         {
-            <EvenementItem Evenement="evenement" />
+            <EvenementItem Evenement="evenement"/>
         }
     </div>
 </ContentPage>
 
 @code {
+    private bool _canCreate = false;
     private string _searchText = "";
     private List<Evenement> _evenements = new List<Evenement>();
     private List<Evenement> filteredEvenements = new List<Evenement>();
@@ -25,6 +35,8 @@
     {
         _evenements = await evenementService.GetEvenementsAsync();
         FilterEvenements();
+        var user = (await AuthenticationStateProvider.GetAuthenticationStateAsync()).User;
+        _canCreate = user.IsInRole("Tuteur") || user.IsInRole("Enseignant") || user.IsInRole("Admin");
     }
 
     private void FilterEvenements()

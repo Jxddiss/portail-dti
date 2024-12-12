@@ -8,6 +8,7 @@
 @inject DTIUserService DTIUserService
 @inject NavigationManager Navigation
 @using Microsoft.AspNetCore.Components.Forms
+@attribute [Authorize(Roles = "Tuteur,Enseignant,Admin")]
 
 <ContentPage Titre="">
     <form class="creerForm" enctype="multipart/form-data" @onsubmit="CreateEvenement">

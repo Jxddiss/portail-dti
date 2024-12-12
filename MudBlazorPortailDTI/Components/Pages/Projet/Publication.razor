@@ -8,15 +8,20 @@
 <PageTitle>Projets étudiants</PageTitle>
 
 <ContentPage Titre="Projets étudiants">
-    <CustomSearchInput Placeholder="Rechercher un projet" @bind-SearchText="_searchText" SearchTextKeyUp="FilterPublications" BorderRadius="10000px" />
-    <hr />
+    <div class="d-flex g-2 align-content-center" >
+        <CustomSearchInput Placeholder="Rechercher un projet" @bind-SearchText="_searchText" SearchTextKeyUp="FilterPublications" BorderRadius="10000px"/>
+        <a href="/projet/etudiants/creer">
+            <MudIconButton Class="w-100 h-100" Icon="@Lucide.Plus.Markup"/>
+        </a>
+    </div>
+    <hr/>
     <div class="list-projects">
         @foreach (var publication in filteredPublications)
         {
             <div class="project-item">
                 <a class="img-container" href="/projet/etudiants/@publication.Id">
                     <div class="img-overlay"></div>
-                    <img src="@publication.ImageUrl" alt="Image du projet" />
+                    <img src="@publication.ImageUrl" alt="Image du projet"/>
                 </a>
                 <div class="description">
                     <div class="title-container">
@@ -28,10 +33,10 @@
                     <div class="description-text">
                         @Truncate(publication.Description, 200)
                     </div>
-                    <div class="author-holder" style="display: flex; gap: 1rem;" >
+                    <div class="author-holder" style="display: flex; gap: 1rem;">
                         @if (Users.TryGetValue(publication.UtilisateurId, out var author))
                         {
-                            <img src="@author.Avatar" alt="pfp" style="height: 30px; width: 30px; border-radius: 50%; border: 1px solid rgb(0,0,0,0.6)" />
+                            <img src="@author.Avatar" alt="pfp" style="height: 30px; width: 30px; border-radius: 50%; border: 1px solid rgb(0,0,0,0.6)"/>
                             <div class="author-info">
                                 <span class="primary-info">@author.Prénom @author.Nom</span>
                             </div>
