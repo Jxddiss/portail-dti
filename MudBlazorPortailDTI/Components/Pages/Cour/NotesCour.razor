@@ -16,14 +16,14 @@
         @if (ClasseDetails != null && Notes != null)
         {
             <HeaderCour Classe="ClasseDetails" OpenAddNoteDialogClick="OpenAddNoteDialog" />
-           <div class="mt-6"></div>
+           <div class="mt-7"></div>
             @foreach (var noteTypeGroup in GroupedNotesByType)
             {
-                <h3>@noteTypeGroup.Key</h3>
-                <table>
+                <h3 style="padding-top:30px">@noteTypeGroup.Key</h3>
+                <table >
                     <thead>
                     <tr>
-                        <th>Travail</th>
+                        <th >Travail</th>
                         <th>Pondération</th>
                         <th>Moyenne</th>
                         <th>Actions</th>
@@ -33,8 +33,8 @@
                     @foreach (var note in noteTypeGroup.DistinctBy(n => n.Title))
                     {
                         <tr>
-                            <td>@note.Title</td>
-                            <td>@note.MaxScore</td>
+                            <td width="300px">@note.Title</td>
+                            <td >@note.MaxScore</td>
                             <td>@note.GetPercentage()%</td>
                             <td>
                                     <MudButton Style="width:150px;height:30px;" Variant="Variant.Filled" Color="Color.Success" @onclick="() => OpenEditMaxScoreDialog(note.Title)">
