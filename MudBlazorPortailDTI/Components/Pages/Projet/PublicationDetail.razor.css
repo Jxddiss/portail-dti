@@ -1,11 +1,10 @@
-﻿
-.page-container {
+﻿.page-container {
     display: flex;
     height: 95%;
     gap: 2em;
 }
 
-.tutoriel-container {
+.publication-container {
     align-items: center;
     width: 100%;
     gap: 1em;
@@ -14,15 +13,15 @@
     padding: 0.5em;
 }
 
-.description{
-    height:30%;
+.description {
+    height: 30%;
     display: flex;
     flex-direction: column;
 }
 
-.author-holder{
+.author-holder {
     display: flex;
-    gap : 1em;
+    gap: 1em;
 }
 
 .author-info {
@@ -35,9 +34,9 @@
 }
 
 .video-container {
-    display:flex;
-    flex-direction:column;
-    gap:1em;
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
     width: 100%;
     margin-top: 1rem;
     margin-bottom: 1rem;
@@ -60,13 +59,6 @@
     line-height: 0;
 }
 
-.point {
-    height: 5px;
-    width: 5px;
-    border-radius: 50%;
-    background-color: rgba(0, 0, 0, 0.6);
-}
-
 .comments-holder {
     display: flex;
     flex-direction: column;
@@ -84,6 +76,12 @@
     border-radius: 10px;
     background-color: var(--mud-palette-table-lines);
     padding: 1em;
+}
+
+.add-comment {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
 }
 
 ::deep .mud-typography-body1 {

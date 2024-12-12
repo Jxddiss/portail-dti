@@ -8,19 +8,21 @@
 
 <ContentPage Titre="@Publication?.Titre">
     <div class="page-container">
-        <div class="tutoriel-container">
+        <div class="publication-container">
             <div class="video-container">
-                <iframe width="560" height="315" src="@Publication?.LienVideo" 
-                        title="YouTube video player" 
-                        frameborder="0" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-                </iframe>
+                <div class="video-holder">
+                    <iframe width="560" height="315" src="@GetEmbedUrl(Publication?.LienVideo)"
+                            title="YouTube video player"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                    </iframe>
+                </div>
                 <div class="info-sup">
                     <span class="date">@Publication?.DatePublication.ToString("dd MMMM yyyy")</span>
                 </div>
             </div>
-            
+
             <div class="description mb-6">
                 <MudText Typo="Typo.body1">
                     @Publication?.Description
@@ -28,10 +30,10 @@
                 <hr />
                 <div class="author-holder">
                     <MudAvatar Color="Color.Primary">
-                        @Publication?.Membres.FirstOrDefault()?.Substring(0, 1)
+                        @Publication?.Membres?.FirstOrDefault()?.Substring(0, 1)
                     </MudAvatar>
                     <div class="author-info">
-                        <span class="primary-info">@string.Join(", ", Publication?.Membres)</span>
+                        <span class="primary-info">@string.Join(", ", Publication?.Membres ?? new List<string>())</span>
                     </div>
                 </div>
             </div>
@@ -53,6 +55,10 @@
                     </MudText>
                 </div>
             }
+            <div class="add-comment">
+                <MudTextField @bind-Value="newComment" Placeholder="Add a comment..." />
+                <MudButton OnClick="AddComment" Color="Color.Primary">Submit</MudButton>
+            </div>
         </div>
     </div>
 </ContentPage>
@@ -63,10 +69,39 @@
 
     private PublicationEtudiant? Publication { get; set; }
     private List<Commentaire> Commentaires { get; set; } = new();
+    private string newComment = string.Empty;
 
     protected override async Task OnInitializedAsync()
     {
         Publication = await PublicationService.GetPublicationByIdAsync(Id);
         Commentaires = await CommentaireService.GetCommentairesByPublicationIdAsync(Id);
+    }
+
+    private string GetEmbedUrl(string? url)
+    {
+        if (string.IsNullOrEmpty(url))
+        {
+            return string.Empty;
+        }
+
+        var uri = new Uri(url);
+        var videoId = uri.Segments.Last();
+        return $"https://www.youtube.com/embed/{videoId}";
+    }
+
+    private async Task AddComment()
+    {
+        if (!string.IsNullOrEmpty(newComment))
+        {
+            var commentaire = new Commentaire
+            {
+                UtilisateurId = 1, // Replace with actual user ID
+                Message = newComment,
+                PublicationEtudiantId = Id
+            };
+            await CommentaireService.AddCommentaireAsync(commentaire);
+            Commentaires.Add(commentaire);
+            newComment = string.Empty;
+        }
     }
 }
