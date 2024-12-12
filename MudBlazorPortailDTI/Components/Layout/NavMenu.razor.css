@@ -1,9 +1,10 @@
-.sidebar-container{
+.sidebar-container {
     height: 0;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    width:100%;
+    width: 100%;
+   
 }
 
 .navbar-toggler {
@@ -12,8 +13,8 @@
     width: 3.5rem;
     height: 2.5rem;
     background-image: url('/images/menu.png');
-    background-size: cover; /* Cover the entire element */
-    background-position: center; /* Center the image */
+    background-size: cover; 
+    background-position: center; 
     position: absolute;
     top: 0.5rem;
     right: 1rem;
@@ -66,11 +67,16 @@
     line-height: 3rem;
     width: 100%;
     gap: 1em;
+    
 }
 
-::deep .nav-link.active {
-    color: var(--mud-palette-text-primary);
-}
+    ::deep .nav-link.active {
+        color: var(--mud-palette-text-primary);
+        border-left: 3px solid #eb1f4c;
+        background-color: #ffe5e9;
+        color: #eb1f4c;
+    }
+
 
 
 ::deep .nav-link:hover {
