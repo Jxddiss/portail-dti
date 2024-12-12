@@ -8,7 +8,10 @@
 
 <ContentPage Titre="Tutoriels">
     <div class="d-flex g-2 align-content-center" >
-        <CustomSearchInput @bind-SearchText="_searchText" BorderRadius="10000px" />
+        <CustomSearchInput 
+            BorderRadius="10000px" 
+            PlaceHolder="Rechercher un tutoriel"
+            @bind-SearchText="SearchText"/>
         @if(_canCreate)
         {
             <a href="/tutoriels/creer">
@@ -18,7 +21,7 @@
     </div>
     <hr />
     <div class="list-tutos">
-        @foreach ( Tutoriel tuto in _tutoriels )
+        @foreach (Tutoriel tuto in _filteredTutoriels)
         {
             <TutorielItem Tutoriel="tuto"/>
         }
@@ -27,13 +30,43 @@
 
 @code {
     private string _searchText = "";
-    private List<Tutoriel> _tutoriels = new List<Tutoriel>();
+    private string SearchText
+    {
+        get => _searchText;
+        set
+        {
+            if (_searchText != value)
+            {
+                _searchText = value ?? string.Empty;
+                FilterTutoriels();
+            }
+        }
+    }
+    private IList<Tutoriel> _tutoriels = new List<Tutoriel>();
+    private IList<Tutoriel> _filteredTutoriels = new List<Tutoriel>();
     private bool _canCreate = false;
 
     protected override async Task OnInitializedAsync()
     {
         _tutoriels = await TutorielService.GetTutorielsAsync();
+        _filteredTutoriels = _tutoriels;
         var user = (await AuthenticationStateProvider.GetAuthenticationStateAsync()).User;
         _canCreate = user.IsInRole("Tuteur") || user.IsInRole("Enseignant") || user.IsInRole("Admin");
+    }
+
+    private void FilterTutoriels()
+    {
+        if (string.IsNullOrWhiteSpace(_searchText))
+        {
+            _filteredTutoriels = _tutoriels;
+        }
+        else
+        {
+            _filteredTutoriels = _tutoriels
+                .Where(t => 
+                    t.Titre.Contains(_searchText, StringComparison.OrdinalIgnoreCase) ||
+                    t.Description.Contains(_searchText, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
     }
 }

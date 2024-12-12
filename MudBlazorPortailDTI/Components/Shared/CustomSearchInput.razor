@@ -4,8 +4,9 @@
 	Variant="Variant.Outlined" 
 	Adornment="Adornment.Start"
 	AdornmentIcon="@Lucide.Search.Markup"
-	Placeholder="Rechercher un tutoriel"
-	DebounceInterval="500">
+	Placeholder="@PlaceHolder"
+	DebounceInterval="500"
+	Immediate="true">
 </MudTextField>
 
 <style>
@@ -29,8 +30,12 @@
 	}
 
 	[Parameter]
+	public string PlaceHolder { get; set; } = "";
+
+	[Parameter]
 	public EventCallback<string> SearchTextChanged { get; set; }
 
 	[Parameter]
 	public string BorderRadius { get; set; } = "var(--mud-default-borderradius)";
+
 }
