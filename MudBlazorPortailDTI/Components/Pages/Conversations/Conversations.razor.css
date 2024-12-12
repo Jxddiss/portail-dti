@@ -140,7 +140,28 @@
     padding: 1em;
     display: flex;
     gap: 1em;
+    justify-content: space-between;
     margin-bottom: 1em;
+}
+#supprimerConvo{
+    height: 2.5rem;
+    width: 2.5rem;
+    fill: rgb(0,0,0,0.5);
+    transition: 0.15s ease-in-out;
+    margin-right: 1.5rem;
+}
+#supprimerConvo:hover{
+    fill: rgba(213, 69, 69, 0.5);
+    scale: 1.025;
+    cursor: pointer;
+}
+.current-contact-infoGroup{
+    display: flex;
+}
+.btnDeleteHolder{
+    height: 100%;
+    display: flex;
+    align-items: center;
 }
 
 .chat-holder {

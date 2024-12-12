@@ -10,6 +10,7 @@
 @inject AuthenticationStateProvider AuthenticationStateProvider
 @inject ProjetService ProjetService
 @inject DTIUserService DTIUserService
+@inject IDialogService DialogService
 
 <div class="main-page">
 
@@ -82,38 +83,45 @@
     {
         <div class="current-chat">
             <div class="current-contact">
-                <div class="current-contact-image">
-                    <MudAvatar Style="height:70px; width:70px; font-size:2rem;">
-                        @if (_selectedConversation.IsGroupConversation)
-                        {
+                <div class="current-contact-infoGroup">
+                    <div class="current-contact-image">
+                        <MudAvatar Style="height:70px; width:70px; font-size:2rem;">
+                            @if (_selectedConversation.IsGroupConversation)
+                            {
                             var project = _projects.FirstOrDefault(p => p.Id == _selectedConversation.ProjetId);
                             if (project != null)
                             {
-                                <MudImage Src="@project.UrlImage" Alt="project-image" />
+                            <MudImage Src="@project.UrlImage" Alt="project-image"/>
                             }
-                        }
-                        else
+                            }
+                            else
+                            {
+                            <MudImage Src="@_selectedUser?.Avatar" Alt="contact-image"/>
+                            }
+                        </MudAvatar>
+                    </div>
+                    <div class="current-contact-info">
+                        @if (_selectedConversation.IsGroupConversation)
                         {
-                            <MudImage Src="@_selectedUser?.Avatar" Alt="contact-image" />
-                        }
-                    </MudAvatar>
-                </div>
-                <div class="current-contact-info">
-                    @if (_selectedConversation.IsGroupConversation)
-                    {
                         var project = _projects.FirstOrDefault(p => p.Id == _selectedConversation.ProjetId);
                         if (project != null)
                         {
-                            <h3 class="current-contact-name">@project.Title</h3>
+                        <h3 class="current-contact-name">@project.Title</h3>
                         }
-                    }
-                    else
-                    {
+                        }
+                        else
+                        {
                         <h3 class="current-contact-name">@_selectedUser.Prénom @_selectedUser?.Nom</h3>
-                        <div class="current-contact-status"><p>@@@_selectedUser?.Email.Split('@')[0]</p></div>
-                        
-                    }
-                    
+                        <div class="current-contact-status">
+                            <p>@@@_selectedUser?.Email.Split('@')[0]</p></div>
+
+                        }
+
+                    </div> 
+                </div>
+
+                <div class="btnDeleteHolder"  @onclick="OpenDeleteConversationDialog">
+                    <svg id="supprimerConvo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg>
                 </div>
             </div>
             <div class="chat-holder">
@@ -193,8 +201,6 @@
     private async Task LoadConversations()
     {
         _conversations = await ConversationService.GetConversationsByUserIdAsync(_userDTO.Id);
-        Console.WriteLine("****DING DING INDG CONVERSATIONS: "+_conversations.Count);
-        Console.WriteLine("-----------------"+_userDTO.Id+ "-----------------");
         StateHasChanged();
     }
 
@@ -385,5 +391,36 @@
             return message;
         }
         return message.Substring(0, maxLength) + "...";
+    }
+    private async Task OpenDeleteConversationDialog()
+    {
+        var parameters = new DialogParameters { ["OnDeleteConfirmed"] = EventCallback.Factory.Create(this, DeleteConversation) };
+        var options = new DialogOptions { CloseOnEscapeKey = true };
+        var dialog = DialogService.Show<DialogSupprimerConversation>("Supprimer la conversation", parameters, options);
+        var result = await dialog.Result;
+
+        if (!result.Canceled)
+        {
+            await DeleteConversation();
+        }
+    }
+
+    private async Task DeleteConversation()
+    {
+        if (_selectedConversation != null)
+        {
+            var messages = await ConversationService.GetMessagesByConversationIdAsync(_selectedConversation.Id);
+            foreach (var message in messages)
+            {
+                await ConversationService.DeleteMessageAsync(message.Id);
+            }
+            
+            await ConversationService.DeleteConversationAsync(_selectedConversation.Id);
+            
+            _conversations.Remove(_selectedConversation);
+            _selectedConversation = null;
+            _messages.Clear();
+            StateHasChanged();
+        }
     }
 }
