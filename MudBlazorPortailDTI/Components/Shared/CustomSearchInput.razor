@@ -4,7 +4,7 @@
 	Variant="Variant.Outlined" 
 	Adornment="Adornment.Start"
 	AdornmentIcon="@Lucide.Search.Markup"
-	Placeholder="Rechercher un tutoriel"
+	Placeholder="@_placeholder"
 	DebounceInterval="500">
 </MudTextField>
 
@@ -16,6 +16,7 @@
 
 @code {
 	private string _searchText;
+	private string _placeholder = "Rechercher un tutoriel";
 
 	[Parameter]
 	public string SearchText {
