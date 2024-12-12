@@ -11,7 +11,7 @@
     <ContentPage Titre="@ClasseDetails?.Cours?.Title">
         @if (ClasseDetails != null)
         {
-            <HeaderCour Classe="ClasseDetails" OnAddMemberClick="OpenAddMemberDialog" />
+            <HeaderCour Classe="ClasseDetails" OnAddMemberClick="OpenAddMemberDialog" OnAddMultipleMembersClick="OpenAddMultipleMembersDialog" />
             
             <div  class="scroll-etudiant">
             @if (Professeur != null)
@@ -74,6 +74,13 @@
         var parameters = new DialogParameters { ["ClasseId"] = Id, ["OnMemberAdded"] = EventCallback.Factory.Create(this, OnMemberAdded) };
         var options = new DialogOptions { CloseOnEscapeKey = true };
         DialogService.Show<DialogAddMember>("Ajouter un membre", parameters, options);
+    }
+
+    private void OpenAddMultipleMembersDialog()
+    {
+        var parameters = new DialogParameters { ["ClasseId"] = Id, ["OnMemberAdded"] = EventCallback.Factory.Create(this, OnMemberAdded) };
+        var options = new DialogOptions { CloseOnEscapeKey = true };
+        DialogService.Show<DialogAddMultipleMembers>("Ajouter plusieurs membres", parameters, options);
     }
 
     private async Task OnMemberAdded()

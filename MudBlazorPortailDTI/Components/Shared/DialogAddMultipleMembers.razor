@@ -1,0 +1,81 @@
+﻿@using SharedClasses
+<MudDialog>
+    <DialogContent>
+        <div class="d-flex flex-column gap-3" style="height: 300px; width: 300px;">
+            <MudText Typo="Typo.body2">Sélectionnez un fichier CSV contenant les informations des membres à ajouter</MudText>
+            <MudFileUpload T="IBrowserFile" Accept=".csv" FilesChanged="OnFileChange">
+                <ActivatorContent>
+                    <MudFab Color="Color.Success"
+                            StartIcon="@Lucide.FileDigit.Markup"
+                            Label="Ajouter un fichier csv" />
+                </ActivatorContent>
+            </MudFileUpload>
+            @if (_file != null)
+            {
+                <MudText Typo="Typo.body2">Fichier sélectionné: @_file.Name</MudText>
+            }
+
+            <MudButton Color="Color.Error" OnClick="Cancel">Annuler</MudButton>
+            <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="AddMembers">Ajouter</MudButton>
+        </div>
+    </DialogContent>
+</MudDialog>
+
+@code {
+    [CascadingParameter]
+    private MudDialogInstance MudDialog { get; set; }
+    [Parameter]
+    public string ClasseId { get; set; }
+    [Parameter]
+    public EventCallback OnMemberAdded { get; set; }
+    [Inject]
+    private UserService UserService { get; set; }
+    [Inject]
+    private ClasseService ClasseService { get; set; }
+    [Inject]
+    private DTIUserService DTIUserService { get; set; }
+    [Inject]
+    private ISnackbar Snackbar { get; set; }
+    private IBrowserFile _file;
+
+
+    private void OnFileChange(IBrowserFile file)
+    {
+        _file = file;
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+
+    private async Task AddMembers()
+    {
+        if (_file != null)
+        {
+            if (!VerifyFile())
+            {
+                return;
+            }
+
+            var listUsersDto = await UserService.GetOrCreateManyUsers(_file);
+            foreach(var user in listUsersDto)
+            {
+              await ClasseService.AddStudentToClasseAsync(ClasseId, user.Id);
+            }
+            await OnMemberAdded.InvokeAsync();
+            MudDialog.Close(DialogResult.Ok(true));
+            Snackbar.Add("Les membres ont été ajoutés avec succès", Severity.Success);
+        }
+    }
+
+    private bool VerifyFile()
+    {
+        
+        var extension = System.IO.Path.GetExtension(_file.Name);
+        if (extension != ".csv")
+        {
+            Snackbar.Add("Le fichier doit être un fichier CSV", Severity.Error);
+            return false;
+        }
+        return true;
+    }
+
+}
