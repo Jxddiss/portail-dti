@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace MudBlazorPortailDTI.Migrations
 {
     /// <inheritdoc />
-    public partial class AjoutDateEvenement : Migration
+    public partial class InitialCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -61,6 +61,32 @@ namespace MudBlazorPortailDTI.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Projets", x => x.Id);
+                })
+                .Annotation("MySql:CharSet", "utf8mb4");
+
+            migrationBuilder.CreateTable(
+                name: "PublicationsEtudiants",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    Titre = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    Description = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    ImageUrl = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    LienVideo = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    Membres = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    DatePublication = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    UtilisateurId = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4")
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_PublicationsEtudiants", x => x.Id);
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
@@ -133,6 +159,31 @@ namespace MudBlazorPortailDTI.Migrations
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
+                name: "Commentaires",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    UtilisateurId = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    Message = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    DatePublication = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    PublicationEtudiantId = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Commentaires", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Commentaires_PublicationsEtudiants_PublicationEtudiantId",
+                        column: x => x.PublicationEtudiantId,
+                        principalTable: "PublicationsEtudiants",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                })
+                .Annotation("MySql:CharSet", "utf8mb4");
+
+            migrationBuilder.CreateTable(
                 name: "Conversations",
                 columns: table => new
                 {
@@ -173,7 +224,7 @@ namespace MudBlazorPortailDTI.Migrations
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     AuteurId = table.Column<string>(type: "varchar(255)", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    Titre = table.Column<string>(type: "longtext", nullable: false)
+                    Titre = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Description = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
@@ -289,6 +340,11 @@ namespace MudBlazorPortailDTI.Migrations
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Commentaires_PublicationEtudiantId",
+                table: "Commentaires",
+                column: "PublicationEtudiantId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Conversations_Utilisateur1Id",
                 table: "Conversations",
                 column: "Utilisateur1Id");
@@ -344,6 +400,9 @@ namespace MudBlazorPortailDTI.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
+                name: "Commentaires");
+
+            migrationBuilder.DropTable(
                 name: "Evenements");
 
             migrationBuilder.DropTable(
@@ -357,6 +416,9 @@ namespace MudBlazorPortailDTI.Migrations
 
             migrationBuilder.DropTable(
                 name: "Taches");
+
+            migrationBuilder.DropTable(
+                name: "PublicationsEtudiants");
 
             migrationBuilder.DropTable(
                 name: "Remises");
