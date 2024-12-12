@@ -1,7 +1,8 @@
 ﻿@using SharedClasses
+@using SharedClasses.SharedServices
+@inject MinioService MinioService
 @inject ClasseService ClasseService
 @inject UserService UserService
-@inject IWebHostEnvironment WebHostEnvironment
 
 <MudDialog Style="height: 32rem; width: 24rem">
     <TitleContent>
@@ -68,15 +69,12 @@
         if (form.IsValid && files.Count > 0)
         {
             var file = files[0];
-            var uploadsFolder = Path.Combine(WebHostEnvironment.WebRootPath, "uploads", "projets");
-            long maxFileSize = 30 * 1024 * 1024;
-            Directory.CreateDirectory(uploadsFolder);
-            var filePath = Path.Combine(uploadsFolder, file.Name);
-            using (var stream = new FileStream(filePath, FileMode.Create))
+            var key = $"{Guid.NewGuid().ToString()}{file.Name}";
+            using (var ms = new MemoryStream())
             {
-                await file.OpenReadStream(maxFileSize).CopyToAsync(stream);
+                await file.OpenReadStream(30 * 1024 * 1024).CopyToAsync(ms); // Set maxAllowedSize to 30 MB
+                imageUrl = await MinioService.UploadFileAsync("dti", key, ms, file.Name);
             }
-            imageUrl = $"/uploads/projets/{file.Name}";
             MudDialog.Close(DialogResult.Ok(new { selectedCourseId, projectTitle, projectDescription, imageUrl }));
         }
     }

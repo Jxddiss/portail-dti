@@ -34,8 +34,8 @@
     </div>
     @if (IsAdminConnected && MembreId != AdminId)
     {
-        <div @onclick="DeleteFileAsync" class="optionBtn">
-            <a>EXPULSER</a>
+        <div class="optionBtn">
+            <MudButton OnClick="OpenRemoveMemberDialog" Color="Color.Error" Variant="Variant.Filled">Expulser</MudButton>
         </div>
     }
 </div>
@@ -49,6 +49,12 @@
 
     [Parameter]
     public bool IsAdminConnected { get; set; }
+
+    [Parameter]
+    public string ProjetId { get; set; }
+
+    [Parameter]
+    public EventCallback OnMemberRemoved { get; set; }
 
     private UserDTO user;
 
@@ -64,8 +70,15 @@
         }
     }
 
-    private Task DeleteFileAsync()
+    private async Task OpenRemoveMemberDialog()
     {
-        return DialogService.ShowMessageBox("Voulez-vous vraiment expulser ce membre du projet?", "Expulsion de membre", yesText: "Expulser", cancelText: "Annuler");
+        var parameters = new DialogParameters { ["ProjetId"] = ProjetId, ["MemberId"] = MembreId, ["OnMemberRemoved"] = OnMemberRemoved };
+        var dialog = DialogService.Show<DialogueSupprimerMembre>("Expulser un membre", parameters);
+        var result = await dialog.Result;
+
+        if (!result.Canceled)
+        {
+            await OnMemberRemoved.InvokeAsync();
+        }
     }
 }

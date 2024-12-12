@@ -4,13 +4,42 @@
     </DialogContent>
     <DialogActions>
         <MudButton OnClick="Cancel">Annuler</MudButton>
-        <MudButton Color="Color.Error" Variant="Variant.Filled" OnClick="Submit">Expulser</MudButton>
+        <MudButton Color="Color.Error" Variant="Variant.Filled" OnClick="RemoveMember">Expulser</MudButton>
     </DialogActions>
 </MudDialog>
 
 @code {
     [CascadingParameter]
     private MudDialogInstance MudDialog { get; set; }
-    private void Submit() => MudDialog.Close(DialogResult.Ok(true));
+
+    [Parameter]
+    public string ProjetId { get; set; }
+
+    [Parameter]
+    public string MemberId { get; set; }
+
+    [Parameter]
+    public EventCallback OnMemberRemoved { get; set; }
+
+    [Inject]
+    private ProjetService ProjetService { get; set; }
+
+    private async Task RemoveMember()
+    {
+        var projet = await ProjetService.GetProjetByIdAsync(ProjetId);
+        if (projet != null)
+        {
+            Console.WriteLine("PROJET EST TROUVÉE--------------------------------------");
+            projet.MembresId.Remove(MemberId);
+            await ProjetService.UpdateProjetAsync(projet);
+            await OnMemberRemoved.InvokeAsync();
+            MudDialog.Close(DialogResult.Ok(true));
+        }
+        else
+        {
+            Console.WriteLine("PROJET N'EST PAS TROUVÉE--------------------------------------");
+        }
+    }
+
     private void Cancel() => MudDialog.Cancel();
 }
