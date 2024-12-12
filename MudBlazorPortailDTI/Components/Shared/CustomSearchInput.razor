@@ -3,7 +3,8 @@
               Adornment="Adornment.Start"
               AdornmentIcon="@Lucide.Search.Markup"
               Placeholder="@_placeholder"
-              DebounceInterval="500">
+              DebounceInterval="500"
+              @onkeyup="HandleKeyUp">
 </MudTextField>
 
 <style>
@@ -31,6 +32,9 @@
     public EventCallback<string> SearchTextChanged { get; set; }
 
     [Parameter]
+    public EventCallback SearchTextKeyUp { get; set; }
+
+    [Parameter]
     public string BorderRadius { get; set; } = "var(--mud-default-borderradius)";
 
     [Parameter]
@@ -38,5 +42,10 @@
     {
         get => _placeholder;
         set => _placeholder = value;
+    }
+
+    private async Task HandleKeyUp(KeyboardEventArgs args)
+    {
+        await SearchTextKeyUp.InvokeAsync();
     }
 }

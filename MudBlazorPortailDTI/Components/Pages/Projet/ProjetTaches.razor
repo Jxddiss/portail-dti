@@ -19,11 +19,11 @@
         }
     </div>
     <div class="tacheContent">
-        <CustomSearchInput Placeholder="Rechercher une tâche" />
+        <CustomSearchInput Placeholder="Rechercher une tâche" @bind-SearchText="_searchText" SearchTextKeyUp="FilterTaches" />
         <div class="tacheHolder">
-            @if (taches != null)
+            @if (filteredTaches != null)
             {
-                @foreach (var tache in taches)
+                @foreach (var tache in filteredTaches)
                 {
                     <Task2Item Tache="tache" OnTaskDeleted="OnTaskDeleted" />
                 }
@@ -36,7 +36,6 @@
 </ContentPage>
 
 @code {
-    
     [Parameter]
     public string Id { get; set; }
 
@@ -44,6 +43,8 @@
     private ClasseDTO classe;
     private UserDTO admin;
     private List<Tache> taches;
+    private List<Tache> filteredTaches;
+    private string _searchText = "";
 
     protected override async Task OnInitializedAsync()
     {
@@ -53,12 +54,29 @@
             classe = await ClasseService.GetClasseByIdAsync(projet.ClasseId);
             admin = await UserService.GetUserInfo(projet.AdminId);
             taches = await TacheService.GetTachesByProjetAsync(projet);
+            FilterTaches();
         }
     }
 
     private async Task OnTaskDeleted()
     {
         taches = await TacheService.GetTachesByProjetAsync(projet);
+        FilterTaches();
+    }
+
+    private void FilterTaches()
+    {
+        Console.WriteLine("FilterTaches called with search text: " + _searchText);
+        if (string.IsNullOrWhiteSpace(_searchText))
+        {
+            filteredTaches = taches;
+        }
+        else
+        {
+            filteredTaches = taches
+                .Where(t => t.Titre.Contains(_searchText, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
         StateHasChanged();
     }
 }
