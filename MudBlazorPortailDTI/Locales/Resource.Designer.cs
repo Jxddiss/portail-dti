@@ -132,6 +132,15 @@ namespace MudBlazorPortailDTI.Locales {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Projet étudiants.
+        /// </summary>
+        public static string Student_projects {
+            get {
+                return ResourceManager.GetString("Student projects", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Tutoriels.
         /// </summary>
         public static string Tutorial {

@@ -147,4 +147,7 @@
   <data name="Events" xml:space="preserve">
     <value>Events</value>
   </data>
+  <data name="Student projects" xml:space="preserve">
+    <value>Student Projects</value>
+  </data>
 </root>
