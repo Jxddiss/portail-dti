@@ -17,7 +17,7 @@
             <HeaderCour Classe="ClasseDetails"/>
             @if (Student != null)
             {
-                <h3>Notes de @Student?.Prénom @Student?.Nom</h3>
+                <MudText Style="text-align:end; text-transform:uppercase;">Notes de @Student?.Prénom @Student?.Nom</MudText>
                 @foreach (var noteTypeGroup in GroupedNotesByType)
                 {
                     <h3 style="padding-top:30px">@noteTypeGroup.Key</h3>
