@@ -6,10 +6,10 @@
 <PageTitle>Événements</PageTitle>
 
 <ContentPage Titre="Événements">
-    <CustomSearchInput Placeholder="Rechercher un événement" @bind-SearchText="_searchText" BorderRadius="10000px" />
+    <CustomSearchInput Placeholder="Rechercher un événement" @bind-SearchText="_searchText" SearchTextKeyUp="FilterEvenements" BorderRadius="10000px" />
     <hr />
     <div class="list-evenements">
-        @foreach (var evenement in _evenements)
+        @foreach (var evenement in filteredEvenements)
         {
             <EvenementItem Evenement="evenement" />
         }
@@ -18,11 +18,27 @@
 
 @code {
     private string _searchText = "";
-    
     private List<Evenement> _evenements = new List<Evenement>();
-    
+    private List<Evenement> filteredEvenements = new List<Evenement>();
+
     protected override async Task OnInitializedAsync()
     {
         _evenements = await evenementService.GetEvenementsAsync();
+        FilterEvenements();
+    }
+
+    private void FilterEvenements()
+    {
+        if (string.IsNullOrWhiteSpace(_searchText))
+        {
+            filteredEvenements = _evenements;
+        }
+        else
+        {
+            filteredEvenements = _evenements
+                .Where(e => e.Titre.Contains(_searchText, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
+        StateHasChanged();
     }
 }
