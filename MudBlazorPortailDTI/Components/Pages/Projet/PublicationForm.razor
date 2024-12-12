@@ -20,7 +20,7 @@
         {
         <div class="project-list-modal">
             <h3>Choisir un projet</h3>
-            <ul>
+            <ul style="display: flex; flex-wrap: wrap;">
                 @foreach (var projet in _projets)
                 {
                     <li @onclick="() => ImportProjectInfo(projet)">
@@ -144,9 +144,6 @@
     private void HandleFileSelected(InputFileChangeEventArgs e)
     {
         _selectedFile = e.File;
-        var buffer = new byte[_selectedFile.Size];
-        _selectedFile.OpenReadStream().Read(buffer, 0, (int)_selectedFile.Size);
-        _imagePreviewUrl = $"data:{_selectedFile.ContentType};base64,{Convert.ToBase64String(buffer)}";
     }
 
     private void AddMember(UserDTO user)
