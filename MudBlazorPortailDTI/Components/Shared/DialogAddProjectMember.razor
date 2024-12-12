@@ -1,0 +1,96 @@
+﻿@page "/DialogAddProjectMember"
+@using SharedClasses
+<MudDialog>
+    <DialogContent>
+        <MudText>Ajouter un membre au projet</MudText>
+        <MudTextField @bind-Value="searchText" Placeholder="Rechercher un étudiant..." Immediate="true" @oninput="SearchStudents" />
+        <div class="search-results" style="position: relative; width: 100%; margin-bottom: 0.65rem">
+            @if (!string.IsNullOrEmpty(searchText))
+            {
+                var filteredStudents = allStudents.Where(s => s.Prénom.Contains(searchText, StringComparison.OrdinalIgnoreCase) || s.Nom.Contains(searchText, StringComparison.OrdinalIgnoreCase)).ToList();
+                <div class="search-Holder">
+                    @foreach (var student in filteredStudents)
+                    {
+                        <div class="search-result-item" style="width: 100%;height: 4rem; display: flex; border-bottom: rgb(0,0,0,0.9); padding-left: 1rem; gap: 2rem; align-items: center; align-content: center" @onclick="() => SelectStudent(student)">
+                            <MudAvatar Style="height:40px; width:40px; font-size:1.5rem;">
+                                <MudImage Src="@student.Avatar" Alt="student-avatar" />
+                            </MudAvatar>
+                            <p>@student.Prénom @student.Nom</p>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+        @if (selectedStudent != null)
+        {
+            <div class="selected-student" style="margin-top: 1rem; display: flex; align-items: center;">
+                <MudAvatar Size="Size.Large">
+                    <MudImage Src="@selectedStudent.Avatar" Alt="selected-student-avatar" />
+                </MudAvatar>
+                <div style="margin-left: 1rem;">
+                    <MudText Typo="Typo.body1">@selectedStudent.Prénom @selectedStudent.Nom</MudText>
+                </div>
+            </div>
+        }
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Annuler</MudButton>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="AddMember">Ajouter</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter]
+    private MudDialogInstance MudDialog { get; set; }
+
+    [Parameter]
+    public string ProjetId { get; set; }
+
+    [Parameter]
+    public EventCallback OnMemberAdded { get; set; }
+
+    [Inject]
+    private ProjetService ProjetService { get; set; }
+
+    [Inject]
+    private UserService UserService { get; set; }
+
+    private string searchText = "";
+    private List<UserDTO> filteredStudents = new();
+    private UserDTO selectedStudent;
+    private List<UserDTO> allStudents = new List<UserDTO>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        allStudents = await UserService.GetAllUsers();
+    }
+
+    private void SearchStudents(ChangeEventArgs e)
+    {
+        searchText = e.Value.ToString();
+        filteredStudents = allStudents.Where(s => s.Prénom.Contains(searchText, StringComparison.OrdinalIgnoreCase) || s.Nom.Contains(searchText, StringComparison.OrdinalIgnoreCase)).ToList();
+    }
+
+    private void SelectStudent(UserDTO student)
+    {
+        selectedStudent = student;
+        searchText = ""; // Clear the search input
+    }
+
+    private async Task AddMember()
+    {
+        if (selectedStudent != null)
+        {
+            var projet = await ProjetService.GetProjetByIdAsync(ProjetId);
+            if (projet != null)
+            {
+                projet.MembresId.Add(selectedStudent.Id);
+                await ProjetService.UpdateProjetAsync(projet);
+                await OnMemberAdded.InvokeAsync();
+                MudDialog.Close(DialogResult.Ok(true));
+            }
+        }
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+}

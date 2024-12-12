@@ -4,16 +4,18 @@
 @inject ProjetService ProjetService
 @inject ClasseService ClasseService
 @inject UserService UserService
+@inject IDialogService DialogService
 
 <ContentPage Titre="">
     <div class="projetContent">
         @if (projet != null && classe != null && admin != null)
         {
             <ProjetNavItem Projet="projet" Classe="classe" Admin="admin" />
+            <MudButton OnClick="OpenAddMemberDialog" Class="btn-primary">Ajouter un membre</MudButton>
             <div class="memberHolder">
                 @foreach (var membreId in projet.MembresId)
                 {
-                    <MemberItem MembreId="@membreId" AdminId="projet.AdminId" IsAdminConnected="@(admin.Id == projet.AdminId)" />
+                    <MemberItem MembreId="@membreId" AdminId="projet.AdminId" ProjetId="@projet.Id" IsAdminConnected="@(admin.Id == projet.AdminId)" OnMemberRemoved="OnMemberRemoved" />
                 }
             </div>
         }
@@ -47,5 +49,29 @@
         {
             Console.WriteLine($"Error initializing component: {ex.Message}");
         }
+    }
+
+    private async Task OpenAddMemberDialog()
+    {
+        var parameters = new DialogParameters { ["ProjetId"] = Id, ["OnMemberAdded"] = EventCallback.Factory.Create(this, OnMemberAdded) };
+        var dialog = DialogService.Show<DialogAddProjectMember>("Ajouter un membre", parameters);
+        var result = await dialog.Result;
+
+        if (!result.Canceled)
+        {
+            await OnMemberAdded();
+        }
+    }
+
+    private async Task OnMemberAdded()
+    {
+        projet = await ProjetService.GetProjetByIdAsync(Id);
+        StateHasChanged();
+    }
+
+    private async Task OnMemberRemoved()
+    {
+        projet = await ProjetService.GetProjetByIdAsync(Id);
+        StateHasChanged();
     }
 }
