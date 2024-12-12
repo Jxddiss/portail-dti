@@ -5,12 +5,38 @@
 @inject NavigationManager Navigation
 @inject PublicationEtudiantService PublicationService
 @inject UserService UserService
+@inject ProjetService ProjetService
 @using Microsoft.AspNetCore.Components.Forms
 @using SharedClasses
 @inject AuthenticationStateProvider AuthenticationStateProvider
+@using MudBlazorPortailDTI.Models
 
 <ContentPage Titre="Créer une publication">
     <form class="creerForm" enctype="multipart/form-data" @onsubmit="CreatePublication">
+        <button type="button" class="btn btn-secondary btnImporter" @onclick="ShowOrHideModal">Importer un projet</button>
+        @if (_showProjectList)
+        {
+        <div class="project-list-modal">
+            <h3>Choisir un projet</h3>
+            <ul>
+                @foreach (var projet in _projets)
+                {
+                    <li @onclick="() => ImportProjectInfo(projet)">
+                        <div class="headerInfo">
+                            <img src="@projet.UrlImage">
+                            <div class="textInfo">
+                                <p class="titleText">@projet.Title</p>
+                                <p>@projet.Description</p>
+                            </div>
+
+                            
+                        </div>
+
+                    </li>
+                }
+            </ul>
+        </div>
+        }
         <label>Titre</label>
         <input type="text" placeholder="Titre de la publication" @bind="_publication.Titre" />
 
@@ -69,12 +95,51 @@
     private string _searchText = "";
     private List<UserDTO> _users = new();
     private List<UserDTO> _selectedMembers = new();
+    private bool _showProjectList = false;
+    private List<Models.Projet> _projets = new();
+    private bool _isOpenModal = false;
 
     protected override async Task OnInitializedAsync()
     {
+        
         _users = await UserService.GetAllUsers();
-        Console.WriteLine(_users.Count);
+        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        var user = authState.User;
+        var userId = user.Claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
+        _projets = await ProjetService.GetProjetsByAdminAsync(userId);
         _publication.Membres = new List<string>(); // Initialize the Membres list
+    }
+    
+    private void ShowOrHideModal()
+    {
+        if (_isOpenModal)
+        {
+            HideProjectList();
+        }
+        else
+        {
+            ShowProjectList();
+        }
+        _isOpenModal = !_isOpenModal;
+    }
+    
+    private void ShowProjectList()
+    {
+        _showProjectList = true;
+    }
+
+    private void HideProjectList()
+    {
+        _showProjectList = false;
+    }
+    private void ImportProjectInfo(Models.Projet projet)
+    {
+        _publication.Titre = projet.Title;
+        _publication.Description = projet.Description;
+        _selectedMembers = _users.Where(u => projet.MembresId.Contains(u.Id)).ToList();
+        _publication.Membres = _selectedMembers.Select(m => $"{m.Prénom} {m.Nom}").ToList();
+        _showProjectList = false;
+        _isOpenModal = false;
     }
 
     private void HandleFileSelected(InputFileChangeEventArgs e)

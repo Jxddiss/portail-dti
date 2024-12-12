@@ -1,10 +1,13 @@
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using OpenIddict.Validation.AspNetCore;
 using PortailTutoratAPI;
 using PortailTutoratAPI.Data;
+using PortailTutoratAPI.Hubs;
 using PortailTutoratAPI.Services;
+using SharedClasses.SharedServices;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -18,13 +21,38 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
 });
 
+builder.Services.AddSingleton(serviceProvider =>
+{
+    var serviceUrl = Environment.GetEnvironmentVariable("MINIO_URL");
+    var accessKey = Environment.GetEnvironmentVariable("MINIO_ACCESS_KEY");
+    var secretKey = Environment.GetEnvironmentVariable("MINIO_SECRET_KEY");
+
+    var config = new Amazon.S3.AmazonS3Config
+    {
+        ServiceURL = serviceUrl,
+        ForcePathStyle = true
+    };
+
+    var credentials = new Amazon.Runtime.BasicAWSCredentials(accessKey, secretKey);
+
+    return new MinioService(new Amazon.S3.AmazonS3Client(credentials, config));
+});
+
+builder.Services.AddSignalR(options =>
+{
+    options.MaximumReceiveMessageSize = 1024 * 1024 * 10; // 10 MB
+});
+
+builder.Services.AddSingleton<IUserIdProvider, CustomUserIdProvider>();
+
+
 builder.Services.AddControllers();
 
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowClient", policy =>
     {
-        policy.WithOrigins("http://localhost:3000")
+        policy.WithOrigins("https://localhost:3000")
         .AllowCredentials()
         .AllowAnyHeader()
         .AllowAnyMethod();
@@ -89,6 +117,8 @@ builder.Services.AddHostedService<Worker>();
 
 builder.Services.AddScoped<UsersService>();
 builder.Services.AddScoped<AppointmentsService>();
+builder.Services.AddScoped<FilesService>();
+builder.Services.AddScoped<CommentsService>();
 
 builder.Services.AddHttpClient<UsersService>(client =>
 {
@@ -114,5 +144,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+app.MapHub<ChatHub>("/conversation").RequireAuthorization();
 
 app.Run();

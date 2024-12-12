@@ -99,7 +99,6 @@ const AppointmentForm: FC<Props> = () => {
       datetime: new Date(values.datetime.toISOString()),
       duration: values.duration,
       status: AppointmentStatus.Pending,
-      files: [],
     };
     const createdAppointment = await createAppointment.mutateAsync(appointment);
 
@@ -116,14 +115,14 @@ const AppointmentForm: FC<Props> = () => {
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className='space-y-8 p-2 md:p-0 w-full max-w-lg'
+        className="space-y-8 p-2 md:p-0 w-full max-w-lg"
       >
-        <Typography variant='display' className=' text-center'>
+        <Typography variant="display" className=" text-center">
           {t('appointmentCreationForm.title')}
         </Typography>
         <FormField
           control={form.control}
-          name='subject'
+          name="subject"
           render={({ field }) => (
             <FormItem>
               <FormLabel>{t('appointmentCreationForm.subjectLabel')}</FormLabel>
@@ -143,12 +142,12 @@ const AppointmentForm: FC<Props> = () => {
         />
         <FormField
           control={form.control}
-          name='description'
+          name="description"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className='flex items-center gap-1'>
+              <FormLabel className="flex items-center gap-1">
                 {t('appointmentCreationForm.descriptionLabel')}
-                <Typography tag='span' variant='muted' size='xsmall'>
+                <Typography tag="span" variant="muted" size="xsmall">
                   {t('appointmentCreationForm.descriptionOptionalLabel')}
                 </Typography>
               </FormLabel>
@@ -164,7 +163,7 @@ const AppointmentForm: FC<Props> = () => {
         />
         <FormField
           control={form.control}
-          name='tutor'
+          name="tutor"
           render={({ field }) => (
             <FormItem>
               <FormLabel>{t('appointmentCreationForm.tutorLabel')}</FormLabel>
@@ -192,7 +191,7 @@ const AppointmentForm: FC<Props> = () => {
         />
         <FormField
           control={form.control}
-          name='datetime'
+          name="datetime"
           render={({ field }) => (
             <FormItem>
               <FormLabel>
@@ -202,7 +201,7 @@ const AppointmentForm: FC<Props> = () => {
                 <DateTimePicker
                   date={field.value}
                   setDate={field.onChange}
-                  className='flex'
+                  className="flex"
                 />
               </FormControl>
               <FormMessage />
@@ -211,7 +210,7 @@ const AppointmentForm: FC<Props> = () => {
         />
         <FormField
           control={form.control}
-          name='duration'
+          name="duration"
           render={({ field }) => (
             <FormItem>
               <FormLabel>
@@ -227,7 +226,7 @@ const AppointmentForm: FC<Props> = () => {
             </FormItem>
           )}
         />
-        <Button type='submit'>{t('appointmentCreationForm.submitBtn')}</Button>
+        <Button type="submit">{t('appointmentCreationForm.submitBtn')}</Button>
       </form>
     </Form>
   );

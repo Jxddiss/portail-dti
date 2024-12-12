@@ -1,4 +1,9 @@
-import { FC, PropsWithChildren } from 'react';
+import {
+  ComponentProps,
+  FC,
+  MouseEventHandler,
+  PropsWithChildren,
+} from 'react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -14,8 +19,8 @@ import { Button } from '../ui/button';
 import { useTranslation } from 'react-i18next';
 
 type Props = PropsWithChildren & {
-  onConfirm?: () => void;
-  onCancel?: () => void;
+  onConfirm?: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
+  onCancel?: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
   title?: string;
   description?: string;
 };
