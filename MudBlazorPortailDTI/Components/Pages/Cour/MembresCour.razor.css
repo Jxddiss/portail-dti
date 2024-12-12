@@ -2,3 +2,13 @@
 ::deep .btnMembreHeader {
     background-color:lightgray;
 }
+.scroll-etudiant {
+    overflow-y: scroll;
+    height: 60vh;
+    width: 100%;
+}
+@media (max-height: 868px) {
+    .scroll-etudiant {
+        height: 40vh; /* Reduce height for smaller screens */
+    }
+}

@@ -11,6 +11,7 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Http.Features;
 using MudBlazorPortailDTI.Hubs;
 using MudBlazorPortailDTI;
+using SharedClasses.SharedServices;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -25,10 +26,12 @@ builder.Logging.ClearProviders();
 builder.Logging.AddConsole();
 builder.Logging.SetMinimumLevel(LogLevel.Debug);
 
+builder.Services.AddRazorPages();
+
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
-
+    
 builder.Services.AddSignalR(options =>
 {
     options.MaximumReceiveMessageSize = 32 * 1024;
@@ -41,6 +44,23 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
 });
 
+builder.Services.AddSingleton<MinioService>(serviceProvider =>
+{
+    var serviceUrl = Environment.GetEnvironmentVariable("MINIO_URL");
+    var accessKey = Environment.GetEnvironmentVariable("MINIO_ACCESS_KEY");
+    var secretKey = Environment.GetEnvironmentVariable("MINIO_SECRET_KEY");
+
+    var config = new Amazon.S3.AmazonS3Config
+    {
+        ServiceURL = serviceUrl,
+        ForcePathStyle = true
+    };
+
+    var credentials = new Amazon.Runtime.BasicAWSCredentials(accessKey, secretKey);
+
+    return new MinioService(new Amazon.S3.AmazonS3Client(credentials, config));
+});
+
 builder.Services.AddScoped<DTIUserService>();
 builder.Services.AddScoped<EvenementService>();
 builder.Services.AddScoped<ProjetService>();
@@ -51,6 +71,7 @@ builder.Services.AddScoped<ClasseService>();
 builder.Services.AddScoped<FichierService>();
 builder.Services.AddScoped<RemiseService>();
 builder.Services.AddScoped<NoteService>();
+builder.Services.AddScoped<TutorielService>();
 builder.Services.AddScoped<PublicationEtudiantService>();
 builder.Services.AddScoped<CommentaireService>();
 
@@ -152,6 +173,6 @@ app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 
 app.MapHub<ChatHub>("/chatHub");
-
+app.MapFallbackToPage("/_Host");
 
 app.Run();

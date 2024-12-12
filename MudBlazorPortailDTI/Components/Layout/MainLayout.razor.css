@@ -4,9 +4,11 @@
     flex-direction: column;
     justify-content: center;
     align-content: center;
+    background-color: var(--mud-palette-background-gray);
 }
 
 main {
+    
     flex: 1;
     justify-content: center;
     align-content: center;
@@ -43,6 +45,7 @@ main {
     position: fixed;
     width: 100%;
     z-index: 1000;
+    
 }
 
     #blazor-error-ui .dismiss {

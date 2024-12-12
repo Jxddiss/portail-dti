@@ -1,74 +1,81 @@
-﻿@page "/tutoriels/{id:int}"
+﻿@page "/tutoriels/{id}"
 @using MudBlazorPortailDTI.Components.Tutoriels
+@using MudBlazorPortailDTI.Models
+@using SharedClasses
+@inject IJSRuntime JSRuntime
+@inject TutorielService TutorielService
+@inject UserService UserService
 
-<PageTitle>Comment faire une application MVC en Spring?</PageTitle>
+<PageTitle>@_tutoriel?.Titre</PageTitle>
 
-<ContentPage Titre="Comment faire une application MVC en Spring?">
-    <div class="page-container">
+    <div class="page-container overflow-hidden p-5">
         <div class="tutoriel-container">
-            <div class="video-container">
-                <div class="video-holder">
-                    <iframe width="560" height="315" src="https://www.youtube.com/embed/k6Nmt-l1Bzc?si=cO3Lh-T-ZbknD_SD" 
-                        title="YouTube video player" 
-                        frameborder="0" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-                    </iframe>
-                </div>
-                <div class="info-sup">
-                    <span class="nb-vue">
-                        1023 vues
-                    </span>
-                    <span class="point"></span>
-                    <span class="date"> 23 octobre 2024 </span>
+        <div class="w-100 overflow-hidden rounded-2 mb-4 h-75 position-relative" >
+            <img class="w-100 h-100 object-fit-cover" src="@_tutoriel?.PreviewUrl" alt="Alternate Text" />
+            <div class="img-overlay"></div>
+            <div class="position-absolute z-4 bottom-0 left w-100">
+                <div class="tuto-author-info">
+                    <img src="@_userDto?.Avatar" alt="@_userDto?.UserName photo"/>
+                    <span class="primary-info">@_userDto?.Prénom @_userDto?.Nom</span>
+                    <span class="secondary-info">@@@_userDto?.Email</span>
                 </div>
             </div>
-            
-            <div class="description mb-6">
-                <MudText Typo="Typo.body1">
-                    Découvrez comment créer une application MVC en Spring,
-                    étape par étape, pour structurer votre code efficacement.
-                    Comment bien structurer le code pour créer des applications web organisées,
-                    performantes et maintenables.
-                </MudText>
-                <hr />
-                <div class="author-holder">
-                    <MudAvatar Color="Color.Primary">
-                        D
-                    </MudAvatar>
-                    <div class="author-info">
-                        <span class="secondary-info">Auteur</span>
-                        <span class="primary-info">Dini Ahamada</span>
-                    </div>
-                </div>
-            </div>
+        </div>
+        <div>
+            @((MarkupString)_tutoriel?.Contenu)
+        </div>
             <TutorielRessources />
         </div>
-        <div class="comments-holder">
-            @for ( var i=0; i<10; i++ )
-            {
-                <div class="commentaire">
-                    <div class="author-holder">
-                        <MudAvatar Color="Color.Primary">
-                            T
-                        </MudAvatar>
-                        <div class="author-info">
-                            <span class="primary-info">Teddy Cabrel Ekeu Mbouatchi</span>
-                            <span class="secondary-info">@@1875595</span>
+        <div class="comments-section position-relative">
+            <div class="comments-holder">
+                @for (var i = 0; i < 10; i++)
+                {
+                    <div class="commentaire">
+                        <div class="author-holder">
+                            <MudAvatar Color="Color.Primary">
+                                T
+                            </MudAvatar>
+                            <div class="author-info">
+                                <span class="primary-info">Teddy Cabrel Ekeu Mbouatchi</span>
+                                <span class="secondary-info">@@1875595</span>
+                            </div>
                         </div>
+                        <MudText Typo="Typo.body1">
+                            J’arrive pas à connecter la base de donnée, à l’aide.
+                        </MudText>
                     </div>
-                    <MudText Typo="Typo.body1">
-                        J’arrive pas à connecter la base de donnée, à l’aide.
-                    </MudText>
-                </div>
-            }
+                }
+            </div>
+        <div class="position-absolute bottom-0 start-0 end-0 bg-white p-1">
+            <MudTextField @bind-Value="_comment"
+            Label="Ajouter un commentaire" 
+            Variant="Variant.Outlined" />
         </div>
+        </div>
+        
     </div>
-</ContentPage>
+
 
 @code {
     [Parameter]
-    public int Id { get; set; }
+    public string Id { get; set; }
+    private string _comment = "";
+    private UserDTO? _userDto;
+    private Tutoriel? _tutoriel;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _tutoriel = await TutorielService.GetTutorielByIdAsync(Id);
+        _userDto = await UserService.GetUserInfo(_tutoriel.Auteur.AuthServerId);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await JSRuntime.InvokeVoidAsync("highlightJS.highlightAll");
+        }
+    }
 
     
 }
