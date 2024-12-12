@@ -35,10 +35,25 @@
                 <div class="author-holder">
                     @if (Publication?.UtilisateurId != null && Users.TryGetValue(Publication.UtilisateurId, out var author))
                     {
-                        <MudAvatar Src="@author.Avatar" />
+                        <img src="@author.Avatar" alt="pfp" style="height: 60px; width: 60px; border-radius: 50%; border: 1px solid rgb(0,0,0,0.6)" />
                         <div class="author-info">
                             <span class="primary-info">@author.Prénom @author.Nom</span>
                         </div>
+                    }
+                </div>
+                <div class="membersHolder" style="display: flex; flex-direction: column; gap: 0.5rem">
+                    @if (Publication?.Membres != null)
+                    {
+                        @foreach (string member in Publication.Membres)
+                        {
+                            if (Users.TryGetValue(member, out var user))
+                            {
+                            <div class="member-item" style="display: flex; gap: 1rem">
+                                <MudIcon @Lucide.User></MudIcon>
+                                <span class="primary-info">@member</span>
+                            </div>
+                            }
+                        }
                     }
                 </div>
             </div>
