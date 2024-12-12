@@ -7,7 +7,9 @@
 @inject AuthenticationStateProvider AuthenticationStateProvider
 @inject DTIUserService DTIUserService
 @inject NavigationManager Navigation
+@inject MinioService MinioService
 @using Microsoft.AspNetCore.Components.Forms
+@using SharedClasses.SharedServices
 @attribute [Authorize(Roles = "Tuteur,Enseignant,Admin")]
 
 <ContentPage Titre="">
@@ -47,6 +49,7 @@
 @code {
     private Evenement _evenement = new Evenement();
     private string _selectedTag = "GameJam";
+    private IBrowserFile? _selectedFile;
 
     protected override async Task OnInitializedAsync()
     {
@@ -63,8 +66,6 @@
         }
     }
 
-    private IBrowserFile? _selectedFile;
-
     private void HandleFileSelected(InputFileChangeEventArgs e)
     {
         _selectedFile = e.File;
@@ -74,14 +75,12 @@
     {
         if (_selectedFile != null)
         {
-            var fileName = _selectedFile.Name;
-            var filePath = Path.Combine(env.WebRootPath, "uploads", fileName);
-
-            Directory.CreateDirectory(Path.Combine(env.WebRootPath, "uploads"));
-
-            await using var fileStream = new FileStream(filePath, FileMode.Create);
-            await _selectedFile.OpenReadStream(50 * 1024 * 1024).CopyToAsync(fileStream); // Set maxAllowedSize to 50 MB
-            _evenement.UrlImage = $"/uploads/{fileName}";
+            var key = $"{Guid.NewGuid().ToString()}{_selectedFile.Name}";
+            using (var ms = new MemoryStream())
+            {
+                await _selectedFile.OpenReadStream(50 * 1024 * 1024).CopyToAsync(ms); // Set maxAllowedSize to 50 MB
+                _evenement.UrlImage = await MinioService.UploadFileAsync("dti", key, ms, _selectedFile.Name);
+            }
         }
 
         if (!string.IsNullOrEmpty(_selectedTag))
