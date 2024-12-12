@@ -3,6 +3,7 @@
 @using MudBlazorPortailDTI.Components.Cour
 @using MudBlazorPortailDTI.Models
 @using SharedClasses
+@inject AuthenticationStateProvider AuthenticationStateProvider
 @inject NoteService NoteService
 @inject ClasseService ClasseService
 @inject UserService UserService
@@ -16,17 +17,20 @@
             <HeaderCour Classe="ClasseDetails"/>
             @if (Student != null)
             {
-                <p>Notes de @Student?.Prénom @Student?.Nom</p>
+                <h3>Notes de @Student?.Prénom @Student?.Nom</h3>
                 @foreach (var noteTypeGroup in GroupedNotesByType)
                 {
                     <h3>@noteTypeGroup.Key</h3>
                     <table>
                         <thead>
-                        <tr>
-                            <th>Travail</th>
-                            <th>Note obtenue</th>
-                            <th>Pourcentage</th>
-                            <th>Actions</th>
+                            <tr>
+                                <th>Travail</th>
+                                <th>Note obtenue</th>
+                                <th>Pourcentage</th>
+                                @if (_canCreate)
+                                {
+                                    <th>Actions</th>
+                                }
                         </tr>
                         </thead>
                         <tbody>
@@ -36,9 +40,12 @@
                                 <td>@note.Title</td>
                                 <td>@note.Score / @note.MaxScore</td>
                                 <td>@note.GetPercentage()%</td>
-                                <td>
-                                    <MudButton Color="Color.Primary" OnClick="() => OpenEditScoreDialog(note)">Modifier</MudButton>
+                                @if (_canCreate)
+                                {
+                                        <td>
+                                            <MudButton Color="Color.Primary" OnClick="() => OpenEditScoreDialog(note)">Modifier</MudButton>
                                 </td>
+                                }
                             </tr>
                         }
                         </tbody>
@@ -64,9 +71,12 @@
     private List<Note> Notes { get; set; }
     private UserDTO? Student { get; set; }
     private ILookup<string, Note> GroupedNotesByType { get; set; }
+    private bool _canCreate = false;
 
     protected override async Task OnInitializedAsync()
     {
+        var user = (await AuthenticationStateProvider.GetAuthenticationStateAsync()).User;
+        _canCreate = user.IsInRole("Tuteur") || user.IsInRole("Enseignant") || user.IsInRole("Admin");
         ClasseDetails = await ClasseService.GetClasseByIdAsync(Id);
         Notes = await NoteService.GetNotesByClasseIdAndUserIdAsync(Id, EtudiantId);
         GroupedNotesByType = Notes.ToLookup(n => n.TypeNote);

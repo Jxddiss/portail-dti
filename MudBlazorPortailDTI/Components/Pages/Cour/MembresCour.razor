@@ -4,6 +4,7 @@
 @using SharedClasses
 @inject ClasseService ClasseService
 @inject IDialogService DialogService
+@inject AuthenticationStateProvider AuthenticationStateProvider
 @inject UserService UserService
 @inject NavigationManager NavigationManager
 
@@ -22,10 +23,17 @@
             {
                 @foreach (var student in ClasseDetails.Students)
                 {
-                    <a href="/cours/@ClasseDetails.Id/notes/@student.Id">
-                        <ProfilEtudiantItem Student="student" />
-                    </a>
-                }
+                        @if (_canCreate)
+                        {
+                            <a href="/cours/@ClasseDetails.Id/notes/@student.Id">
+                                <ProfilEtudiantItem Student="student" />
+                            </a>
+                        }
+                        else
+                        {
+                            <ProfilEtudiantItem Student="student" />
+                        }
+                    }
             }
             </div>
         }
@@ -42,10 +50,13 @@
 
     private ClasseDTO ClasseDetails { get; set; }
     private UserDTO Professeur { get; set; }
+    private bool _canCreate = false;
 
     protected override async Task OnInitializedAsync()
     {
         await LoadClasseDetails();
+        var user = (await AuthenticationStateProvider.GetAuthenticationStateAsync()).User;
+        _canCreate = user.IsInRole("Tuteur") || user.IsInRole("Enseignant") || user.IsInRole("Admin");
     }
 
     private async Task LoadClasseDetails()
