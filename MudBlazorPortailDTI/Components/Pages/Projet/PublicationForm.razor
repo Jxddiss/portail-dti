@@ -6,10 +6,12 @@
 @inject PublicationEtudiantService PublicationService
 @inject UserService UserService
 @inject ProjetService ProjetService
+@inject MinioService MinioService
 @using Microsoft.AspNetCore.Components.Forms
 @using SharedClasses
 @inject AuthenticationStateProvider AuthenticationStateProvider
 @using MudBlazorPortailDTI.Models
+@using SharedClasses.SharedServices
 
 <ContentPage Titre="Créer une publication">
     <form class="creerForm" enctype="multipart/form-data" @onsubmit="CreatePublication">
@@ -28,10 +30,7 @@
                                 <p class="titleText">@projet.Title</p>
                                 <p>@projet.Description</p>
                             </div>
-
-                            
                         </div>
-
                     </li>
                 }
             </ul>
@@ -101,15 +100,14 @@
 
     protected override async Task OnInitializedAsync()
     {
-        
         _users = await UserService.GetAllUsers();
         var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
         var user = authState.User;
         var userId = user.Claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
         _projets = await ProjetService.GetProjetsByAdminAsync(userId);
-        _publication.Membres = new List<string>(); // Initialize the Membres list
+        _publication.Membres = new List<string>();
     }
-    
+
     private void ShowOrHideModal()
     {
         if (_isOpenModal)
@@ -122,7 +120,7 @@
         }
         _isOpenModal = !_isOpenModal;
     }
-    
+
     private void ShowProjectList()
     {
         _showProjectList = true;
@@ -132,6 +130,7 @@
     {
         _showProjectList = false;
     }
+
     private void ImportProjectInfo(Models.Projet projet)
     {
         _publication.Titre = projet.Title;
@@ -184,14 +183,12 @@
 
         if (_selectedFile != null)
         {
-            var fileName = _selectedFile.Name;
-            var filePath = Path.Combine(env.WebRootPath, "uploads", fileName);
-
-            Directory.CreateDirectory(Path.Combine(env.WebRootPath, "uploads"));
-
-            await using var fileStream = new FileStream(filePath, FileMode.Create);
-            await _selectedFile.OpenReadStream(50 * 1024 * 1024).CopyToAsync(fileStream);
-            _publication.ImageUrl = $"/uploads/{fileName}";
+            var key = $"{Guid.NewGuid().ToString()}{_selectedFile.Name}";
+            using (var ms = new MemoryStream())
+            {
+                await _selectedFile.OpenReadStream(50 * 1024 * 1024).CopyToAsync(ms);
+                _publication.ImageUrl = await MinioService.UploadFileAsync("dti", key, ms, _selectedFile.Name);
+            }
         }
 
         await PublicationService.CreatePublicationAsync(_publication);
