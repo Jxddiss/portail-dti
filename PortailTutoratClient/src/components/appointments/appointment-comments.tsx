@@ -78,7 +78,7 @@ const AppointmentComments: FC<Props> = ({ appointmentId }) => {
   };
 
   return (
-    <div className="flex flex-col gap-2 h-full">
+    <div className="flex flex-col gap-4 h-full">
       {commentOpen ? (
         <div className="flex flex-col gap-2">
           <Textarea
@@ -104,7 +104,7 @@ const AppointmentComments: FC<Props> = ({ appointmentId }) => {
           onClick={() => setCommentOpen(true)}
         />
       )}
-      <List className={cn(commentOpen ? 'h-72' : 'h-[27rem]')}>
+      <List className={cn(commentOpen ? 'h-72' : 'h-[26rem]')}>
         <div className="flex flex-col gap-8">
           {comments?.map((comment) => (
             <div className="flex flex-col gap-2">
