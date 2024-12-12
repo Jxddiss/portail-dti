@@ -8,10 +8,10 @@
 <PageTitle>Projets étudiants</PageTitle>
 
 <ContentPage Titre="Projets étudiants">
-    <CustomSearchInput Placeholder="Rechercher un projet" @bind-SearchText="_searchText" BorderRadius="10000px" />
+    <CustomSearchInput Placeholder="Rechercher un projet" @bind-SearchText="_searchText" SearchTextKeyUp="FilterPublications" BorderRadius="10000px" />
     <hr />
     <div class="list-projects">
-        @foreach (var publication in _publications)
+        @foreach (var publication in filteredPublications)
         {
             <div class="project-item">
                 <a class="img-container" href="/projet/etudiants/@publication.Id">
@@ -46,17 +46,20 @@
 @code {
     private string _searchText = "";
     private List<PublicationEtudiant> _publications = new();
+    private List<PublicationEtudiant> filteredPublications = new();
     private Dictionary<string, UserDTO> Users { get; set; } = new();
 
     protected override async Task OnInitializedAsync()
     {
         await LoadPublicationsAsync();
     }
+
     private string Truncate(string text, int maxLength)
     {
         if (string.IsNullOrEmpty(text)) return text;
         return text.Length <= maxLength ? text : text.Substring(0, maxLength) + "...";
     }
+
     private async Task LoadPublicationsAsync()
     {
         _publications = await PublicationService.GetAllPublicationsAsync();
@@ -66,5 +69,21 @@
         {
             Users[user.Id] = user;
         }
+        FilterPublications();
+    }
+
+    private void FilterPublications()
+    {
+        if (string.IsNullOrWhiteSpace(_searchText))
+        {
+            filteredPublications = _publications;
+        }
+        else
+        {
+            filteredPublications = _publications
+                .Where(p => p.Titre.Contains(_searchText, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
+        StateHasChanged();
     }
 }
