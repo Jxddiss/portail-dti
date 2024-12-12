@@ -1,54 +1,55 @@
-﻿@page "/evenements/creer"
+﻿@page "/projet/etudiants/creer"
 @using System.Security.Claims
-@using Microsoft.IdentityModel.Tokens
 @using MudBlazorPortailDTI.Models
-@inject EvenementService evenementService
+@using MudBlazorPortailDTI.Services
+@inject PublicationEtudiantService PublicationService
+@inject DTIUserService UserService
 @inject IWebHostEnvironment env
-@inject AuthenticationStateProvider AuthenticationStateProvider
-@inject DTIUserService DTIUserService
 @inject NavigationManager Navigation
+@inject AuthenticationStateProvider AuthenticationStateProvider
 @using Microsoft.AspNetCore.Components.Forms
 
-<ContentPage Titre="">
-    <EditForm Model="_evenement" OnValidSubmit="CreateEvenement">
-        <DataAnnotationsValidator />
-        <ValidationSummary />
+<ContentPage Titre="Créer un projet étudiant">
+    <form class="creerForm" enctype="multipart/form-data">
+        <label>Titre</label>
+        <input type="text" placeholder="Titre du projet" @bind="_publication.Titre" />
 
-        <form class="creerForm" enctype="multipart/form-data">
-            <label>Titre du projet</label>
-            <input type="text" placeholder="Titre de l'événement" @bind="_evenement.Titre" />
-            
-            
-            <label>Lien vidéo</label>
-            <input type="text" placeholder="Lien vidéo youtube" @bind="_evenement.Titre" />
-            
-            <label style="position: relative;" class="custum-file-upload" for="file">
-                <div class="icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
-                        <path d="M246.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-128 128c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 109.3 192 320c0 17.7 14.3 32 32 32s32-14.3 32-32l0-210.7 73.4 73.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-128-128zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64c0 53 43 96 96 96l256 0c53 0 96-43 96-96l0-64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64c0 17.7-14.3 32-32 32L96 448c-17.7 0-32-14.3-32-32l0-64z"/>
-                    </svg>
-                </div>
-                <div class="text">
-                    <span>Téléverser une image de présentation</span>
-                </div>
-                <InputFile Style="height: 100%;width: 100%;position: absolute;opacity: 0; cursor: pointer" type="file" OnChange="HandleFileSelected" accept="image/*" />
-            </label>
-            
-            
-            <label>Collaborateur</label>
-            <input type="text" placeholder="Nom des collaborateurs" @bind="_evenement.Titre" />
-            
-            <label>Description</label>
-            <textarea placeholder="Description de l'événement" @bind="_evenement.Description"></textarea>
+        <label style="position: relative;" class="custum-file-upload" for="file">
+            <div class="icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                    <path d="M246.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-128 128c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 109.3 192 320c0 17.7 14.3 32 32 32s32-14.3 32-32l0-210.7 73.4 73.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-128-128zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64c0 53 43 96 96 96l256 0c53 0 96-43 96-96l0-64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64c0 17.7-14.3 32-32 32L96 448c-17.7 0-32-14.3-32-32l0-64z"/>
+                </svg>
+            </div>
+            <div class="text">
+                <span>Téléverser une image</span>
+            </div>
+            <InputFile Style="height: 100%;width: 100%;position: absolute;opacity: 0; cursor: pointer" type="file" OnChange="HandleFileSelected" accept="image/*" />
+        </label>
 
-            <button type="submit" class="btn btn-primary">Créer l'événement</button>
-        </form>
-    </EditForm>
+        <label>Description</label>
+        <textarea placeholder="Description du projet" @bind="_publication.Description"></textarea>
+
+        <label>Lien vidéo</label>
+        <input type="text" placeholder="Lien vidéo" @bind="_publication.LienVideo" />
+
+        <label>Membres</label>
+        <input type="text" placeholder="Ajouter un membre" @bind="_membres" />
+        <button type="button" @onclick="AddMembre">Ajouter Membre</button>
+        <ul>
+            @foreach (var membre in _publication.Membres)
+            {
+                <li>@membre</li>
+            }
+        </ul>
+
+        <button type="button" class="btn btn-primary" @onclick="CreatePublication">Créer le projet</button>
+    </form>
 </ContentPage>
 
 @code {
-    private Evenement _evenement = new Evenement();
-    private string _selectedTag;
+    private PublicationEtudiant _publication = new() { Membres = new List<string>() };
+    private string _membres;
+    private IBrowserFile? _selectedFile;
 
     protected override async Task OnInitializedAsync()
     {
@@ -60,38 +61,36 @@
         {
             var claims = user.Claims;
             var userId = claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
-            var currentUser = await DTIUserService.GetUserByAuthIdAsync(userId);
-            _evenement = new Evenement { Auteur = currentUser };
+            var currentUser = await UserService.GetUserByAuthIdAsync(userId);
+            _publication.Utilisateur = currentUser;
         }
     }
 
-    private IBrowserFile? _selectedFile;
+    private void AddMembre()
+    {
+        if (!string.IsNullOrEmpty(_membres))
+        {
+            _publication.Membres.Add(_membres);
+            _membres = string.Empty;
+        }
+    }
 
-    private void HandleFileSelected(InputFileChangeEventArgs e)
+    private async Task HandleFileSelected(InputFileChangeEventArgs e)
     {
         _selectedFile = e.File;
+        var fileName = _selectedFile.Name;
+        var filePath = Path.Combine(env.WebRootPath, "uploads", fileName);
+
+        Directory.CreateDirectory(Path.Combine(env.WebRootPath, "uploads"));
+
+        await using var fileStream = new FileStream(filePath, FileMode.Create);
+        await _selectedFile.OpenReadStream(50 * 1024 * 1024).CopyToAsync(fileStream); // Set maxAllowedSize to 50 MB
+        _publication.ImageUrl = $"/uploads/{fileName}";
     }
 
-    private async Task CreateEvenement()
+    private async Task CreatePublication()
     {
-        if (_selectedFile != null)
-        {
-            var fileName = _selectedFile.Name;
-            var filePath = Path.Combine(env.WebRootPath, "uploads", fileName);
-
-            Directory.CreateDirectory(Path.Combine(env.WebRootPath, "uploads"));
-
-            await using var fileStream = new FileStream(filePath, FileMode.Create);
-            await _selectedFile.OpenReadStream(50 * 1024 * 1024).CopyToAsync(fileStream); // Set maxAllowedSize to 50 MB
-            _evenement.UrlImage = $"/uploads/{fileName}";
-        }
-
-        if (!string.IsNullOrEmpty(_selectedTag))
-        {
-            _evenement.Tags = new List<string> { _selectedTag };
-        }
-
-        await evenementService.CreateEvenementAsync(_evenement);
-        Navigation.NavigateTo("/evenements");
+        await PublicationService.CreatePublicationAsync(_publication);
+        Navigation.NavigateTo("/projet/etudiants");
     }
 }

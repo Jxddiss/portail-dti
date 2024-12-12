@@ -1,64 +1,55 @@
 ﻿@page "/projet/etudiants/{id:int}"
-@using MudBlazorPortailDTI.Components.Tutoriels
+@using MudBlazorPortailDTI.Services
+@using MudBlazorPortailDTI.Models
+@inject PublicationEtudiantService PublicationService
+@inject CommentaireService CommentaireService
 
-<PageTitle>Comment faire une application MVC en Spring?</PageTitle>
+<PageTitle>@Publication?.Titre</PageTitle>
 
-<ContentPage Titre="Comment faire une application MVC en Spring?">
+<ContentPage Titre="@Publication?.Titre">
     <div class="page-container">
         <div class="tutoriel-container">
             <div class="video-container">
-                <div class="video-holder">
-                    <iframe width="560" height="315" src="https://www.youtube.com/embed/k6Nmt-l1Bzc?si=cO3Lh-T-ZbknD_SD" 
+                <iframe width="560" height="315" src="@Publication?.LienVideo" 
                         title="YouTube video player" 
                         frameborder="0" 
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
                         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-                    </iframe>
-                </div>
+                </iframe>
                 <div class="info-sup">
-                    <span class="nb-vue">
-                        1023 vues
-                    </span>
-                    <span class="point"></span>
-                    <span class="date"> 23 octobre 2024 </span>
+                    <span class="date">@Publication?.DatePublication.ToString("dd MMMM yyyy")</span>
                 </div>
             </div>
             
             <div class="description mb-6">
                 <MudText Typo="Typo.body1">
-                    Découvrez comment créer une application MVC en Spring,
-                    étape par étape, pour structurer votre code efficacement.
-                    Comment bien structurer le code pour créer des applications web organisées,
-                    performantes et maintenables.
+                    @Publication?.Description
                 </MudText>
                 <hr />
                 <div class="author-holder">
                     <MudAvatar Color="Color.Primary">
-                        D
+                        @Publication?.Membres.FirstOrDefault()?.Substring(0, 1)
                     </MudAvatar>
                     <div class="author-info">
-                        <span class="secondary-info">Auteur</span>
-                        <span class="primary-info">Dini Ahamada</span>
+                        <span class="primary-info">@string.Join(", ", Publication?.Membres)</span>
                     </div>
                 </div>
             </div>
-            <TutorielRessources />
         </div>
         <div class="comments-holder">
-            @for ( var i=0; i<10; i++ )
+            @foreach (var commentaire in Commentaires)
             {
                 <div class="commentaire">
                     <div class="author-holder">
                         <MudAvatar Color="Color.Primary">
-                            T
+                            @commentaire.UtilisateurId.ToString().Substring(0, 1)
                         </MudAvatar>
                         <div class="author-info">
-                            <span class="primary-info">Teddy Cabrel Ekeu Mbouatchi</span>
-                            <span class="secondary-info">@@1875595</span>
+                            <span class="primary-info">@commentaire.UtilisateurId</span>
                         </div>
                     </div>
                     <MudText Typo="Typo.body1">
-                        J’arrive pas à connecter la base de donnée, à l’aide.
+                        @commentaire.Message
                     </MudText>
                 </div>
             }
@@ -70,5 +61,12 @@
     [Parameter]
     public int Id { get; set; }
 
-    
+    private PublicationEtudiant? Publication { get; set; }
+    private List<Commentaire> Commentaires { get; set; } = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        Publication = await PublicationService.GetPublicationByIdAsync(Id);
+        Commentaires = await CommentaireService.GetCommentairesByPublicationIdAsync(Id);
+    }
 }
