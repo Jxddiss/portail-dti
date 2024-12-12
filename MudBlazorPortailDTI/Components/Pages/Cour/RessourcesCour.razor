@@ -18,12 +18,8 @@
             {
                 @foreach (var group in groupedRemises)
                 {
-                    <MudText Style="border-radius: 10px; padding: 2px 10px;transition: all 0.3s ease; font-weight:700"
-                             Typo="Typo.h6"
-                             Align="Align.Center"
-                             Class="m-3 mt-10 mb-15  ">
-                        @group.Key
-                    </MudText>
+                    <h3 class="mt-4 mb-10"> @group.Key</h3>
+                   
 
                     <MudPaper Elevation="0" Class="d-flex flex-wrap ml-2">
                         @foreach (var remise in group.Value)
