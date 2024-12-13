@@ -76,7 +76,7 @@
     protected override async Task OnInitializedAsync()
     {
         var user = (await AuthenticationStateProvider.GetAuthenticationStateAsync()).User;
-        _canCreate = user.IsInRole("Tuteur") || user.IsInRole("Enseignant") || user.IsInRole("Admin");
+        _canCreate = user.IsInRole("Enseignant") || user.IsInRole("Admin");
         ClasseDetails = await ClasseService.GetClasseByIdAsync(Id);
         Notes = await NoteService.GetNotesByClasseIdAndUserIdAsync(Id, EtudiantId);
         GroupedNotesByType = Notes.ToLookup(n => n.TypeNote);
