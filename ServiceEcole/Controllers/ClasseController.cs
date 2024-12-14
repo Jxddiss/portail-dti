@@ -123,9 +123,8 @@ namespace ServiceEcole.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<ClasseDTO>> PostClasse([FromBody] ClasseDTO classeDto)
+        public async Task<ActionResult> PostClasse([FromBody] ClasseDTO classeDto)
         {
-            Console.WriteLine($"classedto : {classeDto}");
 
             var prof = await _context.Users.FirstOrDefaultAsync(p => p.AuthServerId == classeDto.ProfesseurAuthId);
 
@@ -153,14 +152,14 @@ namespace ServiceEcole.Controllers
                 CoursId = cours.Id,
                 Cours = cours,
                 Professeur = prof,
-                Groupe = "3",
-                Session = "Automne 2024",
+                Groupe = classeDto.Groupe,
+                Session = classeDto.Session,
             };
 
             _context.Classes.Add(classe);
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction("GetClasseByIdAsync", new { id = classe.Id }, classe);
+            return StatusCode(201);
         }
         
         //delte classe by id

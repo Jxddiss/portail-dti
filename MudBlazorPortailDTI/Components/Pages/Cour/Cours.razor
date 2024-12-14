@@ -22,10 +22,13 @@
                 }
             </MudSelect>
         </MudStack>
-        <!--CREATE CLASS BTN-->
-        <MudButton Variant="Variant.Filled" Color="Color.Primary" Class="visually-hidden" OnClick="OpenCreateClassDialog">
-            Créer une classe
-        </MudButton>
+        @if(_canCreate)
+        {
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="OpenCreateClassDialog">
+                Créer une classe
+            </MudButton>
+        }
+
     </MudStack>
     <MudPaper Class="d-flex flex-wrap " Elevation="0">
         @foreach (var classe in ClasseList)
@@ -72,6 +75,7 @@
     private List<ClasseDTO> ClasseList = new List<ClasseDTO>();
     private IDialogReference _dialog;
     private bool _canSeeAll;
+    private bool _canCreate;
 
     protected override async Task OnInitializedAsync()
     {
@@ -79,6 +83,7 @@
         var userId = authState.User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
 
         _canSeeAll = authState.User.IsInRole("Admin");
+        _canCreate = authState.User.IsInRole("Enseignant");
 
         if (_canSeeAll)
         {
@@ -100,7 +105,7 @@
 
     private void OpenCreateClassDialog()
     {
-        var parameters = new DialogParameters();
+        var parameters = new DialogParameters { ["OnSuccess"] = EventCallback.Factory.Create(this, OnInitializedAsync) };
         _dialog = DialogService.Show<CreateClassDialog>("Créer une classe", parameters);
     }
     private string _value;

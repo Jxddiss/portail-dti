@@ -39,6 +39,9 @@
     private List<CoursDTO> CoursList = new List<CoursDTO>();
     private string currentUserId;
 
+    [Parameter]
+    public EventCallback OnSuccess { get; set; }
+
     protected override async Task OnInitializedAsync()
     {
         CoursList = await CoursService.GetAllCoursAsync();
@@ -60,7 +63,7 @@
             {
                 await ClasseService.AddClasseAsync(newClasse);
                 MudDialog.Close(DialogResult.Ok(newClasse));
-                Navigation.NavigateTo("/cours");
+                await OnSuccess.InvokeAsync();
             }
             catch (HttpRequestException ex)
             {
